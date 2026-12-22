@@ -25,7 +25,7 @@ The Eternity Edition rewrites Encephalon for durability. Its rules:
 | Arithmetica | `lexicon_arithmetica` (checked i64 sums, exact scaling) | `prolog/arithmetica.pl` | 6,339, all passing |
 | Cosmos | `lexicon_cosmos` (placements, containment, doors, routes) | `prolog/cosmos.pl` | 3,306 random scripts, all passing |
 | Unicode tables | Rust's `char::to_lowercase`, `char::is_whitespace` | `prolog/unicode.pl` (generated) | Used by the ports above |
-| Discere | Burn, as used by `lexi_test` (training) | `discere/` (Ada; shapes proved in SPARK) | 21 tests: gradient checks for every op, XOR, next-token |
+| Discere | Burn, as used by `lexi_test` (training) | its own project, [`../discere`](https://github.com/Encephalon-Systems/discere) (Ada; shapes proved in SPARK) | 21 tests: gradient checks for every op, XOR, next-token |
 
 The oracle checks catch real bugs. For each component, a bug was planted
 on purpose and the cases caught it:
@@ -63,34 +63,13 @@ saving an agenda are left to the Ada host.
 
 ### Discere
 
-Discere is a small learning library modelled on Candle rather than Burn. It
-has one concrete tensor type, a tape that records how each tensor was made,
-and thin layer and optimiser packages on top. Burn's strength is its
-generic backends, and Ada would only make that heavier. Discere runs on the
-CPU in f32 with 2-D tensors.
-
-It provides:
-
-- **Ops:** add, sub, mul, broadcast row, scale, matmul, transpose, relu, tanh,
-  sigmoid, gelu, sum, mean, log-softmax, cross-entropy and embedding.
-- **Gradients:** reverse-mode autodiff.
-- **Layers and optimisers:** Linear and Embedding layers with deterministic
-  initialisation, SGD, and AdamW.
-
-`Discere.Shapes` holds all the index arithmetic and is proved in SPARK
-(18 checks). Floating-point kernels are Ada, because the absence of float
-overflow cannot be proved for unbounded data. Tests build with `-gnata`,
-so every `Offset` precondition is also checked at run time.
-
-Discere does not yet support 3-D tensors or batched attention, so it cannot
-yet train Sermo.
+Discere, the learning library, is its own project in `../discere`, next to
+ada-prolog. See its README.
 
 ## Running
 
 ```sh
 tests/run.sh                              # Prolog ports against the Rust, on both systems
-cd discere && gprbuild -P discere.gpr && bin/test_discere
-gnatprove -P discere/discere.gpr --level=2 -u discere-shapes.ads
 ```
 
 `tests/run.sh` needs the following:
