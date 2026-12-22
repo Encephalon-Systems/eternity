@@ -27,7 +27,7 @@ Needs [Discere](https://github.com/Encephalon-Systems/discere) and
 Eternity.
 
 ```sh
-gprbuild -P sermo.gpr
+alr build                       # Alire finds ../../discere and ../../fenestra
 tests/parity.sh [sermo.bin]     # needs the Encephalon checkout and cargo
 tools/chat.sh [sermo.bin]       # talk to Aeterna
 ```

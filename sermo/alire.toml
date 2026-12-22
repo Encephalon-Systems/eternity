@@ -1,0 +1,24 @@
+name = "sermo"
+description = "Encephalon's language model Sermo in Ada, and Aeterna"
+version = "0.1.0"
+authors = ["VulpesPhantasma"]
+maintainers-logins = ["VulpesPhantasma"]
+licenses = "GPL-3.0-only"
+website = "https://github.com/Encephalon-Systems/eternity"
+tags = ["language-model", "transformer", "chatbot"]
+project-files = ["sermo.gpr"]
+executables = ["sermo_chat", "sermo_oracle", "test_aeterna"]
+
+[[depends-on]]
+discere = "*"
+fenestra = "*"
+
+# Not in the community index: the checkouts beside Eternity.
+[[pins]]
+discere = { path = "../../discere" }
+fenestra = { path = "../../fenestra" }
+
+[configuration]
+generate_ada = false
+generate_gpr = false
+generate_c = false
