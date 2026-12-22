@@ -91,4 +91,5 @@ In dependency order:
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+Eternity is licensed under the **GNU General Public License v3.0**, as
+Encephalon is. See [LICENSE](LICENSE).
