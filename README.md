@@ -1,6 +1,7 @@
 # Encephalon: Eternity Edition
 
-The Eternity Edition rewrites Encephalon for durability. Its rules:
+The Eternity Edition rewrites Encephalon for durability. Its assistant is
+**Aeterna**, as Encephalon's is Lexi. Its rules:
 
 - **Prolog wherever practical.** Logic, rules, parsing of fixed phrases, and
   bookkeeping are written in ISO Prolog. The code must run the same on two
@@ -26,6 +27,7 @@ The Eternity Edition rewrites Encephalon for durability. Its rules:
 | Cosmos | `lexicon_cosmos` (placements, containment, doors, routes) | `prolog/cosmos.pl` | 3,306 random scripts, all passing |
 | Unicode tables | Rust's `char::to_lowercase`, `char::is_whitespace` | `prolog/unicode.pl` (generated) | Used by the ports above |
 | Discere | Burn, as used by `lexi_test` (training) | its own project, [`../discere`](https://github.com/Encephalon-Systems/discere) (Ada; shapes proved in SPARK) | 21 tests: gradient checks for every op, XOR, next-token |
+| Sermo | `lexi::sermo` (the language model's runtime: tokenizer, transformer, scoring, beam search) | [`sermo/`](sermo/) (Ada, on Discere; chat on [Fenestra](https://github.com/Encephalon-Systems/fenestra)) | Bit-exact with Rust: 184 lines of ids, log-probabilities, beam replies and scores, floats compared as bits |
 
 The oracle checks catch real bugs. For each component, a bug was planted
 on purpose and the cases caught it:
