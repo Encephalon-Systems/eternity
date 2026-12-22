@@ -1,0 +1,52 @@
+#!/bin/sh
+# Check the Eternity Edition's Prolog against the Rust it replaces, on two
+# independent Prolog systems: Scryer Prolog and ada-prolog. Every case must
+# pass on both. The cases come from oracles in the Encephalon workspace
+# (crates/<crate>/examples/eternity_cases.rs), which run the Rust itself.
+#
+#   tests/run.sh
+#   ENCEPHALON=/path/to/Encephalon ADAPROLOG=/path/to/adaprolog SCRYER=scryer-prolog tests/run.sh
+set -eu
+here=$(cd "$(dirname "$0")/.." && pwd)
+root=$(cd "${ENCEPHALON:-$here/../../rust/Lexicon-Grammaticae}" && pwd)
+SCRYER=${SCRYER:-scryer-prolog}
+ADAPROLOG=${ADAPROLOG:-adaprolog}
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+status=0
+
+# component  oracle-crate  prolog-files...
+check() {
+    name=$1 crate=$2
+    shift 2
+    if [ "$crate" != "-" ]; then
+        (cd "$root" && cargo run --release -q -p "$crate" --example eternity_cases) > "$work/$name.cases.pl"
+    else
+        : > "$work/$name.cases.pl"
+    fi
+    # One file: a second file's expect/2 would replace the first's.
+    if [ -f "$here/tests/${name}_cases.pl" ]; then
+        cat "$here/tests/${name}_cases.pl" >> "$work/$name.cases.pl"
+    fi
+    {
+        for f in "$@"; do echo ":- use_module('$here/$f')."; done
+        echo ":- use_module('$here/tests/check.pl')."
+        echo ":- use_module('$work/$name.cases.pl')."
+    } > "$work/$name.main.pl"
+    want=$(grep -c '^expect(' "$work/$name.cases.pl" || true)
+    for runtime in "$SCRYER" "$ADAPROLOG"; do
+        out=$(echo "check." | "$runtime" "$work/$name.main.pl" 2>&1 | grep -E 'passed|MISMATCH|rror' || true)
+        if echo "$out" | grep -q "^passed($want) failed(0)\$"; then
+            echo "ok   $name on $(basename "$runtime"): $want cases"
+        else
+            echo "FAIL $name on $(basename "$runtime") (want $want):"
+            echo "$out" | head -20
+            status=1
+        fi
+    done
+}
+
+check chronos lexicon_chronos prolog/unicode.pl prolog/chronos.pl prolog/chronos_ext.pl tests/chronos_harness.pl
+check arithmetica lexicon_arithmetica prolog/arithmetica.pl tests/arithmetica_harness.pl
+check cosmos lexicon_cosmos prolog/unicode.pl prolog/cosmos.pl tests/cosmos_harness.pl
+exit $status
