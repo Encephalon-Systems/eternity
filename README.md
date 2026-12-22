@@ -88,3 +88,7 @@ In dependency order:
 - the engine: `lexicon-grammaticae`, about 158,000 lines, much of it a
   lexicon that belongs in Prolog as facts
 - `lexi`
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
