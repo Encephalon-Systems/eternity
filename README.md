@@ -28,6 +28,7 @@ The Eternity Edition rewrites Encephalon for durability. Its assistant is
 | Unicode tables | Rust's `char::to_lowercase`, `char::is_whitespace` | `prolog/unicode.pl` (generated) | Used by the ports above |
 | Discere | Burn, as used by `lexi_test` (training) | its own project, [`../discere`](https://github.com/Encephalon-Systems/discere) (Ada; shapes proved in SPARK) | 21 tests: gradient checks for every op, XOR, next-token |
 | Sermo | `lexi::sermo` (the language model's runtime: tokenizer, transformer, scoring, beam search) | [`sermo/`](sermo/) (Ada, on Discere; chat on [Fenestra](https://github.com/Encephalon-Systems/fenestra)) | Bit-exact with Rust: 184 lines of ids, log-probabilities, beam replies and scores, floats compared as bits |
+| Aeterna's plans | `lexi::answer::sermo_reply` + `speech` (plans, plan fit, free-text guards, slot words) | [`prolog/aeterna.pl`](prolog/aeterna.pl), host in `sermo/` | Exact on 477 turns: every template × every word (fit verdicts) and every plan reading of Sermo's replies; same on Scryer. Slot words and the free-text grammar check need the grammar engine: measured, [`tests/aeterna`](tests/aeterna/) |
 
 The oracle checks catch real bugs. For each component, a bug was planted
 on purpose and the cases caught it:

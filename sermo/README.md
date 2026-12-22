@@ -19,19 +19,36 @@ operation (summation order, `-ffp-contract=off`), and calls the C library's
 | `Sermo.Vocab` | pieces and greedy longest-match tokenizing |
 | `Sermo.Models` | weights (in Discere arrays), the step, `Score_All`, `Replies` |
 | `sermo_oracle` | the parity test's Ada side |
-| `Aeterna` | her rules; so far only who she is (Sermo invents a name: "My name is John") |
+| `Aeterna` | her rules, in Prolog (`../prolog/aeterna.pl`, run in-process by ada-prolog), with Sermo scoring the plans |
+| `aeterna_oracle` | the Aeterna comparison's Ada side (`../tests/aeterna`) |
+| `test_aeterna` | who she is, and a few plans and guards |
 | `sermo_chat` | talk to Aeterna, on Fenestra |
 
-Needs [Discere](https://github.com/Encephalon-Systems/discere) and
-[Fenestra](https://github.com/Encephalon-Systems/fenestra) checked out beside
-Eternity.
+Needs [Discere](https://github.com/Encephalon-Systems/discere),
+[Fenestra](https://github.com/Encephalon-Systems/fenestra) and
+[ada-prolog](https://github.com/Encephalon-Systems/ada-prolog) checked out
+beside Eternity.
 
 ```sh
-alr build                       # Alire finds ../../discere and ../../fenestra
+alr build                       # Alire finds ../../discere, ../../fenestra, ../../ada-prolog
 tests/parity.sh [sermo.bin]     # needs the Encephalon checkout and cargo
 tools/chat.sh [sermo.bin]       # talk to Aeterna
 ```
 
-Apart from who she is, the chat shows the model as it is. Lexi never says
-Sermo's free text without its guards, and prefers plans the engine writes;
-Aeterna will need the same, ported.
+## How Aeterna answers
+
+As Lexi does where its other rules are silent (`answer::sermo_reply`):
+
+1. who she is, by rule (Sermo was never taught a name);
+2. else the **plans** that fit the turn, built from its own words, scored by
+   Sermo: plans carrying most of the turn first, each tier above its floor;
+3. else Sermo's own replies, best first: a reply that reads back as a plan
+   is said if that plan fits; free text only past every guard, and never to
+   a question;
+4. else nothing. The chat says so, and Tab shows each of Sermo's proposals
+   with why it was or was not said.
+
+Lexi's other rules (reasoning, memory, the readers, its stock replies) are
+not ported yet, so Aeterna is silent where Lexi would still answer.
+
+What is exact and what is measured is in [`../tests/aeterna`](../tests/aeterna/).

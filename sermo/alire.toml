@@ -7,16 +7,18 @@ licenses = "GPL-3.0-only"
 website = "https://github.com/Encephalon-Systems/eternity"
 tags = ["language-model", "transformer", "chatbot"]
 project-files = ["sermo.gpr"]
-executables = ["sermo_chat", "sermo_oracle", "test_aeterna"]
+executables = ["sermo_chat", "sermo_oracle", "test_aeterna", "aeterna_oracle"]
 
 [[depends-on]]
 discere = "*"
 fenestra = "*"
+ada_prolog = "*"
 
 # Not in the community index: the checkouts beside Eternity.
 [[pins]]
 discere = { path = "../../discere" }
 fenestra = { path = "../../fenestra" }
+ada_prolog = { path = "../../ada-prolog" }
 
 [configuration]
 generate_ada = false

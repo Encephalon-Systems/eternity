@@ -1,13 +1,14 @@
---  Sermo in Ada. Needs Discere (../../discere) and, for the chat, Fenestra
---  (../../fenestra), checked out beside Eternity.
+--  Sermo in Ada, and Aeterna. Needs Discere, Fenestra and ada-prolog
+--  checked out beside Eternity (../../discere, ../../fenestra, ../../ada-prolog).
 with "../../discere/discere.gpr";
 with "../../fenestra/fenestra.gpr";
+with "../../ada-prolog/ada_prolog.gpr";
 
 project Sermo is
    for Source_Dirs use ("src");
    for Object_Dir use "obj";
    for Exec_Dir use "bin";
-   for Main use ("sermo_oracle.adb", "sermo_chat.adb", "test_aeterna.adb");
+   for Main use ("sermo_oracle.adb", "sermo_chat.adb", "test_aeterna.adb", "aeterna_oracle.adb");
 
    package Compiler is
       --  No -ffast-math and no FMA: parity with Rust needs IEEE single
@@ -17,6 +18,7 @@ project Sermo is
    end Compiler;
 
    package Linker is
-      for Default_Switches ("Ada") use ("-lm");   --  expf, logf, tanhf, sqrtf
+      --  expf, logf, tanhf, sqrtf; and ada-prolog's deep recursion needs a big stack.
+      for Default_Switches ("Ada") use ("-lm", "-Wl,-z,stack-size=268435456");
    end Linker;
 end Sermo;

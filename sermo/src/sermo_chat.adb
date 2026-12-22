@@ -1,14 +1,12 @@
---  Talk to Aeterna, the Eternity Edition's assistant. For now she is Sermo
---  with one rule: who she is (package Aeterna) is answered by rule, and a
---  Sermo reply that names itself is passed over. Otherwise there are no
---  plans and no guards yet, so this shows the model itself. Each turn is
---  the beam search Lexi uses (width 4, 32 tokens), with the previous reply
---  as context. The status line shows the reply's mean log-probability per
---  token (Lexi will not use free text below -1.6) and how long it took.
+--  Talk to Aeterna, the Eternity Edition's assistant: her rules in Prolog
+--  (eternity/prolog/aeterna.pl), Sermo as her voice (see package Aeterna).
+--  The status line says where each reply came from: a rule, a plan Sermo
+--  chose, or Sermo's own words past every guard. Tab shows what else Sermo
+--  proposed.
 --
---     sermo_chat <sermo.bin>      (tools/chat.sh finds the weights)
+--     sermo_chat <sermo.bin> <eternity/prolog>      (tools/chat.sh finds both)
 --
---  Enter sends; Tab shows the other candidates of the last turn; Page
+--  Enter sends; Tab shows what Sermo proposed for the last turn, and why each was or was not said; Page
 --  Up/Down scroll; Esc or Ctrl+C quits.
 with Ada.Calendar;          use Ada.Calendar;
 with Ada.Command_Line;      use Ada.Command_Line;
@@ -32,7 +30,6 @@ procedure Sermo_Chat is
    Muted  : constant Style := (Fg => Rgb (140, 140, 150), Italic => True, others => <>);
    You    : constant Style := (Fg => Rgb (255, 200, 120), Bold => True, others => <>);
    Them   : constant Style := (Fg => Accent, Bold => True, others => <>);
-   Floor  : constant Float := -1.6;   --  answer::sermo_reply's FLOOR
 
    M        : Model;
    T        : Terminal;
@@ -44,6 +41,28 @@ procedure Sermo_Chat is
    Previous : Unbounded_String;
    Status   : Unbounded_String := To_Unbounded_String ("Loading…");
    Last     : Candidate_Vectors.Vector;
+   Last_In  : Unbounded_String;   --  the turn Last answers
+
+   --  Why Aeterna would or would not say a reply Sermo proposed.
+   function Verdict (Input, Reply : String; Score : Float) return String is
+   begin
+      if Score < Aeterna.FLOOR then
+         return "below the floor";
+      elsif Aeterna.Plan_Of (Reply)'Length > 0 then
+         return (if Aeterna.Plan_Said (Input, Reply)'Length > 0 then "a plan that fits"
+                 else "a plan that does not fit this turn");
+      elsif Aeterna.Names_Itself (Reply) then
+         return "names itself";
+      elsif (for some C of Input => C = '?') then
+         return "free text never answers a question";
+      else
+         declare
+            Why : constant String := Aeterna.Free_Refusal (Input, Reply);
+         begin
+            return (if Why'Length = 0 then "passes the guards" else "refused: " & Why);
+         end;
+      end if;
+   end Verdict;
 
    function Fixed (X : Float) return String is
       N : constant Integer := Integer (X * 100.0);
@@ -89,65 +108,50 @@ procedure Sermo_Chat is
       Render (Talk, Rows (2), Frame);
       Render (Box, Rows (3), Frame);
       Render (Field, Inner (Box, Rows (3)), Frame, Plain, Cx);
-      Set_String (Frame, 1, Rows (4).Y, To_String (Status) & " · Tab other candidates · Esc quit",
+      Set_String (Frame, 1, Rows (4).Y, To_String (Status) & " · Tab Sermo's proposals · Esc quit",
                   Muted, Rows (4).Width);
       Draw (T, Frame, Cursor => (True, Cx, Inner (Box, Rows (3)).Y));
    end Draw_Frame;
 
    procedure Answer (Msg : String) is
-      Start : constant Time := Clock;
+      Start_T : constant Time := Clock;
    begin
       Say ("You", You, Msg);
-      Status := To_Unbounded_String ("Sermo is thinking…");
+      Status := To_Unbounded_String ("thinking…");
       Back := 0;
       Draw_Frame;
-      Last.Clear;
       declare
-         Rule : constant String := Aeterna.Identity_Reply (Msg);
+         R    : constant Aeterna.Response := Aeterna.Respond (M, Msg, To_String (Previous));
+         Secs : constant Float := Float (Clock - Start_T);
       begin
-         if Rule'Length > 0 then
-            Say (Aeterna.Name, Them, Rule);
-            Previous := To_Unbounded_String (Rule);
-            Status := To_Unbounded_String ("answered by rule, not by Sermo");
-            return;
-         end if;
-      end;
-      Last := Replies (M, Prompt (M, To_String (Previous), Msg), Width => 4, Max_Tokens => 32);
-      declare
-         Secs    : constant Float := Float (Clock - Start);
-         Skipped : Natural := 0;
-      begin
-         --  Never let the model give her another name.
-         while not Last.Is_Empty and then Aeterna.Names_Itself (To_String (Last.First_Element.Text)) loop
-            Last.Delete_First;
-            Skipped := Skipped + 1;
-         end loop;
-         if Last.Is_Empty then
-            Say (Aeterna.Name, Them, "(no reply)", Muted);
-            Status := To_Unbounded_String ("no reply");
-         else
-            declare
-               Best : constant Candidate := Last.First_Element;
-            begin
-               Say (Aeterna.Name, Them, To_String (Best.Text));
-               Previous := Best.Text;
+         Last := Replies (M, Prompt (M, To_String (Previous), Msg), Width => 4, Max_Tokens => 32);
+         Last_In := To_Unbounded_String (Msg);
+         case R.Kind is
+            when Aeterna.Silent =>
+               Say (Aeterna.Name, Them, "(no reply: no plan fits this turn, and none of Sermo's replies passed her guards)", Muted);
+               Status := To_Unbounded_String ("silent · Tab shows what Sermo proposed and why each was refused");
+            when others =>
+               Say (Aeterna.Name, Them, To_String (R.Text));
+               Previous := R.Text;
                Status := To_Unbounded_String
-                 ("Sermo, score " & Fixed (Best.Score)
-                  & (if Best.Score < Floor then " (below Lexi's floor)" else "")
-                  & (if Skipped > 0 then " ·" & Natural'Image (Skipped) & " self-naming passed over" else "")
+                 ((case R.Kind is
+                     when Aeterna.By_Rule  => "by rule",
+                     when Aeterna.By_Plan  => "a plan, chosen by Sermo (score " & Fixed (R.Score) & ")",
+                     when Aeterna.By_Sermo => "Sermo's own words, past every guard (score " & Fixed (R.Score) & ")",
+                     when Aeterna.Silent   => "")
                   & " · " & Fixed (Secs) & " s");
-            end;
-         end if;
+         end case;
       end;
    end Answer;
 
 begin
-   if Argument_Count /= 1 then
-      Ada.Text_IO.Put_Line ("usage: sermo_chat <sermo.bin>");
+   if Argument_Count /= 2 then
+      Ada.Text_IO.Put_Line ("usage: sermo_chat <sermo.bin> <eternity/prolog>");
       Set_Exit_Status (Failure);
       return;
    end if;
    Load (M, Argument (1));
+   Aeterna.Start (Argument (2));
    Say (Aeterna.Name, Them, "Hello! I'm " & Aeterna.Name & ".");
    Status := To_Unbounded_String ("ready");
    Enter (T);
@@ -173,8 +177,9 @@ begin
                      end if;
                   end;
                when Tab =>
-                  for K in 2 .. Natural (Last.Length) loop
-                     Say ("  also", Muted, To_String (Last (K).Text) & "  (" & Fixed (Last (K).Score) & ")", Muted);
+                  for C of Last loop
+                     Say ("  Sermo", Muted, To_String (C.Text) & "  (" & Fixed (C.Score) & ": "
+                          & Verdict (To_String (Last_In), To_String (C.Text), C.Score) & ")", Muted);
                   end loop;
                   Last.Clear;
                when Backspace => Backspace (Field);

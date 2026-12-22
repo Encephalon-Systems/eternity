@@ -1,0 +1,477 @@
+# Aeterna parity turns: `input` or `previous<TAB>input`.
+# Lexi's held-out set (experiments/sermo/heldout.tsv), never trained on.
+Hey, I'm Imogen, and I'm crazy about stargazing.
+Folks call me Tobias. Beekeeping is my favourite thing.
+Kwame and I went birdwatching this morning.
+These days I'm really into beekeeping.
+Earlier today I gave stargazing a go.
+I'd love to have a go at beekeeping someday.
+Hiya, the name's Kwame.
+I've been feeling pretty miserable lately.
+Honestly, I'm a bit nervous about tomorrow.
+I'm absolutely shattered after work.
+Howdy!
+Cheers for that, really helpful.
+Alright, I'm heading off. Catch you later!
+Birdwatching bores me to tears.
+Bo and I both adore kayaking.
+In class we covered volcanoes.
+Hello! How are you?	All good here, thanks for asking.
+Guess what, I aced my maths test!
+Mostly I listen to music when I relax.
+We went to a wedding on Saturday.
+I'm not sure what to cook tonight.
+My cat keeps waking me up at night.
+It rained all day here.
+I just started a new job.
+Do you ever get bored?
+I can't decide which book to read next.
+My brother is visiting this weekend.
+I'm learning to play the piano.
+Work was so busy today.
+I baked bread for the first time.
+Do you mean Alice or Beth?	Beth.
+# Lingua's evaluation prompts (experiments/sermo/lingua_eval.tsv).
+I'm Ada. I like rowing.
+I'm Ada. I love rowing.
+I am Ada. I enjoy rowing.
+I'm Ada. I enjoy rowing.
+My name is Ada. I enjoy rowing.
+My name is Ada. I love rowing.
+My name is Ada. I like rowing.
+My name is Ada. I really enjoy rowing.
+Ada likes rowing. Who likes it?
+Ada likes rowing. What does Ada like?
+Ada likes rowing. Who likes rowing?
+Ada likes rowing. Who really likes it?
+I went rowing with Ada.
+I tried rowing with Ada.
+I went rowing with Ada today.
+Today I went rowing with Ada.
+I like rowing.
+I enjoy rowing.
+I really love rowing.
+I really like rowing.
+I tried rowing today.
+I went rowing today.
+I tried rowing.
+Today I tried rowing.
+I want to try rowing.
+I would like to try rowing.
+I want to learn rowing.
+I would really like to try rowing.
+I'm Ada.
+My name is Ada.
+I am Ada.
+Hello, I'm Ada.
+I'm sad.
+I feel sad.
+I'm feeling sad.
+I feel really sad.
+I'm excited.
+I feel excited.
+I'm feeling excited.
+I feel really excited.
+I'm tired.
+I feel tired.
+I'm feeling tired.
+I feel really tired.
+Hi!
+Hello!
+Hi there!
+Hello there!
+Thanks!
+Thank you!
+Thanks for the help!
+Thank you for the help!
+Bye!
+Goodbye!
+See you soon!
+See you!
+I don't like rowing.
+I don't enjoy rowing.
+I dislike rowing.
+I don't really like rowing.
+Ada and I like rowing.
+Ada and I enjoy rowing.
+Ada and I love rowing.
+Ada and I really like rowing.
+Today I studied volcanoes.
+Today I read about volcanoes.
+Today I noticed volcanoes.
+I am worried.
+I am upset.
+I am happy.
+Today I'm feeling sad.
+I really am sad.
+Today I'm feeling upset.
+I really am upset.
+Today I'm feeling worried.
+I really am worried.
+Today I'm feeling happy.
+I really am happy.
+Today I'm feeling excited.
+I really am excited.
+Today I'm feeling tired.
+I really am tired.
+I really do like rowing.
+I went rowing with you today.
+Today I want to try rowing.
+Hello! My name is Ada.
+# Every plan's cue, written for this test.
+Hi there!
+Good evening.
+Thanks so much for your help!
+Thanks for asking.
+Bye for now, take care.
+See you tomorrow!
+I'm Priya and I love painting.
+My name is Tomasz. I enjoy fencing.
+Call me Ines.
+I don't like swimming at all.
+Swimming bores me.
+I went to a concert last night.
+We had a party on Friday.
+My exam was this morning.
+I'm so excited about my trip to Lisbon next week.
+I feel anxious.
+I'm nervous because of the interview.
+I'm worried about tomorrow.
+I'm really proud of my daughter.
+I'm thrilled!
+I'm so tired.
+I'm exhausted after the long shift.
+I failed my driving test.
+I don't feel good.
+I'm not sure what to cook.
+I'm doing great, thanks.
+I'm fine.
+I passed my exam!
+We won the match!
+I learned about volcanoes in class.
+I read a book about whales yesterday.
+I'm reading a novel.
+We visited the museum.
+I watched a film at the cinema.
+I like jazz music.
+I love dogs.
+Sofia loves drawing horses.
+Does Ada like rowing?
+Ada and I went kayaking yesterday.
+Me and Bo tried climbing today.
+I went sailing with Tom.
+Bo and I both enjoy cycling.
+I want to learn surfing someday.
+I'd love to try skiing.
+I tried knitting earlier.
+I'm planning to go hiking tomorrow.
+I baked bread for the first time.
+My cat keeps waking me up at night.
+It's raining.
+What is a volcano?
+How old are you?
+Beth.
+I'm really into gardening these days.
+Gardening is my favourite hobby.
+My favorite food is pizza.
+# Opening turns of SODA validation dialogues (dialogues_valid.txt), held out from training.
+Hey, Marilyn! I'm so glad you could make it.
+Hey, Zakary. What's up?
+That does sound really helpful. I think I would like to try that.
+Thanks! I think it's important to enjoy your job, no matter what it is. Life's too short to be stuck in a job you hate.
+Hey, I'm sorry about your vase. I'll pay for the damages.
+The revolution was incredible, Hassan. I've never seen anything like it.
+Hey, I know we said that we were going to see that new movie tonight, but can we maybe do it tomorrow instead?
+Wow, that ring is gorgeous. How much does it cost?
+Hey, thanks for coming over. I just wanted to talk to you about something important.
+Sarah, I'm feeling really annoyed right now.
+Hey, can I talk to you for a second?
+Hey there! I'm Simeon.
+Mrs. Smith, where's Andrew? I don't see him anywhere.
+Hi there! Welcome to our home. I'm Dara, the host. It's great to have you here.
+Viola, I-
+Mom, I'm so sorry. I know I messed up and I let you down. I just wish things could have been different.
+That's true. I can see how someone could relate to him more now that I'm older. But still, there were parts of the book that I didn't like.
+Hey, Eli. I wanted to come over and apologize for my behavior at the party the other night. I know I was out of line and I'm sorry.
+Hey there! Taking a dip?
+Hi, thanks for bringing my shipment. I've been really looking forward to it.
+Hey, I'm feeling a bit lonely since my parents are out of town on a business trip. Do you want to come over and keep me company?
+I'm the fastest kid in my class!
+Hey, Barbie! How are you doing today?
+Mom, I'm so excited for school today! I can't wait to turn in my project in my favorite class.
+Hey, babe. I'm going to start cooking the fish now.
+Hey, Jamari. I just poured some food into your cat's bowl and watched as it started to eat. I feel happy knowing that I have helped to take care of this animal.
+Wow, the ocean is really beautiful today.
+Hey An, great game out there. I finally beat you after all these years of trying.
+Father, I need to confess.
+I can't believe this is happening. I never thought I would lose you, Astrid.
+Sarah, I've been dieting for years now and I'm finally starting to see results. I feel so much better about myself and my body.
+Kayli, I can't believe you would do that to me!
+Oh, it was alright. I had to work late so I didn't get to see you much.
+Hey, Mycah. How're you doing? It's been a while.
+I'm just so tired of being ignored. I feel like I'm invisible.
+It is scary. But try not to dwell on it too much. You're here and you're safe, and that's what matters most.
+I just want to say thank you so much for giving me this opportunity. I really appreciate it.
+Babe, I don't know what to do. I feel so helpless.
+Mom, can I talk to you about something?
+Oh no, those dark clouds look like a storm is coming. I'm so scared of storms, I need to get away from it as quickly as possible.
+Hey, sorry I'm late. I got held up at work.
+Hey, Dad. I wanted to talk to you about something that's been on my mind.
+I want to help people. I want to make a difference in the world.
+So, what's been going on?
+Hey, I've been thinking about what you said and I realized that you're right. I don't know how to fix the situation, but I'm willing to try something different.
+Yeah, you are kind of awkward.
+It sounds like you had a really wonderful childhood. I'm so glad you have such happy memories of Christmas.
+Hi there! I'm just looking for a new outfit that will make me feel confident. Do you have any recommendations?
+Hey, I just ate a cheeseburger from McDonald's and I feel really bad about it.
+I don't see why I should have to go to some lame party just because everyone else is doing it.
+Hi, can I get a caramel macchiato please?
+Hey, what's up?
+Hey, I need to talk to you about something.
+Why are you making fun of my clothes? You don't know anything about me.
+Hey, how are you doing today?
+Hey, Dad.
+I can't believe we've been friends for so long.
+Preston, thank you so much for everything. I don't know how I would have been able to do it without you.
+Hey doc, I'm having some trouble with my lungs. Whenever I inhale, it feels like there's a burning sensation and my chest starts to tighten up.
+You're a liar! You're a cheat!
+Can you believe we're stuck in here? I feel so claustrophobic.
+Hey, Mom. How are you doing?
+Hi, sweetie. How are you doing?
+Hi, Kylia. How's your homework going?
+I can't believe what's happening in the world today.
+Kage: Iverson: Hey, what are you doing here?
+Hey, thanks for the drink. I shouldn't have accepted it, but I was thirsty and it looked delicious.
+Hi Peggy! How are you doing today?
+Hey, guys. What's up?
+Hey, I couldn't help but notice that you've been looking at me all night.
+Hey, Maysen. Thanks so much for coming over for dinner tonight.
+So, the quotation is from Julius Caesar, right?
+Hi, I'm Madelin. I'm interested in taking over the school play. I think I could do a better job than you.
+Wow, I can't believe I did it! That was a really tough fight.
+Wow, this car is really beautiful.
+So, I just made a great deal. I'm going to make a lot of money and I can't wait to get started.
+Good morning, Mom.
+I can't believe that they would do something like that! It's so unfair.
+Hey, Dad. Do you want to go fishing today?
+That would be great, thank you. Just knowing that I have someone to talk to about this stuff really helps.
+Hey, I was just thinking about retirement and how great it's going to be.
+That's great news! So, what do you want to do first?
+I just feel like I'm missing something. I can't put my finger on it, but something's not adding up.
+Hey, do you want to talk about the dangers of the situation?
+Hey, can I get a candy bar and a soda please?
+It's just that my boss is always yelling at me and nitpicking everything I do. I feel like I can never do anything right.
+I really want to have a baby boy this time around.
+I'm so angry with you, Kamyah. I feel like you're not even listening to me.
+Hey Joleigh, how are you doing?
+It sounds like you had a great childhood, despite the difficulties.
+Hey Vicente, what's up?
+Hi, do you need a ride?
+Hey, I'm sorry I forgot to call you on your birthday.
+Thank you, coach. I appreciate your support. I love running and I'm determined to be the best that I can be.
+Wow, it's really starting to come down out there!
+Hi, Raymundo. How are you doing today?
+Hey, doc. Thanks for seeing me again. I'm feeling a lot better these days.
+I feel like I can trust you with anything.
+Mom, I'm worried that I won't be able to recover in time for my big test on Friday.
+Hey, I'm home from work.
+...our differences in the past, and I'm sorry for whatever I may have done to contribute to that.
+I don't know, I just feel like everything is so hard and I can't do anything right.
+Wow, did you see that?
+Hey, Mariel. I need to talk to you about something.
+Hey, Alex. What's up?
+Hey Harvey, I noticed you've been having a tough time lately. I wanted to offer to help you out by walking your dog for you.
+Hi, I'd like to cash out my chips please.
+I asked you to do the dishes and you didn't do them! I can't believe you would just ignore me like that!
+I can't believe I'm doing so poorly in school. I'm studying all the time, but it feels like it's not enough. I'm in danger of not graduating.
+Hey, dad.
+Hey, Sarah! Check out my time machine! I made it from an old computer, some wires, and a few other odds and ends I found around the house.
+Absolutely! I was just thinking the same thing. I think it would be a great learning experience for both of us. Let's see if we can make it happen!
+That's so cool! I want to be an explorer when I grow up.
+What the hell are you doing out here, Tina? You know I don't like you!
+What's the big hurry? We'll get there when we get there.
+I understand. I respect your decision, even if I don't agree with it. Just know that I'm here for you if you need me, okay?
+I don't know what you're talking about.
+Hi, I'm Yoseph. What's going on?
+I don't know if I can be a better person.
+I can't believe people are still cutting down the rainforest. It's so destructive and it's going to lead to the extinction of so many animals and plants.
+Hello, thank you for having me on your show.
+Yeah, I guess that makes sense. I'm really sorry about it, it won't happen again.
+Hey. I've been thinking about you a lot lately. I miss you and I was wondering if you felt the same way.
+Hey, do you have the time?
+I'm so glad you like it! I was worried it might be too practical.
+So, Bob, what do you do for a living?
+Sarah, do you want to help me solve this puzzle? I'm stuck on finding the last piece.
+I just fell in the shower and got a cut on my leg. I'm feeling really annoyed and frustrated right now.
+Hey, do you notice anything missing?
+That does sound like a tough week. I'm sorry to hear that. Is there anything I can do to help you feel better?
+Thank you, Father. That really helps me feel better.
+I'm really glad you came with me to the boxing match. It was intense, huh?
+That's great, Latisha! I'm really happy for you.
+Hi, I'm Jia. I'm here for my first day of work.
+Hey, have you seen my wallet? I can't seem to find it anywhere.
+Hey, Mom. I was thinking...I really want to try out for the school play this year.
+Thank you so much for inviting me to speak today. I'm really passionate about education and believe that everyone has the right to an education.
+So, how are you today?
+Citlaly, I'm so glad we went on this double date. It's been great getting to know our friends better.
+Good morning, sun.
+Hey boss, I just finished that project you needed.
+Hey, boss. I wanted to talk to you about something.
+Hey man, I finally got my own car. It feels great!
+The food here is really good. I'm glad I came in.
+Thank you so much for the book, Darrius. I know how much you love reading about ancient history.
+Jake, I can't believe it's finally Election Day! I've been campaigning for months and I'm feeling really good about my chances.
+So, what do you do?
+You're such a slob, Lina. Look at this place, it's a mess!
+Hey boss, I was wondering if I could talk to you about something?
+Hi, there.
+Hey there, Myles. I'm really happy to see you again. You look lovely as always.
+Hi, Arik. I'm glad you came to me for advice.
+Hey, Mom. I'm sorry I'm late. I got held up at school.
+Hi, I was wondering if I could order a clock from you?
+I'm going to put the milk in the fridge.
+Hi. Can I get a drink please?
+Hey, Kaan.
+No, it's not a dream unfortunately. But even though I'm gone, our memories will stay with us forever. And we'll meet again someday in the next life for sure."
+Hey there, sun!
+Addyson, can I borrow your toothbrush?
+So, your uncle is a doctor?
+Hi, kids! How are you today?
+Hey, babe. I know you're busy with work and everything, but I really need your help with something.
+Hey Sarah, how's it going?
+We have a few options within your budget. Our economy class tickets start at $400, or you could upgrade to business class for $700.
+Hey Mom, what's napping?
+Hey! I'm glad I called you, I've been meaning to all day but I keep forgetting. How are you?
+Hey, I made it!
+So, Jiraiya, when do you want to get married?
+I was wondering if you could help me with my math homework. I'm having a lot of trouble understanding the concepts.
+Hey Sheryl, what's up?
+Hey boss, what's up?
+Yeah, I can imagine. It must be nice to not have to worry about those things.
+Hey, thanks for helping me out back there. I really appreciate it.
+Hey, happy birthday!
+I just got a new phone and it has the best games! I can't stop playing them!
+Wow, I can't believe we're finally going to see Adele live! I've been waiting for this concert for months.
+Mom!Mom!I found $20 on the groundcan we buy an ice cream?
+Hi, Sarah. I hope you're doing well.
+Hey! Put my backpack down!
+I'm sorry, mayor. I didn't mean to cause any trouble.
+Hey coach, how'd I do today?
+So, what do you guys do here?
+Hey, do you think I'll be okay? I've never played soccer before.
+I'm getting angry.
+Yeah, I guess you're right. It's just hard, you know?
+I am so sorry. I know how much this must hurt you. I was an idiot and I'll never forgive myself.
+You're amazing, Cristiano.
+Hey, I really like your voice! You sing really loudly and confidently!
+Kristine, I've been thinking about what you said the other day, and I have to say that I'm not convinced.
+So, how was your trip?
+Hey, Tanis. You seem a little down today. What's going on?
+I want to be the richest person in the world.
+I'm sorry, Sumaya. I know I shouldn't have grabbed your butt like that. It was inappropriate and I understand why you're upset.
+Hi, thanks for coming over! Can I get you anything to drink?
+Hi, Scout! How are you doing today?
+I can't believe the government is handling this pandemic so poorly! They should have done more to stop the spread of the virus.
+Hey, I've been thinking about this new project idea and I wanted to get your opinion.
+I can't believe you would do this to me.
+Good game, Gwendolynn. I can't believe I won!
+I can't believe you said that to me. Do you not think my concerns are valid? I feel like you just dismissed me and my feelings.
+Hey Kaley, can I talk to you for a second?
+I don't know if I'm ready for this.
+Hey, when does the next boat leave?
+Hey, can I ask you a question?
+Alonna, it's so good to see you. You look beautiful as always.
+Hey, Joe. Check me out!
+Hi, sweetie! I'm so happy to see you!
+I'm so nervous about starting this job. I've never been a cashier before, and I don't want to make any mistakes.
+Hey, are you okay? I can't believe we got into an accident.
+I don't know, Mom. I'm just so angry right now.
+Oh, thank you so much! I appreciate it.
+I can't believe he did this to me. I thought he loved me.
+Wow, I can't believe it actually worked!
+Wow, you were really fast! I don't think I've ever seen someone run that fast before.
+Hi, boss. Can I talk to you for a minute?
+Thank you so much for coming out tonight. It really means a lot to me.
+I want to go outside.
+You're going to eat all of that?
+"I'm really surprised to see that I got a perfect score on this test. It's not something I would have expected."
+Hey, are you okay?
+But what if I'm not ready? What if I screw up?
+Hi, how are you doing today?
+Hey, Madison. Long time no see.
+This is amazing! I can't believe how much my business has grown.
+Hey Gibran, how are you doing today?
+Mom, can you believe it? We're finally here!
+Juliana, I'm sorry for sitting on your foot.
+I don't see why you're so mad at me, Dad. I was just trying to help.
+Hey, I noticed you're really good at that. What's your secret?
+I can't believe this is happening to me. I'm so poor.
+Hey, Sarah! I've been working on this new invention and I'm really excited to show it to you.
+I'm really glad you agreed to go out with me, Maddix. I feel like we really hit it off tonight.
+I feel so alive when I'm naked. It's like the air is caressing my skin and I just feel free.
+I'm out of a job.
+Avah, I'm so sorry that you got so drunk last night and threw up in front of everyone.
+But everything is just so hard. I don't know how to do it.
+Hey, I'm really sorry about your dad.
+I'm worried that you're misunderstanding something.
+Kiyana, why can you do a handstand so easily while I can't even manage it?
+I used to love Alessa. I really did. But now, I just can't stand it.
+Hi, Porscha. I noticed that your coat was torn and I thought I could help you mend it.
+I'm so hungry, I could eat a horse!
+I'm sorry about what I said. It was really inappropriate and I didn't mean to hurt your feelings.
+You're right, I know that. But it's just so hard sometimes when I'm sure that I'm right and they're wrong. But I'll try harder from now on, I promise.
+I'm sorry about what happened the other day. I know I was a jerk and I didn't mean to hurt you.
+Hey, Sarah. How are you doing today?
+This cake is really good, Mom.
+I submitted the application for the new job.
+I can't believe you did this to me. I trusted you.
+I had a long day at work and I just want to relax.
+I don't care what anyone says, I'm never going to change my mind about this issue.
+Hey dad.
+Hi, I'm looking for a book about animals.
+I can't believe my parents are getting a divorce. I thought they were happy together.
+Hey, I'm glad I found you. I've been looking all over for you.
+I'm not sure yet. It's something that I'm still trying to wrap my head around. But I find it very fascinating and I definitely want to learn more about it.
+Hey, Sarah. Do you want to hang out today?
+I'm interested in that boat over there. How much does it cost?
+Hey, can I get a Margarita?
+Hey Tehya, I was wondering if you'd want to go on a date with me sometime? I'd love to get to know you better.
+I'm going to head up to bed.
+Hey there! I'm Teo.
+I really enjoy reading and writing. I find that they both help me develop important skills.
+Hey, I'm here.
+Hey, I wanted to talk to you about something.
+Thank you. I appreciate that. I just need to feel like I'm still the most important person in your life.
+Hi. I'm Yesica. I'm here to visit the sick children.
+Okay, thank you so much!
+Hey, Chioma. What's up?
+Hey, wait!
+Wow, these all look really great! I don't know which one to choose.
+I'm so frustrated! I've been carrying this stupid bag all day and it's so heavy.
+Hey there! Here's your margarita.
+Hey, boss. What's up?
+Yeah, that's true...I guess I never thought of it that way before.
+Wow, this castle is really old!
+Hey, Kamarie. Thanks for always being there for me. I really appreciate it.
+Hi Russel, welcome to our home. I'll show you around and introduce you to the other residents.
+Hey! Give me that tray of food!
+Hi there. Can I ask, what's your name?
+I'm so sorry, I just got turned around. Can you give me some directions?
+Hey, I'm going to head out.
+So how've you been? I feel like we haven't talked in forever.
+Hey, thanks for coming over.
+So, I just wanted to check in with you about my annuity. Is everything still on track?
+Our target market is people who care about their health and want to live a healthy lifestyle. We offer a product that makes it easier for them to do so.
+Yeah, that happens... but it's nice to still have that connection, even if it isn't as strong as it once was.
+Hey, Mom. How are you feeling?
+I can't believe it's finished. It looks amazing.
+Kaleb, I'm so sorry to have to ask you for this, but I need some help.
+So, I was thinking that you would be the best man at my wedding.
+I...I don't know what to say.
+Elora, I want to tell you what really happened.
+What's the next step?
+Thank you, Your Honor. It is always a pleasure to appear before you.
+I guess you're right. It's just hard to see the positive when everything around me seems so negative.
+Mom, I need to talk to you about something that happened at school today.
+Hey, John! Come on over, I'm just getting the grill going.
+Hi, Helen. I'm Elin. It's nice to meet you.
