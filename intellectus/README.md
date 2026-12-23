@@ -45,6 +45,20 @@ Each source has a `.train.tsv` and a `.heldout.tsv`. No held-out input
 Attribution, exact versions and the changes made to each source are in
 [DATA.md](DATA.md).
 
+## Everything training reads is kept here
+
+Nothing Intellectus is trained on lives only on one computer:
+
+| Folder | What | Size |
+|---|---|---|
+| `data/` | The corpus: every example, train and held-out | 73 MB |
+| `sources/raw/` | The licensed sets exactly as downloaded, so the corpus can be rebuilt even if a host removes them (`cd sources/raw && sha256sum -c ../SHA256SUMS`) | 34 MB |
+| `tokenized/` | What the trainer actually reads, made from `data/` by Encephalon's `lexi_test` example `intellectus_data`: the tokenizer (`vocab.txt`, which the weights depend on), the training and validation rows, and the held-out set, compressed with xz | 12 MB |
+
+`tokenized/SHA256SUMS` holds the checksums of the uncompressed files.
+`tokenized/restore.sh` puts them back in Encephalon's
+`crates/lexi_test/data/intellectus/` and checks every one.
+
 ## The original part
 
 `corpus/*.pl` is ISO Prolog. `build.sh` runs it on **both** Scryer Prolog
@@ -92,13 +106,16 @@ Held-out examples test generalisation in three ways:
 intellectus/build.sh                         # original.* from corpus/*.pl
 intellectus/sources/fetch.sh /tmp/src        # the datasets, SHA-256 checked
 python3 -I intellectus/sources/convert.py /tmp/src intellectus/data   # needs pyarrow
+# or, without downloading, from the copies kept here:
+python3 -I intellectus/sources/convert.py intellectus/sources/raw intellectus/data
 ```
 
 Both steps are deterministic, and `data/SHA256SUMS` records the result.
 
 ## Size
 
-All files together come to under 80 MB, and every file is under 48 MB.
+The corpus (`data/`) comes to under 80 MB, and every file is under 48 MB.
+With the raw sources and the tokenized data, the folder is about 120 MB.
 SNLI is subsampled to 180,000 training pairs; the sample is chosen by a
 hash of each pair, so it is stable across runs.
 
