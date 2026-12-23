@@ -80,6 +80,40 @@ ic_pronoun(they, them, were).
 ic_agent('I', you).
 ic_agent(N, N) :- ic_few_name(N).
 
+% --- variety for training ---------------------------------------------------
+% The families use few names (ic_names, ic_few_name) and few animals, so a
+% model trained on them memorises those words and cannot copy a new one:
+% Intellectus v2 read "The cat that bit the goose came back." as "The cat bit
+% the goose' is a noise." In each TRAINING example build.pl replaces every
+% trained name by one from this pool, and in relative_clauses every trained
+% animal by one from the animal pool, shifting by a hash of the example so
+% different words stay different. Held-out examples are never changed, and
+% neither pool holds a held-out word. No name here is an English word.
+ic_name_pool([
+    'Abel', 'Adaeze', 'Aditi', 'Afua', 'Agnes', 'Aiko', 'Aisha', 'Akira', 'Alba', 'Aleksander', 'Alima', 'Alma',
+    'Amir', 'Anouk', 'Anton', 'Aoife', 'Arash', 'Asha', 'Astrid', 'Ayaan', 'Aziz', 'Babajide', 'Beatriz', 'Bilal',
+    'Bjorn', 'Bongani', 'Bruno', 'Camila', 'Carmen', 'Cecilia', 'Chidi', 'Chiara', 'Chloe', 'Cyrus', 'Dalia', 'Damir',
+    'Daniela', 'Dara', 'Darius', 'Deepa', 'Dilnoza', 'Dina', 'Dorota', 'Duc', 'Edgar', 'Efua', 'Eitan', 'Elif',
+    'Emeka', 'Emil', 'Esther', 'Ewa', 'Farah', 'Fatima', 'Femi', 'Fernando', 'Freya', 'Gabriel', 'Giulia', 'Goran',
+    'Gustavo', 'Hamid', 'Hassan', 'Helga', 'Hiroshi', 'Hugo', 'Ida', 'Ifeoma', 'Igor', 'Ilse', 'Imani', 'Ingrid',
+    'Isaac', 'Ivana', 'Jamal', 'Jasmin', 'Javier', 'Jelena', 'Jin', 'Joaquin', 'Jorge', 'Julia', 'Kai', 'Kamal',
+    'Karin', 'Kasia', 'Katya', 'Kenji', 'Khalid', 'Kiran', 'Klaus', 'Lars', 'Laila', 'Leila', 'Liam', 'Lin',
+    'Lucia', 'Luis', 'Luka', 'Mads', 'Mahmoud', 'Malia', 'Malik', 'Marek', 'Marisol', 'Marta', 'Mateo', 'Mehmet',
+    'Mila', 'Minh', 'Mira', 'Moana', 'Musa', 'Nadia', 'Naledi', 'Naveen', 'Nia', 'Nikolai', 'Nils', 'Nkechi',
+    'Oksana', 'Olga', 'Olu', 'Oscar', 'Paolo', 'Pavel', 'Petra', 'Quentin', 'Rafael', 'Rahel', 'Rania', 'Reza',
+    'Rohan', 'Rosa', 'Ruth', 'Saanvi', 'Salma', 'Samir', 'Sanjay', 'Sara', 'Selin', 'Sergio', 'Shira', 'Simone',
+    'Sina', 'Siobhan', 'Soren', 'Sven', 'Tamar', 'Tariq', 'Teodor', 'Thabo', 'Tomas', 'Ulla', 'Uma', 'Valentina',
+    'Vera', 'Viktor', 'Wanjiru', 'Wei', 'Xavier', 'Yara', 'Yasmin', 'Yuki', 'Yuri', 'Zainab', 'Zeynep', 'Zoltan'
+]).
+ic_animal_pool([
+    'dog', 'cat', 'fox', 'goat', 'horse', 'rabbit', 'hen', 'cow', 'pig', 'duck', 'mouse', 'owl',
+    'deer', 'wolf', 'bear', 'lion', 'tiger', 'monkey', 'donkey', 'camel', 'otter', 'badger', 'beaver', 'squirrel',
+    'hedgehog', 'turkey', 'parrot', 'crow', 'swan', 'frog', 'toad', 'lizard', 'snake', 'mole', 'rat', 'ferret',
+    'llama', 'zebra', 'giraffe', 'kitten', 'puppy', 'lamb', 'pony', 'mule', 'hare', 'raven', 'eagle', 'hawk',
+    'seal', 'penguin'
+]).
+ic_trained_animals([dog, cat, fox, goat, horse, rabbit, hen]).
+
 % --- held-out nouns, verbs and phrases --------------------------------------
 ic_heldout_word(spyglass).
 ic_heldout_word(sailor).

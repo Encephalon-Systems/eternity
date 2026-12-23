@@ -89,7 +89,7 @@ begin
                      when By_Sermo => Put_Line ("said free " & To_String (R.Text));
                      when Silent   => Put_Line ("said none");
                      when By_Rule  => Put_Line ("said rule " & To_String (R.Text));
-                     when By_Knowledge | By_Reasoning => null;
+                     when By_Knowledge | By_Reasoning | By_Intellectus | By_Calculation | By_Memory => null;
                   end case;
                end;
                --  Not compared with Lexi: what she says with aeterna_ext.pl.

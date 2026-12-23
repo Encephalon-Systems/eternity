@@ -236,6 +236,111 @@ def figqa(src):
     return out
 
 
+# --------------------------------------------------------------------------
+# Reading tests: a passage, a question about it, and the answer.
+# --------------------------------------------------------------------------
+# Intellectus reads at most 256 tokens (passage, question and answer
+# together), so a SQuAD paragraph is cut to a window of whole sentences
+# around the answer, and a BoolQ passage that is too long is dropped (cutting
+# it could cut away what the answer rests on). Counted in words.
+READ_WORDS = 150        # passage + question + reading
+EVIDENCE_WORDS = 45     # the quoted sentence
+SQUAD_TRAIN_MAX = 36_000
+NOT_SAID = "The passage does not say."
+
+
+def words(s):
+    return len(s.split())
+
+
+def sentence_spans(text):
+    """(start, end) of each sentence: a break after . ! or ? followed by a
+    space and a capital, digit or quotation mark."""
+    spans, start = [], 0
+    for m in re.finditer(r'[.!?]["\')\]]?\s+(?=[A-Z0-9"(])', text):
+        spans.append((start, m.end()))
+        start = m.end()
+    spans.append((start, len(text)))
+    return [(a, b) for a, b in spans if text[a:b].strip()]
+
+
+def answer_text(a):
+    a = clean(a).rstrip(",;:")
+    if a and a[0].islower():
+        a = a[0].upper() + a[1:]
+    if a and a[-1] not in ".!?":
+        a += "."
+    return a
+
+
+def window(text, spans, lo, hi, budget, seed):
+    """Sentences lo..hi plus neighbours, alternately before and after
+    (which first by seed), while the passage stays within budget words."""
+    take_before = seed % 2 == 0
+    while True:
+        grew = False
+        for side in ((0, 1) if take_before else (1, 0)):
+            if side == 0 and lo > 0 and words(text[spans[lo - 1][0]:spans[hi][1]]) <= budget:
+                lo -= 1
+                grew = True
+            elif side == 1 and hi + 1 < len(spans) and words(text[spans[lo][0]:spans[hi + 1][1]]) <= budget:
+                hi += 1
+                grew = True
+        if not grew:
+            return clean(text[spans[lo][0]:spans[hi][1]])
+
+
+def squad(src):
+    out = {"train": [], "heldout": []}
+    for split, dest in (("train", "train"), ("validation", "heldout")):
+        for r in rows(f"{src}/squad/{split}.parquet"):
+            text = r["context"].replace("\t", " ").replace("\n", " ")
+            q = sentence(r["question"])
+            if not q.endswith("?"):
+                q = q.rstrip(".") + "?"
+            spans = sentence_spans(text)
+            seed = int(hashlib.sha256(r["id"].encode()).hexdigest()[:8], 16)
+            answers = r["answers"]
+            if answers["text"]:
+                a0 = answers["answer_start"][0]
+                a1 = a0 + len(answers["text"][0])
+                lo = next((i for i, (x, y) in enumerate(spans) if x <= a0 < y), None)
+                hi = next((i for i, (x, y) in enumerate(spans) if x < a1 <= y), None)
+                if lo is None or hi is None:
+                    continue
+                evidence = clean(text[spans[lo][0]:spans[hi][1]])
+                if words(evidence) > EVIDENCE_WORDS:
+                    continue
+                reading = f'{answer_text(answers["text"][0])} The passage says: "{evidence}"'
+            else:
+                lo = hi = seed % len(spans)
+                reading = NOT_SAID
+            budget = READ_WORDS - words(q) - words(reading)
+            if words(text[spans[lo][0]:spans[hi][1]]) > budget:
+                continue
+            passage = window(text, spans, lo, hi, budget, seed)
+            out[dest].append(("reading", passage, q, reading))
+    train = sorted(set(out["train"]))
+    if len(train) > SQUAD_TRAIN_MAX:
+        n = len(train)
+        train = [t for t in train if keep(t[1] + "\t" + t[2], SQUAD_TRAIN_MAX, n)]
+    out["train"] = train
+    return out
+
+
+def boolq(src):
+    out = {"train": [], "heldout": []}
+    for split, dest in (("train", "train"), ("validation", "heldout")):
+        for r in rows(f"{src}/boolq/{split}.parquet"):
+            passage = clean(r["passage"])
+            q = sentence(r["question"]).rstrip(".") + "?"
+            reading = ("Yes" if r["answer"] else "No") + ", according to the passage."
+            if words(passage) + words(q) + words(reading) > READ_WORDS:
+                continue
+            out[dest].append(("reading", passage, q, reading))
+    return out
+
+
 def write(outdir, name, out):
     train = sorted(set(out["train"]))
     held = sorted(set(out["heldout"]))
@@ -252,7 +357,7 @@ def write(outdir, name, out):
 def main():
     src, outdir = sys.argv[1], sys.argv[2]
     for name, fn in (("snli", snli), ("paws", paws), ("winogrande", winogrande),
-                     ("ambient", ambient), ("figqa", figqa)):
+                     ("ambient", ambient), ("figqa", figqa), ("squad", squad), ("boolq", boolq)):
         write(outdir, name, fn(src))
 
 

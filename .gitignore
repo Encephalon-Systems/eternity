@@ -1,0 +1,8 @@
+# Conversations Eternity writes as Markdown (sermo_chat): personal, never committed.
+transcripts/
+# Aeterna's saved conversations (sermo_chat): personal, never committed.
+saves/
+# BoolQ (CC BY-SA 3.0, not GPLv3-compatible): trained on locally, never
+# redistributed here. See intellectus/DATA.md.
+intellectus/data/boolq.*
+intellectus/sources/raw/boolq/

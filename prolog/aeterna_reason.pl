@@ -187,10 +187,42 @@ ar_is_atom(P) :- atom_codes(P, [0'i, 0's]).
 ar_an(W, W) :- aeterna_mass(W), !.
 ar_an(W, A) :- ( ar_vowel(W) -> Art = an ; Art = a ), atomic_list_concat_([Art, ' ', W], A).
 
+% "an" before a vowel SOUND: Encephalon's utils::starts_with_vowel_sound,
+% which every article Lexi writes now goes through. The exceptions come
+% before the vowel-letter test: a university, a one-way street, an hour,
+% an herb but a herbivore (herb- is dialectal; the engine accepts either
+% article before the family, the writer picks this one).
 ar_vowel(W) :-
-    atom_codes(W, [C|_]),
-    (   C >= 0'A, C =< 0'Z -> L is C + 32 ; L = C ),
-    aeterna_memberchk(L, [0'a, 0'e, 0'i, 0'o, 0'u]).
+    atom_codes(W, Cs0), aeterna_lower_codes(Cs0, Cs),
+    ar_alpha_stem(Cs, StemCs), atom_codes(Stem, StemCs),
+    (   aeterna_memberchk(Stem, [one, ones, once, oneself]) -> fail
+    ;   ar_prefix('one-', StemCs) -> fail
+    ;   ar_consonant_sound_prefix(P), ar_prefix(P, Cs) -> fail
+    ;   ar_vowel_sound_prefix(P), ar_prefix(P, Cs) -> true
+    ;   aeterna_memberchk(Stem, [herb, herbs, herbal, herbalist, herbalists]) -> true
+    ;   Cs = [C|_], aeterna_memberchk(C, [0'a, 0'e, 0'i, 0'o, 0'u])
+    ).
+
+% For the oracle's cases: yes or no.
+ar_vowel_case(W, V) :- ( ar_vowel(W) -> V = yes ; V = no ).
+
+ar_prefix(P, Cs) :- atom_codes(P, Pc), aeterna_append(Pc, _, Cs), !.
+
+% The word without trailing non-letters ("one," -> "one").
+ar_alpha_stem(Cs, Stem) :-
+    ar_reverse(Cs, R0), ar_drop_nonalpha(R0, R), ar_reverse(R, Stem).
+ar_drop_nonalpha([C|Cs], R) :- \+ ( C >= 0'a, C =< 0'z ), !, ar_drop_nonalpha(Cs, R).
+ar_drop_nonalpha(Cs, Cs).
+
+% A vowel letter with a consonant sound (utils::CONSONANT_SOUND_PREFIXES).
+ar_consonant_sound_prefix(P) :-
+    aeterna_member(P, [eu, ubiquit, ukulele, unan, unic, unif, unil, unio, uniqu,
+                       unis, unit, univers, uranium, urea, ureth, urin, usab,
+                       usag, use, usual, usur, utensil, uter, utili, utopia]).
+
+% A consonant letter with a vowel sound (utils::VOWEL_SOUND_PREFIXES).
+ar_vowel_sound_prefix(P) :-
+    aeterna_member(P, [hour, honor, honour, honest, heir]).
 
 ar_evidence_for(C, C, '') :- !.
 ar_evidence_for(C, X, E) :- ar_an(C, AC), ar_an(X, AX), atomic_list_concat_([AC, ' is ', AX], E).

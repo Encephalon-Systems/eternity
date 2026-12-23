@@ -102,11 +102,33 @@ rest of Eternity.
   - Items with a hidden label (the test split) were dropped.
   - The validation split is held out.
 
+## SQuAD 2.0 (`data/squad.*`)
+
+- Source: The Stanford Question Answering Dataset, version 2.0,
+  <https://rajpurkar.github.io/SQuAD-explorer/>, as Parquet from
+  `rajpurkar/squad_v2` on Hugging Face.
+- Licence: Creative Commons Attribution-ShareAlike 4.0
+  (<https://creativecommons.org/licenses/by-sa/4.0/>), one-way compatible
+  with GPLv3, as SNLI. The passages come from Wikipedia.
+- Citation: Pranav Rajpurkar, Robin Jia and Percy Liang. 2018. Know What You
+  Don't Know: Unanswerable Questions for SQuAD. ACL.
+- Changes:
+  - Each question became the input, and a window of the passage around the
+    answer the context.
+  - The reading is the answer, then the sentences holding it, quoted as the
+    evidence ("… The passage says: "…""). Evidence over the word limit was
+    dropped.
+  - An unanswerable question's reading is a fixed "the passage does not
+    say", with a window chosen by a hash of the item's id.
+  - Tabs and newlines became spaces; the question was given a final "?".
+  - The validation split is held out; an input also in training is dropped
+    from it.
+
 ## Considered and left out
 
 | Source | Why it was left out |
 |---|---|
-| BoolQ | CC BY-SA 3.0, which is not GPLv3-compatible; it is also question answering, not comprehension |
+| BoolQ | CC BY-SA 3.0, which is not GPLv3-compatible. By the owner's decision (2026-12-23) Intellectus v3 is trained on it locally (`sources/convert.py` makes `data/boolq.*` from `sources/fetch.sh`'s download), but its files are not in this repository (`.gitignore`), and its rows are left out of `tokenized/` |
 | MAGPIE | Its sentences are drawn from the British National Corpus |
 | e-SNLI | Its licence could not be confirmed |
 | MultiNLI | Mixed per-genre licences |

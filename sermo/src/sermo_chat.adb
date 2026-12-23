@@ -10,8 +10,10 @@
 --  Up/Down scroll; Esc or Ctrl+C quits.
 with Ada.Calendar;          use Ada.Calendar;
 with Ada.Containers.Vectors;
+with Ada.Directories;
 with Ada.Command_Line;      use Ada.Command_Line;
 with Ada.Environment_Variables;
+with Ada.Strings.Fixed;
 with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
 with Ada.Text_IO;
 with Fenestra;              use Fenestra;
@@ -25,6 +27,9 @@ with Fenestra.UTF8;
 with Fenestra.Widgets;      use Fenestra.Widgets;
 with Fenestra.Width_Table;  use Fenestra.Width_Table;
 with Aeterna;
+with Hardware;
+with Transcript_Markdown;
+with Aeterna_Saves;
 with Sermo.Models;          use Sermo.Models;
 
 procedure Sermo_Chat is
@@ -48,6 +53,7 @@ procedure Sermo_Chat is
    --  so a long entry continues under its text, not under the time.
    type Entry_Line is record
       Stamp      : String (1 .. 5);
+      Date       : String (1 .. 10);   --  "2026-12-23", for the save file
       Tag        : Unbounded_String;   --  "AETERNA", "USER", or "" for a note
       Tag_Style  : Style;
       Body_Text  : Unbounded_String;
@@ -56,7 +62,8 @@ procedure Sermo_Chat is
    package Entry_Vectors is new Ada.Containers.Vectors (Positive, Entry_Line);
    Record_Log : Entry_Vectors.Vector;
    Field    : Text_Input;
-   Back     : Natural := 0;
+   Back     : Natural := 0;   --  lines scrolled back from the newest
+   Page     : Positive := 5;  --  the transcript's height at the last draw
    Quit     : Boolean := False;
    E        : Event;
    Previous : Unbounded_String;
@@ -64,6 +71,84 @@ procedure Sermo_Chat is
    Status   : Unbounded_String := To_Unbounded_String ("Loading…");
    Last     : Candidate_Vectors.Vector;
    Last_In  : Unbounded_String;   --  the turn Last answers
+   Busy     : Boolean := False;   --  a reply is being worked out
+   --  While a command runs, its notes are gathered here and written to the
+   --  Markdown transcript as one code block (Flush_Command) rather than as
+   --  blockquotes.
+   Capturing     : Boolean := False;
+   Captured      : Unbounded_String;
+   Capture_Stamp : String (1 .. 5) := [others => ' '];
+   --  The picker :load opens: the save files, newest first.
+   Picking : Boolean := False;
+   Choices : Aeterna_Saves.Info_Vectors.Vector;
+   Chosen  : Positive := 1;
+   Asked_At : Time;               --  when it was asked
+
+   --  The reply is worked out by Replier while the main loop keeps drawing
+   --  (the progress bar, scrolling, typing ahead). Only Replier touches the
+   --  models and the Prolog engine while Busy; Enter and Tab wait for it.
+   type Outcome_Data is record
+      R          : Aeterna.Response;
+      Candidates : Candidate_Vectors.Vector;
+   end record;
+
+   protected Outcome is
+      procedure Put (D : Outcome_Data);
+      procedure Take (D : out Outcome_Data; Got : out Boolean);
+   private
+      Data  : Outcome_Data;
+      Ready : Boolean := False;
+   end Outcome;
+
+   protected body Outcome is
+      procedure Put (D : Outcome_Data) is
+      begin
+         Data := D;
+         Ready := True;
+      end Put;
+      procedure Take (D : out Outcome_Data; Got : out Boolean) is
+      begin
+         Got := Ready;
+         if Ready then
+            D := Data;
+            Ready := False;
+         end if;
+      end Take;
+   end Outcome;
+
+   task Replier with Storage_Size => 512 * 1024 * 1024 is
+      entry Ask (Msg, Prev : String);
+   end Replier;
+
+   task body Replier is
+      Msg, Prev : Unbounded_String;
+   begin
+      loop
+         select
+            accept Ask (Msg : String; Prev : String) do
+               Replier.Msg := To_Unbounded_String (Msg);
+               Replier.Prev := To_Unbounded_String (Prev);
+            end Ask;
+         or
+            terminate;
+         end select;
+         declare
+            D : Outcome_Data;
+         begin
+            D.R := Aeterna.Converse (M, To_String (Msg), To_String (Prev), Misses);
+            if Aeterna.Has_Sermo then
+               Aeterna.Set_Stage (Aeterna.Wording);
+               D.Candidates := Replies (M, Prompt (M, To_String (Prev), To_String (Msg)),
+                                        Width => 4, Max_Tokens => 32);
+            end if;
+            Outcome.Put (D);
+         exception
+            when others =>
+               D.R := (Aeterna.Silent, Null_Unbounded_String, 0.0);
+               Outcome.Put (D);
+         end;
+      end loop;
+   end Replier;
 
    --  Why Aeterna would or would not say a reply Sermo proposed.
    function Verdict (Input, Reply : String; Score : Float) return String is
@@ -85,6 +170,12 @@ procedure Sermo_Chat is
          end;
       end if;
    end Verdict;
+
+   function Trimmed (N : Natural) return String is
+      S : constant String := Natural'Image (N);
+   begin
+      return S (S'First + 1 .. S'Last);
+   end Trimmed;
 
    function Guard_Name return String is
      (case Aeterna.Guards is
@@ -139,28 +230,112 @@ procedure Sermo_Chat is
       return R;
    end Upper;
 
+   --  "2026-12-23", local time.
+   function Iso_Date return String is
+      Y : Year_Number; Mo : Month_Number; D : Day_Number; Secs : Day_Duration;
+   begin
+      Split (Clock, Y, Mo, D, Secs);
+      return Trimmed (Y) & "-" & Two (Mo) & "-" & Two (D);
+   end Iso_Date;
+
+   --  The save file this conversation goes to (eternity/saves/<name>.aeterna),
+   --  written after every entry. "" when saving is off.
+   Saves_Dir    : Unbounded_String;
+   Save_Path    : Unbounded_String;
+   Save_Created : Unbounded_String;
+   Save_Failed  : Boolean := False;
+   --  What she remembers of the user, read from Prolog only when it is free
+   --  (not while Replier works) and kept here for the file.
+   Known_Memory, Known_Intro : Unbounded_String;
+
+   --  The command being captured, written as a code block.
+   procedure Flush_Command is
+   begin
+      if Capturing then
+         Capturing := False;
+         Transcript_Markdown.Add_Code (Capture_Stamp, To_String (Captured));
+         Captured := Null_Unbounded_String;
+      end if;
+   end Flush_Command;
+
+   --  Where saves/ and transcripts/ go: AETERNA_HOME, else the folder
+   --  holding the Prolog (eternity/). Tests set AETERNA_HOME so they never
+   --  touch the user's conversations.
+   function Home return String is
+     (Ada.Environment_Variables.Value
+        ("AETERNA_HOME", Ada.Directories.Containing_Directory (Ada.Directories.Full_Name (Argument (2)))));
+
+   procedure Save_Now is
+      Data : Aeterna_Saves.Save_Data;
+   begin
+      if Length (Save_Path) = 0 then
+         return;
+      end if;
+      if not Busy then
+         Known_Memory := To_Unbounded_String (Aeterna.User_Name (Aeterna.Memory));
+         Known_Intro := To_Unbounded_String (Aeterna.User_Name (Aeterna.Intro));
+      end if;
+      Data.Created := Save_Created;
+      Data.Updated := To_Unbounded_String (Iso_Date & " " & Clock_Time);
+      Data.Memory_Name := Known_Memory;
+      Data.Intro_Name := Known_Intro;
+      for E of Record_Log loop
+         Data.Entries.Append (Aeterna_Saves.Saved_Entry'(To_Unbounded_String (E.Date),
+                              To_Unbounded_String (E.Stamp), E.Tag, E.Body_Text));
+      end loop;
+      Aeterna_Saves.Write (To_String (Save_Path), Data);
+      Save_Failed := False;
+   exception
+      when others =>
+         Save_Failed := True;   --  shown in the status band; the chat goes on
+   end Save_Now;
+
    --  One entry of the record: "23:05  AETERNA  text".
    procedure Say (Who : String; Who_Style : Style; What : String; What_Style : Style := Plain) is
    begin
-      Record_Log.Append (Entry_Line'(Clock_Time, To_Unbounded_String (Upper (Who)), Who_Style,
+      Record_Log.Append (Entry_Line'(Clock_Time, Iso_Date, To_Unbounded_String (Upper (Who)), Who_Style,
                           To_Unbounded_String (What), What_Style));
+      Flush_Command;
+      Transcript_Markdown.Add (Who, Clock_Time, What);
+      Save_Now;
    end Say;
 
    --  A line of the record that no one said: the session's own notes.
    procedure Note (What : String) is
    begin
-      Record_Log.Append (Entry_Line'(Clock_Time, Null_Unbounded_String, Muted, To_Unbounded_String (What), Muted));
+      Record_Log.Append (Entry_Line'(Clock_Time, Iso_Date, Null_Unbounded_String, Muted,
+                          To_Unbounded_String (What), Muted));
+      if Capturing then
+         if Length (Captured) > 0 then
+            Append (Captured, ASCII.LF);
+         end if;
+         Append (Captured, What);
+      else
+         Transcript_Markdown.Add ("", Clock_Time, What);
+      end if;
+      Save_Now;
    end Note;
+
+   --  "2026-12-23-152530", local time: the transcript's file name.
+   function File_Stamp return String is
+      Y : Year_Number; Mo : Month_Number; D : Day_Number; Secs : Day_Duration;
+      S : Natural;
+   begin
+      Split (Clock, Y, Mo, D, Secs);
+      S := Natural (Float'Floor (Float (Secs)));
+      return Trimmed (Y) & "-" & Two (Mo) & "-" & Two (D) & "-" & Two (S / 3600) & Two (S / 60 mod 60) & Two (S mod 60);
+   end File_Stamp;
 
    --  The record as lines Width columns wide: " 23:05  AETERNA  " and then
    --  the text, word-wrapped with a hanging indent.
-   function Rendered (Width : Natural) return Text is
+   function Rendered (Width : Natural; From : Positive := 1) return Text is
       Indent : constant Natural := 1 + 5 + 2 + Label_Width;
       Room   : constant Natural := (if Width > Indent + 10 then Width - Indent else 10);
       Result : Text;
    begin
-      for E of Record_Log loop
+      for Index in From .. Record_Log.Last_Index loop
          declare
+            E     : Entry_Line renames Record_Log (Index);
             Tag   : constant String := To_String (E.Tag);
             Pad   : constant String (1 .. Natural'Max (1, Label_Width - Tag'Length)) := [others => ' '];
             Words : constant String := To_String (E.Body_Text);
@@ -181,11 +356,17 @@ procedure Sermo_Chat is
          begin
             Append (L, Raw (Tag & Pad, E.Tag_Style));
             for I in Words'Range loop
-               if Words (I) = ' ' then
+               if Words (I) in ' ' | ASCII.LF then
                   if I > First then
                      Put_Word (Words (First .. I - 1));
                   end if;
                   First := I + 1;
+                  --  A line break in the text starts a new (indented) line.
+                  if Words (I) = ASCII.LF and then Used > 0 then
+                     Result.Append (L);
+                     L := To_Line (String'(1 .. Indent => ' '));
+                     Used := 0;
+                  end if;
                end if;
             end loop;
             if First <= Words'Last then
@@ -206,24 +387,204 @@ procedure Sermo_Chat is
       end if;
    end Right;
 
+   --  While a reply is worked out: the stage, a bar, and the seconds so far.
+   --  The bar fills by stage (rules, reading, fetching, reasoning, wording);
+   --  a pulse runs through the current stage's part, so it moves while one
+   --  stage takes long (a knowledge-base fetch, Sermo scoring).
+   function Progress_Line (Room : Natural) return String is
+      use Aeterna;
+      S     : constant Stage := Current_Stage;
+      Index : constant Natural :=
+        (case S is when Idle | Rules => 0, when Reading => 1, when Fetching => 2,
+                   when Reasoning => 3, when Wording => 4, when Done => 5);
+      Secs  : constant Float := Float (Clock - Asked_At);
+      Bar_W : constant Natural := 30;
+      Part  : constant Natural := Bar_W / 5;
+      Full  : constant Natural := Index * Part;
+      Pulse : constant Natural := Full + (Natural (Secs * 8.0) mod Natural'Max (1, Part));
+      Bar   : Unbounded_String;
+      Label : constant String := Stage_Label (S) & "  ";
+   begin
+      for I in 0 .. Bar_W - 1 loop
+         Append (Bar, (if I < Full or else I = Pulse then "█" else "░"));
+      end loop;
+      declare
+         Line : constant String := Label & To_String (Bar) & "  " & Fixed (Secs) & " s";
+      begin
+         return (if Room >= Label'Length + Bar_W + 10 then Line else Stage_Label (S) & "…");
+      end;
+   end Progress_Line;
+
+   --  The hardware panel: a coloured cell per CPU core (its height and colour
+   --  are its load), then bars for the whole CPU, memory, the GPU and its
+   --  memory, Aeterna's own share, and the load average. Sampled at most once
+   --  a second (Hardware.Current).
+   Panel_Width : constant := 36;
+   Good  : constant Color := Rgb (90, 170, 110);
+   Warm  : constant Color := Rgb (215, 165, 60);
+   Hot   : constant Color := Rgb (205, 85, 70);
+
+   function Level (F : Float) return Style is
+     ((Fg => (if F < 0.5 then Good elsif F < 0.8 then Warm else Hot), others => <>));
+
+   function Bar (F : Float; W : Positive) return Line is
+      N : constant Natural := Natural'Min (W, Natural (Float'Floor (Float'Max (0.0, F) * Float (W) + 0.5)));
+      L : Line;
+      Full, Empty : Unbounded_String;
+   begin
+      for I in 1 .. W loop
+         if I <= N then
+            Append (Full, "█");
+         else
+            Append (Empty, "░");
+         end if;
+      end loop;
+      Append (L, Raw (To_String (Full), Level (F)));
+      Append (L, Raw (To_String (Empty), Muted));
+      return L;
+   end Bar;
+
+   function Percent (F : Float) return String is
+      S : constant String := Natural'Image (Natural (Float'Max (0.0, F) * 100.0));
+      P : constant String := S (S'First + 1 .. S'Last) & "%";
+   begin
+      return [1 .. Natural'Max (0, 4 - P'Length) => ' '] & P;
+   end Percent;
+
+   --  Bytes as "10.3G".
+   function GB (B : Long_Float) return String is
+      Tenths : constant Natural := Natural (Long_Float'Max (0.0, B) / 1.0E8 / 1.073741824);
+      W      : constant String := Natural'Image (Tenths / 10);
+   begin
+      return W (W'First + 1 .. W'Last) & "." & Character'Val (48 + Tenths mod 10) & "G";
+   end GB;
+
+   function Degrees (C : Integer) return String is
+     (if C < 0 then "" else "  " & Trimmed (C) & "°C");
+
+   function Hardware_Panel return Text is
+      H     : constant Hardware.Snapshot := Hardware.Current;
+      Bar_W : constant := 14;
+      Glyph : constant array (0 .. 8) of String (1 .. 3) :=
+        ["▁", "▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"];
+      Result : Text;
+      procedure Row (Label : String; F : Float; Value : String) is
+         L : Line := To_Line (" " & Label & [1 .. 6 - Label'Length => ' '], Muted);
+      begin
+         for Sp of Bar (F, Bar_W).Spans loop
+            Append (L, Sp);
+         end loop;
+         Append (L, Raw (" " & Value));
+         Result.Append (L);
+      end Row;
+   begin
+      Result.Append (To_Line (" CORES  " & Trimmed (H.Cores) & " threads", Muted));
+      declare
+         Per_Row : constant := 8;
+         L       : Line := To_Line (" ");
+      begin
+         for I in 1 .. H.Cores loop
+            Append (L, Raw (Glyph (Natural (H.Core_Load (I) * 8.0)) & Glyph (Natural (H.Core_Load (I) * 8.0)) & " ",
+                            Level (H.Core_Load (I))));
+            if I mod Per_Row = 0 or else I = H.Cores then
+               Result.Append (L);
+               L := To_Line (" ");
+            end if;
+         end loop;
+      end;
+      Result.Append (To_Line (""));
+      Row ("CPU", H.CPU_Load, Percent (H.CPU_Load) & Degrees (H.CPU_Temp));
+      if H.Mem_Total > 0.0 then
+         Row ("MEM", Float (H.Mem_Used / H.Mem_Total), GB (H.Mem_Used) & "/" & GB (H.Mem_Total));
+      end if;
+      if H.GPU_Busy >= 0 then
+         Row ("GPU", Float (H.GPU_Busy) / 100.0, Percent (Float (H.GPU_Busy) / 100.0) & Degrees (H.GPU_Temp));
+      end if;
+      if H.VRAM_Total > 0.0 then
+         Row ("VRAM", Float (H.VRAM_Used / H.VRAM_Total), GB (H.VRAM_Used) & "/" & GB (H.VRAM_Total));
+      end if;
+      Result.Append (To_Line (""));
+      Result.Append (To_Line (" AETERNA", Muted));
+      Row ("CPU", H.Self_CPU, Percent (H.Self_CPU));
+      if H.Mem_Total > 0.0 then
+         Row ("RAM", Float (H.Self_RSS / H.Mem_Total), GB (H.Self_RSS));
+      end if;
+      Result.Append (To_Line (""));
+      Result.Append (To_Line (" LOAD   " & H.Load_Avg, Muted));
+      return Result;
+   end Hardware_Panel;
+
    procedure Draw_Frame is
       Frame  : Buffer (Width (T), Height (T));
       Rows   : constant Rect_Array :=
         Split (Area (Frame), Vertical, [Length (1), Length (1), Fill, Length (3), Length (1)]);
+      --  The hardware panel takes the right of the transcript when there is room.
+      Show_HW : constant Boolean := Width (T) >= 110;
+      Main    : constant Rect :=
+        (if Show_HW then Split (Rows (3), Horizontal, [Fill, Length (Panel_Width)]) (1) else Rows (3));
+      Side    : constant Rect :=
+        (if Show_HW then Split (Rows (3), Horizontal, [Fill, Length (Panel_Width)]) (2) else Rows (3));
       Talk   : Paragraph :=
-        (Content => Rendered (Natural'Max (0, Width (T) - 2)), Has_Block => True,
+        (Content => Rendered (Natural'Max (0, Main.Width - 2)), Has_Block => True,
          Frame   => (Titled (" TRANSCRIPT ", Plain_Border) with delta Border_Style => Rule),
          others  => <>);
       Box    : constant Block := (Titled (" ENTRY ", Plain_Border) with delta Border_Style => Rule);
-      Inside : constant Rect := Inner (Talk.Frame, Rows (3));
-      Cx     : Coord;
+      --  Scrolled back, the latest exchange stays in view: the last entry
+      --  from the user and everything after it, in its own box on top.
+      Latest_From : Natural := 0;
+      Latest      : Paragraph;
+      Latest_H    : Natural := 0;
+      Talk_Area   : Rect := Main;
+      Cx          : Coord;
    begin
+      --  Scrolling back means nothing when the whole record fits: clamp
+      --  first, so the box appears only when something is out of view.
+      declare
+         Full : constant Rect := Inner (Talk.Frame, Main);
+      begin
+         if Full.Width > 0 then
+            declare
+               Total : constant Natural := Line_Count (Talk, Full.Width);
+            begin
+               Back := Natural'Min (Back, (if Total > Full.Height then Total - Full.Height else 0));
+            end;
+         end if;
+      end;
+      if Back > 0 then
+         for I in reverse Record_Log.First_Index .. Record_Log.Last_Index loop
+            if To_String (Record_Log (I).Tag) = "USER" then
+               Latest_From := I;
+               exit;
+            end if;
+         end loop;
+      end if;
+      if Latest_From > 0 then
+         Latest := (Content => Rendered (Natural'Max (0, Main.Width - 2), Latest_From), Has_Block => True,
+                    Frame   => (Titled (" LATEST ", Plain_Border) with delta Border_Style => Rule),
+                    others  => <>);
+         Latest_H := Natural'Min (Line_Count (Latest, Natural'Max (1, Main.Width - 2)), 8) + 2;
+         if Main.Height >= Latest_H + 6 then
+            declare
+               Parts : constant Rect_Array := Split (Main, Vertical, [Length (Latest_H), Fill]);
+            begin
+               Render (Latest, Parts (1), Frame);
+               Talk_Area := Parts (2);
+            end;
+         end if;
+      end if;
+      declare
+         Inside : constant Rect := Inner (Talk.Frame, Talk_Area);
+      begin
       Set_Style (Frame, Rows (1), Band);
       Set_String (Frame, Rows (1).X + 1, Rows (1).Y, "ETERNITY EDITION  |  " & Upper (Aeterna.Name),
                   Band_B, Rows (1).Width - 2);
-      Right (Frame, Rows (1), "Guards: " & Guard_Name & "  |  " & Long_Date, Band);
+      Right (Frame, Rows (1), "Intellectus: " & (if Aeterna.Has_Intellectus then "on" else "off")
+             & "  |  Sermo: " & (if Aeterna.Has_Sermo then "on" else "off")
+             & "  |  Guards: " & Guard_Name & "  |  " & Long_Date, Band);
       Set_String (Frame, Rows (2).X + 1, Rows (2).Y,
-                  "Conversational assistant. Rules in Prolog; replies worded by Sermo, a language model, in Ada.",
+                  (if Aeterna.Has_Sermo
+                   then "Conversational assistant. Rules in Prolog; Intellectus reads questions, the rules answer, Sermo talks."
+                   else "Conversational assistant. Rules in Prolog; Intellectus reads questions, the rules answer."),
                   Muted, Rows (2).Width - 2);
       if Inside.Width > 0 then
          declare
@@ -232,82 +593,400 @@ procedure Sermo_Chat is
          begin
             Back := Natural'Min (Back, Lines);
             Talk.Scroll := Lines - Back;
+            Page := Positive'Max (1, Inside.Height - 1);
+            Talk.Frame := (Titled ((if Back = 0 then " TRANSCRIPT "
+                                    else " TRANSCRIPT  |  " & Trimmed (Back) & " of "
+                                         & Trimmed (Lines) & " lines back; PgDn or Down to return "),
+                                   Plain_Border) with delta Border_Style => Rule);
          end;
       end if;
-      Render (Talk, Rows (3), Frame);
+      end;
+      Render (Talk, Talk_Area, Frame);
+      if Show_HW then
+         declare
+            Panel : constant Paragraph :=
+              (Content => Hardware_Panel, Has_Block => True,
+               Frame   => (Titled (" HARDWARE ", Plain_Border) with delta Border_Style => Rule),
+               others  => <>);
+         begin
+            Render (Panel, Side, Frame);
+         end;
+      end if;
       Render (Box, Rows (4), Frame);
       Render (Field, Inner (Box, Rows (4)), Frame, Plain, Cx);
       Set_Style (Frame, Rows (5), Band);
       declare
-         Keys : constant String := "Enter Submit  Tab Proposals  PgUp/PgDn Scroll  Esc Exit";
+         Keys : constant String := "Enter Submit  Tab Proposals  PgUp/PgDn Scroll  :help Commands  Esc Exit";
          Room : constant Integer := Rows (5).Width - Keys'Length - 5;
+         Shown : constant String :=
+           (if Busy then Progress_Line (Natural'Max (0, Room))
+            elsif Save_Failed then "Could not write the save file; the conversation is not being kept"
+            else To_String (Status));
       begin
          if Room >= 20 then
-            Set_String (Frame, Rows (5).X + 1, Rows (5).Y, To_String (Status), Band, Room);
+            Set_String (Frame, Rows (5).X + 1, Rows (5).Y, Shown, Band, Room);
             Right (Frame, Rows (5), Keys, Band);
          else
-            Set_String (Frame, Rows (5).X + 1, Rows (5).Y, To_String (Status), Band, Rows (5).Width - 2);
+            Set_String (Frame, Rows (5).X + 1, Rows (5).Y, Shown, Band, Rows (5).Width - 2);
          end if;
       end;
+      if Picking then
+         --  The saved conversations, over the transcript.
+         declare
+            Full  : constant Rect := Area (Frame);
+            W     : constant Natural := Natural'Min (90, Natural'Max (20, Full.Width - 8));
+            Shown : constant Natural := Natural'Min (Natural (Choices.Length), Natural'Max (1, Full.Height - 10));
+            H     : constant Natural := Shown + 4;
+            Box_R : constant Rect := (X => Full.X + (Full.Width - W) / 2, Y => Full.Y + 3,
+                                      Width => W, Height => H);
+            First : constant Positive := (if Chosen > Shown then Chosen - Shown + 1 else 1);
+            Lines : Text;
+            Pad   : constant String (1 .. W) := [others => ' '];
+         begin
+            for R in 0 .. H - 1 loop
+               Set_String (Frame, Box_R.X, Box_R.Y + R, Pad, Plain, W);
+            end loop;
+            Lines.Append (To_Line (" Name                              Last used          Turns  You", Muted));
+            for I in First .. Natural'Min (Natural (Choices.Length), First + Shown - 1) loop
+               declare
+                  C    : constant Aeterna_Saves.Save_Info := Choices (I);
+                  function Col (S : String; N : Natural) return String is
+                    (if S'Length >= N then S (S'First .. S'First + N - 2) & " "
+                     else S & [1 .. N - S'Length => ' ']);
+                  Row  : constant String :=
+                    " " & Col (To_String (C.Name), 34) & Col (To_String (C.Updated), 19)
+                    & Col (Trimmed (C.Turns), 7) & To_String (C.User);
+               begin
+                  Lines.Append (To_Line (Row, (if I = Chosen then Band_B else Plain)));
+               end;
+            end loop;
+            Lines.Append (To_Line (" Up/Down choose   Enter load   Esc cancel", Muted));
+            Render (Paragraph'(Content => Lines, Has_Block => True,
+                               Frame => (Titled (" SAVED CONVERSATIONS ", Plain_Border) with delta Border_Style => Rule),
+                               others => <>),
+                    Box_R, Frame);
+         end;
+      end if;
       Draw (T, Frame, Cursor => (True, Cx, Inner (Box, Rows (4)).Y));
    end Draw_Frame;
 
+   --  ---------------------------------------------------------- save files
+
+
+   function Saved_Style (Tag : String) return Style is
+     (if Tag = "USER" then You elsif Tag = Upper (Aeterna.Name) then Them else Muted);
+
+   --  Continue the conversation in Path: its record on screen, and what she
+   --  remembered of the user then.
+   procedure Load_Save (Path : String) is
+      D : constant Aeterna_Saves.Save_Data := Aeterna_Saves.Read (Path);
+   begin
+      Record_Log.Clear;
+      Previous := Null_Unbounded_String;
+      for E of D.Entries loop
+         declare
+            Tag   : constant String := To_String (E.Tag);
+            Stamp : String (1 .. 5) := [others => ' '];
+            Date  : String (1 .. 10) := [others => ' '];
+            S     : constant String := To_String (E.Stamp);
+            Dt    : constant String := To_String (E.Date);
+         begin
+            Stamp (1 .. Natural'Min (5, S'Length)) := S (S'First .. S'First + Natural'Min (5, S'Length) - 1);
+            Date (1 .. Natural'Min (10, Dt'Length)) := Dt (Dt'First .. Dt'First + Natural'Min (10, Dt'Length) - 1);
+            Record_Log.Append (Entry_Line'(Stamp, Date, E.Tag, Saved_Style (Tag), E.Text,
+                                           (if Tag = "" or else Tag = "SERMO" then Muted else Plain)));
+            if Tag = Upper (Aeterna.Name) then
+               Previous := E.Text;
+            end if;
+         end;
+      end loop;
+      Aeterna.Forget_User (Everything => True);
+      if Length (D.Memory_Name) > 0 then
+         Aeterna.Set_User_Name (Aeterna.Memory, To_String (D.Memory_Name));
+      end if;
+      if Length (D.Intro_Name) > 0 then
+         Aeterna.Set_User_Name (Aeterna.Intro, To_String (D.Intro_Name));
+      end if;
+      Save_Path := To_Unbounded_String (Path);
+      Save_Created := D.Created;
+      Misses := 0;
+      Last.Clear;
+      Back := 0;
+      declare
+         Name : constant String := Ada.Directories.Base_Name (Path);
+      begin
+         Note ("Conversation " & Name & " loaded (last used " & To_String (D.Updated) & ")."
+               & (if Length (D.Intro_Name) > 0 then " She knows you as " & To_String (D.Intro_Name) & "."
+                  elsif Length (D.Memory_Name) > 0 then " She knows you as " & To_String (D.Memory_Name) & "."
+                  else ""));
+      end;
+   end Load_Save;
+
+   --  A new conversation in its own save file. She keeps what she remembers
+   --  ("My name is …"), and forgets this conversation's introduction.
+   procedure New_Save (Greet : Boolean) is
+   begin
+      Record_Log.Clear;
+      Previous := Null_Unbounded_String;
+      Misses := 0;
+      Last.Clear;
+      Back := 0;
+      Aeterna.Forget_User (Everything => False);
+      Save_Created := To_Unbounded_String (Iso_Date & " " & Clock_Time);
+      Save_Path := (if Length (Saves_Dir) = 0 then Null_Unbounded_String
+                    else To_Unbounded_String (To_String (Saves_Dir) & "/conversation-" & File_Stamp
+                                              & Aeterna_Saves.Extension));
+      if Greet then
+         Note ("New conversation" & (if Length (Save_Path) > 0
+               then ", saved as " & Ada.Directories.Base_Name (To_String (Save_Path)) else "") & ".");
+         Say (Aeterna.Name, Them, "Hello! I'm " & Aeterna.Name & ".");
+      end if;
+   end New_Save;
+
+   --  Empty this conversation: the screen and its save file. The file keeps
+   --  its name, and she keeps what she remembers of the user.
+   procedure Clear_Conversation is
+   begin
+      Record_Log.Clear;
+      Previous := Null_Unbounded_String;
+      Misses := 0;
+      Last.Clear;
+      Back := 0;
+      Note ("Conversation cleared.");
+   end Clear_Conversation;
+
+   procedure Help is
+   begin
+      Note (":help  this list.");
+      Note (":load  choose a saved conversation to continue (Up/Down, Enter; Esc cancels). "
+            & ":load <name> loads one directly.");
+      Note (":save <name>  keep this conversation under a name of your own.");
+      Note (":new  start a new conversation (she still remembers what you told her).");
+      Note (":clear  empty this conversation, on screen and in its save file (she still remembers you).");
+      Note (":forget  forget what she remembers about you.");
+      Note (":quit  leave. Every conversation is saved as you go, in eternity/saves.");
+   end Help;
+
+   procedure Command (Line : String) is
+      Space : constant Natural := Ada.Strings.Fixed.Index (Line, " ");
+      Word  : constant String := (if Space = 0 then Line else Line (Line'First .. Space - 1));
+      Rest  : constant String :=
+        (if Space = 0 then "" else Ada.Strings.Fixed.Trim (Line (Space + 1 .. Line'Last), Ada.Strings.Both));
+   begin
+      Capture_Stamp := Clock_Time;
+      Captured := Null_Unbounded_String;
+      Capturing := True;
+      Note ("> " & Line);
+      if Word = ":help" then
+         Help;
+      elsif Word = ":load" and then Rest'Length = 0 then
+         Choices := Aeterna_Saves.List (To_String (Saves_Dir));
+         if Choices.Is_Empty then
+            Note ("There are no saved conversations yet.");
+         else
+            Picking := True;
+            Chosen := 1;
+         end if;
+      elsif Word = ":load" then
+         declare
+            Path : constant String :=
+              To_String (Saves_Dir) & "/" & Aeterna_Saves.Clean_Name (Rest) & Aeterna_Saves.Extension;
+         begin
+            if Ada.Directories.Exists (Path) then
+               Load_Save (Path);
+            else
+               Note ("No saved conversation is called " & Rest & ". :load alone lists them.");
+            end if;
+         end;
+      elsif Word = ":save" then
+         declare
+            Name : constant String := Aeterna_Saves.Clean_Name (Rest);
+            Path : constant String := To_String (Saves_Dir) & "/" & Name & Aeterna_Saves.Extension;
+         begin
+            if Name'Length = 0 then
+               Note ("Give it a name: :save <name> (letters, digits, - and _).");
+            elsif Ada.Directories.Exists (Path) and then Path /= To_String (Save_Path) then
+               Note ("A conversation is already called " & Name & ". Choose another name.");
+            else
+               declare
+                  Old : constant String := To_String (Save_Path);
+               begin
+                  Save_Path := To_Unbounded_String (Path);
+                  Note ("This conversation is now saved as " & Name & ".");
+                  if Old'Length > 0 and then Old /= Path and then Ada.Directories.Exists (Old) then
+                     Ada.Directories.Delete_File (Old);   --  moved, not copied
+                  end if;
+               end;
+            end if;
+         end;
+      elsif Word = ":new" then
+         New_Save (Greet => True);
+      elsif Word = ":forget" then
+         Aeterna.Forget_User (Everything => True);
+         Note ("She has forgotten what you told her about yourself.");
+      elsif Word = ":quit" or else Word = ":exit" then
+         Quit := True;
+      elsif Word = ":clear" then
+         Clear_Conversation;
+      else
+         Note ("There is no command " & Word & ". :help lists them.");
+      end if;
+      Flush_Command;
+   exception
+      when Aeterna_Saves.Bad_Save =>
+         Note ("That file is not a conversation this version can read.");
+         Flush_Command;
+   end Command;
+
+   --  Start working out a reply; Finish_Answer says it when Replier is done.
    procedure Answer (Msg : String) is
-      Start_T : constant Time := Clock;
    begin
       Say ("User", You, Msg);
-      Status := To_Unbounded_String ("Processing...");
       Back := 0;
-      Draw_Frame;
-      declare
-         R    : constant Aeterna.Response := Aeterna.Converse (M, Msg, To_String (Previous), Misses);
-         Secs : constant Float := Float (Clock - Start_T);
-      begin
-         Last := Replies (M, Prompt (M, To_String (Previous), Msg), Width => 4, Max_Tokens => 32);
-         Last_In := To_Unbounded_String (Msg);
-         case R.Kind is
-            when Aeterna.Silent =>
-               Note ("No response. No rule or plan applies to this entry, and no proposal passed review.");
-               Status := To_Unbounded_String ("Source: none  |  Tab lists the proposals declined, with reasons");
-            when others =>
-               Say (Aeterna.Name, Them, To_String (R.Text));
-               Previous := R.Text;
-               Status := To_Unbounded_String
-                 ("Source: "
-                  & (case R.Kind is
-                       when Aeterna.By_Rule  => "rule",
-                       when Aeterna.By_Reasoning => "reasoning over the taxonomy (Prolog)",
-                       when Aeterna.By_Knowledge => "knowledge base, worded by Sermo (" & Fixed (R.Score) & ")",
-                       when Aeterna.By_Plan  => "plan, chosen by Sermo (" & Fixed (R.Score) & ")",
-                       when Aeterna.By_Sermo => "Sermo (" & Fixed (R.Score) & ")",
-                       when Aeterna.Silent   => "none")
-                  & "  |  " & Fixed (Secs) & " s");
-         end case;
-      end;
+      Busy := True;
+      Asked_At := Clock;
+      Last_In := To_Unbounded_String (Msg);
+      Aeterna.Set_Stage (Aeterna.Rules);
+      Replier.Ask (Msg, To_String (Previous));
    end Answer;
 
+   procedure Finish_Answer (D : Outcome_Data) is
+      R    : Aeterna.Response renames D.R;
+      Secs : constant Float := Float (Clock - Asked_At);
+   begin
+      Busy := False;
+      Aeterna.Set_Stage (Aeterna.Idle);
+      Last := D.Candidates;
+      case R.Kind is
+         when Aeterna.Silent =>
+            Note ("No response. No rule or plan applies to this entry, and no proposal passed review.");
+            Status := To_Unbounded_String ("Source: none  |  Tab lists the proposals declined, with reasons");
+         when others =>
+            Say (Aeterna.Name, Them, To_String (R.Text));
+            Previous := R.Text;
+            Status := To_Unbounded_String
+              ("Source: "
+               & (case R.Kind is
+                    when Aeterna.By_Rule  => "rule",
+                    when Aeterna.By_Calculation => "calculation, worked out exactly (Prolog)",
+                    when Aeterna.By_Memory => "what she remembers of you (Prolog)",
+                    when Aeterna.By_Intellectus => "knowledge base, read by Intellectus, answered by rule",
+                    when Aeterna.By_Reasoning => "reasoning over the taxonomy (Prolog)",
+                    when Aeterna.By_Knowledge =>
+                      (if Aeterna.Has_Sermo then "knowledge base, worded by Sermo (" & Fixed (R.Score) & ")"
+                       else "knowledge base, rule wording"),
+                    when Aeterna.By_Plan  =>
+                      (if Aeterna.Has_Sermo then "plan, chosen by Sermo (" & Fixed (R.Score) & ")"
+                       else "plan, rule order"),
+                    when Aeterna.By_Sermo => "Sermo (" & Fixed (R.Score) & ")",
+                    when Aeterna.Silent   => "none")
+               & (if Aeterna."=" (R.Kind, Aeterna.By_Intellectus)
+                  then "  |  reading: " & Aeterna.Last_Reading else "")
+               & "  |  " & Fixed (Secs) & " s");
+      end case;
+   end Finish_Answer;
+
 begin
-   if Argument_Count /= 2 then
-      Ada.Text_IO.Put_Line ("usage: sermo_chat <sermo.bin> <eternity/prolog>");
+   if Argument_Count not in 2 .. 3 then
+      Ada.Text_IO.Put_Line ("usage: sermo_chat <sermo.bin | -> <eternity/prolog> [intellectus.bin]");
+      Ada.Text_IO.Put_Line ("  - (or a missing file) runs without Sermo");
       Set_Exit_Status (Failure);
       return;
    end if;
-   Load (M, Argument (1));
    Aeterna.Start (Argument (2));
+   if Argument (1) /= "-" and then Ada.Directories.Exists (Argument (1)) then
+      Load (M, Argument (1));
+   else
+      Aeterna.Set_Sermo (False);
+   end if;
+   if Argument_Count = 3 and then Ada.Directories.Exists (Argument (3)) then
+      Aeterna.Load_Intellectus (Argument (3));
+   end if;
    declare
       V : constant String := Ada.Environment_Variables.Value ("AETERNA_GUARDS", "targeted");
    begin
       Aeterna.Guards := (if V = "on" then Aeterna.Full elsif V = "off" then Aeterna.Off else Aeterna.Targeted);
    end;
-   Note ("Session opened " & Long_Date & ". Guards: " & Guard_Name & ".");
-   Say (Aeterna.Name, Them, "Hello! I'm " & Aeterna.Name & ".");
+   --  The conversation is written as CommonMark beside the Prolog, in
+   --  eternity/transcripts/, one file per session, after every entry.
+   declare
+      use Ada.Directories;
+      Dir : constant String := Home & "/transcripts";
+   begin
+      if not Exists (Dir) then
+         Create_Directory (Dir);
+      end if;
+      Transcript_Markdown.Open (Dir & "/eternity-" & File_Stamp & ".md", Long_Date, Clock_Time);
+   exception
+      when others => null;   --  no transcript; the conversation still works
+   end;
+   Note ("Session opened " & Long_Date & ". Guards: " & Guard_Name & ". Intellectus: "
+         & (if Aeterna.Has_Intellectus then "on (questions are read by it first)" else "off (no weights found)")
+         & ". Sermo: " & (if Aeterna.Has_Sermo then "on" else "off (the rules choose every wording)") & ".");
+   if Transcript_Markdown.Path'Length > 0 then
+      Note ("This conversation is being written as Markdown to "
+            & Ada.Directories.Simple_Name (Transcript_Markdown.Path) & " in the transcripts folder.");
+   end if;
+   --  Conversations are kept in eternity/saves. The most recent one is
+   --  continued; with none, a new one begins.
+   declare
+      use Ada.Directories;
+      Dir : constant String := Home & "/saves";
+   begin
+      if not Exists (Dir) then
+         Create_Directory (Dir);
+      end if;
+      Saves_Dir := To_Unbounded_String (Dir);
+   exception
+      when others => null;   --  no saves; the conversation still works
+   end;
+   declare
+      Saved : constant Aeterna_Saves.Info_Vectors.Vector :=
+        (if Length (Saves_Dir) > 0 then Aeterna_Saves.List (To_String (Saves_Dir))
+         else Aeterna_Saves.Info_Vectors.Empty_Vector);
+   begin
+      if Saved.Is_Empty then
+         New_Save (Greet => False);
+         Say (Aeterna.Name, Them, "Hello! I'm " & Aeterna.Name & ".");
+      else
+         Load_Save (To_String (Saved.First_Element.Path));
+         Note ("Session opened " & Long_Date & ". :load picks another conversation, :new starts one, "
+               & ":help lists the commands.");
+      end if;
+   end;
    Status := To_Unbounded_String ("Ready");
-   Enter (T);
+   Enter (T, Wheel_Keys => True);
    begin
       while not Quit loop
+         if Busy then
+            declare
+               D   : Outcome_Data;
+               Got : Boolean;
+            begin
+               Outcome.Take (D, Got);
+               if Got then
+                  Finish_Answer (D);
+               end if;
+            end;
+         end if;
          Draw_Frame;
-         Next_Event (T, 1000, E);
-         if E.Kind = Key_Press then
+         Next_Event (T, (if Busy then 80 else 1000), E);
+         if E.Kind = Key_Press and then Picking then
+            case E.K.Code is
+               when Esc  => Picking := False;
+               when Up   => Chosen := (if Chosen > 1 then Chosen - 1 else Chosen);
+               when Down => Chosen := (if Chosen < Natural (Choices.Length) then Chosen + 1 else Chosen);
+               when Enter =>
+                  Picking := False;
+                  begin
+                     Load_Save (To_String (Choices (Chosen).Path));
+                  exception
+                     when Aeterna_Saves.Bad_Save =>
+                        Note ("That file is not a conversation this version can read.");
+                  end;
+               when others => null;
+            end case;
+         elsif E.Kind = Key_Press then
             case E.K.Code is
                when Esc => Quit := True;
                when Char =>
@@ -316,28 +995,40 @@ begin
                   elsif not E.K.Ctrl then
                      Insert (Field, Fenestra.UTF8.Encode (E.K.Ch));
                   end if;
+               --  While a reply is worked out, Enter and Tab wait (the
+               --  typed text stays in the field).
                when Enter =>
-                  declare
-                     Msg : constant String := Take (Field);
-                  begin
-                     if Msg'Length > 0 then
-                        Answer (Msg);
-                     end if;
-                  end;
+                  if not Busy then
+                     declare
+                        --  Trimmed: a trailing space was kept in the save file.
+                        Msg : constant String := Ada.Strings.Fixed.Trim (Take (Field), Ada.Strings.Both);
+                     begin
+                        if Msg'Length > 1 and then Msg (Msg'First) = ':' then
+                           Command (Msg);
+                        elsif Msg'Length > 0 then
+                           Answer (Msg);
+                        end if;
+                     end;
+                  end if;
                when Tab =>
-                  for C of Last loop
-                     Say ("Sermo", Muted, To_String (C.Text) & "  [score " & Fixed (C.Score) & "; "
-                          & Verdict (To_String (Last_In), To_String (C.Text), C.Score) & "]", Muted);
-                  end loop;
-                  Last.Clear;
+                  if not Busy then
+                     for C of Last loop
+                        Say ("Sermo", Muted, To_String (C.Text) & "  [score " & Fixed (C.Score) & "; "
+                             & Verdict (To_String (Last_In), To_String (C.Text), C.Score) & "]", Muted);
+                     end loop;
+                     Last.Clear;
+                  end if;
                when Backspace => Backspace (Field);
                when Delete    => Delete (Field);
                when Left      => Move_Left (Field);
                when Right     => Move_Right (Field);
                when Home      => Home (Field);
                when End_Key   => End_Of_Line (Field);
-               when Page_Up   => Back := Back + 5;
-               when Page_Down => Back := (if Back > 5 then Back - 5 else 0);
+               --  The wheel arrives as Up and Down (Enter's Wheel_Keys).
+               when Up        => Back := Back + 1;
+               when Down      => Back := (if Back > 0 then Back - 1 else 0);
+               when Page_Up   => Back := Back + Page;
+               when Page_Down => Back := (if Back > Page then Back - Page else 0);
                when others    => null;
             end case;
          end if;

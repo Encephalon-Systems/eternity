@@ -23,6 +23,32 @@ package Aeterna is
    --  Prolog_Dir (eternity/prolog). Call once.
    procedure Start (Prolog_Dir : String);
 
+   --  Intellectus, her comprehension model (eternity/sermo/src/intellectus.ads):
+   --  load its weights to make it her first resort for questions. It reads
+   --  the question; her rules fetch the facts it names (aeterna_intellectus_rules.pl);
+   --  it words the answer from them, and the rules judge that answer.
+   procedure Load_Intellectus (Path : String);
+
+   --  Without Sermo (no weights loaded): every choice Sermo makes falls to
+   --  the rules. The first wording of a fact, the first plan of the tier
+   --  that carries the most of the turn, and no free text. Intellectus and
+   --  the reasoner answer as before. The Model passed to Converse is then
+   --  never read.
+   procedure Set_Sermo (On : Boolean);   --  after Start
+   function Has_Sermo return Boolean;
+   function Has_Intellectus return Boolean;
+   --  What Intellectus made of the last question it read, or "".
+   function Last_Reading return String;
+
+   --  What she remembers of the user (aeterna_user.pl), for the save file:
+   --  a name given as "My name is …" (Memory, kept across conversations) or
+   --  in an introduction (Intro, this conversation's). "" when none.
+   type Name_Kind is (Memory, Intro);
+   function User_Name (Which : Name_Kind) return String;
+   procedure Set_User_Name (Which : Name_Kind; Name : String);
+   --  Forget the user: everything, or only this conversation's introduction.
+   procedure Forget_User (Everything : Boolean);
+
    --  The reply to a question about who she is, or "".
    function Identity_Reply (Input : String) return String;
 
@@ -98,7 +124,7 @@ package Aeterna is
    --  The plans she would say, best first (sermo_reply::chosen_plans).
    function Chosen (M : Model; Input, Previous : String) return Scored_Vectors.Vector;
 
-   type Reply_Kind is (By_Rule, By_Reasoning, By_Knowledge, By_Plan, By_Sermo, Silent);
+   type Reply_Kind is (By_Rule, By_Calculation, By_Memory, By_Intellectus, By_Reasoning, By_Knowledge, By_Plan, By_Sermo, Silent);
 
    type Response is record
       Kind  : Reply_Kind := Silent;
@@ -117,5 +143,20 @@ package Aeterna is
    --  answered is admitted. Misses counts those admissions (start at 0).
    function Converse
      (M : Model; Input, Previous : String; Misses : in out Natural) return Response;
+
+   --  Where Converse is, for a progress display drawn by another task while
+   --  it runs. Set only by Converse; read from any task.
+   type Stage is (Idle, Rules, Reading, Fetching, Reasoning, Wording, Done);
+   function Current_Stage return Stage;
+   procedure Set_Stage (S : Stage);
+   function Stage_Label (S : Stage) return String is
+     (case S is
+        when Idle      => "Ready",
+        when Rules     => "Checking her rules",
+        when Reading   => "Intellectus is reading the question",
+        when Fetching  => "Fetching from the knowledge base",
+        when Reasoning => "Reasoning over the taxonomy",
+        when Wording   => "Sermo is choosing the words",
+        when Done      => "Done");
 
 end Aeterna;

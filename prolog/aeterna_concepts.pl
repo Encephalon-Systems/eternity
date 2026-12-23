@@ -350,7 +350,7 @@ aeterna_neighbours('glance', [isa-'look',isa-'perceive',synonym_of-'look']).
 aeterna_neighbours('glass', [isa-'material',isa-'substance']).
 aeterna_neighbours('glider', [isa-'aircraft',isa-'vehicle']).
 aeterna_neighbours('glimpse', [isa-'look',isa-'perceive']).
-aeterna_neighbours('gloomy', [synonym_of-'dark',synonym_of-'sad']).
+aeterna_neighbours('gloomy', [synonym_of-'sad',synonym_of-'dark']).
 aeterna_neighbours('glove', [isa-'garment',isa-'clothing']).
 aeterna_neighbours('goat', [isa-'ungulate',isa-'mammal',isa-'animal',has_part-'horn']).
 aeterna_neighbours('gold', [isa-'metal',isa-'material',isa-'substance']).
@@ -409,7 +409,7 @@ aeterna_neighbours('huge', [synonym_of-'big',antonym_of-'small']).
 aeterna_neighbours('human', [isa-'primate',isa-'mammal',isa-'animal',has_kind-'actor',has_kind-'adult',has_kind-'artist',has_kind-'baby',has_kind-'baker',has_kind-'boy',has_kind-'brother',has_kind-'carpenter',has_kind-'chef',has_kind-'child',has_kind-'dancer',has_kind-'dentist',has_kind-'doctor',has_kind-'driver',has_kind-'engineer',has_kind-'farmer',has_kind-'father',has_kind-'friend',has_kind-'girl',has_kind-'judge',has_kind-'king',has_kind-'lawyer',has_kind-'man',has_kind-'mechanic',has_kind-'mother',has_kind-'musician',has_kind-'neighbor',has_kind-'nurse',has_kind-'painter',has_kind-'parent',has_kind-'people',has_kind-'person',has_kind-'philosopher',has_kind-'pilot',has_kind-'plumber',has_kind-'president',has_kind-'priest',has_kind-'professor',has_kind-'queen',has_kind-'sailor',has_kind-'scientist',has_kind-'sibling',has_kind-'singer',has_kind-'sister',has_kind-'soldier',has_kind-'stranger',has_kind-'student',has_kind-'teacher',has_kind-'woman',has_kind-'writer',synonym_of-'person',has_property-'intelligent',has_property-'bipedal',has_property-'language-using']).
 aeterna_neighbours('iguana', [isa-'reptile',isa-'animal']).
 aeterna_neighbours('immobile', [antonym_of-'mobile']).
-aeterna_neighbours('inanimate', [antonym_of-'alive',antonym_of-'animate']).
+aeterna_neighbours('inanimate', [antonym_of-'animate',antonym_of-'alive']).
 aeterna_neighbours('individual', [synonym_of-'person']).
 aeterna_neighbours('inedible', [antonym_of-'edible']).
 aeterna_neighbours('infant', [synonym_of-'child']).
@@ -473,7 +473,7 @@ aeterna_neighbours('lemonade', [isa-'beverage',isa-'substance']).
 aeterna_neighbours('leopard', [isa-'feline',isa-'mammal',isa-'animal']).
 aeterna_neighbours('lettuce', [isa-'vegetable',isa-'food']).
 aeterna_neighbours('library', [isa-'building',isa-'structure']).
-aeterna_neighbours('lifeless', [antonym_of-'alive',antonym_of-'animate']).
+aeterna_neighbours('lifeless', [antonym_of-'animate',antonym_of-'alive']).
 aeterna_neighbours('lifting crane', [isa-'machine',has_property-'used for lifting']).
 aeterna_neighbours('light', [antonym_of-'dark',antonym_of-'heavy']).
 aeterna_neighbours('lightning', [isa-'weather',isa-'nature']).
@@ -1584,8 +1584,16 @@ aeterna_filed('yellow').
 aeterna_filed('zebra').
 % Irregular plurals of concepts: aeterna_irregular_plural(Plural, Singular).
 aeterna_irregular_plural('calves', 'calf').
+aeterna_irregular_plural('children', 'child').
+aeterna_irregular_plural('feet', 'foot').
+aeterna_irregular_plural('geese', 'goose').
 aeterna_irregular_plural('knives', 'knife').
 aeterna_irregular_plural('leaves', 'leaf').
+aeterna_irregular_plural('men', 'man').
+aeterna_irregular_plural('mice', 'mouse').
+aeterna_irregular_plural('people', 'person').
 aeterna_irregular_plural('scarves', 'scarf').
 aeterna_irregular_plural('shelves', 'shelf').
+aeterna_irregular_plural('teeth', 'tooth').
 aeterna_irregular_plural('wolves', 'wolf').
+aeterna_irregular_plural('women', 'woman').

@@ -24,6 +24,11 @@ package Sermo.Vocab is
    function Length (V : Vocabulary) return Natural;
    function Token (V : Vocabulary; Id : Token_Id) return Wide_Wide_String;
 
+   --  For another model's tokenizer over the same table (Intellectus): the
+   --  id of a whole token, or -1; and the longest token, in characters.
+   function Find (V : Vocabulary; Token : Wide_Wide_String) return Integer;
+   function Longest_Token (V : Vocabulary) return Natural;
+
    function Encode (V : Vocabulary; Text : String) return Ids;
    function Decode (V : Vocabulary; T : Ids) return String;
 

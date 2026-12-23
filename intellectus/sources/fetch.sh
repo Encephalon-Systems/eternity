@@ -17,6 +17,10 @@ done
 for s in train validation; do
     get winogrande "$s.parquet" "$hf/allenai/winogrande/parquet/winogrande_xl/$s/0.parquet"
 done
+for s in train validation; do
+    get squad "$s.parquet" "$hf/rajpurkar/squad_v2/parquet/squad_v2/$s/0.parquet"
+    get boolq "$s.parquet" "$hf/google/boolq/parquet/default/$s/0.parquet"
+done
 for s in dev test; do
     get ambient "$s.jsonl" "https://raw.githubusercontent.com/alisawuffles/ambient/main/AmbiEnt/$s.jsonl"
 done

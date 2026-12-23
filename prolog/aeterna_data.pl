@@ -33820,7 +33820,7 @@ aeterna_word('basque', n, [n]).
 aeterna_word('basques', npl, [npl]).
 aeterna_word('basquine', n, [n]).
 aeterna_word('basquines', npl, [npl]).
-aeterna_word('bass', adj, [adj]).
+aeterna_word('bass', n, [adj,n]).
 aeterna_word('bassa', n, [n]).
 aeterna_word('bassalia', n, [n]).
 aeterna_word('bassalian', n, [n]).
@@ -33843,6 +33843,7 @@ aeterna_word('bassarises', npl, [npl]).
 aeterna_word('bassarisk', n, [n]).
 aeterna_word('bassarisks', npl, [npl]).
 aeterna_word('bassas', npl, [npl]).
+aeterna_word('basses', npl, [npl]).
 aeterna_word('basset', n, [n]).
 aeterna_word('bassetite', n, [n]).
 aeterna_word('bassetites', npl, [npl]).
@@ -42680,7 +42681,8 @@ aeterna_word('bovid', n, [n]).
 aeterna_word('bovidae', n, [n]).
 aeterna_word('bovidaes', npl, [npl]).
 aeterna_word('bovids', npl, [npl]).
-aeterna_word('bovine', adj, [adj]).
+aeterna_word('bovine', n, [adj,n]).
+aeterna_word('bovines', npl, [npl]).
 aeterna_word('bovista', n, [n]).
 aeterna_word('bovistas', npl, [npl]).
 aeterna_word('bow', vb, [n,vb,vp]).

@@ -16,7 +16,9 @@ package Sermo.Models is
 
    type Model is limited private;
 
-   --  Read a weight file. Raises Format_Error if it is not one.
+   --  Read a weight file: Sermo's, or Intellectus's (the same network and
+   --  layout under its own magic; Intellectus has its own tokenizer, in
+   --  the package Intellectus). Raises Format_Error if it is neither.
    procedure Load (M : in out Model; Path : String);
    Format_Error : exception;
 
@@ -48,6 +50,12 @@ package Sermo.Models is
 
    function Replies (M : Model; Prompt : Ids; Width : Positive; Max_Tokens : Positive)
       return Candidate_Vectors.Vector;
+
+   --  Greedy decoding after Prompt: the most likely token each time (ties
+   --  to the lower id), up to and not including Stop, at most Max tokens
+   --  and never past the context. As Encephalon's
+   --  lexi_test::intellectus::Model::greedy.
+   function Greedy (M : Model; Prompt : Ids; Stop : Token_Id; Max : Positive) return Ids;
 
 private
 

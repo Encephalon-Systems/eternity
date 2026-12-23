@@ -16,6 +16,17 @@
 
 aeterna_says(about_her,
     'My rules are written in Prolog and Ada, and a language model, Sermo, helps me word my replies. So far I can talk about what you tell me, and about some animals.').
+aeterna_says(about_her_reading,
+    'My rules are written in Prolog and Ada. A language model, Intellectus, reads your questions and words answers from what I know, and another, Sermo, helps me talk. So far I can talk about what you tell me, and about some animals.').
+aeterna_says(about_her_reading_only,
+    'My rules are written in Prolog and Ada, and a language model, Intellectus, reads your questions and words answers from what I know. So far I can talk about what you tell me, and about some animals.').
+aeterna_says(about_her_rules_only,
+    'My rules are written in Prolog and Ada. So far I can talk about what you tell me, and about some animals.').
+aeterna_says(how_she_is, 'I\'m doing well, thanks. How are you?').
+aeterna_says(what_is_new, 'Not much. I\'m here to talk. What\'s new with you?').
+aeterna_says(ready_to_talk, 'Of course. What would you like to talk about?').
+aeterna_says(where_she_is,
+    'I\'m a program running on this computer, so I can\'t see where I am.').
 aeterna_says(abilities,
     'So far I can talk with you about yourself: your name, how you are, what you like doing and your news. I can also tell you about some animals: ask me what a gorilla is.').
 aeterna_says(dont_know_first,
@@ -31,8 +42,13 @@ aeterna_rule_reply(Input, Reply) :-
     (   aeterna_identity(Input, Base) -> true
     ;   aeterna_name(N), atomic_list_concat_(['I\'m ', N, '.'], Base)
     ),
-    aeterna_says(about_her, About),
+    aeterna_about_her(Which),
+    aeterna_says(Which, About),
     atomic_list_concat_([Base, ' ', About], Reply).
+aeterna_rule_reply(Input, Reply) :-
+    aeterna_words(Input, Ws),
+    aeterna_asks_where_she_is(Ws), !,
+    aeterna_says(where_she_is, Reply).
 aeterna_rule_reply(Input, Reply) :-
     aeterna_words(Input, Ws),
     aeterna_asks_what_she_does(Ws), !,
@@ -49,9 +65,58 @@ aeterna_asks_who_she_is(Ws) :-
     ;   aeterna_has_phrase(Ws, [what, are, you, called])
     ;   aeterna_append(_, [what, are, you], Ws)
     ;   aeterna_append(_, ['what\'re', you], Ws)
+    % "Do you know what you are?", at the end, as "where you are" is.
+    ;   aeterna_append(_, [what, you, are], Ws)
     ;   aeterna_memberchk(what, Ws), aeterna_append(_, [X, call, you|_], Ws),
         aeterna_memberchk(X, [i, we])
     ), !.
+
+% "Where are you?", "Do you know where you are?": at the end only, so
+% "Where are you from?" and "Where are you going?" are not taken for it.
+aeterna_asks_where_she_is(Ws) :-
+    (   aeterna_append(_, [where, are, you], Ws)
+    ;   aeterna_append(_, ['where\'re', you], Ws)
+    ;   aeterna_append(_, [where, you, are], Ws)
+    ;   aeterna_append(_, [where, are, you, now], Ws)
+    ), !.
+
+% Whether Intellectus is loaded: set by the host (Aeterna.Load_Intellectus),
+% so who she says she is stays true with it off.
+:- dynamic(aeterna_intellectus_on/0).
+aeterna_set_intellectus(on) :- retractall(aeterna_intellectus_on), assertz(aeterna_intellectus_on).
+aeterna_set_intellectus(off) :- retractall(aeterna_intellectus_on).
+
+% Whether Sermo is loaded; on unless the host says otherwise.
+:- dynamic(aeterna_sermo_off/0).
+aeterna_set_sermo(off) :- retractall(aeterna_sermo_off), assertz(aeterna_sermo_off).
+aeterna_set_sermo(on) :- retractall(aeterna_sermo_off).
+
+% Who she says she is names the models that are loaded.
+aeterna_about_her(Which) :-
+    (   aeterna_intellectus_on, \+ aeterna_sermo_off -> Which = about_her_reading
+    ;   aeterna_intellectus_on -> Which = about_her_reading_only
+    ;   aeterna_sermo_off -> Which = about_her_rules_only
+    ;   Which = about_her
+    ).
+
+% aeterna_social_stock(+Input, -Reply): a plain reply to a social question,
+% for when no language model is there to word one. Fails for the rest.
+aeterna_social_stock(Input, Reply) :-
+    aeterna_social_question(Input),
+    aeterna_words(Input, Ws),
+    (   aeterna_member(P, [['what\'s', up], [what, is, up], [whats, up], ['what\'s', new],
+                           [what, is, new], ['what\'s', going, on], ['what\'s', been, going, on],
+                           [what, have, you, been, up, to]]),
+        aeterna_has_phrase(Ws, P)
+    ->  aeterna_says(what_is_new, Reply)
+    ;   aeterna_member(P, [[can, i, talk, to, you], [can, i, ask, you], [can, we, talk],
+                           [could, we, talk], [can, i, tell, you], [do, you, have, a, minute],
+                           [do, you, have, a, second], [got, a, minute], [got, a, second],
+                           [you, there]]),
+        aeterna_has_phrase(Ws, P)
+    ->  aeterna_says(ready_to_talk, Reply)
+    ;   aeterna_says(how_she_is, Reply)
+    ).
 
 aeterna_asks_what_she_does(Ws) :-
     (   aeterna_has_phrase(Ws, [what, can, you, do])
@@ -91,15 +156,38 @@ aeterna_dont_know(N, Reply) :- integer(N), N > 1, K is N mod 3, aeterna_says(don
 aeterna_knowledge_replies(Input, Replies) :-
     aeterna_words(Input, Ws),
     aeterna_asked_thing(Ws, Thing),
-    (   aeterna_defined(Thing, Replies) -> true
+    (   Ws = [define|_], aeterna_entry_of(Thing, Entry) -> Replies = [Entry]
+    ;   aeterna_defined(Thing, Replies) -> true
     ;   aeterna_resolve(Thing, Keys, How),
-        aeterna_describe(Keys, How, Thing, Replies)
+        aeterna_describe(Keys, How, Thing, Replies) -> true
+    ;   aeterna_entry_of(Thing, Entry), Replies = [Entry]
     ), !.
 
 aeterna_defined([W], Replies) :-
     aeterna_word_forms([W], Forms),
     aeterna_member([F], Forms),
     aeterna_definition(F, Replies), !.
+aeterna_defined(Ws, Replies) :-
+    aeterna_hyphened(Ws, W), aeterna_definition(W, Replies), !.
+
+% "low-quality" is read as [low, quality]; the dictionary's headword keeps
+% the hyphen.
+aeterna_hyphened([W1, W2|Ws], W) :-
+    aeterna_hyphen_codes([W1, W2|Ws], Cs), atom_codes(W, Cs).
+aeterna_hyphen_codes([W], Cs) :- !, atom_codes(W, Cs).
+aeterna_hyphen_codes([W|Ws], Cs) :-
+    atom_codes(W, C0), aeterna_hyphen_codes(Ws, C1), aeterna_append(C0, [0'-|C1], Cs).
+
+%   3. Any other word of Lexi's dictionary: its full entry (aeterna_entry/2),
+%      every sense with its part of speech and the word's relations, as Lexi
+%      says it when no short explanation passes the grammar engine, and for
+%      "Define …".
+aeterna_entry_of([W], Entry) :-
+    aeterna_word_forms([W], Forms),
+    aeterna_member([F], Forms),
+    aeterna_entry(F, Entry), !.
+aeterna_entry_of(Ws, Entry) :-
+    aeterna_hyphened(Ws, W), aeterna_entry(W, Entry), !.
 
 % aeterna_followup_replies(+Previous, +Input, -Replies): "Brown bear." after
 % she listed the kinds she knows and asked which one.
@@ -112,7 +200,18 @@ aeterna_followup_replies(Previous, Input, Replies) :-
     aeterna_describe([K], exact, Thing, Replies), !.
 
 aeterna_asked_thing(Ws, Thing) :-
-    (   aeterna_append(_, [what, about|T], Ws)
+    % Lexi's other frames (text::extract_topic): "what does X mean",
+    % "the definition of X", "the meaning of X", "define X", "describe X",
+    % "look up X", "who is X".
+    (   aeterna_append(_, [definition, of|T], Ws)
+    ;   aeterna_append(_, [meaning, of|T], Ws)
+    ;   Ws = [what, Do|T0], aeterna_memberchk(Do, [does, do, did]),
+        aeterna_append(T, [M], T0), aeterna_memberchk(M, [mean, means])
+    ;   Ws = [define|T]
+    ;   Ws = [describe|T], T \= [yourself|_]
+    ;   Ws = [look, up|T]
+    ;   Ws = [who, Is|T], aeterna_memberchk(Is, [is, was])
+    ;   aeterna_append(_, [what, about|T], Ws)
     ;   aeterna_append(_, [how, about|T], Ws)
     ;   aeterna_append(_, [know, what|T], Ws)
     ;   aeterna_append(_, [what, is|T], Ws)

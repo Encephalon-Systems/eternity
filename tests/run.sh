@@ -19,8 +19,9 @@ status=0
 check() {
     name=$1 crate=$2
     shift 2
-    if [ "$crate" = "lexi:isa-cases" ]; then
-        (cd "$root" && cargo run --release -q -p lexi --example eternity_aeterna -- isa-cases 2> /dev/null) > "$work/$name.cases.pl"
+    if [ "${crate%%:*}" = "lexi" ]; then
+        # Only the cases: loading the lexicon prints to stdout as well.
+        (cd "$root" && cargo run --release -q -p lexi --example eternity_aeterna -- "${crate#lexi:}" 2> /dev/null) | grep '^expect(' > "$work/$name.cases.pl"
     elif [ "$crate" != "-" ]; then
         (cd "$root" && cargo run --release -q -p "$crate" --example eternity_cases) > "$work/$name.cases.pl"
     else
@@ -52,5 +53,10 @@ check chronos lexicon_chronos prolog/unicode.pl prolog/chronos.pl prolog/chronos
 check arithmetica lexicon_arithmetica prolog/arithmetica.pl tests/arithmetica_harness.pl
 check cosmos lexicon_cosmos prolog/unicode.pl prolog/cosmos.pl tests/cosmos_harness.pl
 check aeterna_ext - prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_knowledge.pl prolog/aeterna_definitions.pl prolog/aeterna_concepts.pl prolog/aeterna_reason.pl prolog/aeterna_ext.pl
+check aeterna_intellectus - prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_knowledge.pl prolog/aeterna_definitions.pl prolog/aeterna_concepts.pl prolog/aeterna_reason.pl prolog/aeterna_intellectus.pl prolog/aeterna_intellectus_rules.pl prolog/aeterna_ext.pl
+check aeterna_user lexi:user-cases prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_user.pl
+check aeterna_turns lexi:turn-cases prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_user.pl prolog/aeterna_turns.pl
+check aeterna_definitions lexi:def-cases prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_knowledge.pl prolog/aeterna_definitions.pl prolog/aeterna_concepts.pl prolog/aeterna_reason.pl prolog/aeterna_ext.pl tests/aeterna_def_harness.pl
+check aeterna_math lexi:math-cases prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_math.pl
 check aeterna_reason lexi:isa-cases prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_concepts.pl prolog/aeterna_reason.pl
 exit $status

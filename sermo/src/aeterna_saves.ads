@@ -1,0 +1,74 @@
+--  Aeterna's save files: a conversation and what she remembers, kept
+--  across sessions, in eternity/saves/<name>.aeterna.
+--
+--  The format, version 1: UTF-8 text, one record per line, fields
+--  separated by a TAB. In a field a backslash, TAB, newline and carriage
+--  return are written \\ \t \n \r. The first line names the format; a file
+--  whose first line is anything else is not read.
+--
+--     aeterna-save<TAB>1
+--     created<TAB>2026-12-23 15:33
+--     updated<TAB>2026-12-23 16:02
+--     memory<TAB>user-name<TAB>Joey          a name given as "My name is …"
+--     conversation<TAB>user-name<TAB>Joey    a name given in an introduction
+--     entry<TAB>2026-12-23<TAB>15:33<TAB>USER<TAB>What is my name?
+--     entry<TAB>2026-12-23<TAB>15:33<TAB>AETERNA<TAB>You're Joey.
+--     entry<TAB>2026-12-23<TAB>15:34<TAB><TAB>a note of the session
+--
+--  Records of a kind this version does not know are skipped, so a later
+--  version can add some. A file is written whole to <name>.aeterna.tmp and
+--  then renamed over the old one, so a crash never leaves half a file. At
+--  most Max_Entries entries are kept: the oldest go first.
+with Ada.Containers.Vectors;
+with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
+
+package Aeterna_Saves is
+
+   Magic       : constant String := "aeterna-save";
+   Version     : constant := 1;
+   Extension   : constant String := ".aeterna";
+   Max_Entries : constant := 5_000;
+
+   type Saved_Entry is record
+      Date  : Unbounded_String;   --  "2026-12-23"
+      Stamp : Unbounded_String;   --  "15:33"
+      Tag   : Unbounded_String;   --  "USER", "AETERNA", "SERMO", or "" for a note
+      Text  : Unbounded_String;
+   end record;
+   package Entry_Vectors is new Ada.Containers.Vectors (Positive, Saved_Entry);
+
+   type Save_Data is record
+      Created     : Unbounded_String;
+      Updated     : Unbounded_String;
+      Memory_Name : Unbounded_String;   --  "" when none
+      Intro_Name  : Unbounded_String;
+      Entries     : Entry_Vectors.Vector;
+   end record;
+
+   Bad_Save : exception;
+
+   --  Write Data to Path atomically. Keeps the newest Max_Entries entries.
+   procedure Write (Path : String; Data : Save_Data);
+
+   --  Read Path. Bad_Save when it is not a save file of this format.
+   function Read (Path : String) return Save_Data;
+
+   --  A save file, for choosing one.
+   type Save_Info is record
+      Name    : Unbounded_String;   --  the file name without the extension
+      Path    : Unbounded_String;
+      Updated : Unbounded_String;
+      Turns   : Natural := 0;       --  entries said by the user
+      User    : Unbounded_String;   --  the name she remembers, or ""
+   end record;
+   package Info_Vectors is new Ada.Containers.Vectors (Positive, Save_Info);
+
+   --  The save files in Dir, the most recently updated first. Files that are
+   --  not save files are left out.
+   function List (Dir : String) return Info_Vectors.Vector;
+
+   --  A file name from what the user typed: letters, digits, '-' and '_'
+   --  kept, spaces made '-', anything else dropped; "" when nothing is left.
+   function Clean_Name (S : String) return String;
+
+end Aeterna_Saves;

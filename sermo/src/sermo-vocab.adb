@@ -126,6 +126,14 @@ package body Sermo.Vocab is
 
    function Length (V : Vocabulary) return Natural is (Natural (V.Tokens.Length));
 
+   function Find (V : Vocabulary; Token : Wide_Wide_String) return Integer is
+      C : constant Token_Maps.Cursor := V.Index.Find (Token);
+   begin
+      return (if Token_Maps.Has_Element (C) then Token_Maps.Element (C) else -1);
+   end Find;
+
+   function Longest_Token (V : Vocabulary) return Natural is (V.Longest);
+
    function Token (V : Vocabulary; Id : Token_Id) return Wide_Wide_String is
      (if Id < Length (V) then V.Tokens (Id + 1) else "");
 

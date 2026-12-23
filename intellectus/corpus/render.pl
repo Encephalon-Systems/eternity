@@ -64,6 +64,13 @@ ic_render(Tokens, Atom) :-
     atom_chars(Atom, Chars).
 
 ic_render_([], _, _, []).
+% A quotation: q_open and q_close stand for the marks, attached to the text
+% they enclose ("The passage says: "Ana left."").
+ic_render_([q_open|Ts], First, _, Out) :- !,
+    ( First == true -> Out = ['"'|Rest] ; Out = [' ', '"'|Rest] ),
+    ic_render_(Ts, true, true, Rest).
+ic_render_([q_close|Ts], _, Cap, ['"'|Rest]) :- !,
+    ic_render_(Ts, false, Cap, Rest).
 ic_render_([T|Ts], First, Cap, Out) :-
     atom_chars(T, Cs),
     (   ic_punct(T)

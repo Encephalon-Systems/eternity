@@ -4,6 +4,8 @@ with Ada.Unchecked_Conversion;
 with Ada.Unchecked_Deallocation;
 with Interfaces; use Interfaces;
 with Interfaces.C;
+with System.Multiprocessors;
+with Ada.Environment_Variables;
 
 package body Sermo.Models is
 
@@ -55,6 +57,16 @@ package body Sermo.Models is
      [Character'Pos ('S'), Character'Pos ('E'), Character'Pos ('R'), Character'Pos ('M'),
       Character'Pos ('O'), 0, 1, 0];
 
+   function Bytes_Of (S : String) return Stream_Element_Array is
+      Result : Stream_Element_Array (1 .. Stream_Element_Offset (S'Length));
+   begin
+      for I in S'Range loop
+         Result (Stream_Element_Offset (I - S'First + 1)) := Character'Pos (S (I));
+      end loop;
+      return Result;
+   end Bytes_Of;
+   Intellectus_Magic : constant Stream_Element_Array := Bytes_Of ("INTELLECTUS1");
+
    procedure Load (M : in out Model; Path : String) is
       use Ada.Streams.Stream_IO;
       type Bytes_Access is access Stream_Element_Array;
@@ -98,11 +110,14 @@ package body Sermo.Models is
       Open (File, In_File, Path);
       Read (File, Bytes.all, Last);
       Close (File);
-      if Last /= Size or else Size < 8 or else Bytes (1 .. 8) /= Magic then
+      if Last = Size and then Size >= 8 and then Bytes (1 .. 8) = Magic then
+         At_B := 9;
+      elsif Last = Size and then Size >= 12 and then Bytes (1 .. 12) = Intellectus_Magic then
+         At_B := 13;
+      else
          Free (Bytes);
-         raise Format_Error with Path & ": not a Sermo weight file";
+         raise Format_Error with Path & ": not a Sermo or Intellectus weight file";
       end if;
-      At_B := 9;
       M.C.Vocab := U32;
       M.C.D_Model := U32;
       M.C.Layers := U32;
@@ -189,6 +204,96 @@ package body Sermo.Models is
       return 0.5 * X * (1.0 + Tanhf (C * (X + 0.044_715 * X * X * X)));
    end Gelu;
 
+   ------------------------------------------------------------- the workers
+
+   --  The large products split their OUTPUTS among a few worker tasks and
+   --  the caller. Each output is still summed by one thread in the same
+   --  order, so the results are bit for bit those of one thread (and of
+   --  the Rust model). Decoding is limited by memory bandwidth, which
+   --  several cores share better than one.
+
+   type Range_Work is access procedure (First, Last : Natural);
+
+   function Parts_Wanted return Positive is
+      Env : constant String := Ada.Environment_Variables.Value ("SERMO_THREADS", "");
+   begin
+      if Env /= "" then
+         return Positive'Max (1, Integer'Value (Env));
+      end if;
+      return Positive'Min (4, Positive (System.Multiprocessors.Number_Of_CPUs));
+   exception
+      when Constraint_Error => return 1;
+   end Parts_Wanted;
+
+   Parts : constant Positive := Parts_Wanted;
+
+   protected Pool is
+      procedure Expect (N : Natural);
+      procedure Finished;
+      entry Wait_All;
+   private
+      Remaining : Natural := 0;
+   end Pool;
+
+   protected body Pool is
+      procedure Expect (N : Natural) is
+      begin
+         Remaining := N;
+      end Expect;
+      procedure Finished is
+      begin
+         Remaining := Remaining - 1;
+      end Finished;
+      entry Wait_All when Remaining = 0 is
+      begin
+         null;
+      end Wait_All;
+   end Pool;
+
+   --  A slice of a whole prompt's products is accumulated on the stack.
+   task type Worker with Storage_Size => 64 * 1024 * 1024 is
+      entry Run (Work : Range_Work; First, Last : Natural);
+   end Worker;
+
+   task body Worker is
+      W    : Range_Work;
+      F, L : Natural;
+   begin
+      loop
+         select
+            accept Run (Work : Range_Work; First, Last : Natural) do
+               W := Work;
+               F := First;
+               L := Last;
+            end Run;
+         or
+            terminate;
+         end select;
+         W (F, L);
+         Pool.Finished;
+      end loop;
+   end Worker;
+
+   Workers : array (2 .. Parts) of Worker;
+
+   --  Work (First, Last) over 0 .. Total - 1, in Parts slices; the caller
+   --  does the first. Small jobs run on the caller alone.
+   procedure Share (Work : Range_Work; Total : Natural; Cost : Natural) is
+      Size : constant Natural := (Total + Parts - 1) / Parts;
+   begin
+      if Parts = 1 or else Cost < 200_000 or else Size = 0 then
+         Work (0, Total - 1);
+         return;
+      end if;
+      Pool.Expect (Parts - 1);
+      for P in Workers'Range loop
+         Workers (P).Run (Work, Natural'Min ((P - 1) * Size, Total),
+                          Natural'Min (P * Size, Total) - 1);
+      end loop;
+      Work (0, Natural'Min (Size, Total) - 1);
+      Pool.Wait_All;
+   end Share;
+
    --  Rows * W + Bias, W stored [D_In, D_Out] row-major: each output sums
    --  over the inputs in order, starting from its bias, as the Rust matmul.
    function Matmul (Rows : Matrix; W, Bias : Real_Access; D_Out : Positive) return Matrix is
@@ -196,29 +301,43 @@ package body Sermo.Models is
       pragma Suppress (Overflow_Check);
       D_In   : constant Natural := Rows'Length (2);
       Result : Matrix (Rows'Range (1), 0 .. D_Out - 1);
-   begin
-      for R in Rows'Range (1) loop
-         for J in 0 .. D_Out - 1 loop
-            Result (R, J) := Bias (J);
-         end loop;
-      end loop;
-      for I in 0 .. D_In - 1 loop
-         declare
-            Base : constant Natural := I * D_Out;
-         begin
-            for R in Rows'Range (1) loop
-               declare
-                  Xi : constant Float := Rows (R, I);
-               begin
-                  if Xi /= 0.0 then
-                     for J in 0 .. D_Out - 1 loop
-                        Result (R, J) := Result (R, J) + Xi * W (Base + J);
-                     end loop;
-                  end if;
-               end;
+
+      --  One slice of the outputs, summed in a local the compiler can see
+      --  does not alias the weights, so the inner loop vectorizes.
+      procedure Columns (First, Last : Natural) is
+         WA  : Real_Array renames W.all;
+         Acc : array (Rows'Range (1), First .. Last) of Float;
+      begin
+         for R in Rows'Range (1) loop
+            for J in First .. Last loop
+               Acc (R, J) := Bias (J);
             end loop;
-         end;
-      end loop;
+         end loop;
+         for I in 0 .. D_In - 1 loop
+            declare
+               Base : constant Natural := I * D_Out;
+            begin
+               for R in Rows'Range (1) loop
+                  declare
+                     Xi : constant Float := Rows (R, I);
+                  begin
+                     if Xi /= 0.0 then
+                        for J in First .. Last loop
+                           Acc (R, J) := Acc (R, J) + Xi * WA (Base + J);
+                        end loop;
+                     end if;
+                  end;
+               end loop;
+            end;
+         end loop;
+         for R in Rows'Range (1) loop
+            for J in First .. Last loop
+               Result (R, J) := Acc (R, J);
+            end loop;
+         end loop;
+      end Columns;
+   begin
+      Share (Columns'Unrestricted_Access, D_Out, Rows'Length (1) * D_In * D_Out);
       return Result;
    end Matmul;
 
@@ -249,18 +368,25 @@ package body Sermo.Models is
       Max    : Float := Float'First;
       Sum    : Float;
       Z      : Float;
+
+      procedure Words (First, Last : Natural) is
+      begin
+         for V in First .. Last loop
+            declare
+               Base : constant Natural := V * D;
+               S    : Float := M.Tok_Emb (Base) * H (R, 0);
+            begin
+               for I in 1 .. D - 1 loop
+                  S := S + M.Tok_Emb (Base + I) * H (R, I);
+               end loop;
+               Result (V) := S;
+            end;
+         end loop;
+      end Words;
    begin
+      Share (Words'Unrestricted_Access, M.C.Vocab, M.C.Vocab * D);
       for V in Result'Range loop
-         declare
-            Base : constant Natural := V * D;
-            S    : Float := M.Tok_Emb (Base) * H (R, 0);
-         begin
-            for I in 1 .. D - 1 loop
-               S := S + M.Tok_Emb (Base + I) * H (R, I);
-            end loop;
-            Result (V) := S;
-            Max := Float'Max (Max, S);
-         end;
+         Max := Float'Max (Max, Result (V));
       end loop;
       Sum := Expf (Result (0) - Max);
       for V in 1 .. Result'Last loop
@@ -278,8 +404,16 @@ package body Sermo.Models is
    --  Feed Steps (K) to Caches (K); Result (K) the next-token log-
    --  probabilities after it (newly allocated). Ok is False, and nothing
    --  changed, if a cache is full or a token unknown.
+   --
+   --  A cache may appear in several rows: they are consecutive tokens of
+   --  that sequence, in row order, so a whole prompt goes through in one
+   --  pass and the weights are read once instead of once per token. Each
+   --  row's arithmetic is exactly that of feeding its token alone. With
+   --  Only_Last, only the last row gets log-probabilities (the output
+   --  layer is the largest matrix in the model).
    procedure Step (M : Model; Caches : Cache_List; Steps : Token_List;
-                   Result : out LP_List; Ok : out Boolean) is
+                   Result : out LP_List; Ok : out Boolean;
+                   Only_Last : Boolean := False) is
       D     : constant Natural := M.C.D_Model;
       Heads : constant Natural := M.C.Heads;
       HD    : constant Natural := D / Heads;
@@ -288,15 +422,26 @@ package body Sermo.Models is
       X     : Matrix (1 .. N, 0 .. D - 1);
       Normed : Matrix (1 .. N, 0 .. D - 1);
       Scale : constant Float := 1.0 / Sqrtf (Float (HD));
+      --  Row R's position: its cache's length plus the earlier rows that
+      --  feed the same cache.
+      Pos   : array (1 .. N) of Natural;
    begin
       Ok := False;
       Result := [others => null];
       for R in 1 .. N loop
-         if Caches (R).Len >= Ctx or else Steps (R) >= M.C.Vocab then
+         Pos (R) := Caches (R).Len;
+         for Q in 1 .. R - 1 loop
+            if Caches (Q) = Caches (R) then
+               Pos (R) := Pos (R) + 1;
+            end if;
+         end loop;
+         if Pos (R) >= Ctx or else Steps (R) >= M.C.Vocab then
             return;
          end if;
+      end loop;
+      for R in 1 .. N loop
          for I in 0 .. D - 1 loop
-            X (R, I) := M.Tok_Emb (Steps (R) * D + I) + M.Pos_Emb (Caches (R).Len * D + I);
+            X (R, I) := M.Tok_Emb (Steps (R) * D + I) + M.Pos_Emb (Pos (R) * D + I);
          end loop;
       end loop;
       for LI in M.Layers'Range loop
@@ -314,12 +459,12 @@ package body Sermo.Models is
                   declare
                      C      : Cache renames Caches (R).all;
                      Base   : constant Natural := LI * Ctx * D;   --  this layer's rows, less 1
-                     Len    : constant Positive := C.Len + 1;
+                     Len    : constant Positive := Pos (R) + 1;
                      Scores : array (0 .. Len - 1) of Float;
                   begin
                      for I in 0 .. D - 1 loop
-                        C.Keys (Base + C.Len * D + I + 1) := QKV (R, D + I);
-                        C.Values (Base + C.Len * D + I + 1) := QKV (R, 2 * D + I);
+                        C.Keys (Base + Pos (R) * D + I + 1) := QKV (R, D + I);
+                        C.Values (Base + Pos (R) * D + I + 1) := QKV (R, 2 * D + I);
                      end loop;
                      for H in 0 .. Heads - 1 loop
                         declare
@@ -390,8 +535,10 @@ package body Sermo.Models is
       end loop;
       for R in 1 .. N loop
          Caches (R).Len := Caches (R).Len + 1;
-         Layer_Norm (X, R, M.Lnf_G, M.Lnf_B, Normed);
-         Result (R) := Log_Probs_Of (M, Normed, R);
+         if not Only_Last or else R = N then
+            Layer_Norm (X, R, M.Lnf_G, M.Lnf_B, Normed);
+            Result (R) := Log_Probs_Of (M, Normed, R);
+         end if;
       end loop;
       Ok := True;
    end Step;
@@ -418,17 +565,29 @@ package body Sermo.Models is
 
    --  Run a prompt into a fresh cache.
    procedure Prefill (M : Model; P : Ids; C : out Cache_Access; Next : out LP_Access; Ok : out Boolean) is
-      Out_L : LP_List (1 .. 1);
    begin
       C := Empty_Cache (M);
       Next := null;
       Ok := not P.Is_Empty;
-      for T of P loop
-         Free (Next);
-         Step (M, [1 => C], [1 => T], Out_L, Ok);
-         exit when not Ok;
-         Next := Out_L (1);
-      end loop;
+      if not Ok then
+         return;
+      end if;
+      --  The whole prompt in one pass; only the last token's prediction
+      --  is used.
+      declare
+         N    : constant Positive := Natural (P.Length);
+         Rows : constant Cache_List (1 .. N) := [others => C];
+         Toks : Token_List (1 .. N);
+         Outs : LP_List (1 .. N);
+      begin
+         for I in 1 .. N loop
+            Toks (I) := P (I);
+         end loop;
+         Step (M, Rows, Toks, Outs, Ok, Only_Last => True);
+         if Ok then
+            Next := Outs (N);
+         end if;
+      end;
    end Prefill;
 
    function Next (M : Model; Prompt : Ids) return Log_Probs is
@@ -449,6 +608,44 @@ package body Sermo.Models is
          return Result;
       end;
    end Next;
+
+   function Greedy (M : Model; Prompt : Ids; Stop : Token_Id; Max : Positive) return Ids is
+      C      : Cache_Access;
+      LP     : LP_Access;
+      Ok     : Boolean;
+      Result : Ids;
+      Out_L  : LP_List (1 .. 1);
+   begin
+      Prefill (M, Prompt, C, LP, Ok);
+      if not Ok then
+         Free (C);
+         Free (LP);
+         return Result;
+      end if;
+      while Natural (Result.Length) < Max
+        and then Natural (Prompt.Length) + Natural (Result.Length) < M.C.Context
+      loop
+         declare
+            Best : Token_Id := 0;
+         begin
+            for V in 1 .. LP'Last loop
+               if LP (V) > LP (Best) then
+                  Best := V;
+               end if;
+            end loop;
+            exit when Best = Stop;
+            Result.Append (Best);
+            exit when Natural (Prompt.Length) + Natural (Result.Length) >= M.C.Context;
+            Free (LP);
+            Step (M, [1 => C], [1 => Best], Out_L, Ok);
+            exit when not Ok;
+            LP := Out_L (1);
+         end;
+      end loop;
+      Free (C);
+      Free (LP);
+      return Result;
+   end Greedy;
 
    ------------------------------------------------------------- scoring
 
