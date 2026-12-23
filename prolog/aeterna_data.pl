@@ -84483,13 +84483,13 @@ aeterna_word('favorable', adj, [adj]).
 aeterna_word('favorably', adv, [adv]).
 aeterna_word('favored', vd, [vd]).
 aeterna_word('favoring', ving, [ving]).
-aeterna_word('favorite', n, [n]).
+aeterna_word('favorite', n, [adj,n]).
 aeterna_word('favorites', npl, [npl]).
 aeterna_word('favors', vs, [npl,vs]).
 aeterna_word('favour', n, [n]).
 aeterna_word('favourable', adj, [adj]).
 aeterna_word('favourably', adv, [adv]).
-aeterna_word('favourite', n, [n]).
+aeterna_word('favourite', n, [adj,n]).
 aeterna_word('favourites', npl, [npl]).
 aeterna_word('favours', npl, [npl]).
 aeterna_word('favus', n, [n]).
@@ -107027,9 +107027,7 @@ aeterna_word('immuring', ving, [ving]).
 aeterna_word('immutable', adj, [adj]).
 aeterna_word('immutably', adv, [adv]).
 aeterna_word('immy', n, [n]).
-aeterna_word('imogen', n, [n]).
 aeterna_word('imogene', pn, [pn]).
-aeterna_word('imogens', npl, [npl]).
 aeterna_word('imp', vb, [vb,vp]).
 aeterna_word('impact', vb, [n,vb,vp]).
 aeterna_word('impacted', vd, [vd]).
@@ -221269,14 +221267,12 @@ aeterna_word('yodh', n, [n]).
 aeterna_word('yodhs', npl, [npl]).
 aeterna_word('yodle', n, [n]).
 aeterna_word('yodles', npl, [npl]).
-aeterna_word('yoga', vb, [n,vb,vp]).
+aeterna_word('yoga', n, [n]).
 aeterna_word('yoga center', n, [n]).
 aeterna_word('yoga centers', npl, [npl]).
 aeterna_word('yoga studio', n, [n]).
 aeterna_word('yoga studios', npl, [npl]).
-aeterna_word('yogaed', vd, [vd]).
-aeterna_word('yogaing', ving, [ving]).
-aeterna_word('yogas', vs, [npl,vs]).
+aeterna_word('yogas', npl, [npl]).
 aeterna_word('yogasana', n, [n]).
 aeterna_word('yogasanas', npl, [npl]).
 aeterna_word('yogh', n, [n]).

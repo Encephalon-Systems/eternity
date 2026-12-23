@@ -527,6 +527,7 @@ aeterna_things_w([W|Ws], Prev, People, Acc, Out) :-
         \+ aeterna_in(stop, W), \+ aeterna_in(time, W),
         \+ ( aeterna_member(P, People), aeterna_lower_atom(P, W) ),
         \+ aeterna_memberchk(W, Acc),
+        \+ aeterna_linked(Prev, W),
         ( aeterna_in(feelings, W) -> true ; aeterna_thing_here(W, Prev, Ws) )
     ->  Acc1 = [W|Acc]
     ;   Acc1 = Acc
@@ -565,6 +566,12 @@ aeterna_thing_class(_, Primary, Classes, Prev, Rest) :-
     (   aeterna_memberchk(Primary, [n, npl, ving, pn]) -> true
     ;   aeterna_determiner(Prev)
     ).
+
+% After this/that a linking verb is the verb ("That SOUNDS fun."), as the
+% engine's rule 0-linkthat reads it.
+aeterna_linked(Prev, W) :-
+    aeterna_memberchk(Prev, [that, this]),
+    aeterna_memberchk(W, [sounds, seems, looks, feels, smells, tastes]).
 
 % Between a possessive and a noun, a noun is a modifier ("my favourite
 % thing").
