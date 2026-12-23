@@ -1,0 +1,379 @@
+% Aeterna, extended: replies by rule that Lexi gives from its answer module
+% (crates/lexi/src/answer/conversation.rs and answer/mod.rs dont_know),
+% which the plan machinery port (aeterna.pl) does not cover:
+%
+%   * who she is, asked in any of Lexi's identity phrasings;
+%   * what she can do;
+%   * an honest admission when a question reaches nothing that can answer
+%     it. Lexi names what it CAN do the first time only, and varies the
+%     wording after that; so does Aeterna.
+%
+% The wording is Aeterna's own, because her abilities are not Lexi's. It is
+% gathered here, in aeterna_says/2, so it can be changed in one place.
+% One deliberate difference: Lexi matches "what are you" anywhere, so "What
+% are you up to?" gets its identity; here it counts only at the end of the
+% question. Requires aeterna.pl. Tests: tests/aeterna_ext_cases.pl.
+
+aeterna_says(about_her,
+    'My rules are written in Prolog and Ada, and a language model, Sermo, helps me word my replies. So far I can talk about what you tell me, and about some animals.').
+aeterna_says(abilities,
+    'So far I can talk with you about yourself: your name, how you are, what you like doing and your news. I can also tell you about some animals: ask me what a gorilla is.').
+aeterna_says(dont_know_first,
+    'I don\'t know that one. So far I can talk about what you tell me, and about some animals.').
+aeterna_says(dont_know(0), 'I\'m afraid I don\'t know.').
+aeterna_says(dont_know(1), 'I don\'t know that one.').
+aeterna_says(dont_know(2), 'That one is beyond me, I\'m afraid.').
+
+% aeterna_rule_reply(+Input, -Reply): her own rules, before any plan.
+aeterna_rule_reply(Input, Reply) :-
+    aeterna_words(Input, Ws),
+    aeterna_asks_who_she_is(Ws), !,
+    (   aeterna_identity(Input, Base) -> true
+    ;   aeterna_name(N), atomic_list_concat_(['I\'m ', N, '.'], Base)
+    ),
+    aeterna_says(about_her, About),
+    atomic_list_concat_([Base, ' ', About], Reply).
+aeterna_rule_reply(Input, Reply) :-
+    aeterna_words(Input, Ws),
+    aeterna_asks_what_she_does(Ws), !,
+    aeterna_says(abilities, Reply).
+
+aeterna_asks_who_she_is(Ws) :-
+    (   aeterna_has_phrase(Ws, [who, are, you])
+    ;   aeterna_has_phrase(Ws, ['who\'re', you])
+    ;   aeterna_has_phrase(Ws, [your, name])
+    ;   aeterna_has_phrase(Ws, [tell, me, about, yourself])
+    ;   aeterna_has_phrase(Ws, [introduce, yourself])
+    ;   aeterna_has_phrase(Ws, [are, you, a, robot])
+    ;   aeterna_has_phrase(Ws, [are, you, human])
+    ;   aeterna_has_phrase(Ws, [what, are, you, called])
+    ;   aeterna_append(_, [what, are, you], Ws)
+    ;   aeterna_append(_, ['what\'re', you], Ws)
+    ;   aeterna_memberchk(what, Ws), aeterna_append(_, [X, call, you|_], Ws),
+        aeterna_memberchk(X, [i, we])
+    ), !.
+
+aeterna_asks_what_she_does(Ws) :-
+    (   aeterna_has_phrase(Ws, [what, can, you, do])
+    ;   aeterna_has_phrase(Ws, [what, do, you, do])
+    ;   aeterna_has_phrase(Ws, [how, can, you, help])
+    ;   aeterna_has_phrase(Ws, [what, can, i, ask])
+    ;   aeterna_has_phrase(Ws, [can, you, help])
+    ;   aeterna_has_phrase(Ws, [what, are, you, capable, of])
+    ), !.
+
+aeterna_has_phrase(Ws, P) :- aeterna_append(_, Rest, Ws), aeterna_append(P, _, Rest), !.
+
+% aeterna_dont_know(+Miss, -Reply): the Miss-th unanswered question of the
+% conversation (from 1).
+aeterna_dont_know(1, Reply) :- !, aeterna_says(dont_know_first, Reply).
+aeterna_dont_know(N, Reply) :- integer(N), N > 1, K is N mod 3, aeterna_says(dont_know(K), Reply).
+
+% ------------------------------------------------------- what she knows
+%
+% "What is a gorilla?", "What are lions?", "Do you know what an orca is?",
+% "Tell me about koalas." Two sources, in this order:
+%
+%   1. One word: Lexi's own answer (aeterna_definitions.pl, exported by
+%      Encephalon's eternity_aeterna example with `defs`): the engine's gloss,
+%      the taxonomy's kind and an inherited property, every sentence accepted
+%      by the grammar engine.
+%   2. A name the dictionary lacks ("brown bear", "killer whale"): the
+%      zoology pack (aeterna_knowledge.pl, flattened by tools/knowledge.sh),
+%      saying only what it holds: the kind of animal, its order and family,
+%      where it is found and what it eats. A field the pack lacks is left
+%      out, never guessed.
+%
+% aeterna_knowledge_replies(+Input, -Replies): the same facts in each
+% wording, for Sermo to choose between. Fails when the turn asks about
+% nothing she knows.
+
+aeterna_knowledge_replies(Input, Replies) :-
+    aeterna_words(Input, Ws),
+    aeterna_asked_thing(Ws, Thing),
+    (   aeterna_defined(Thing, Replies) -> true
+    ;   aeterna_resolve(Thing, Keys, How),
+        aeterna_describe(Keys, How, Thing, Replies)
+    ), !.
+
+aeterna_defined([W], Replies) :-
+    aeterna_word_forms([W], Forms),
+    aeterna_member([F], Forms),
+    aeterna_definition(F, Replies), !.
+
+% aeterna_followup_replies(+Previous, +Input, -Replies): "Brown bear." after
+% she listed the kinds she knows and asked which one.
+aeterna_followup_replies(Previous, Input, Replies) :-
+    atom_codes(Previous, Pc),
+    aeterna_append([0'I, 0' , 0'k, 0'n, 0'o, 0'w, 0' , 0'o, 0'f, 0' ], _, Pc),
+    aeterna_words(Input, Ws),
+    aeterna_strip_det(Ws, Thing), Thing \= [],
+    aeterna_resolve(Thing, [K], exact),
+    aeterna_describe([K], exact, Thing, Replies), !.
+
+aeterna_asked_thing(Ws, Thing) :-
+    (   aeterna_append(_, [what, about|T], Ws)
+    ;   aeterna_append(_, [how, about|T], Ws)
+    ;   aeterna_append(_, [know, what|T], Ws)
+    ;   aeterna_append(_, [what, is|T], Ws)
+    ;   aeterna_append(_, ['what\'s'|T], Ws)
+    ;   aeterna_append(_, [what, are|T], Ws), T \= [you|_]
+    ;   aeterna_append(_, [tell, me, about|T], Ws), T \= [yourself|_], T \= [your|_]
+    ),
+    aeterna_strip_det(T, T1),
+    (   aeterna_append(T2, [L], T1), aeterna_memberchk(L, [is, are]) -> true ; T2 = T1 ),
+    T2 \= [], !,
+    Thing = T2.
+
+aeterna_strip_det([D|T], T) :- aeterna_memberchk(D, [a, an, the]), !.
+aeterna_strip_det(T, T).
+
+% aeterna_resolve(+Words, -Keys, -How): How is exact (Words name the animal)
+% or kind (Words end its name: "eagle" for the Golden Eagle). Plurals are
+% tried as their singular.
+aeterna_resolve(Ws, Keys, How) :-
+    aeterna_word_forms(Ws, Forms),
+    (   aeterna_keys_named(Forms, exact, Keys0), Keys0 \= [] -> How = exact, Keys = Keys0
+    ;   aeterna_keys_named(Forms, kind, Keys0), Keys0 \= [] -> How = kind, Keys = Keys0
+    ).
+
+aeterna_word_forms(Ws, Forms) :-
+    (   aeterna_append(Front, [L], Ws), atom_codes(L, Cs), aeterna_append(Stem, [0's], Cs), Stem \= []
+    ->  atom_codes(L1, Stem),
+        aeterna_append(Front, [L1], W1),
+        (   aeterna_append(Stem2, [0'e], Stem), Stem2 \= []
+        ->  atom_codes(L2, Stem2), aeterna_append(Front, [L2], W2), Forms = [Ws, W1, W2]
+        ;   Forms = [Ws, W1]
+        )
+    ;   Forms = [Ws]
+    ).
+
+aeterna_keys_named(Forms, How, Keys) :-
+    findall(K, ( aeterna_knows(K, common_name, N), aeterna_words(N, Nw),
+                 aeterna_member(F, Forms), aeterna_names(How, F, Nw) ), Ks),
+    sort(Ks, Keys).
+
+aeterna_names(exact, F, F).
+aeterna_names(kind, F, Nw) :- aeterna_append(_, F, Nw), F \= Nw.
+
+aeterna_describe([K], exact, Thing, Replies) :- !,
+    aeterna_singular_thing(Thing, K, Words),
+    aeterna_join_words(Words, Name),
+    aeterna_a_n(Name, Art),
+    atomic_list_concat_([Art, ' ', Name], S0),
+    aeterna_capital(S0, S),
+    aeterna_wordings(K, S, Replies).
+aeterna_describe([K], kind, _, Replies) :- !,
+    aeterna_knows(K, common_name, N), !,
+    atomic_list_concat_(['The ', N], S),
+    aeterna_wordings(K, S, Rs0),
+    atomic_list_concat_(['The one I know of is the ', N, '. '], Lead),
+    aeterna_prefix_all(Rs0, Lead, Replies).
+aeterna_describe(Keys, _, _, [Reply]) :-
+    aeterna_length(Keys, N), N > 1,
+    aeterna_named_list(Keys, Names),
+    aeterna_join_list(Names, List),
+    aeterna_number_word(N, NW),
+    atomic_list_concat_(['I know of ', NW, ' kinds: ', List, '. Ask me about one of them.'], Reply).
+
+aeterna_prefix_all([], _, []).
+aeterna_prefix_all([R|Rs], Lead, [P|Ps]) :- atomic_list_concat_([Lead, R], P), aeterna_prefix_all(Rs, Lead, Ps).
+
+% The asked words, in the singular when the animal's name is.
+aeterna_singular_thing(Thing, K, Words) :-
+    aeterna_word_forms(Thing, Forms),
+    aeterna_knows(K, common_name, N), aeterna_words(N, Nw),
+    aeterna_memberchk(Nw, Forms), !, Words = Nw.
+aeterna_singular_thing(Thing, _, Thing).
+
+aeterna_named_list([], []).
+aeterna_named_list([K|Ks], [P|Ps]) :-
+    aeterna_knows(K, common_name, N), !,
+    atomic_list_concat_(['the ', N], P),
+    aeterna_named_list(Ks, Ps).
+
+aeterna_wordings(K, S, Replies) :-
+    aeterna_kind(K, Kind, KindNoun),
+    aeterna_taxa(K, Taxa),
+    aeterna_place(K, Place),
+    aeterna_diet(K, Diet, DietAdj),
+    findall(R, aeterna_wording(S, Kind, KindNoun, Taxa, Place, Diet, DietAdj, R), Replies),
+    Replies \= [].
+
+% 1. "A gorilla is a mammal of the order Primates and the family Hominidae.
+%     It is found in Africa and is a herbivore."
+aeterna_wording(S, Kind, _, Taxa, Place, Diet, _, R) :-
+    aeterna_of_taxa(Taxa, Of),
+    (   Place \== none, Diet \== none
+    ->  atomic_list_concat_([' It is found ', Place, ' and is ', Diet, '.'], Tail)
+    ;   Place \== none -> atomic_list_concat_([' It is found ', Place, '.'], Tail)
+    ;   Diet \== none -> atomic_list_concat_([' It is ', Diet, '.'], Tail)
+    ;   Tail = ''
+    ),
+    atomic_list_concat_([S, ' is ', Kind, Of, '.', Tail], R).
+% 2. "A gorilla is a herbivorous mammal found in Africa. It belongs to the
+%     order Primates and the family Hominidae."
+aeterna_wording(S, _, KindNoun, Taxa, Place, _, DietAdj, R) :-
+    Place \== none, DietAdj \== none,
+    aeterna_a_n(DietAdj, Art),
+    (   Taxa == none -> Tail = ''
+    ;   atomic_list_concat_([' It belongs to ', Taxa, '.'], Tail)
+    ),
+    atomic_list_concat_([S, ' is ', Art, ' ', DietAdj, ' ', KindNoun, ' found ', Place, '.', Tail], R).
+% 3. "A gorilla is a mammal found in Africa. It is a herbivore, of the order
+%     Primates and the family Hominidae."
+aeterna_wording(S, Kind, _, Taxa, Place, Diet, _, R) :-
+    Place \== none, Diet \== none, Taxa \== none,
+    atomic_list_concat_([S, ' is ', Kind, ' found ', Place, '. It is ', Diet, ', of ', Taxa, '.'], R).
+
+aeterna_of_taxa(none, '') :- !.
+aeterna_of_taxa(T, Of) :- atomic_list_concat_([' of ', T], Of).
+
+aeterna_kind(K, Kind, Noun) :-
+    (   aeterna_knows(K, class_name, C), aeterna_class_word(C, Noun) -> true
+    ;   Noun = animal
+    ),
+    aeterna_a_n(Noun, Art),
+    atomic_list_concat_([Art, ' ', Noun], Kind).
+
+aeterna_class_word('Mammalia', mammal).
+aeterna_class_word('Aves', bird).
+aeterna_class_word('Reptilia', reptile).
+aeterna_class_word('Amphibia', amphibian).
+aeterna_class_word('Insecta', insect).
+aeterna_class_word('Arachnida', arachnid).
+aeterna_class_word('Chondrichthyes', 'cartilaginous fish').
+aeterna_class_word('Actinopterygii', 'ray-finned fish').
+
+aeterna_taxa(K, Taxa) :-
+    (   aeterna_knows(K, order_name, O) -> atomic_list_concat_(['the order ', O], Op) ; Op = none ),
+    (   aeterna_knows(K, family_name, F) -> atomic_list_concat_(['the family ', F], Fp) ; Fp = none ),
+    (   Op \== none, Fp \== none -> atomic_list_concat_([Op, ' and ', Fp], Taxa)
+    ;   Op \== none -> Taxa = Op
+    ;   Taxa = Fp
+    ).
+
+aeterna_diet(K, Diet, Adj) :-
+    (   aeterna_knows(K, diet_type, D), aeterna_diet_word(D, Diet, Adj) -> true
+    ;   Diet = none, Adj = none
+    ).
+aeterna_diet_word(herbivore, 'a herbivore', herbivorous).
+aeterna_diet_word(carnivore, 'a carnivore', carnivorous).
+aeterna_diet_word(omnivore, 'an omnivore', omnivorous).
+
+% Where: "in Africa", "in North America, Europe and Asia", "worldwide",
+% "in all oceans".
+aeterna_place(K, Place) :-
+    findall(V, aeterna_knows(K, continent, V), Vs),
+    (   Vs == [] -> Place = none
+    ;   aeterna_member(W, Vs), aeterna_lower_atom(W, worldwide) -> Place = worldwide
+    ;   aeterna_place_names(Vs, Ns), aeterna_join_list(Ns, L), atomic_list_concat_(['in ', L], Place)
+    ).
+
+aeterna_place_names([], []).
+aeterna_place_names([V|Vs], [N|Ns]) :- aeterna_place_name(V, N), aeterna_place_names(Vs, Ns).
+
+aeterna_place_name('Arctic', 'the Arctic') :- !.
+aeterna_place_name('Subantarctic_islands', 'the subantarctic islands') :- !.
+aeterna_place_name(V, N) :-
+    atom_codes(V, Cs0), aeterna_unscore(Cs0, Cs),
+    (   Cs = [0'A, 0'l, 0'l, 0' |Rest] -> aeterna_append([0'a, 0'l, 0'l, 0' ], Rest, Ds) ; Ds = Cs ),
+    atom_codes(N, Ds).
+
+aeterna_unscore([], []).
+aeterna_unscore([0'_|Cs], [0' |Ds]) :- !, aeterna_unscore(Cs, Ds).
+aeterna_unscore([C|Cs], [C|Ds]) :- aeterna_unscore(Cs, Ds).
+
+% "a", "a and b", "a, b and c".
+aeterna_join_list([X], X) :- !.
+aeterna_join_list([X, Y], J) :- !, atomic_list_concat_([X, ' and ', Y], J).
+aeterna_join_list([X|Xs], J) :- aeterna_join_list(Xs, R), atomic_list_concat_([X, ', ', R], J).
+
+aeterna_join_words([W], W) :- !.
+aeterna_join_words([W|Ws], J) :- aeterna_join_words(Ws, R), atomic_list_concat_([W, ' ', R], J).
+
+aeterna_a_n(Word, Art) :-
+    atom_codes(Word, [C|_]),
+    (   aeterna_memberchk(C, [0'a, 0'e, 0'i, 0'o, 0'u, 0'A, 0'E, 0'I, 0'O, 0'U]) -> Art = an ; Art = a ).
+
+aeterna_capital(A, B) :-
+    atom_codes(A, [C|Cs]),
+    (   C >= 0'a, C =< 0'z -> U is C - 32 ; U = C ),
+    atom_codes(B, [U|Cs]).
+
+aeterna_number_word(N, W) :-
+    (   aeterna_nth_word(N, W0) -> W = W0 ; number_codes(N, Cs), atom_codes(W, Cs) ).
+aeterna_nth_word(2, two). aeterna_nth_word(3, three). aeterna_nth_word(4, four).
+aeterna_nth_word(5, five). aeterna_nth_word(6, six). aeterna_nth_word(7, seven).
+aeterna_nth_word(8, eight). aeterna_nth_word(9, nine). aeterna_nth_word(10, ten).
+
+aeterna_length([], 0).
+aeterna_length([_|T], N) :- aeterna_length(T, M), N is M + 1.
+
+% ------------------------------------------------- which questions Sermo answers
+%
+% With the targeted guards (the chat's default), Sermo may answer a SOCIAL
+% question addressed to her, if the reply passes aeterna_social_fits/2; an
+% INFORMATION question nothing answered is admitted (aeterna_dont_know/2);
+% any other question (a request, an offer) gets no reply.
+
+aeterna_social_question(Input) :-
+    aeterna_words(Input, Ws),
+    aeterna_member(P, [
+        [how, are, you], ['how\'re', you], [how, have, you, been], [how, you, doing],
+        ['how\'s', it, going], [how, is, it, going], ['how\'s', your], [how, is, your],
+        [how, are, things], ['how\'s', everything], ['how\'s', life],
+        ['what\'s', up], [what, is, up], [whats, up], ['what\'s', new], [what, is, new],
+        ['what\'s', going, on], ['what\'s', been, going, on], [what, have, you, been, up, to],
+        ['you', ok], [you, okay], [you, alright], [you, there],
+        [can, i, talk, to, you], [can, i, ask, you], [can, we, talk], [could, we, talk],
+        [can, i, tell, you], [do, you, have, a, minute], [do, you, have, a, second],
+        [got, a, minute], [got, a, second]
+    ]),
+    aeterna_has_phrase(Ws, P), !.
+
+aeterna_info_question(Input) :-
+    aeterna_words(Input, Ws),
+    \+ aeterna_social_question(Input),
+    (   aeterna_member(W, Ws),
+        aeterna_memberchk(W, [what, where, who, whom, whose, when, which, why, how,
+                              'what\'s', 'where\'s', 'who\'s', 'when\'s', 'why\'s', 'how\'s'])
+    ->  true
+    ;   Ws = [A|_],
+        aeterna_memberchk(A, [does, did, is, was, were, are, has, have, had, will, would]),
+        \+ ( aeterna_member(P, Ws), aeterna_memberchk(P, [you, i, we, me, us, your, my, our]) )
+    ), !.
+
+% A reply to a social question: it gives her no other name, states no number,
+% and brings in no name the user did not use (a capitalised word that does
+% not open a sentence and is not I or her own name).
+aeterna_social_fits(Input, Reply) :-
+    \+ aeterna_names_itself(Reply),
+    atom_codes(Reply, Cs),
+    \+ ( aeterna_member(D, Cs), D >= 0'0, D =< 0'9 ),
+    aeterna_words(Input, Iw),
+    \+ aeterna_new_name(Cs, Iw).
+
+aeterna_new_name(Cs, Iw) :-
+    aeterna_mid_capital(Cs, Word),
+    atom_codes(W, Word), aeterna_lower_atom(W, L),
+    \+ aeterna_memberchk(L, Iw),
+    \+ aeterna_memberchk(L, [i, 'i\'m', 'i\'ve', 'i\'ll', 'i\'d', aeterna]), !.
+
+% A capitalised word that does not open a sentence.
+aeterna_mid_capital(Cs, Word) :- aeterna_mid_capital(Cs, start, Word).
+aeterna_mid_capital([C|Cs], State, Word) :-
+    (   aeterna_word_char(C)
+    ->  aeterna_take_word([C|Cs], W, Rest),
+        (   State == mid, W = [U|_], U >= 0'A, U =< 0'Z -> Word = W
+        ;   aeterna_mid_capital(Rest, mid, Word)
+        )
+    ;   aeterna_memberchk(C, [0'., 0'!, 0'?])
+    ->  aeterna_mid_capital(Cs, start, Word)
+    ;   aeterna_mid_capital(Cs, State, Word)
+    ).
+
+aeterna_take_word([C|Cs], [C|W], Rest) :- aeterna_word_char(C), !, aeterna_take_word(Cs, W, Rest).
+aeterna_take_word(Cs, [], Cs).
+
+aeterna_word_char(C) :- ( C >= 0'a, C =< 0'z ; C >= 0'A, C =< 0'Z ; C =:= 0'\' ), !.

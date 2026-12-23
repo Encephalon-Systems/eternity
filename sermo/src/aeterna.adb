@@ -72,6 +72,11 @@ package body Aeterna is
       Prolog.Engine.Consult (Prolog_Dir & "/unicode.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_data.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_knowledge.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_definitions.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_concepts.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_reason.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_ext.pl");
       Started := True;
    end Start;
 
@@ -239,9 +244,10 @@ package body Aeterna is
                      return (By_Plan, To_Unbounded_String (Said), C.Score);
                   end if;
                end;
-            elsif not Has_Question (Input)
-              and then not Names_Itself (Reply)
-              and then Free_Fits (Input, Reply)
+            elsif Guards = Off
+              or else (not Has_Question (Input)
+                       and then not Names_Itself (Reply)
+                       and then Free_Fits (Input, Reply))
             then
                return (By_Sermo, C.Text, C.Score);
             end if;
@@ -249,5 +255,93 @@ package body Aeterna is
       end loop;
       return (Silent, Null_Unbounded_String, 0.0);
    end Respond;
+
+   function Knowledge (Input, Previous : String) return Reply_List is
+      Result : Scored_Vectors.Vector;
+      procedure Keep (L : Cell) is
+      begin
+         for C of List_Items (L) loop
+            Result.Append (Scored'(To_Unbounded_String (Text (C)), 0.0));
+         end loop;
+      end Keep;
+      procedure Run is new Query (Keep);
+      Found : Boolean;
+   begin
+      Run ("aeterna_followup_replies", [Atom (Previous), Atom (Input)], Found);
+      if not Found then
+         Run ("aeterna_knowledge_replies", [1 => Atom (Input)], Found);
+      end if;
+      return List : Reply_List (1 .. Natural (Result.Length)) do
+         for I in List'Range loop
+            List (I) := Result (I).Text;
+         end loop;
+      end return;
+   end Knowledge;
+
+   function Converse
+     (M : Model; Input, Previous : String; Misses : in out Natural) return Response
+   is
+      Rule : constant String := Answer ("aeterna_rule_reply", [1 => Atom (Input)]);
+   begin
+      if Rule'Length > 0 then
+         return (By_Rule, To_Unbounded_String (Rule), 0.0);
+      end if;
+      declare
+         Verdict : constant String := Answer ("aeterna_isa_reply", [1 => Atom (Input)]);
+      begin
+         if Verdict'Length > 0 then
+            return (By_Reasoning, To_Unbounded_String (Verdict), 0.0);
+         end if;
+      end;
+      declare
+         Known : constant Reply_List := Knowledge (Input, Previous);
+      begin
+         if Known'Length > 0 then
+            --  Every wording states the same facts; Sermo picks the likeliest.
+            declare
+               S    : constant Score_List := Score_All (M, Prompt (M, Previous, Input), Known);
+               Best : Positive := S'First;
+            begin
+               for J in S'Range loop
+                  if S (J) > S (Best) then
+                     Best := J;
+                  end if;
+               end loop;
+               return (By_Knowledge, Known (Best), S (Best));
+            end;
+         end if;
+      end;
+      declare
+         R : constant Response := Respond (M, Input, Previous);
+      begin
+         if R.Kind /= Silent and then To_String (R.Text) /= Previous then
+            return R;
+         end if;
+      end;
+      if not Has_Question (Input) or else Guards = Off then
+         return (Silent, Null_Unbounded_String, 0.0);
+      end if;
+      if Guards = Targeted then
+         if Holds ("aeterna_social_question", [1 => Atom (Input)]) then
+            for C of Replies (M, Prompt (M, Previous, Input), WIDTH, MAX_TOKENS) loop
+               exit when C.Score < FLOOR;
+               if To_String (C.Text) /= Previous
+                 and then Plan_Of (To_String (C.Text))'Length = 0
+                 and then Holds ("aeterna_social_fits", [Atom (Input), Atom (To_String (C.Text))])
+               then
+                  return (By_Sermo, C.Text, C.Score);
+               end if;
+            end loop;
+            return (Silent, Null_Unbounded_String, 0.0);
+         elsif not Holds ("aeterna_info_question", [1 => Atom (Input)]) then
+            return (Silent, Null_Unbounded_String, 0.0);
+         end if;
+      end if;
+      Misses := Misses + 1;
+      return (By_Rule,
+              To_Unbounded_String
+                (Answer ("aeterna_dont_know", [1 => Mk_Int (Long_Long_Integer (Misses))])),
+              0.0);
+   end Converse;
 
 end Aeterna;

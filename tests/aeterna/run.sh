@@ -7,7 +7,8 @@
 #
 # EXACT parts must be identical (the script fails otherwise); MEASURED parts
 # are reported. See README.md. Also regenerates prolog/aeterna_data.pl from
-# the engine, and fails if the checked-in copy is stale.
+# the engine, and prolog/aeterna_definitions.pl from Lexi's dictionary
+# answers, and fails if either checked-in copy is stale.
 #
 # ENCEPHALON  the Encephalon checkout (default: beside ada/)
 # WEIGHTS     default: $ENCEPHALON/experiments/sermo/sermo.bin
@@ -27,6 +28,13 @@ oracle="$target/release/examples/eternity_aeterna"
 if ! cmp -s "$work/aeterna_data.pl" "$here/prolog/aeterna_data.pl"; then
     echo "prolog/aeterna_data.pl is stale: regenerate it with" >&2
     echo "  $oracle data $here/prolog/aeterna_data.pl" >&2
+    exit 1
+fi
+
+"$oracle" defs "$work/aeterna_definitions.pl" 2> /dev/null
+if ! cmp -s "$work/aeterna_definitions.pl" "$here/prolog/aeterna_definitions.pl"; then
+    echo "prolog/aeterna_definitions.pl is stale: regenerate it with" >&2
+    echo "  $oracle defs $here/prolog/aeterna_definitions.pl" >&2
     exit 1
 fi
 

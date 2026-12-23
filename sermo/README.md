@@ -37,16 +37,44 @@ tools/chat.sh [sermo.bin]       # talk to Aeterna
 
 ## How Aeterna answers
 
-As Lexi does where its other rules are silent (`answer::sermo_reply`):
+In order (`Aeterna.Converse`; rules in `prolog/aeterna_ext.pl`):
 
-1. who she is, by rule (Sermo was never taught a name);
-2. else the **plans** that fit the turn, built from its own words, scored by
-   Sermo: plans carrying most of the turn first, each tier above its floor;
-3. else Sermo's own replies, best first: a reply that reads back as a plan
-   is said if that plan fits; free text only past every guard, and never to
-   a question;
-4. else nothing. The chat says so, and Tab shows each of Sermo's proposals
+1. who she is and what she can do, by rule (Sermo was never taught a name);
+   then "Is a chimpanzee an ape?", "Are whales fish?" by Lexi's reasoner,
+   ported to Prolog (`aeterna_reason.pl`): Yes with its chain, No only when
+   earned, otherwise "I don't know either way" when she knows both words;
+2. what she **knows**: "What is a giraffe?", "What about the polar bear?",
+   "Tell me about koalas." One word gets Lexi's own answer
+   (`aeterna_definitions.pl`: the engine's gloss, the taxonomy's kind and an
+   inherited property, every sentence accepted by Lexi's grammar engine);
+   a name the dictionary lacks ("brown bear") gets the zoology pack's facts
+   (`aeterna_knowledge.pl`). Every fact comes from Prolog; Sermo only
+   chooses among wordings of the same facts. A bare "Brown bear." answers
+   her "Ask me about one of them";
+3. else, as Lexi does where its other rules are silent
+   (`answer::sermo_reply`, `Aeterna.Respond`): the **plans** that fit the
+   turn, built from its own words, scored by Sermo, plans carrying most of
+   the turn first, each tier above its floor; else Sermo's own replies, best
+   first: a reply that reads back as a plan is said if that plan fits, free
+   text only past the guards;
+4. else, for a question, as the guards say (`AETERNA_GUARDS`):
+
+   | Mode | Social question ("How are you?") | Information question | Other (a request, an offer) |
+   |---|---|---|---|
+   | `targeted` (the chat's default) | Sermo answers, if the reply gives her no other name, states no number and brings in no name the user did not use | "I don't know that one" | no reply |
+   | `on` (Lexi's, the oracle's default) | "I don't know" | "I don't know" | "I don't know" |
+   | `off` | Sermo's first reply, unchecked, also for statements | | |
+
+   Statements keep Lexi's guards except with `off`. In every mode she never
+   says her previous reply again;
+5. else nothing. The chat says so, and Tab shows each of Sermo's proposals
    with why it was or was not said.
+
+With `off`, on 316 turns, about half of what the guards had silenced came
+back as good small talk, and about 40 replies were made up ("How old are
+you?" "I'm six years old."), agreed without evidence, or played the other
+person ("Can I get a coffee?" "Sure thing! What kind would you like?").
+That is why `targeted` lets only social questions through.
 
 Lexi's other rules (reasoning, memory, the readers, its stock replies) are
 not ported yet, so Aeterna is silent where Lexi would still answer.

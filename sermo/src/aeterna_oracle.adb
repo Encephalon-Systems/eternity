@@ -4,6 +4,8 @@
 --
 --     aeterna_oracle <sermo.bin> <turns.tsv> <eternity/prolog>
 with Ada.Command_Line;      use Ada.Command_Line;
+with Ada.Environment_Variables;
+with Ada.Characters.Handling; use Ada.Characters.Handling;
 with Ada.Strings.Fixed;
 with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
 with Ada.Text_IO;           use Ada.Text_IO;
@@ -31,10 +33,16 @@ procedure Aeterna_Oracle is
      (Ada.Strings.Fixed.Trim (Natural'Image (N), Ada.Strings.Left));
 
    M     : Model;
-   Turns : File_Type;
+   Turns  : File_Type;
+   Misses : Natural := 0;
 begin
    Load (M, Argument (1));
    Start (Argument (3));
+   declare
+      V : constant String := Ada.Environment_Variables.Value ("AETERNA_GUARDS", "on");
+   begin
+      Guards := (if V = "off" then Off elsif V = "targeted" then Targeted else Full);
+   end;
    Open (Turns, In_File, Argument (2));
    while not End_Of_File (Turns) loop
       declare
@@ -81,7 +89,14 @@ begin
                      when By_Sermo => Put_Line ("said free " & To_String (R.Text));
                      when Silent   => Put_Line ("said none");
                      when By_Rule  => Put_Line ("said rule " & To_String (R.Text));
+                     when By_Knowledge | By_Reasoning => null;
                   end case;
+               end;
+               --  Not compared with Lexi: what she says with aeterna_ext.pl.
+               declare
+                  E : constant Response := Converse (M, Input, Previous, Misses);
+               begin
+                  Put_Line ("ext " & To_Lower (E.Kind'Image) & " " & To_String (E.Text));
                end;
             end;
          end if;

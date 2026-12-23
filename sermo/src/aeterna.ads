@@ -53,6 +53,21 @@ package Aeterna is
    --  adds the stand-in for the engine's reading).
    function Free_Guard (Input, Reply : String) return Boolean;
 
+   --  How Sermo's own words are guarded (AETERNA_GUARDS: on, targeted, off).
+   --    Full      Lexi's guards: no answer to any question, no other name for
+   --              herself, and Free_Fits. Every unanswered question gets
+   --              "I don't know". The oracle's default, which is Lexi's.
+   --    Targeted  Full for statements. A SOCIAL question ("How are you?")
+   --              Sermo may answer, past aeterna_social_fits/2; an
+   --              INFORMATION question nothing answered gets "I don't know";
+   --              any other question (a request, an offer) no reply. The
+   --              chat's default.
+   --    Off       The first of Sermo's replies above FLOOR, unchecked.
+   --  In every mode she never says her previous reply again, and her rules,
+   --  plans and knowledge come first.
+   type Guard_Mode is (Full, Targeted, Off);
+   Guards : Guard_Mode := Full;
+
    --  The first guard that refuses Reply, or "".
    function Free_Refusal (Input, Reply : String) return String;
 
@@ -83,7 +98,7 @@ package Aeterna is
    --  The plans she would say, best first (sermo_reply::chosen_plans).
    function Chosen (M : Model; Input, Previous : String) return Scored_Vectors.Vector;
 
-   type Reply_Kind is (By_Rule, By_Plan, By_Sermo, Silent);
+   type Reply_Kind is (By_Rule, By_Reasoning, By_Knowledge, By_Plan, By_Sermo, Silent);
 
    type Response is record
       Kind  : Reply_Kind := Silent;
@@ -91,6 +106,16 @@ package Aeterna is
       Score : Float := 0.0;
    end record;
 
+   --  The plan machinery ported from Lexi (sermo_reply), as the parity
+   --  test compares it.
    function Respond (M : Model; Input, Previous : String) return Response;
+
+   --  What she says in a conversation: Respond, with aeterna_ext.pl's rules
+   --  around it. Who she is and what she can do, by rule; what she knows
+   --  (aeterna_knowledge.pl), worded by Sermo choosing among rule-written
+   --  wordings of the same facts; then Respond; and a question that nothing
+   --  answered is admitted. Misses counts those admissions (start at 0).
+   function Converse
+     (M : Model; Input, Previous : String; Misses : in out Natural) return Response;
 
 end Aeterna;
