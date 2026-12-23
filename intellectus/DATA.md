@@ -1,0 +1,112 @@
+# Intellectus corpus: data sources, licences and changes
+
+Each licensed source is kept in its own files (`data/<source>.*.tsv`), so its
+licence travels with it. The downloads are pinned in
+`sources/SHA256SUMS`; `sources/convert.py` is the only transformation.
+
+## Original (`data/original.*`)
+
+Written for this corpus: frames, word lists, idioms and readings in
+`corpus/*.pl`. Nothing in it is copied from a dataset. Licence: GPLv3, as the
+rest of Eternity.
+
+## SNLI (`data/snli.*`)
+
+- Source: The Stanford Natural Language Inference Corpus, version 1.0,
+  <https://nlp.stanford.edu/projects/snli/>. Downloaded as Parquet from the
+  `stanfordnlp/snli` dataset on Hugging Face (the Stanford host was
+  unreachable).
+- Licence: Creative Commons Attribution-ShareAlike 4.0
+  (<https://creativecommons.org/licenses/by-sa/4.0/>). Creative Commons
+  declared BY-SA 4.0 one-way compatible with GPLv3 (8 October 2015).
+- Citation: Samuel R. Bowman, Gabor Angeli, Christopher Potts and Christopher
+  D. Manning. 2015. A large annotated corpus for learning natural language
+  inference. EMNLP.
+- Changes:
+  - Each premise became the context and its hypothesis the input; the
+    label became one of three fixed readings.
+  - Pairs without a gold label were dropped.
+  - Whitespace was normalised, the first letter capitalised and a final
+    full stop added.
+  - The training split was subsampled to about 180,000 pairs by hash.
+  - The test split became the held-out set.
+
+## PAWS (`data/paws.*`)
+
+- Source: PAWS-Wiki Labeled (Final), <https://github.com/google-research-datasets/paws>,
+  as Parquet from `google-research-datasets/paws` on Hugging Face.
+- Terms: "The dataset may be freely used for any purpose, although
+  acknowledgement of Google LLC ("Google") as the data source would be
+  appreciated. The dataset is provided "AS IS" without any warranty, express
+  or implied." **Acknowledgement: this data is from Google LLC.** The
+  sentences come from Wikipedia.
+- Citation: Yuan Zhang, Jason Baldridge and Luheng He. 2019. PAWS: Paraphrase
+  Adversaries from Word Scrambling. NAACL.
+- Changes:
+  - sentence1 became the context and sentence2 the input; the label became
+    one of two fixed readings.
+  - The tokenisation was undone (spaces before punctuation and in "--").
+  - The train and validation splits are used for training; the test split
+    is held out.
+
+## WinoGrande (`data/winogrande.*`)
+
+- Source: WinoGrande (XL training set and validation set),
+  <https://github.com/allenai/winogrande>, as Parquet from `allenai/winogrande`
+  on Hugging Face.
+- Licence: CC BY (stated in the repository; CC BY 4.0 on Hugging Face).
+- Citation: Keisuke Sakaguchi, Ronan Le Bras, Chandra Bhagavatula and Yejin
+  Choi. 2020. WinoGrande: An Adversarial Winograd Schema Challenge at Scale.
+  AAAI.
+- Changes:
+  - The blank was replaced by a pronoun, but only where the grammar is
+    unchanged by it: "they" for two named people (never a gendered pronoun
+    guessed from a name), followed only by a past tense or a modal; and
+    "it" for two things, in place of "the _".
+  - Items where neither applies, or where the candidates are not both
+    named before the blank, were dropped (about 58% of items).
+  - The reading names the referent and restates the sentence with it.
+  - The validation split is held out.
+
+## AmbiEnt (`data/ambient.*`)
+
+- Source: <https://github.com/alisawuffles/ambient>, files `AmbiEnt/test.jsonl`
+  and `AmbiEnt/dev.jsonl`.
+- Licence: Creative Commons Attribution 4.0
+  (<https://creativecommons.org/licenses/by/4.0/>).
+- Citation: Alisa Liu, Zhaofeng Wu, Julian Michael, Alane Suhr, Peter West,
+  Alexander Koller, Swabha Swayamdipta, Noah A. Smith and Yejin Choi. 2023.
+  We're Afraid Language Models Aren't Modeling Ambiguity. EMNLP.
+- Changes:
+  - An ambiguous sentence and its disambiguations became an `ambiguity`
+    example that lists each interpretation.
+  - Where the interpretations change the inference label, an `inference`
+    example says how the answer depends on the reading.
+  - Unambiguous items with one label became plain `inference` examples.
+  - **AmbiEnt's test split is used for TRAINING** and its dev split is
+    held out, so Intellectus's scores on AmbiEnt's own benchmark would
+    mean nothing.
+
+## Fig-QA (`data/figqa.*`)
+
+- Source: <https://github.com/nightingal3/fig-qa>, as Parquet from
+  `nightingal3/fig-qa` on Hugging Face.
+- Licence: MIT (the repository's `LICENSE`; the paper's citation block
+  mentions CC BY-SA 4.0, which is also GPLv3-compatible).
+- Citation: Emmy Liu, Chenxuan Cui, Kenneth Zheng and Graham Neubig. 2022.
+  Testing the Ability of Language Models to Interpret Figurative Language.
+  NAACL.
+- Changes:
+  - Each metaphor became the input, and its correct interpretation the
+    reading.
+  - Items with a hidden label (the test split) were dropped.
+  - The validation split is held out.
+
+## Considered and left out
+
+| Source | Why it was left out |
+|---|---|
+| BoolQ | CC BY-SA 3.0, which is not GPLv3-compatible; it is also question answering, not comprehension |
+| MAGPIE | Its sentences are drawn from the British National Corpus |
+| e-SNLI | Its licence could not be confirmed |
+| MultiNLI | Mixed per-genre licences |
