@@ -14,7 +14,7 @@ aeterna_neighbours('ambulance', [isa-'vehicle']).
 aeterna_neighbours('amphibian', [isa-'vertebrate',isa-'animal',has_kind-'frog',has_kind-'toad',has_property-'cold-blooded']).
 aeterna_neighbours('anchor', [part_of-'ship']).
 aeterna_neighbours('anger', [isa-'emotion',isa-'feeling',synonym_of-'rage',synonym_of-'fury',synonym_of-'wrath',synonym_of-'ire']).
-aeterna_neighbours('animal', [isa-'organism',has_kind-'alligator',has_kind-'amphibian',has_kind-'ant',has_kind-'arachnid',has_kind-'bass',has_kind-'bat',has_kind-'bear',has_kind-'bee',has_kind-'beetle',has_kind-'bird',has_kind-'bonobo',has_kind-'bovine',has_kind-'bull',has_kind-'butterfly',has_kind-'camel',has_kind-'canine',has_kind-'cat',has_kind-'caterpillar',has_kind-'catfish',has_kind-'cetacean',has_kind-'chameleon',has_kind-'cheetah',has_kind-'chicken',has_kind-'chimpanzee',has_kind-'cobra',has_kind-'cockroach',has_kind-'cod',has_kind-'cow',has_kind-'crab',has_kind-'cricket',has_kind-'crocodile',has_kind-'crow',has_kind-'crustacean',has_kind-'deer',has_kind-'dog',has_kind-'dolphin',has_kind-'donkey',has_kind-'dove',has_kind-'dragonfly',has_kind-'duck',has_kind-'eagle',has_kind-'elephant',has_kind-'equine',has_kind-'falcon',has_kind-'feline',has_kind-'fish',has_kind-'flamingo',has_kind-'fox',has_kind-'frog',has_kind-'gecko',has_kind-'gibbon',has_kind-'giraffe',has_kind-'goat',has_kind-'goldfish',has_kind-'goose',has_kind-'gorilla',has_kind-'grasshopper',has_kind-'gull',has_kind-'hawk',has_kind-'heron',has_kind-'hippopotamus',has_kind-'horse',has_kind-'human',has_kind-'iguana',has_kind-'insect',has_kind-'invertebrate',has_kind-'jellyfish',has_kind-'kangaroo',has_kind-'koala',has_kind-'ladybug',has_kind-'leopard',has_kind-'lion',has_kind-'lizard',has_kind-'lobster',has_kind-'mammal',has_kind-'marsupial',has_kind-'mollusk',has_kind-'monkey',has_kind-'mosquito',has_kind-'moth',has_kind-'mouse',has_kind-'octopus',has_kind-'orangutan',has_kind-'ostrich',has_kind-'otter',has_kind-'owl',has_kind-'panda',has_kind-'parrot',has_kind-'peacock',has_kind-'pelican',has_kind-'penguin',has_kind-'pig',has_kind-'pigeon',has_kind-'primate',has_kind-'python',has_kind-'rabbit',has_kind-'rat',has_kind-'raven',has_kind-'reptile',has_kind-'rhinoceros',has_kind-'robin',has_kind-'rodent',has_kind-'rooster',has_kind-'salmon',has_kind-'scorpion',has_kind-'seagull',has_kind-'seal',has_kind-'shark',has_kind-'sheep',has_kind-'shrimp',has_kind-'snail',has_kind-'snake',has_kind-'sparrow',has_kind-'spider',has_kind-'squirrel',has_kind-'stork',has_kind-'swan',has_kind-'termite',has_kind-'tiger',has_kind-'toad',has_kind-'tortoise',has_kind-'trout',has_kind-'tuna',has_kind-'turkey',has_kind-'turtle',has_kind-'ungulate',has_kind-'vertebrate',has_kind-'viper',has_kind-'wasp',has_kind-'whale',has_kind-'wolf',has_kind-'woodpecker',has_kind-'worm',has_kind-'zebra',has_part-'fur',has_part-'tail',has_property-'animate',has_property-'mobile',has_property-'sentient']).
+aeterna_neighbours('animal', [isa-'organism',has_kind-'alligator',has_kind-'amphibian',has_kind-'ant',has_kind-'arachnid',has_kind-'bass',has_kind-'bat',has_kind-'bear',has_kind-'bee',has_kind-'beetle',has_kind-'bird',has_kind-'bonobo',has_kind-'bovine',has_kind-'bull',has_kind-'butterfly',has_kind-'camel',has_kind-'canine',has_kind-'cat',has_kind-'caterpillar',has_kind-'catfish',has_kind-'cetacean',has_kind-'chameleon',has_kind-'cheetah',has_kind-'chicken',has_kind-'chimpanzee',has_kind-'cobra',has_kind-'cockroach',has_kind-'cod',has_kind-'cow',has_kind-'crab',has_kind-'cricket',has_kind-'crocodile',has_kind-'crow',has_kind-'crustacean',has_kind-'deer',has_kind-'dog',has_kind-'dolphin',has_kind-'donkey',has_kind-'dove',has_kind-'dragonfly',has_kind-'duck',has_kind-'eagle',has_kind-'elephant',has_kind-'equine',has_kind-'falcon',has_kind-'feline',has_kind-'fish',has_kind-'flamingo',has_kind-'fox',has_kind-'frog',has_kind-'gecko',has_kind-'gibbon',has_kind-'giraffe',has_kind-'goat',has_kind-'goldfish',has_kind-'goose',has_kind-'gorilla',has_kind-'grasshopper',has_kind-'gull',has_kind-'hawk',has_kind-'heron',has_kind-'hippopotamus',has_kind-'horse',has_kind-'human',has_kind-'iguana',has_kind-'insect',has_kind-'invertebrate',has_kind-'jellyfish',has_kind-'kangaroo',has_kind-'koala',has_kind-'ladybug',has_kind-'leopard',has_kind-'lion',has_kind-'lizard',has_kind-'lobster',has_kind-'mammal',has_kind-'marsupial',has_kind-'mollusk',has_kind-'monkey',has_kind-'mosquito',has_kind-'moth',has_kind-'mouse',has_kind-'octopus',has_kind-'orangutan',has_kind-'ostrich',has_kind-'otter',has_kind-'owl',has_kind-'panda',has_kind-'parrot',has_kind-'peacock',has_kind-'pelican',has_kind-'penguin',has_kind-'pig',has_kind-'pigeon',has_kind-'porpoise',has_kind-'primate',has_kind-'python',has_kind-'rabbit',has_kind-'rat',has_kind-'raven',has_kind-'reptile',has_kind-'rhinoceros',has_kind-'robin',has_kind-'rodent',has_kind-'rooster',has_kind-'salmon',has_kind-'scorpion',has_kind-'seagull',has_kind-'seal',has_kind-'shark',has_kind-'sheep',has_kind-'shrimp',has_kind-'snail',has_kind-'snake',has_kind-'sparrow',has_kind-'spider',has_kind-'squirrel',has_kind-'stork',has_kind-'swan',has_kind-'termite',has_kind-'tiger',has_kind-'toad',has_kind-'tortoise',has_kind-'trout',has_kind-'tuna',has_kind-'turkey',has_kind-'turtle',has_kind-'ungulate',has_kind-'vertebrate',has_kind-'viper',has_kind-'wasp',has_kind-'whale',has_kind-'wolf',has_kind-'woodpecker',has_kind-'worm',has_kind-'zebra',has_part-'fur',has_part-'tail',has_property-'animate',has_property-'mobile',has_property-'sentient']).
 aeterna_neighbours('animate', [antonym_of-'inanimate',antonym_of-'lifeless']).
 aeterna_neighbours('ankle', [part_of-'foot',part_of-'leg']).
 aeterna_neighbours('announce', [isa-'speak',isa-'communicate']).
@@ -142,7 +142,7 @@ aeterna_neighbours('celery', [isa-'vegetable',isa-'food']).
 aeterna_neighbours('celestial body', [has_kind-'asteroid',has_kind-'comet',has_kind-'earth',has_kind-'jupiter',has_kind-'mars',has_kind-'moon',has_kind-'neptune',has_kind-'planet',has_kind-'saturn',has_kind-'star',has_kind-'sun',has_kind-'venus']).
 aeterna_neighbours('cellar', [part_of-'house']).
 aeterna_neighbours('cello', [isa-'instrument',isa-'artifact']).
-aeterna_neighbours('cetacean', [isa-'mammal',isa-'animal',has_kind-'dolphin',has_kind-'whale']).
+aeterna_neighbours('cetacean', [isa-'mammal',isa-'animal',has_kind-'dolphin',has_kind-'porpoise',has_kind-'whale']).
 aeterna_neighbours('chair', [isa-'furniture',isa-'artifact']).
 aeterna_neighbours('chameleon', [isa-'reptile',isa-'animal']).
 aeterna_neighbours('charger', [part_of-'phone']).
@@ -250,7 +250,7 @@ aeterna_neighbours('doctor', [isa-'person',isa-'human',synonym_of-'physician',sy
 aeterna_neighbours('document', [isa-'artifact',has_kind-'dictionary',has_kind-'journal',has_kind-'magazine',has_kind-'newspaper',has_kind-'publication']).
 aeterna_neighbours('dog', [isa-'canine',isa-'mammal',isa-'animal',has_kind-'puppy',has_part-'paw']).
 aeterna_neighbours('doll', [isa-'toy',isa-'artifact']).
-aeterna_neighbours('dolphin', [isa-'cetacean',isa-'mammal',isa-'animal']).
+aeterna_neighbours('dolphin', [isa-'whale',isa-'cetacean',isa-'mammal',isa-'animal']).
 aeterna_neighbours('donkey', [isa-'equine',isa-'mammal',isa-'animal']).
 aeterna_neighbours('door', [part_of-'car',part_of-'house',part_of-'room',has_part-'handle']).
 aeterna_neighbours('dove', [isa-'bird',isa-'animal']).
@@ -265,7 +265,7 @@ aeterna_neighbours('driver', [isa-'person',isa-'human']).
 aeterna_neighbours('drum', [isa-'instrument',isa-'artifact',has_part-'drumstick']).
 aeterna_neighbours('drumstick', [part_of-'drum']).
 aeterna_neighbours('duck', [isa-'bird',isa-'animal']).
-aeterna_neighbours('dull', [antonym_of-'smart',antonym_of-'bright']).
+aeterna_neighbours('dull', [antonym_of-'bright',antonym_of-'smart']).
 aeterna_neighbours('dwelling', [synonym_of-'house']).
 aeterna_neighbours('eagle', [isa-'bird',isa-'animal']).
 aeterna_neighbours('ear', [part_of-'head']).
@@ -337,7 +337,7 @@ aeterna_neighbours('game', [has_kind-'baseball',has_kind-'basketball',has_kind-'
 aeterna_neighbours('garage', [part_of-'house']).
 aeterna_neighbours('garlic', [isa-'vegetable',isa-'food']).
 aeterna_neighbours('garment', [isa-'clothing',isa-'artifact',has_kind-'coat',has_kind-'dress',has_kind-'glove',has_kind-'hat',has_kind-'jacket',has_kind-'nightgown',has_kind-'pajamas',has_kind-'pants',has_kind-'scarf',has_kind-'shirt',has_kind-'skirt',has_kind-'sock',has_kind-'suit',has_kind-'sweater']).
-aeterna_neighbours('gaseous', [antonym_of-'solid',antonym_of-'liquid']).
+aeterna_neighbours('gaseous', [antonym_of-'liquid',antonym_of-'solid']).
 aeterna_neighbours('gaze', [synonym_of-'look']).
 aeterna_neighbours('gear', [part_of-'car',part_of-'bicycle']).
 aeterna_neighbours('gecko', [isa-'reptile',isa-'animal']).
@@ -350,7 +350,7 @@ aeterna_neighbours('glance', [isa-'look',isa-'perceive',synonym_of-'look']).
 aeterna_neighbours('glass', [isa-'material',isa-'substance']).
 aeterna_neighbours('glider', [isa-'aircraft',isa-'vehicle']).
 aeterna_neighbours('glimpse', [isa-'look',isa-'perceive']).
-aeterna_neighbours('gloomy', [synonym_of-'sad',synonym_of-'dark']).
+aeterna_neighbours('gloomy', [synonym_of-'dark',synonym_of-'sad']).
 aeterna_neighbours('glove', [isa-'garment',isa-'clothing']).
 aeterna_neighbours('goat', [isa-'ungulate',isa-'mammal',isa-'animal',has_part-'horn']).
 aeterna_neighbours('gold', [isa-'metal',isa-'material',isa-'substance']).
@@ -409,7 +409,7 @@ aeterna_neighbours('huge', [synonym_of-'big',antonym_of-'small']).
 aeterna_neighbours('human', [isa-'primate',isa-'mammal',isa-'animal',has_kind-'actor',has_kind-'adult',has_kind-'artist',has_kind-'baby',has_kind-'baker',has_kind-'boy',has_kind-'brother',has_kind-'carpenter',has_kind-'chef',has_kind-'child',has_kind-'dancer',has_kind-'dentist',has_kind-'doctor',has_kind-'driver',has_kind-'engineer',has_kind-'farmer',has_kind-'father',has_kind-'friend',has_kind-'girl',has_kind-'judge',has_kind-'king',has_kind-'lawyer',has_kind-'man',has_kind-'mechanic',has_kind-'mother',has_kind-'musician',has_kind-'neighbor',has_kind-'nurse',has_kind-'painter',has_kind-'parent',has_kind-'people',has_kind-'person',has_kind-'philosopher',has_kind-'pilot',has_kind-'plumber',has_kind-'president',has_kind-'priest',has_kind-'professor',has_kind-'queen',has_kind-'sailor',has_kind-'scientist',has_kind-'sibling',has_kind-'singer',has_kind-'sister',has_kind-'soldier',has_kind-'stranger',has_kind-'student',has_kind-'teacher',has_kind-'woman',has_kind-'writer',synonym_of-'person',has_property-'intelligent',has_property-'bipedal',has_property-'language-using']).
 aeterna_neighbours('iguana', [isa-'reptile',isa-'animal']).
 aeterna_neighbours('immobile', [antonym_of-'mobile']).
-aeterna_neighbours('inanimate', [antonym_of-'animate',antonym_of-'alive']).
+aeterna_neighbours('inanimate', [antonym_of-'alive',antonym_of-'animate']).
 aeterna_neighbours('individual', [synonym_of-'person']).
 aeterna_neighbours('inedible', [antonym_of-'edible']).
 aeterna_neighbours('infant', [synonym_of-'child']).
@@ -473,7 +473,7 @@ aeterna_neighbours('lemonade', [isa-'beverage',isa-'substance']).
 aeterna_neighbours('leopard', [isa-'feline',isa-'mammal',isa-'animal']).
 aeterna_neighbours('lettuce', [isa-'vegetable',isa-'food']).
 aeterna_neighbours('library', [isa-'building',isa-'structure']).
-aeterna_neighbours('lifeless', [antonym_of-'animate',antonym_of-'alive']).
+aeterna_neighbours('lifeless', [antonym_of-'alive',antonym_of-'animate']).
 aeterna_neighbours('lifting crane', [isa-'machine',has_property-'used for lifting']).
 aeterna_neighbours('light', [antonym_of-'dark',antonym_of-'heavy']).
 aeterna_neighbours('lightning', [isa-'weather',isa-'nature']).
@@ -495,7 +495,7 @@ aeterna_neighbours('lung', [part_of-'chest',part_of-'body']).
 aeterna_neighbours('machine', [isa-'device',isa-'artifact',has_kind-'appliance',has_kind-'computer',has_kind-'laptop',has_kind-'microwave',has_kind-'oven',has_kind-'printer',has_kind-'refrigerator',has_kind-'robot',has_kind-'toaster',has_part-'button',has_part-'engine',has_property-'man-made',has_property-'powered',has_kind-'lifting crane']).
 aeterna_neighbours('magazine', [isa-'publication',isa-'document',isa-'artifact']).
 aeterna_neighbours('make', [has_kind-'build',has_kind-'construct',has_kind-'draw',has_kind-'paint',synonym_of-'create',synonym_of-'build',synonym_of-'produce',synonym_of-'construct']).
-aeterna_neighbours('mammal', [isa-'vertebrate',isa-'animal',has_kind-'bat',has_kind-'bear',has_kind-'bonobo',has_kind-'bovine',has_kind-'bull',has_kind-'camel',has_kind-'canine',has_kind-'cat',has_kind-'cetacean',has_kind-'cheetah',has_kind-'chimpanzee',has_kind-'cow',has_kind-'deer',has_kind-'dog',has_kind-'dolphin',has_kind-'donkey',has_kind-'elephant',has_kind-'equine',has_kind-'feline',has_kind-'fox',has_kind-'gibbon',has_kind-'giraffe',has_kind-'goat',has_kind-'gorilla',has_kind-'hippopotamus',has_kind-'horse',has_kind-'human',has_kind-'kangaroo',has_kind-'koala',has_kind-'leopard',has_kind-'lion',has_kind-'marsupial',has_kind-'monkey',has_kind-'mouse',has_kind-'orangutan',has_kind-'otter',has_kind-'panda',has_kind-'pig',has_kind-'primate',has_kind-'rabbit',has_kind-'rat',has_kind-'rhinoceros',has_kind-'rodent',has_kind-'seal',has_kind-'sheep',has_kind-'squirrel',has_kind-'tiger',has_kind-'ungulate',has_kind-'whale',has_kind-'wolf',has_kind-'zebra',has_property-'warm-blooded',has_property-'live-bearing',has_property-'air-breathing',has_kind-'flying bat']).
+aeterna_neighbours('mammal', [isa-'vertebrate',isa-'animal',has_kind-'bat',has_kind-'bear',has_kind-'bonobo',has_kind-'bovine',has_kind-'bull',has_kind-'camel',has_kind-'canine',has_kind-'cat',has_kind-'cetacean',has_kind-'cheetah',has_kind-'chimpanzee',has_kind-'cow',has_kind-'deer',has_kind-'dog',has_kind-'dolphin',has_kind-'donkey',has_kind-'elephant',has_kind-'equine',has_kind-'feline',has_kind-'fox',has_kind-'gibbon',has_kind-'giraffe',has_kind-'goat',has_kind-'gorilla',has_kind-'hippopotamus',has_kind-'horse',has_kind-'human',has_kind-'kangaroo',has_kind-'koala',has_kind-'leopard',has_kind-'lion',has_kind-'marsupial',has_kind-'monkey',has_kind-'mouse',has_kind-'orangutan',has_kind-'otter',has_kind-'panda',has_kind-'pig',has_kind-'porpoise',has_kind-'primate',has_kind-'rabbit',has_kind-'rat',has_kind-'rhinoceros',has_kind-'rodent',has_kind-'seal',has_kind-'sheep',has_kind-'squirrel',has_kind-'tiger',has_kind-'ungulate',has_kind-'whale',has_kind-'wolf',has_kind-'zebra',has_property-'warm-blooded',has_property-'live-bearing',has_property-'air-breathing',has_kind-'flying bat']).
 aeterna_neighbours('man', [isa-'person',isa-'human',has_kind-'brother',has_kind-'father']).
 aeterna_neighbours('man-made', [antonym_of-'natural',antonym_of-'naturally occurring']).
 aeterna_neighbours('mane', [part_of-'lion',part_of-'horse']).
@@ -634,6 +634,7 @@ aeterna_neighbours('poisonous', [antonym_of-'edible']).
 aeterna_neighbours('pond', [isa-'body of water',isa-'nature']).
 aeterna_neighbours('poppy', [isa-'flower',isa-'plant']).
 aeterna_neighbours('porch', [part_of-'house']).
+aeterna_neighbours('porpoise', [isa-'whale',isa-'cetacean',isa-'mammal',isa-'animal']).
 aeterna_neighbours('potato', [isa-'vegetable',isa-'food']).
 aeterna_neighbours('practitioner', [synonym_of-'doctor']).
 aeterna_neighbours('president', [isa-'leader',isa-'person',isa-'human']).
@@ -902,7 +903,7 @@ aeterna_neighbours('waterway', [isa-'nature',has_kind-'river',has_kind-'stream',
 aeterna_neighbours('weapon', [isa-'artifact',has_kind-'cannon',has_kind-'dagger',has_kind-'gun',has_kind-'pistol',has_kind-'rifle',has_kind-'spear',has_kind-'sword',has_property-'man-made',has_property-'dangerous']).
 aeterna_neighbours('weather', [has_kind-'cloud',has_kind-'fog',has_kind-'hail',has_kind-'lightning',has_kind-'rain',has_kind-'snow',has_kind-'storm',has_kind-'thunder',has_kind-'wind']).
 aeterna_neighbours('wednesday', [isa-'day']).
-aeterna_neighbours('whale', [isa-'cetacean',isa-'mammal',isa-'animal']).
+aeterna_neighbours('whale', [isa-'cetacean',isa-'mammal',isa-'animal',has_kind-'dolphin',has_kind-'porpoise']).
 aeterna_neighbours('wheel', [part_of-'car',part_of-'bicycle',part_of-'vehicle',has_part-'tyre']).
 aeterna_neighbours('whisker', [part_of-'cat']).
 aeterna_neighbours('whisper', [isa-'speak',isa-'communicate']).
@@ -940,8 +941,8 @@ aeterna_exclusive_groups([['organism','artifact'],
     ['artifact','emotion'],
     ['organism','emotion'],
     ['man','woman'],
-    ['alligator','amphibian','ant','arachnid','bass','bat','bear','bee','beetle','bird','bonobo','bovine','bull','butterfly','camel','canine','cat','caterpillar','catfish','cetacean','chameleon','cheetah','chicken','chimpanzee','cobra','cockroach','cod','cow','crab','cricket','crocodile','crow','crustacean','deer','dog','dolphin','donkey','dove','dragonfly','duck','eagle','elephant','equine','falcon','feline','fish','flamingo','fox','frog','gecko','gibbon','giraffe','goat','goldfish','goose','gorilla','grasshopper','gull','hawk','heron','hippopotamus','horse','human','iguana','insect','invertebrate','jellyfish','kangaroo','koala','ladybug','leopard','lion','lizard','lobster','mammal','marsupial','mollusk','monkey','mosquito','moth','mouse','octopus','orangutan','ostrich','otter','owl','panda','parrot','peacock','pelican','penguin','pig','pigeon','primate','python','rabbit','rat','raven','reptile','rhinoceros','robin','rodent','rooster','salmon','scorpion','seagull','seal','shark','sheep','shrimp','snail','snake','sparrow','spider','squirrel','stork','swan','termite','tiger','toad','tortoise','trout','tuna','turkey','turtle','ungulate','vertebrate','viper','wasp','whale','wolf','woodpecker','worm','zebra'],
-    ['bat','bear','bonobo','bovine','bull','camel','canine','cat','cetacean','cheetah','chimpanzee','cow','deer','dog','dolphin','donkey','elephant','equine','feline','fox','gibbon','giraffe','goat','gorilla','hippopotamus','horse','human','kangaroo','koala','leopard','lion','marsupial','monkey','mouse','orangutan','otter','panda','pig','primate','rabbit','rat','rhinoceros','rodent','seal','sheep','squirrel','tiger','ungulate','whale','wolf','zebra'],
+    ['alligator','amphibian','ant','arachnid','bass','bat','bear','bee','beetle','bird','bonobo','bovine','bull','butterfly','camel','canine','cat','caterpillar','catfish','cetacean','chameleon','cheetah','chicken','chimpanzee','cobra','cockroach','cod','cow','crab','cricket','crocodile','crow','crustacean','deer','dog','dolphin','donkey','dove','dragonfly','duck','eagle','elephant','equine','falcon','feline','fish','flamingo','fox','frog','gecko','gibbon','giraffe','goat','goldfish','goose','gorilla','grasshopper','gull','hawk','heron','hippopotamus','horse','human','iguana','insect','invertebrate','jellyfish','kangaroo','koala','ladybug','leopard','lion','lizard','lobster','mammal','marsupial','mollusk','monkey','mosquito','moth','mouse','octopus','orangutan','ostrich','otter','owl','panda','parrot','peacock','pelican','penguin','pig','pigeon','porpoise','primate','python','rabbit','rat','raven','reptile','rhinoceros','robin','rodent','rooster','salmon','scorpion','seagull','seal','shark','sheep','shrimp','snail','snake','sparrow','spider','squirrel','stork','swan','termite','tiger','toad','tortoise','trout','tuna','turkey','turtle','ungulate','vertebrate','viper','wasp','whale','wolf','woodpecker','worm','zebra'],
+    ['bat','bear','bonobo','bovine','bull','camel','canine','cat','cetacean','cheetah','chimpanzee','cow','deer','dog','dolphin','donkey','elephant','equine','feline','fox','gibbon','giraffe','goat','gorilla','hippopotamus','horse','human','kangaroo','koala','leopard','lion','marsupial','monkey','mouse','orangutan','otter','panda','pig','porpoise','primate','rabbit','rat','rhinoceros','rodent','seal','sheep','squirrel','tiger','ungulate','whale','wolf','zebra'],
     ['chicken','crow','dove','duck','eagle','falcon','flamingo','goose','gull','hawk','heron','ostrich','owl','parrot','peacock','pelican','penguin','pigeon','raven','robin','rooster','seagull','sparrow','stork','swan','turkey','woodpecker'],
     ['bass','catfish','cod','goldfish','salmon','shark','trout','tuna'],
     ['alligator','chameleon','cobra','crocodile','gecko','iguana','lizard','python','snake','tortoise','turtle','viper'],
@@ -1377,6 +1378,7 @@ aeterna_filed('plum').
 aeterna_filed('plumber').
 aeterna_filed('pond').
 aeterna_filed('poppy').
+aeterna_filed('porpoise').
 aeterna_filed('potato').
 aeterna_filed('president').
 aeterna_filed('pride').

@@ -275,7 +275,12 @@ package body Aeterna is
 
    function Converse (Input, Previous : String; Misses : in out Natural) return Response is
       R : Response;
+      --  "By the way, what is 8 times 7?": the opener says nothing.
+      Plain : constant String := Answer ("aeterna_opener_split", [1 => Atom (Input)]);
    begin
+      if Plain'Length > 0 then
+         return Converse (Plain, Previous, Misses);
+      end if;
       Set_Stage (Rules);
       --  "Hello. Do you remember my name?": the greeting is a move of its
       --  own, as in Lexi (aeterna_turns.pl): "Hello!", then the rest

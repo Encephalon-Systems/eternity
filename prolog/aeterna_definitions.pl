@@ -91,7 +91,7 @@ aeterna_definition('alternative', ['An alternative is a choice between possibili
 aeterna_definition('amazement', ['An amazement is a feeling of great surprise.']).
 aeterna_definition('amazing', ['Amazing is causing great surprise or wonder.']).
 aeterna_definition('ambassador', ['An ambassador is a diplomat representing a country abroad.']).
-aeterna_definition('amber', ['Amber is of a warm honey-yellow color.']).
+aeterna_definition('amber', ['An amber is a hard yellow-brown fossil resin.']).
 aeterna_definition('ambient', ['Ambient is relating to the immediate surroundings.']).
 aeterna_definition('ambivalent', ['Ambivalent is having mixed or contradictory feelings.']).
 aeterna_definition('ambulance', ['An ambulance is a vehicle for carrying sick or injured people to hospital. Like all vehicles, it is mobile and man-made.']).
@@ -238,6 +238,7 @@ aeterna_definition('aware', ['Aware is having knowledge or perception of a situa
 aeterna_definition('awareness', ['Awareness is knowledge or perception of a situation.']).
 aeterna_definition('awe', ['An awe is a feeling of reverential wonder.']).
 aeterna_definition('awkward', ['Awkward is causing or feeling embarrassment; clumsy.']).
+aeterna_definition('awl', ['An awl is a small pointed tool for piercing holes in leather or wood.']).
 aeterna_definition('axolotl', ['An axolotl is a Mexican salamander that keeps its larval form for life.']).
 aeterna_definition('baby', ['A baby is a very young child. Like all humans, it is intelligent and bipedal.']).
 aeterna_definition('babysit', ['Babysit is look after a child while the parents are away.']).
@@ -307,6 +308,7 @@ aeterna_definition('beagle', ['A beagle is a small short-legged hound used for h
 aeterna_definition('beam', ['A beam is a long sturdy piece of timber or metal supporting a structure.']).
 aeterna_definition('bean', ['A bean is an edible seed of various leguminous plants. It is a kind of vegetable. Like all foods, it is edible.', 'A bean is an edible seed of various leguminous plants. It is a kind of vegetable, and like all foods it is edible.']).
 aeterna_definition('beanie', ['A beanie is a small, close-fitting knitted hat.']).
+aeterna_definition('bear', ['A bear is a large heavy mammal with thick fur and a short tail. Like all mammals, it is warm-blooded and live-bearing.']).
 aeterna_definition('beast', ['A beast is an animal, especially a large or dangerous one; a brutal person.']).
 aeterna_definition('beaver', ['A beaver is a large semiaquatic rodent that builds dams.']).
 aeterna_definition('bed', ['A bed is a piece of furniture for sleeping on. Like all artifacts, it is man-made and inanimate.']).
@@ -327,6 +329,7 @@ aeterna_definition('beige', ['A beige is a pale sandy fawn color.']).
 aeterna_definition('belief', ['A belief is an acceptance that something is true.']).
 aeterna_definition('belligerent', ['Belligerent is hostile and aggressive.']).
 aeterna_definition('belonging', ['A belonging is an affinity for a place or situation.']).
+aeterna_definition('belt', ['A belt is a strip of leather or cloth worn around the waist.']).
 aeterna_definition('beluga', ['A beluga is a small white Arctic whale.']).
 aeterna_definition('bench', ['A bench is a long seat for several people, with or without a back. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.', 'A bench is a long seat for several people, with or without a back. It is a kind of furniture, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('beret', ['A beret is a round, flat cap of soft material.']).
@@ -434,6 +437,7 @@ aeterna_definition('bramble', ['A bramble is a prickly scrambling shrub such as 
 aeterna_definition('bran', ['Bran is the husk of cereal grain separated from flour.']).
 aeterna_definition('branch', ['A branch is a part of a tree growing out from the trunk.']).
 aeterna_definition('brand', ['A brand is a type of product made by a company under a particular name.']).
+aeterna_definition('brass', ['A brass is a yellow alloy of copper and zinc. It is a kind of metal. Like all metals, it is solid and conductive.', 'A brass is a yellow alloy of copper and zinc. It is a kind of metal, and like all metals it is solid and conductive.']).
 aeterna_definition('brat', ['A brat is a badly behaved child.']).
 aeterna_definition('bratwurst', ['A bratwurst is a seasoned German pork sausage.']).
 aeterna_definition('brave', ['Brave is brave people considered collectively; a courageous person.']).
@@ -460,6 +464,7 @@ aeterna_definition('broccoli', ['A broccoli is a green vegetable with dense flow
 aeterna_definition('brochure', ['A brochure is a small booklet of information or advertising.']).
 aeterna_definition('broiler', ['A broiler is a young chicken raised for meat.']).
 aeterna_definition('broker', ['A broker is a person who buys and sells on behalf of others.']).
+aeterna_definition('bronze', ['A bronze is a brown alloy of copper and tin. It is a kind of metal. Like all metals, it is solid and conductive.', 'A bronze is a brown alloy of copper and tin. It is a kind of metal, and like all metals it is solid and conductive.']).
 aeterna_definition('brooch', ['A brooch is an ornament fastened to clothing with a pin.']).
 aeterna_definition('brooding', ['Brooding is deeply or seriously thoughtful; menacing.']).
 aeterna_definition('brook', ['A brook is a small stream.']).
@@ -597,6 +602,7 @@ aeterna_definition('cascade', ['A cascade is a small steep waterfall.']).
 aeterna_definition('cash', ['Cash is money in the form of coins or banknotes.']).
 aeterna_definition('cashew', ['A cashew is a kidney-shaped edible nut.']).
 aeterna_definition('cashier', ['A cashier is a person who handles payments at a shop or bank.']).
+aeterna_definition('cashmere', ['Cashmere is fine soft wool from a breed of goat.']).
 aeterna_definition('casino', ['A casino is a place for gambling.']).
 aeterna_definition('cassava', ['A cassava is a starchy tropical root used as food.']).
 aeterna_definition('casserole', ['A casserole is a dish of food baked slowly in a deep container.']).
@@ -631,6 +637,7 @@ aeterna_definition('centipede', ['A centipede is a many-legged arthropod with on
 aeterna_definition('centrifuge', ['Centrifuge is separate substances by spinning at high speed.']).
 aeterna_definition('century', ['A century is a period of one hundred years.']).
 aeterna_definition('ceo', ['Ceo is the chief executive officer of a company.']).
+aeterna_definition('ceramic', ['A ceramic is a material made by firing clay at a high temperature.']).
 aeterna_definition('cerberus', ['Cerberus is the mythical multi-headed dog guarding the underworld.']).
 aeterna_definition('cereal', ['A cereal is a breakfast food made from processed grain.']).
 aeterna_definition('ceremony', ['A ceremony is a formal religious or public occasion.']).
@@ -685,6 +692,7 @@ aeterna_definition('chill', ['A chill is a feverish sense of cold; a sudden cold
 aeterna_definition('chimera', ['A chimera is a mythical fire-breathing monster made of several animals.']).
 aeterna_definition('chimpanzee', ['A chimpanzee is a great ape native to African forests, closely related to humans. Like all mammals, it is warm-blooded and live-bearing.']).
 aeterna_definition('chin', ['Chin is the protruding part of the face below the mouth.']).
+aeterna_definition('chinchilla', ['A chinchilla is a small South American rodent with soft gray fur.']).
 aeterna_definition('chip', ['A chip is a tiny wafer of semiconductor.']).
 aeterna_definition('chirping', ['Chirping is making short, high-pitched sounds.']).
 aeterna_definition('chive', ['A chive is a slender herb with a mild onion flavor.']).
@@ -892,6 +900,7 @@ aeterna_definition('costume', ['A costume is a set of clothes worn for a particu
 aeterna_definition('cosy', ['Cosy is giving a feeling of comfort and warmth.']).
 aeterna_definition('cot', ['A cot is a small bed for a baby or young child.']).
 aeterna_definition('cottage', ['A cottage is a small, simple house, typically in the country. It is a kind of building. Like all buildings, it is man-made and immobile.', 'A cottage is a small, simple house, typically in the country. It is a kind of building, and like all buildings it is man-made and immobile.']).
+aeterna_definition('cotton', ['Cotton is the soft white fiber of a plant, or the cloth made from it. It is a kind of material. Like all substances, it is inanimate and lifeless.', 'Cotton is the soft white fiber of a plant, or the cloth made from it. It is a kind of material, and like all substances it is inanimate and lifeless.']).
 aeterna_definition('cottontail', ['A cottontail is an American rabbit with a fluffy white tail.']).
 aeterna_definition('cougar', ['A cougar is a large tawny American wild cat.']).
 aeterna_definition('cough', ['A cough is a sudden forceful expulsion of air from the lungs.']).
@@ -1072,6 +1081,7 @@ aeterna_definition('demon', ['A demon is an evil supernatural being.']).
 aeterna_definition('demonstrator', ['A demonstrator is a person who takes part in a public protest.']).
 aeterna_definition('demoralizing', ['Demoralizing is causing a loss of confidence or hope.']).
 aeterna_definition('demote', ['Demote is lower in rank or position.']).
+aeterna_definition('denim', ['A denim is a hard-wearing cotton cloth, usually blue, used for jeans.']).
 aeterna_definition('density', ['Density is the degree of compactness.']).
 aeterna_definition('dentist', ['A dentist is a person qualified to treat the teeth and gums. Like all humans, it is intelligent and bipedal.']).
 aeterna_definition('dependent', ['Dependent is relying on someone or something for support.']).
@@ -1192,6 +1202,7 @@ aeterna_definition('dogfight', ['A dogfight is a close combat between aircraft.'
 aeterna_definition('dogma', ['A dogma is a principle laid down as incontrovertibly true.']).
 aeterna_definition('doll', ['A doll is a small model of a person, used as a toy. Like all artifacts, it is man-made and inanimate.']).
 aeterna_definition('dollar', ['A dollar is a unit of currency; a banknote or coin.']).
+aeterna_definition('dolphin', ['A dolphin is a small intelligent whale with a long beak. Like all mammals, it is warm-blooded and live-bearing.']).
 aeterna_definition('domain', ['A domain is an area of activity or knowledge.']).
 aeterna_definition('dome', ['A dome is a rounded vault forming the roof of a building.']).
 aeterna_definition('dominant', ['Dominant is most important, powerful, or influential.']).
@@ -1269,6 +1280,7 @@ aeterna_definition('earring', ['An earring is a piece of jewelry worn on the ear
 aeterna_definition('earthquake', ['An earthquake is a sudden violent shaking of the ground.']).
 aeterna_definition('east', ['East is the direction or region toward the sunrise.']).
 aeterna_definition('eatery', ['An eatery is an informal restaurant.']).
+aeterna_definition('ebony', ['An ebony is a hard dark wood from a tropical tree.']).
 aeterna_definition('echoing', ['Echoing is resounding or reverberating.']).
 aeterna_definition('eclair', ['An eclair is a long cream-filled iced pastry.']).
 aeterna_definition('eclipse', ['Eclipse is the obscuring of one celestial body by another passing in front of it.']).
@@ -1314,6 +1326,7 @@ aeterna_definition('embden', ['An embden is a large white domestic goose breed.'
 aeterna_definition('ember', ['An ember is a small glowing piece of coal or wood from a fire.']).
 aeterna_definition('emblem', ['An emblem is a symbol representing a group or idea.']).
 aeterna_definition('emcee', ['Emcee is act as master of ceremonies for an event.']).
+aeterna_definition('emerald', ['An emerald is a precious green gem.']).
 aeterna_definition('emergency', ['An emergency is a serious situation requiring immediate action.']).
 aeterna_definition('emergent', ['Emergent is in the process of coming into being or prominence.']).
 aeterna_definition('emigrant', ['An emigrant is a person who leaves their own country to settle in another.']).
@@ -1651,6 +1664,7 @@ aeterna_definition('fun', ['Fun is enjoyable; providing amusement or pleasure.']
 aeterna_definition('funds', ['A funds is a sum of money available for a purpose.']).
 aeterna_definition('funeral', ['A funeral is a ceremony for burying or cremating the dead.']).
 aeterna_definition('funky', ['Funky is stylish and unconventional; having a strong smell.']).
+aeterna_definition('fur', ['Fur is the thick soft hair that covers many mammals.']).
 aeterna_definition('furniture', ['Furniture is the movable objects that make a room fit for living. It is a kind of artifact. Like all artifacts, it is man-made and inanimate.', 'Furniture is the movable objects that make a room fit for living. It is a kind of artifact, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('fuse', ['Fuse is join or blend by melting together.']).
 aeterna_definition('fussy', ['Fussy is hard to please; overly concerned with detail.']).
@@ -2180,13 +2194,14 @@ aeterna_definition('itching', ['Itching is having an irritating tickling sensati
 aeterna_definition('itchy', ['Itchy is having or causing an itch; restless.']).
 aeterna_definition('item', ['An item is an individual article or unit.']).
 aeterna_definition('itemize', ['Itemize is present as a list of individual items.']).
+aeterna_definition('ivory', ['Ivory is the hard white material of an elephant\'s tusks.']).
 aeterna_definition('ivy', ['An ivy is a woody evergreen climbing plant that clings to surfaces.']).
 aeterna_definition('jack', ['A jack is a male donkey.']).
 aeterna_definition('jackal', ['A jackal is a wild dog of Africa and Asia that scavenges and hunts.']).
 aeterna_definition('jackdaw', ['A jackdaw is a small grey-necked crow that nests in tall structures.']).
 aeterna_definition('jacket', ['A jacket is a short coat. It is a kind of garment. Like all artifacts, it is man-made and inanimate.', 'A jacket is a short coat. It is a kind of garment, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('jackrabbit', ['A jackrabbit is a large North American hare with long ears and legs.']).
-aeterna_definition('jade', ['Jade is of a bluish-green color.']).
+aeterna_definition('jade', ['A jade is a hard green stone carved into ornaments.']).
 aeterna_definition('jaguar', ['A jaguar is a large spotted cat native to the Americas.']).
 aeterna_definition('jail', ['A jail is a place for the confinement of prisoners.']).
 aeterna_definition('jalapeno', ['A jalapeno is a medium-hot green chili pepper.']).
@@ -2207,6 +2222,7 @@ aeterna_definition('jay', ['A jay is a noisy, colorful bird of the crow family.'
 aeterna_definition('jazz', ['Jazz is music of African-American origin marked by improvisation and syncopated rhythms.']).
 aeterna_definition('jazzy', ['Jazzy is bright, colorful, and showy.']).
 aeterna_definition('jealousy', ['Jealousy is resentment of another\'s advantages. It is a kind of emotion. Like all emotions, it is abstract and felt.', 'Jealousy is resentment of another\'s advantages. It is a kind of emotion, and like all emotions it is abstract and felt.']).
+aeterna_definition('jean', ['A jean is a garment of denim.']).
 aeterna_definition('jeep', ['A jeep is a small sturdy vehicle suited to rough terrain. Like all vehicles, it is mobile and man-made.']).
 aeterna_definition('jellyfish', ['A jellyfish is a free-swimming sea creature with a gelatinous body and tentacles. It is a kind of animal, and like all animals it is animate and mobile.']).
 aeterna_definition('jenny', ['A jenny is a female donkey.']).
@@ -2214,6 +2230,7 @@ aeterna_definition('jerky', ['Jerky is moving with sudden, irregular stops and s
 aeterna_definition('jersey', ['A jersey is a knitted upper garment; a shirt worn by a sports team.']).
 aeterna_definition('jet', ['Jet is of a glossy deep-black color. It is a kind of aircraft. Like all vehicles, it is mobile and man-made.', 'Jet is of a glossy deep-black color. It is a kind of aircraft, and like all vehicles it is mobile and man-made.']).
 aeterna_definition('jew', ['A jew is a member of the Jewish people or follower of Judaism.']).
+aeterna_definition('jewel', ['A jewel is a precious stone, cut and polished.']).
 aeterna_definition('jeweler', ['A jeweler is a person who makes or sells jewelry and watches.']).
 aeterna_definition('jigsaw', ['A jigsaw is a puzzle of interlocking pieces forming a picture.']).
 aeterna_definition('jingling', ['Jingling is making a light, ringing metallic sound.']).
@@ -2354,6 +2371,7 @@ aeterna_definition('learner', ['A learner is a person who is learning a subject 
 aeterna_definition('learning', ['Learning is the acquisition of knowledge or skills.']).
 aeterna_definition('lease', ['Lease is grant or hold property under contract.']).
 aeterna_definition('least', ['Least is smallest in amount or degree.']).
+aeterna_definition('leather', ['Leather is the skin of an animal, tanned and made ready for use. It is a kind of material. Like all substances, it is inanimate and lifeless.', 'Leather is the skin of an animal, tanned and made ready for use. It is a kind of material, and like all substances it is inanimate and lifeless.']).
 aeterna_definition('leatherback', ['Leatherback is the largest sea turtle, with a leathery shell.']).
 aeterna_definition('leave', ['Leave is permitted absence from work or duty.']).
 aeterna_definition('lectern', ['A lectern is a tall stand with a sloping top for holding a book or notes.']).
@@ -2406,6 +2424,7 @@ aeterna_definition('limpid', ['Limpid is clear and transparent; lucid.']).
 aeterna_definition('limping', ['Limping is walking with difficulty due to an injured leg.']).
 aeterna_definition('line', ['A line is a length of cord, rope, or wire.']).
 aeterna_definition('lineage', ['Lineage is direct descent from an ancestor.']).
+aeterna_definition('linen', ['Linen is cloth woven from flax.']).
 aeterna_definition('lingering', ['Lingering is lasting a long time; slow to end.']).
 aeterna_definition('linguistics', ['Linguistics is the scientific study of language.']).
 aeterna_definition('link', ['A link is a connection between things.']).
@@ -2659,6 +2678,7 @@ aeterna_definition('module', ['A module is a self-contained unit or section.']).
 aeterna_definition('molar', ['A molar is a broad back tooth used for grinding.']).
 aeterna_definition('molasses', ['A molasses is a thick dark syrup from refining sugar.']).
 aeterna_definition('mold', ['Mold is shape or form, especially a soft material.']).
+aeterna_definition('mole', ['A mole is a small burrowing mammal with velvety fur and tiny eyes.']).
 aeterna_definition('molecule', ['Molecule is the smallest unit of a compound retaining its properties.']).
 aeterna_definition('mom', ['A mom is an informal word for a mother.']).
 aeterna_definition('momentum', ['Momentum is the impetus of a moving body.']).
@@ -3013,7 +3033,7 @@ aeterna_definition('peacock', ['A peacock is a male peafowl with a spectacular f
 aeterna_definition('peak', ['Peak is the pointed top of a mountain.']).
 aeterna_definition('pealing', ['Pealing is ringing loudly, as bells.']).
 aeterna_definition('pear', ['A pear is a sweet fruit that is narrow at the top and rounded at the base. Like all foods, it is edible.']).
-aeterna_definition('pearl', ['Pearl is of a pale, lustrous whitish color.']).
+aeterna_definition('pearl', ['A pearl is a hard round gem formed inside the shell of an oyster.']).
 aeterna_definition('peasant', ['A peasant is a poor farmer or farm worker.']).
 aeterna_definition('pebble', ['A pebble is a small, smooth, rounded stone.']).
 aeterna_definition('pecan', ['A pecan is a smooth brown edible nut.']).
@@ -3144,6 +3164,7 @@ aeterna_definition('politician', ['A politician is a person who holds or seeks e
 aeterna_definition('politics', ['Politics is the activities associated with governing a country.']).
 aeterna_definition('pollock', ['A pollock is a North Atlantic food fish of the cod family.']).
 aeterna_definition('polo', ['A polo is a knitted pullover with a collar.']).
+aeterna_definition('polyester', ['A polyester is a synthetic fiber used to make cloth.']).
 aeterna_definition('polymer', ['A polymer is a large molecule built from many repeating units.']).
 aeterna_definition('polypody', ['A polypody is a creeping fern that grows on rocks and tree trunks.']).
 aeterna_definition('pomegranate', ['A pomegranate is a fruit with many juicy red seeds in a tough rind.']).
@@ -3160,6 +3181,7 @@ aeterna_definition('popping', ['Popping is making a short explosive sound.']).
 aeterna_definition('poppy', ['A poppy is a flower with showy petals, often bright red. Like all plants, it is rooted and immobile.']).
 aeterna_definition('population', ['Population is the inhabitants of a particular place.']).
 aeterna_definition('populism', ['A populism is a political approach appealing to ordinary people.']).
+aeterna_definition('porcelain', ['A porcelain is a fine white ceramic.']).
 aeterna_definition('porch', ['A porch is a covered shelter at the entrance of a building.']).
 aeterna_definition('porcine', ['Porcine is relating to or resembling a pig.']).
 aeterna_definition('porcupine', ['A porcupine is a large rodent covered with protective spines.']).
@@ -3375,6 +3397,7 @@ aeterna_definition('ratty', ['Ratty is shabby and in poor condition.']).
 aeterna_definition('raven', ['A raven is a large heavy-billed black bird of the crow family. Like all birds, it is warm-blooded and feathered.']).
 aeterna_definition('ravine', ['A ravine is a deep, narrow gorge with steep sides.']).
 aeterna_definition('ravioli', ['Ravioli is small pasta pockets with a savory filling.']).
+aeterna_definition('rayon', ['A rayon is a fiber made from cellulose, used to make cloth.']).
 aeterna_definition('reaction', ['A reaction is a response to a stimulus, drug, or event.']).
 aeterna_definition('reader', ['A reader is a device for reading data or text.']).
 aeterna_definition('reagent', ['A reagent is a substance used to bring about a chemical reaction.']).
@@ -3537,7 +3560,7 @@ aeterna_definition('rousing', ['Rousing is stirring or exciting; vigorous.']).
 aeterna_definition('router', ['A router is a device that forwards data between computer networks.']).
 aeterna_definition('routine', ['A routine is a regular, fixed course of action.']).
 aeterna_definition('rowdy', ['Rowdy is noisy and disorderly.']).
-aeterna_definition('ruby', ['Ruby is of a deep red color.']).
+aeterna_definition('ruby', ['A ruby is a precious red gem.']).
 aeterna_definition('rudder', ['A rudder is a flat piece for steering a boat or aircraft.']).
 aeterna_definition('ruddy', ['Ruddy is having a healthy red or rosy color.']).
 aeterna_definition('rug', ['A rug is a thick woven mat for covering part of a floor.']).
@@ -3587,12 +3610,14 @@ aeterna_definition('sane', ['Sane is of sound mind; sensible.']).
 aeterna_definition('sanguine', ['Sanguine is optimistic, especially in a difficult situation.']).
 aeterna_definition('sanity', ['Sanity is the state of being of sound mind.']).
 aeterna_definition('sapling', ['A sapling is a young, slender tree.']).
+aeterna_definition('sapphire', ['A sapphire is a precious blue gem.']).
 aeterna_definition('sappy', ['Sappy is excessively sentimental.']).
 aeterna_definition('sari', ['A sari is a length of cloth draped around the body, worn by South Asian women.']).
 aeterna_definition('sash', ['A sash is a strip of cloth worn around the waist or over the shoulder.']).
 aeterna_definition('sashimi', ['Sashimi is thinly sliced raw fish served without rice.']).
 aeterna_definition('sassy', ['Sassy is lively, bold, and full of spirit.']).
 aeterna_definition('satellite', ['A satellite is a device placed in orbit to relay signals.']).
+aeterna_definition('satin', ['A satin is a smooth cloth that is glossy on one side.']).
 aeterna_definition('satisfying', ['Satisfying is giving fulfillment or contentment.']).
 aeterna_definition('sauce', ['A sauce is a liquid or soft dressing served with food.']).
 aeterna_definition('saucepan', ['A saucepan is a deep cooking pan with a long handle and a lid.']).
@@ -3769,12 +3794,14 @@ aeterna_definition('sibling', ['A sibling is a brother or sister. It is a kind o
 aeterna_definition('sickening', ['Sickening is causing disgust or revulsion.']).
 aeterna_definition('sickle', ['A sickle is a curved blade with a short handle for cutting grain or grass.']).
 aeterna_definition('side', ['Side is one of the surfaces or halves of a thing; a secondary aspect.']).
+aeterna_definition('sideboard', ['A sideboard is a flat-topped cabinet for storing dishes and linen.']).
 aeterna_definition('sidewalk', ['A sidewalk is a paved path for pedestrians beside a road.']).
 aeterna_definition('sign', ['A sign is a board displaying information.']).
 aeterna_definition('signal', ['A signal is a sign or gesture conveying information.']).
 aeterna_definition('significance', ['Significance is the quality of being important.']).
 aeterna_definition('silence', ['Silence is cause to stop making noise or speaking.']).
 aeterna_definition('silhouette', ['Silhouette is the dark outline of something against a lighter background.']).
+aeterna_definition('silk', ['A silk is a fine smooth fiber spun by silkworms, or the cloth woven from it.']).
 aeterna_definition('silken', ['Silken is soft, smooth, and lustrous like silk.']).
 aeterna_definition('silkworm', ['Silkworm is the caterpillar of a moth that spins silk cocoons.']).
 aeterna_definition('silt', ['Silt is fine sediment carried and deposited by water.']).
@@ -3901,6 +3928,7 @@ aeterna_definition('space', ['A space is a continuous expanse that is free or av
 aeterna_definition('spacecraft', ['A spacecraft is a vehicle designed for travel in outer space. Like all vehicles, it is mobile and man-made.']).
 aeterna_definition('spade', ['A spade is a tool with a flat blade for digging.']).
 aeterna_definition('span', ['Span is the full extent of something from end to end.']).
+aeterna_definition('spandex', ['A spandex is a stretchy synthetic fiber.']).
 aeterna_definition('spanish', ['Spanish is the people or language of Spain.']).
 aeterna_definition('spark', ['A spark is a small fiery particle thrown off by a fire.']).
 aeterna_definition('sparkle', ['A sparkle is a glittering flash of light.']).
@@ -4079,6 +4107,7 @@ aeterna_definition('success', ['Success is the accomplishment of an aim or purpo
 aeterna_definition('succinct', ['Succinct is briefly and clearly expressed.']).
 aeterna_definition('succulent', ['A succulent is a fleshy plant adapted to dry conditions.']).
 aeterna_definition('sudoku', ['A sudoku is a number-placement puzzle.']).
+aeterna_definition('suede', ['Suede is leather with a soft napped surface.']).
 aeterna_definition('suffocating', ['Suffocating is oppressive and stifling.']).
 aeterna_definition('sugar', ['A sugar is a sweet crystalline carbohydrate used to sweeten food. Like all foods, it is edible.']).
 aeterna_definition('sugarcane', ['A sugarcane is a tall tropical grass cultivated for its sugar.']).
@@ -4163,6 +4192,7 @@ aeterna_definition('tahini', ['A tahini is a paste of ground sesame seeds.']).
 aeterna_definition('tailor', ['A tailor is a person who makes or alters clothing, especially suits.']).
 aeterna_definition('takeaway', ['A takeaway is a key conclusion drawn from something; a meal bought to eat elsewhere.']).
 aeterna_definition('tale', ['A tale is a story, especially a fictitious one.']).
+aeterna_definition('tamarin', ['A tamarin is a small New World monkey with silky fur and tufts or manes.']).
 aeterna_definition('tambourine', ['A tambourine is a small drum with jingling metal discs around the rim.']).
 aeterna_definition('tang', ['A tang is a strong, sharp taste or smell.']).
 aeterna_definition('tap', ['A tap is a device controlling the flow of liquid.']).
@@ -4521,6 +4551,7 @@ aeterna_definition('vehicle', ['A vehicle is a kind of artifact. Like all artifa
 aeterna_definition('vein', ['A vein is a vessel carrying blood toward the heart.']).
 aeterna_definition('velociraptor', ['A velociraptor is a small swift carnivorous dinosaur.']).
 aeterna_definition('velocity', ['Velocity is the speed of something in a given direction.']).
+aeterna_definition('velvet', ['A velvet is a soft cloth with a thick short pile on one side.']).
 aeterna_definition('vendor', ['A vendor is a person or company that sells goods.']).
 aeterna_definition('venison', ['Venison is the meat of a deer.']).
 aeterna_definition('verboten', ['Verboten is strictly forbidden.']).
@@ -4654,7 +4685,7 @@ aeterna_definition('werewolf', ['A werewolf is a person who transforms into a wo
 aeterna_definition('west', ['West is the direction or region toward the sunset.']).
 aeterna_definition('wether', ['A wether is a castrated ram.']).
 aeterna_definition('wetland', ['Wetland is land consisting of marshes or swamps.']).
-aeterna_definition('whale', ['A whale is a very large marine mammal that breathes through a blowhole. It is a kind of cetacean. Like all mammals, it is warm-blooded and live-bearing.', 'A whale is a very large marine mammal that breathes through a blowhole. It is a kind of cetacean, and like all mammals it is warm-blooded and live-bearing.']).
+aeterna_definition('whale', ['A whale is a marine mammal that breathes through a blowhole, often very large. It is a kind of cetacean. Like all mammals, it is warm-blooded and live-bearing.', 'A whale is a marine mammal that breathes through a blowhole, often very large. It is a kind of cetacean, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('wharf', ['A wharf is a level structure at the water\'s edge for loading ships.']).
 aeterna_definition('wheat', ['A wheat is a cereal grass grown for its grain.']).
 aeterna_definition('wheedling', ['Wheedling is using flattery or coaxing to persuade.']).
@@ -5091,7 +5122,7 @@ aeterna_entry('amazed', 'amazed — (adj) feeling or showing a particular emotio
 aeterna_entry('amazement', 'amazement — (noun) a feeling of great surprise\nSynonyms: astonishment, wonder, surprise').
 aeterna_entry('amazing', 'amazing — (adj) causing great surprise or wonder\nSynonyms: astonishing, astounding, incredible, marvelous\nAntonyms: ordinary, unremarkable').
 aeterna_entry('ambassador', 'ambassador — (noun) a diplomat representing a country abroad\nSynonyms: envoy, diplomat').
-aeterna_entry('amber', 'amber — (adj) of a warm honey-yellow color\nSynonyms: golden, yellow').
+aeterna_entry('amber', 'amber — (adj) of a warm honey-yellow color; (noun) a hard yellow-brown fossil resin\nSynonyms: golden, yellow').
 aeterna_entry('ambidextrous', 'ambidextrous — (adj) able to use both hands equally well\nSynonyms: versatile, dexterous, skillful\nAntonyms: clumsy, maladroit').
 aeterna_entry('ambient', 'ambient — (adj) relating to the immediate surroundings\nSynonyms: surrounding, encompassing, atmospheric').
 aeterna_entry('ambiguous', 'ambiguous — (adj) open to more than one interpretation; unclear\nSynonyms: equivocal, vague, obscure\nAntonyms: clear, unambiguous').
@@ -5176,7 +5207,7 @@ aeterna_entry('anole', 'anole — (noun) a small slender lizard able to change c
 aeterna_entry('anomalous', 'anomalous — (adj) deviating from what is standard or expected\nSynonyms: abnormal, irregular, aberrant, atypical\nAntonyms: normal, regular').
 aeterna_entry('anonymous', 'anonymous — (adj) having an unknown or undisclosed name\nSynonyms: nameless, unnamed, unidentified\nAntonyms: named, identified').
 aeterna_entry('answer', 'answer — (verb) say something in response to a question; (noun) a thing said or written in reaction to a question\nSynonyms: reply, respond, retort, acknowledge, response, solution, resolution\nAntonyms: ask, question, inquire, query').
-aeterna_entry('ant', 'ant — (noun) a small social insect that lives in colonies; (noun) a small social insect that lives in colonies\nSynonyms: insect, pismire\nBroader: insect, animal').
+aeterna_entry('ant', 'ant — (noun) a small social insect that lives in colonies\nSynonyms: insect, pismire\nBroader: insect, animal').
 aeterna_entry('antagonistic', 'antagonistic — (adj) showing active opposition or hostility\nSynonyms: hostile, adversarial, contentious\nAntonyms: friendly, supportive').
 aeterna_entry('antagonize', 'antagonize — (verb) cause someone to become hostile\nSynonyms: provoke, alienate, irritate, rile\nAntonyms: pacify, placate').
 aeterna_entry('anteater', 'anteater — (noun) a mammal that feeds on ants and termites with a long tongue').
@@ -5212,7 +5243,7 @@ aeterna_entry('apart', 'apart — (adv) separated by a distance; into pieces\nSy
 aeterna_entry('apartment', 'apartment — (noun) a self-contained set of rooms within a larger building\nSynonyms: flat, unit').
 aeterna_entry('apathetic', 'apathetic — (adj) showing little interest, enthusiasm, or concern\nSynonyms: indifferent, unconcerned, listless\nAntonyms: enthusiastic, passionate').
 aeterna_entry('apathy', 'apathy — (noun) lack of interest or concern\nSynonyms: indifference, unconcern, listlessness\nAntonyms: enthusiasm').
-aeterna_entry('ape', 'ape — (noun) a large tailless primate such as a gorilla or chimpanzee; (noun) a large tailless primate such as a gorilla or chimpanzee\nSynonyms: primate, simian\nBroader: primate\nNarrower: bonobo, chimpanzee, gibbon, gorilla, orangutan').
+aeterna_entry('ape', 'ape — (noun) a large tailless primate such as a gorilla or chimpanzee\nSynonyms: primate, simian\nBroader: primate\nNarrower: bonobo, chimpanzee, gibbon, gorilla, orangutan').
 aeterna_entry('apically', 'apically — (adv) at or toward the apex or tip\nSynonyms: terminally, distally\nAntonyms: basally').
 aeterna_entry('apocryphal', 'apocryphal — (adj) of doubtful authenticity, though widely circulated\nSynonyms: spurious, dubious, fictitious, unverified\nAntonyms: authentic, factual').
 aeterna_entry('apolitical', 'apolitical — (adj) not interested or involved in politics\nSynonyms: nonpartisan, neutral, uncommitted, impartial\nAntonyms: political, partisan').
@@ -5387,7 +5418,7 @@ aeterna_entry('assure', 'assure — (verb) tell positively to dispel doubt\nSyno
 aeterna_entry('assured', 'assured — (adj) confident and self-possessed\nSynonyms: confident, poised, self-assured\nAntonyms: uncertain, hesitant').
 aeterna_entry('assuredly', 'assuredly — (adv) certainly; without doubt\nSynonyms: certainly, surely, definitely, undoubtedly\nAntonyms: doubtfully').
 aeterna_entry('aster', 'aster — (noun) a plant with star-shaped daisy-like flowers').
-aeterna_entry('asteroid', 'asteroid — (noun) a small rocky body orbiting the sun; (noun) a small rocky body orbiting the sun\nSynonyms: planetoid, minor planet\nBroader: celestial body').
+aeterna_entry('asteroid', 'asteroid — (noun) a small rocky body orbiting the sun\nSynonyms: planetoid, minor planet\nBroader: celestial body').
 aeterna_entry('asthma', 'asthma — (noun) a condition causing recurring difficulty in breathing').
 aeterna_entry('asthmatic', 'asthmatic — (adj) relating to or suffering from asthma\nSynonyms: wheezy').
 aeterna_entry('astir', 'astir — (adj) in a state of movement or activity; awake and out of bed\nSynonyms: active, moving, bustling\nAntonyms: still, quiet').
@@ -5625,7 +5656,7 @@ aeterna_entry('bavarian', 'bavarian — (adj) relating to Bavaria, a state in so
 aeterna_entry('bawdy', 'bawdy — (adj) dealing with sex in a humorous, coarse way\nSynonyms: ribald, lewd, risque, coarse\nAntonyms: decorous, chaste').
 aeterna_entry('bawl', 'bawl — (verb) shout or cry loudly\nSynonyms: wail, howl, bellow\nAntonyms: whisper, murmur').
 aeterna_entry('be', 'be — (verb) exist or occur; have a specified quality\nSynonyms: exist, live, occur').
-aeterna_entry('beach', 'beach — (noun) a pebbly or sandy shore by the sea; (noun) a pebbly or sandy shore by the sea\nSynonyms: shore, coast, seaside\nAntonyms: inland\nBroader: landform, nature').
+aeterna_entry('beach', 'beach — (noun) a pebbly or sandy shore by the sea\nSynonyms: shore, coast, seaside\nAntonyms: inland\nBroader: landform, nature').
 aeterna_entry('beachfront', 'beachfront — (noun) the land directly facing the beach\nSynonyms: seafront, shore, waterfront').
 aeterna_entry('beacon', 'beacon — (noun) a fire or light set up as a signal or warning\nSynonyms: signal, lighthouse, beam').
 aeterna_entry('beady', 'beady — (adj) small, round, and glittering, like beads\nSynonyms: glittering, gleaming, piercing\nAntonyms: dull').
@@ -5633,7 +5664,7 @@ aeterna_entry('beagle', 'beagle — (noun) a small short-legged hound used for h
 aeterna_entry('beam', 'beam — (verb) emit light or a broad smile; (noun) a long sturdy piece of timber or metal supporting a structure\nSynonyms: shine, radiate, glow, smile, girder, joist').
 aeterna_entry('bean', 'bean — (noun) an edible seed of various leguminous plants; (noun) an edible seed growing in pods on certain plants\nSynonyms: legume, pulse\nBroader: vegetable, food').
 aeterna_entry('beanie', 'beanie — (noun) a small, close-fitting knitted hat\nSynonyms: cap, hat').
-aeterna_entry('bear', 'bear — (verb) carry, support, or endure; (noun) a large heavy mammal with thick fur and a short tail; (noun) a large heavy mammal with thick fur and a short tail\nSynonyms: carry, support, endure, bruin\nAntonyms: drop, abandon\nBroader: mammal, animal\nNarrower: cub').
+aeterna_entry('bear', 'bear — (verb) carry, support, or endure; (noun) a large heavy mammal with thick fur and a short tail\nSynonyms: carry, support, endure, bruin\nAntonyms: drop, abandon\nBroader: mammal, animal\nNarrower: cub').
 aeterna_entry('bearable', 'bearable — (adj) able to be endured or tolerated\nSynonyms: tolerable, endurable, manageable, sufferable\nAntonyms: unbearable, intolerable').
 aeterna_entry('beast', 'beast — (noun) an animal, especially a large or dangerous one; a brutal person\nSynonyms: animal, creature, brute').
 aeterna_entry('beat', 'beat — (verb) strike repeatedly; defeat\nSynonyms: strike, pound, thrash\nAntonyms: lose, caress').
@@ -5653,7 +5684,7 @@ aeterna_entry('bedraggled', 'bedraggled — (adj) dirty and disordered, especial
 aeterna_entry('bedridden', 'bedridden — (adj) confined to bed by illness or infirmity\nSynonyms: bedfast, laid-up, incapacitated\nAntonyms: mobile, ambulatory').
 aeterna_entry('bedrock', 'bedrock — (noun) the solid rock underlying loose surface material').
 aeterna_entry('bedroom', 'bedroom — (noun) a room for sleeping in\nSynonyms: chamber, boudoir').
-aeterna_entry('bee', 'bee — (noun) a flying insect that collects nectar and makes honey; (noun) a flying insect that collects nectar and makes honey\nSynonyms: honeybee, insect\nBroader: insect, animal').
+aeterna_entry('bee', 'bee — (noun) a flying insect that collects nectar and makes honey\nSynonyms: honeybee, insect\nBroader: insect, animal').
 aeterna_entry('beech', 'beech — (noun) a large tree with smooth grey bark and glossy leaves\nBroader: tree, plant').
 aeterna_entry('beechnut', 'beechnut — (noun) the small edible nut of the beech tree\nSynonyms: nut').
 aeterna_entry('beef', 'beef — (noun) the flesh of cattle used as food\nSynonyms: meat').
@@ -5704,7 +5735,7 @@ aeterna_entry('belonging', 'belonging — (noun) an affinity for a place or situ
 aeterna_entry('beloved', 'beloved — (adj) dearly loved\nSynonyms: cherished, adored, treasured, dear\nAntonyms: hated, despised').
 aeterna_entry('below', 'below — (adv) at or to a lower level or position\nSynonyms: beneath, underneath, downstairs\nAntonyms: above').
 aeterna_entry('belt', 'belt — (noun) a strip of leather or cloth worn around the waist; (noun) a strip of leather or fabric worn around the waist\nSynonyms: sash, girdle, strap').
-aeterna_entry('beluga', 'beluga — (noun) a small white Arctic whale\nSynonyms: whale, cetacean').
+aeterna_entry('beluga', 'beluga — (noun) a small white Arctic whale').
 aeterna_entry('bemoan', 'bemoan — (verb) express discontent or sorrow over\nSynonyms: lament, bewail, deplore\nAntonyms: celebrate, rejoice').
 aeterna_entry('bench', 'bench — (noun) a long seat for several people, with or without a back\nSynonyms: pew, settle\nBroader: furniture, artifact').
 aeterna_entry('benchmark', 'benchmark — (verb) evaluate by comparison against a standard\nSynonyms: measure, gauge, compare, assess').
@@ -5754,7 +5785,7 @@ aeterna_entry('biannually', 'biannually — (adv) twice a year\nSynonyms: semian
 aeterna_entry('bias', 'bias — (verb) cause to feel or show inclination for or against something\nSynonyms: prejudice, influence, sway, skew').
 aeterna_entry('biased', 'biased — (adj) unfairly prejudiced for or against something\nSynonyms: prejudiced, partial, one-sided\nAntonyms: impartial, unbiased').
 aeterna_entry('biceps', 'biceps — (noun) the large muscle at the front of the upper arm\nSynonyms: muscle').
-aeterna_entry('bicycle', 'bicycle — (verb) travel by bicycle; (noun) a two-wheeled vehicle propelled by pedals; (noun) a two-wheeled vehicle propelled by pedals\nSynonyms: cycle, pedal, ride, bike\nBroader: vehicle').
+aeterna_entry('bicycle', 'bicycle — (verb) travel by bicycle; (noun) a two-wheeled vehicle propelled by pedals\nSynonyms: cycle, pedal, ride, bike\nBroader: vehicle').
 aeterna_entry('bid', 'bid — (verb) offer a price; command\nSynonyms: offer, proffer, command').
 aeterna_entry('bide', 'bide — (verb) wait patiently\nSynonyms: wait, linger, tarry\nAntonyms: hurry').
 aeterna_entry('biennial', 'biennial — (adj) occurring every two years').
@@ -5909,7 +5940,7 @@ aeterna_entry('bomb', 'bomb — (noun) an explosive device designed to detonate\
 aeterna_entry('bombard', 'bombard — (verb) attack continuously with shells or questions\nSynonyms: barrage, assail, pelt').
 aeterna_entry('bombastic', 'bombastic — (adj) high-sounding but with little meaning; inflated\nSynonyms: pompous, grandiloquent, turgid\nAntonyms: modest, plain').
 aeterna_entry('bond', 'bond — (verb) establish a close connection; (noun) a connection or tie between people\nSynonyms: connect, unite, attach, tie, connection, link, attachment\nAntonyms: separate').
-aeterna_entry('bone', 'bone — (adj) made of or resembling bone; (noun) any of the hard pieces forming the skeleton; (noun) any of the hard pieces forming the skeleton').
+aeterna_entry('bone', 'bone — (adj) made of or resembling bone; (noun) any of the hard pieces forming the skeleton').
 aeterna_entry('bonnet', 'bonnet — (noun) a hat tied under the chin, worn by women and babies').
 aeterna_entry('bonobo', 'bonobo — (noun) a great ape similar to but slighter than the chimpanzee\nSynonyms: pygmy chimpanzee\nBroader: ape, primate, mammal, animal').
 aeterna_entry('bony', 'bony — (adj) having prominent bones; thin\nSynonyms: skinny, gaunt, scrawny, angular\nAntonyms: plump, fleshy').
@@ -5942,7 +5973,7 @@ aeterna_entry('botany', 'botany — (noun) the study of plants').
 aeterna_entry('botch', 'botch — (verb) carry out clumsily and badly\nSynonyms: bungle, mishandle, fumble\nAntonyms: perfect, master').
 aeterna_entry('bother', 'bother — (verb) take the trouble to do something; annoy or disturb\nSynonyms: trouble, annoy, pester, disturb\nAntonyms: ignore').
 aeterna_entry('bottle', 'bottle — (verb) put into bottles; suppress emotion; (noun) a container with a narrow neck for holding liquids\nSynonyms: contain, store, suppress, flask, jar, container, vial\nAntonyms: release\nBroader: container, artifact').
-aeterna_entry('bottlenose', 'bottlenose — (noun) a dolphin with a short rounded snout\nSynonyms: dolphin, cetacean').
+aeterna_entry('bottlenose', 'bottlenose — (noun) a dolphin with a short rounded snout').
 aeterna_entry('bottom', 'bottom — (adj) situated at the lowest point\nSynonyms: lowest, undermost, base\nAntonyms: top, highest').
 aeterna_entry('bottomless', 'bottomless — (adj) extremely deep; seemingly without limit\nSynonyms: fathomless, unfathomable, abyssal, infinite\nAntonyms: shallow, finite').
 aeterna_entry('boulder', 'boulder — (noun) a large rock, especially one rounded by erosion\nSynonyms: rock, stone\nAntonyms: pebble').
@@ -5984,7 +6015,7 @@ aeterna_entry('branch', 'branch — (verb) divide into separate parts or directi
 aeterna_entry('brand', 'brand — (verb) give a distinctive name or identity to; (noun) a type of product made by a company under a particular name\nSynonyms: label, stamp, mark, trademark, make').
 aeterna_entry('brandish', 'brandish — (verb) wave or flourish as a threat\nSynonyms: wave, flourish, wield, swing').
 aeterna_entry('brash', 'brash — (adj) self-assertive in a rude or noisy way\nSynonyms: impudent, cocky, bold\nAntonyms: meek, reserved').
-aeterna_entry('brass', 'brass — (adj) made of brass\nBroader: metal, material, substance').
+aeterna_entry('brass', 'brass — (adj) made of brass; (noun) a yellow alloy of copper and zinc\nBroader: metal, material, substance').
 aeterna_entry('brat', 'brat — (noun) a badly behaved child\nSynonyms: rascal, imp, monster').
 aeterna_entry('bratwurst', 'bratwurst — (noun) a seasoned German pork sausage\nSynonyms: sausage').
 aeterna_entry('brave', 'brave — (adj) ready to face and endure danger or pain; (verb) face and endure difficulty with courage; (noun) brave people considered collectively; a courageous person\nSynonyms: courageous, fearless, bold, valiant, daring, face, confront, withstand, …\nAntonyms: cowardly, timid, fearful, avoid, flee, cowards').
@@ -6007,7 +6038,7 @@ aeterna_entry('breathless', 'breathless — (adj) gasping for breath; full of ex
 aeterna_entry('breathlessly', 'breathlessly — (adv) in a manner short of breath, as from excitement\nSynonyms: pantingly, gaspingly, eagerly\nAntonyms: calmly, evenly').
 aeterna_entry('breathtaking', 'breathtaking — (adj) astonishing or awe-inspiring\nSynonyms: stunning, spectacular, awesome\nAntonyms: dull, unremarkable').
 aeterna_entry('breed', 'breed — (verb) produce offspring; raise\nSynonyms: reproduce, rear, propagate').
-aeterna_entry('breeze', 'breeze — (noun) a gentle wind; (noun) a gentle wind\nSynonyms: wind, draft, zephyr\nAntonyms: gale').
+aeterna_entry('breeze', 'breeze — (noun) a gentle wind\nSynonyms: wind, draft, zephyr\nAntonyms: gale').
 aeterna_entry('breezeway', 'breezeway — (noun) a roofed open passage between buildings\nSynonyms: passage, walkway, corridor').
 aeterna_entry('brew', 'brew — (verb) make beer or tea; be in preparation\nSynonyms: ferment, steep, concoct').
 aeterna_entry('brewery', 'brewery — (noun) a place where beer is made\nSynonyms: brewhouse').
@@ -6048,14 +6079,14 @@ aeterna_entry('broil', 'broil — (verb) cook by direct exposure to heat\nSynony
 aeterna_entry('broiler', 'broiler — (noun) a young chicken raised for meat\nSynonyms: chicken, fowl').
 aeterna_entry('broken', 'broken — (adj) fractured, damaged, or not working\nSynonyms: fractured, shattered, busted\nAntonyms: intact, working').
 aeterna_entry('broker', 'broker — (verb) arrange or negotiate a deal; (noun) a person who buys and sells on behalf of others\nSynonyms: negotiate, mediate, arrange, agent, dealer').
-aeterna_entry('bronze', 'bronze — (adj) made of or having the color of bronze\nSynonyms: brazen, coppery\nBroader: metal, material, substance').
+aeterna_entry('bronze', 'bronze — (adj) made of or having the color of bronze; (noun) a brown alloy of copper and tin\nSynonyms: brazen, coppery\nBroader: metal, material, substance').
 aeterna_entry('brooch', 'brooch — (noun) an ornament fastened to clothing with a pin\nSynonyms: pin, clasp').
 aeterna_entry('brood', 'brood — (verb) think anxiously or moodily; sit on eggs\nSynonyms: sulk, mope, ponder, fret').
 aeterna_entry('brooding', 'brooding — (adj) deeply or seriously thoughtful; menacing\nSynonyms: pensive, moody, ruminative\nAntonyms: carefree, lighthearted').
 aeterna_entry('brook', 'brook — (noun) a small stream\nSynonyms: stream, creek, rivulet').
 aeterna_entry('broom', 'broom — (noun) a long-handled brush for sweeping floors\nSynonyms: besom').
 aeterna_entry('broth', 'broth — (noun) a savory liquid made by simmering meat or vegetables\nSynonyms: stock, bouillon, soup').
-aeterna_entry('brother', 'brother — (noun) a male sibling; (noun) a male sibling\nSynonyms: sibling\nAntonyms: sister\nBroader: sibling, man, person, human').
+aeterna_entry('brother', 'brother — (noun) a male sibling\nSynonyms: sibling\nAntonyms: sister\nBroader: sibling, man, person, human').
 aeterna_entry('browbeat', 'browbeat — (verb) intimidate with stern words or looks\nSynonyms: bully, intimidate, coerce\nAntonyms: coax').
 aeterna_entry('brown', 'brown — (adj) of the color brown; (verb) make or become brown by cooking; (noun) the color of earth or wood\nSynonyms: tan, chestnut, umber, sear, fry, sauté\nBroader: color').
 aeterna_entry('brownie', 'brownie — (noun) a rich dense chocolate bar cake\nSynonyms: bar, cake').
@@ -6149,7 +6180,7 @@ aeterna_entry('butcher', 'butcher — (verb) slaughter; ruin through clumsiness;
 aeterna_entry('butt', 'butt — (verb) strike or push with the head\nSynonyms: ram, headbutt, jab').
 aeterna_entry('butter', 'butter — (verb) spread with butter; flatter excessively; (noun) a soft fatty food made by churning cream; (noun) a soft yellow fat made by churning cream\nSynonyms: spread, flatter, coax\nBroader: food').
 aeterna_entry('buttercup', 'buttercup — (noun) a wild plant with glossy yellow cup-shaped flowers').
-aeterna_entry('butterfly', 'butterfly — (noun) an insect with large, often colorful wings; (noun) an insect with large, often colorful wings\nSynonyms: lepidopteran, insect\nBroader: insect, animal').
+aeterna_entry('butterfly', 'butterfly — (noun) an insect with large, often colorful wings\nSynonyms: lepidopteran, insect\nBroader: insect, animal').
 aeterna_entry('butternut', 'butternut — (noun) a bell-shaped winter squash with sweet flesh\nSynonyms: squash, vegetable').
 aeterna_entry('buttery', 'buttery — (adj) containing or tasting of butter; smooth\nSynonyms: creamy, rich, smooth').
 aeterna_entry('buttock', 'buttock — (noun) either of the two rounded fleshy parts of the rump\nSynonyms: rump, cheek').
@@ -6311,7 +6342,7 @@ aeterna_entry('cash', 'cash — (noun) money in the form of coins or banknotes\n
 aeterna_entry('cashew', 'cashew — (noun) a kidney-shaped edible nut\nSynonyms: nut').
 aeterna_entry('cashier', 'cashier — (noun) a person who handles payments at a shop or bank\nSynonyms: teller').
 aeterna_entry('cashless', 'cashless — (adj) operating without physical money\nSynonyms: digital, electronic, contactless\nAntonyms: cash-based').
-aeterna_entry('cashmere', 'cashmere — (adj) made of fine soft cashmere wool').
+aeterna_entry('cashmere', 'cashmere — (adj) made of fine soft cashmere wool; (noun) fine soft wool from a breed of goat').
 aeterna_entry('casino', 'casino — (noun) a place for gambling\nSynonyms: gambling house, gaming house').
 aeterna_entry('cask', 'cask — (noun) a wooden barrel for storing liquids\nSynonyms: barrel, keg, tun').
 aeterna_entry('cassava', 'cassava — (noun) a starchy tropical root used as food\nSynonyms: root, vegetable, manioc').
@@ -6391,7 +6422,7 @@ aeterna_entry('centrally', 'centrally — (adv) in or from the center\nSynonyms:
 aeterna_entry('centrifuge', 'centrifuge — (verb) separate substances by spinning at high speed\nSynonyms: spin, separate, whirl').
 aeterna_entry('century', 'century — (noun) a period of one hundred years').
 aeterna_entry('ceo', 'ceo — (noun) the chief executive officer of a company\nSynonyms: executive, director, boss').
-aeterna_entry('ceramic', 'ceramic — (adj) made of fired clay').
+aeterna_entry('ceramic', 'ceramic — (adj) made of fired clay; (noun) a material made by firing clay at a high temperature').
 aeterna_entry('cerberus', 'cerberus — (noun) the mythical multi-headed dog guarding the underworld').
 aeterna_entry('cereal', 'cereal — (noun) a breakfast food made from processed grain\nSynonyms: grain').
 aeterna_entry('cerebral', 'cerebral — (adj) intellectual rather than emotional\nSynonyms: intellectual, analytical, rational, scholarly\nAntonyms: emotional, instinctive').
@@ -6403,7 +6434,7 @@ aeterna_entry('certainly', 'certainly — (adv) without doubt; surely\nSynonyms:
 aeterna_entry('certainty', 'certainty — (noun) firm conviction; a sure fact\nSynonyms: assurance, confidence, sureness\nAntonyms: doubt').
 aeterna_entry('certify', 'certify — (verb) attest formally that something is true\nSynonyms: confirm, verify, accredit\nAntonyms: disavow').
 aeterna_entry('cerulean', 'cerulean — (adj) of a deep sky-blue color\nSynonyms: azure, sky-blue, cobalt').
-aeterna_entry('cetacean', 'cetacean\nBroader: mammal, animal\nNarrower: dolphin, whale').
+aeterna_entry('cetacean', 'cetacean\nBroader: mammal, animal\nNarrower: dolphin, porpoise, whale').
 aeterna_entry('chafe', 'chafe — (verb) make sore by rubbing; feel irritation\nSynonyms: rub, abrade, fret\nAntonyms: soothe').
 aeterna_entry('chai', 'chai — (noun) a spiced tea brewed with milk\nSynonyms: tea').
 aeterna_entry('chain', 'chain — (verb) fasten or restrain with a chain; (noun) a connected series of metal links\nSynonyms: fetter, shackle, bind, links\nAntonyms: unchain, free').
@@ -6463,7 +6494,7 @@ aeterna_entry('checkout', 'checkout — (noun) the place where one pays in a sto
 aeterna_entry('checkpoint', 'checkpoint — (verb) save the current state so it can be resumed\nSynonyms: save, snapshot, bookmark, record').
 aeterna_entry('checkup', 'checkup — (noun) a routine medical examination\nSynonyms: examination, exam').
 aeterna_entry('cheddar', 'cheddar — (noun) a firm yellow or white cow\'s-milk cheese\nSynonyms: cheese').
-aeterna_entry('cheek', 'cheek — (noun) either side of the face below the eye; (noun) either side of the face below the eye\nSynonyms: jowl').
+aeterna_entry('cheek', 'cheek — (noun) either side of the face below the eye\nSynonyms: jowl').
 aeterna_entry('cheeky', 'cheeky — (adj) impudent or irreverent, often endearingly\nSynonyms: impudent, impertinent, brazen, saucy\nAntonyms: polite, respectful').
 aeterna_entry('cheer', 'cheer — (verb) shout for joy or in praise; comfort or gladden\nSynonyms: applaud, root, encourage, gladden\nAntonyms: boo, jeer').
 aeterna_entry('cheerful', 'cheerful — (adj) noticeably happy and optimistic\nSynonyms: happy, jolly, upbeat\nAntonyms: gloomy, glum, sad').
@@ -6638,7 +6669,7 @@ aeterna_entry('closet', 'closet — (noun) a tall cupboard or small room for sto
 aeterna_entry('clot', 'clot — (verb) form into a thick, coagulated mass\nSynonyms: coagulate, congeal, thicken, curdle\nAntonyms: dissolve, thin').
 aeterna_entry('cloth', 'cloth — (noun) woven or felted fabric\nSynonyms: fabric, material, textile').
 aeterna_entry('clothe', 'clothe — (verb) provide with clothes; cover\nSynonyms: dress, attire, garb\nAntonyms: undress, strip').
-aeterna_entry('cloud', 'cloud — (verb) make or become obscure or gloomy; (noun) a visible mass of water droplets floating in the sky; (noun) a visible mass of water droplets floating in the sky\nSynonyms: obscure, dim, muddle, vapor, haze\nAntonyms: clarify, brighten\nBroader: weather, nature').
+aeterna_entry('cloud', 'cloud — (verb) make or become obscure or gloomy; (noun) a visible mass of water droplets floating in the sky\nSynonyms: obscure, dim, muddle, vapor, haze\nAntonyms: clarify, brighten\nBroader: weather, nature').
 aeterna_entry('cloudburst', 'cloudburst — (noun) a sudden, violent downpour of rain\nSynonyms: downpour, deluge, rainstorm').
 aeterna_entry('clouded', 'clouded — (adj) darkened or obscured; not clear\nSynonyms: obscured, hazy, murky\nAntonyms: clear, bright').
 aeterna_entry('cloudless', 'cloudless — (adj) free of clouds; clear and bright\nSynonyms: clear, unclouded, sunny, fair\nAntonyms: overcast, cloudy').
@@ -6689,7 +6720,7 @@ aeterna_entry('codify', 'codify — (verb) arrange into a systematic code or sys
 aeterna_entry('coerce', 'coerce — (verb) compel by force or threats\nSynonyms: force, pressure, compel\nAntonyms: persuade, coax').
 aeterna_entry('coercive', 'coercive — (adj) using force or threats to compel\nSynonyms: forceful, compelling, oppressive\nAntonyms: voluntary, consensual').
 aeterna_entry('coexist', 'coexist — (verb) exist at the same time or place\nSynonyms: cohabit, coincide\nAntonyms: conflict').
-aeterna_entry('coffee', 'coffee — (noun) a hot drink made from roasted ground coffee beans; (noun) a hot drink made from roasted ground coffee beans\nSynonyms: brew, espresso\nBroader: beverage, substance').
+aeterna_entry('coffee', 'coffee — (noun) a hot drink made from roasted ground coffee beans\nSynonyms: brew, espresso\nBroader: beverage, substance').
 aeterna_entry('coffeemaker', 'coffeemaker — (noun) an appliance for brewing coffee\nSynonyms: percolator').
 aeterna_entry('cogent', 'cogent — (adj) clear, logical, and convincing\nSynonyms: convincing, persuasive, compelling\nAntonyms: unconvincing, weak').
 aeterna_entry('cogitate', 'cogitate — (verb) think deeply and carefully about something\nSynonyms: ponder, contemplate, deliberate, muse').
@@ -6968,7 +6999,7 @@ aeterna_entry('conspirator', 'conspirator — (noun) a person involved in a secr
 aeterna_entry('conspire', 'conspire — (verb) plot secretly to do something unlawful\nSynonyms: plot, scheme, collude').
 aeterna_entry('constant', 'constant — (adj) occurring continuously; unchanging\nSynonyms: continuous, perpetual, steady\nAntonyms: intermittent, variable').
 aeterna_entry('constantly', 'constantly — (adv) continuously over a period of time\nSynonyms: continually, perpetually, incessantly, always\nAntonyms: rarely, occasionally').
-aeterna_entry('constellation', 'constellation — (noun) a group of stars forming a recognizable pattern; (noun) a group of stars forming a recognizable pattern\nSynonyms: cluster').
+aeterna_entry('constellation', 'constellation — (noun) a group of stars forming a recognizable pattern\nSynonyms: cluster').
 aeterna_entry('constitute', 'constitute — (verb) be a part of; form or compose\nSynonyms: compose, form, comprise').
 aeterna_entry('constitution', 'constitution — (noun) the body of fundamental principles by which a state is governed').
 aeterna_entry('constitutional', 'constitutional — (adj) relating to or in accordance with a constitution\nSynonyms: lawful, statutory, legitimate\nAntonyms: unconstitutional').
@@ -7123,7 +7154,7 @@ aeterna_entry('cosy', 'cosy — (adj) giving a feeling of comfort and warmth\nSy
 aeterna_entry('cot', 'cot — (noun) a small bed for a baby or young child\nSynonyms: crib').
 aeterna_entry('coterminous', 'coterminous — (adj) having the same boundaries or extent\nSynonyms: coextensive, conterminous, commensurate').
 aeterna_entry('cottage', 'cottage — (noun) a small, simple house, typically in the country\nSynonyms: cabin, bungalow, lodge\nAntonyms: mansion\nBroader: building, structure').
-aeterna_entry('cotton', 'cotton — (adj) made of or resembling cotton\nBroader: material, substance').
+aeterna_entry('cotton', 'cotton — (adj) made of or resembling cotton; (noun) the soft white fiber of a plant, or the cloth made from it\nBroader: material, substance').
 aeterna_entry('cottontail', 'cottontail — (noun) an American rabbit with a fluffy white tail\nSynonyms: rabbit, bunny').
 aeterna_entry('couch', 'couch — (verb) express in a particular style of language; (noun) a long upholstered seat for several people\nSynonyms: phrase, frame, express, sofa, settee\nBroader: furniture, artifact').
 aeterna_entry('cougar', 'cougar — (noun) a large tawny American wild cat\nSynonyms: puma, mountain lion').
@@ -7252,7 +7283,7 @@ aeterna_entry('criticize', 'criticize — (verb) indicate the faults of in a dis
 aeterna_entry('critique', 'critique — (verb) evaluate in a detailed, analytical way\nSynonyms: evaluate, assess, review').
 aeterna_entry('croak', 'croak — (verb) make a deep hoarse sound\nSynonyms: rasp, grunt, caw').
 aeterna_entry('crochet', 'crochet — (verb) make fabric by looping yarn with a hook\nSynonyms: knit, weave, stitch').
-aeterna_entry('crocodile', 'crocodile — (noun) a large predatory reptile of tropical waters; (noun) a large predatory reptile of tropical waters\nSynonyms: reptile, crocodilian\nBroader: reptile, animal').
+aeterna_entry('crocodile', 'crocodile — (noun) a large predatory reptile of tropical waters\nSynonyms: reptile, crocodilian\nBroader: reptile, animal').
 aeterna_entry('crocus', 'crocus — (noun) a small spring plant with cup-shaped flowers from a corm').
 aeterna_entry('croissant', 'croissant — (noun) a buttery crescent-shaped pastry roll\nSynonyms: pastry, roll').
 aeterna_entry('crony', 'crony — (noun) a close friend or companion\nSynonyms: pal, buddy, chum').
@@ -7402,7 +7433,7 @@ aeterna_entry('damn', 'damn — (verb) condemn; curse\nSynonyms: condemn, curse,
 aeterna_entry('damp', 'damp — (adj) slightly wet\nSynonyms: moist, humid, clammy\nAntonyms: dry').
 aeterna_entry('dampen', 'dampen — (verb) make slightly wet; lessen intensity\nSynonyms: moisten, muffle, dull, deaden\nAntonyms: dry, intensify').
 aeterna_entry('damselfly', 'damselfly — (noun) a slender insect related to the dragonfly\nSynonyms: insect').
-aeterna_entry('dance', 'dance — (verb) move rhythmically to music; (noun) a series of rhythmic movements to music; (noun) a series of rhythmic movements to music\nSynonyms: prance, sway, waltz, ballet, jig').
+aeterna_entry('dance', 'dance — (verb) move rhythmically to music; (noun) a series of rhythmic movements to music\nSynonyms: prance, sway, waltz, ballet, jig').
 aeterna_entry('dancer', 'dancer — (noun) a person who dances\nSynonyms: ballerina, performer\nBroader: person, human').
 aeterna_entry('dandelion', 'dandelion — (noun) a weed with a yellow flower and fluffy seed head').
 aeterna_entry('danger', 'danger — (noun) the possibility of suffering harm\nSynonyms: peril, risk, hazard, threat, jeopardy\nAntonyms: safety, security').
@@ -7427,7 +7458,7 @@ aeterna_entry('database', 'database — (noun) a structured collection of data h
 aeterna_entry('date', 'date — (verb) establish the age of; go out romantically with; (noun) the sweet edible fruit of the date palm\nSynonyms: age, court, see, fruit').
 aeterna_entry('dated', 'dated — (adj) old-fashioned; marked with a date\nSynonyms: outdated, old-fashioned, passé\nAntonyms: current, modern').
 aeterna_entry('daub', 'daub — (verb) coat or smear crudely\nSynonyms: smear, plaster, slather').
-aeterna_entry('daughter', 'daughter — (noun) a female child in relation to her parents; (noun) a female child in relation to her parents\nAntonyms: son').
+aeterna_entry('daughter', 'daughter — (noun) a female child in relation to her parents\nAntonyms: son').
 aeterna_entry('daunt', 'daunt — (verb) make fearful or discouraged\nSynonyms: intimidate, dishearten, dismay, cow\nAntonyms: embolden, encourage').
 aeterna_entry('daunting', 'daunting — (adj) seeming difficult to deal with; intimidating\nSynonyms: intimidating, formidable, forbidding, discouraging\nAntonyms: reassuring, manageable').
 aeterna_entry('dauntless', 'dauntless — (adj) showing fearless determination\nSynonyms: fearless, intrepid, undaunted\nAntonyms: fearful, timid').
@@ -7629,7 +7660,7 @@ aeterna_entry('den', 'den — (noun) a small private room; a wild animal\'s lair
 aeterna_entry('denationalize', 'denationalize — (verb) transfer from public to private ownership\nSynonyms: privatize\nAntonyms: nationalize').
 aeterna_entry('denature', 'denature — (verb) alter the natural structure of a substance or protein\nSynonyms: alter, degrade, adulterate, spoil').
 aeterna_entry('denigrate', 'denigrate — (verb) criticize unfairly; belittle\nSynonyms: disparage, belittle, malign\nAntonyms: praise, extol').
-aeterna_entry('denim', 'denim — (adj) made of sturdy cotton denim').
+aeterna_entry('denim', 'denim — (adj) made of sturdy cotton denim; (noun) a hard-wearing cotton cloth, usually blue, used for jeans').
 aeterna_entry('denote', 'denote — (verb) be a sign of; indicate\nSynonyms: indicate, signify, represent, mean').
 aeterna_entry('denounce', 'denounce — (verb) publicly condemn\nSynonyms: condemn, decry, censure, vilify\nAntonyms: praise, endorse').
 aeterna_entry('dense', 'dense — (adj) closely packed together; hard to penetrate\nSynonyms: thick, compact, crowded, concentrated\nAntonyms: sparse, thin').
@@ -8069,7 +8100,7 @@ aeterna_entry('doleful', 'doleful — (adj) expressing sorrow; mournful\nSynonym
 aeterna_entry('doll', 'doll — (noun) a small model of a person, used as a toy\nSynonyms: figure, figurine\nBroader: toy, artifact').
 aeterna_entry('dollar', 'dollar — (noun) a unit of currency; a banknote or coin\nSynonyms: buck, note').
 aeterna_entry('dolorous', 'dolorous — (adj) expressing great sorrow or distress\nSynonyms: mournful, doleful, sorrowful, lugubrious\nAntonyms: cheerful, joyful').
-aeterna_entry('dolphin', 'dolphin — (noun) an intelligent marine mammal with a beaklike snout; (noun) a small intelligent marine mammal with a beaklike snout\nSynonyms: porpoise, cetacean\nBroader: cetacean, mammal, animal').
+aeterna_entry('dolphin', 'dolphin — (noun) a small intelligent whale with a long beak\nBroader: whale, cetacean, mammal, animal').
 aeterna_entry('domain', 'domain — (noun) an area of activity or knowledge\nSynonyms: realm, field, sphere, territory').
 aeterna_entry('dome', 'dome — (noun) a rounded vault forming the roof of a building\nSynonyms: cupola, vault').
 aeterna_entry('domed', 'domed — (adj) having a rounded vault as a roof or shape').
@@ -8082,7 +8113,7 @@ aeterna_entry('domineering', 'domineering — (adj) asserting will over others i
 aeterna_entry('domino', 'domino — (noun) a small oblong piece marked with spots, used in a tile game').
 aeterna_entry('don', 'don — (verb) put on an item of clothing\nSynonyms: wear, put on, assume\nAntonyms: doff, remove').
 aeterna_entry('donate', 'donate — (verb) give to a good cause\nSynonyms: give, contribute, bestow, gift\nAntonyms: withhold').
-aeterna_entry('donkey', 'donkey — (noun) a domesticated hoofed mammal of the horse family; (noun) a domesticated hoofed mammal of the horse family\nSynonyms: ass, burro, mule\nBroader: equine, mammal, animal').
+aeterna_entry('donkey', 'donkey — (noun) a domesticated hoofed mammal of the horse family\nSynonyms: ass, burro, mule\nBroader: equine, mammal, animal').
 aeterna_entry('donor', 'donor — (noun) a person who gives or donates something\nSynonyms: giver, benefactor, contributor\nAntonyms: recipient').
 aeterna_entry('donut', 'donut — (noun) a small fried ring-shaped cake\nSynonyms: doughnut').
 aeterna_entry('doodle', 'doodle — (verb) scribble absent-mindedly\nSynonyms: scribble, sketch, scrawl').
@@ -8244,7 +8275,7 @@ aeterna_entry('dyspeptic', 'dyspeptic — (adj) irritable and bad-tempered\nSyno
 aeterna_entry('dystopian', 'dystopian — (adj) relating to an imagined oppressive or grim society\nSynonyms: bleak, oppressive, apocalyptic, nightmarish\nAntonyms: utopian, idyllic').
 aeterna_entry('eager', 'eager — (adj) keenly wanting to do or have something\nSynonyms: keen, enthusiastic, avid\nAntonyms: reluctant, indifferent').
 aeterna_entry('eagerly', 'eagerly — (adv) with keen interest or enthusiasm\nSynonyms: keenly, enthusiastically, avidly, readily\nAntonyms: reluctantly, unwillingly').
-aeterna_entry('eagle', 'eagle — (noun) a large bird of prey with keen sight and powerful flight; (noun) a large bird of prey with keen sight and powerful flight\nSynonyms: raptor, bird-of-prey\nBroader: bird, animal').
+aeterna_entry('eagle', 'eagle — (noun) a large bird of prey with keen sight and powerful flight\nSynonyms: raptor, bird-of-prey\nBroader: bird, animal').
 aeterna_entry('ear', 'ear — (noun) the organ of hearing and balance; (noun) the organ of hearing').
 aeterna_entry('earbud', 'earbud — (noun) a small earphone worn inside the ear\nSynonyms: earphone, headphone').
 aeterna_entry('eardrum', 'eardrum — (noun) the membrane of the middle ear that vibrates with sound\nSynonyms: tympanum').
@@ -8282,7 +8313,7 @@ aeterna_entry('eat', 'eat — (verb) put food into the mouth and swallow it\nSyn
 aeterna_entry('eatery', 'eatery — (noun) an informal restaurant\nSynonyms: cafe, diner, bistro').
 aeterna_entry('eavesdrop', 'eavesdrop — (verb) secretly listen to a conversation\nSynonyms: overhear, spy, snoop').
 aeterna_entry('ebb', 'ebb — (verb) recede; decline\nSynonyms: recede, subside, wane, dwindle\nAntonyms: flow, rise').
-aeterna_entry('ebony', 'ebony — (adj) of a deep black color\nSynonyms: jet-black, black').
+aeterna_entry('ebony', 'ebony — (adj) of a deep black color; (noun) a hard dark wood from a tropical tree\nSynonyms: jet-black, black').
 aeterna_entry('ebullient', 'ebullient — (adj) cheerful and full of energy\nSynonyms: exuberant, buoyant, effervescent, vivacious\nAntonyms: gloomy, subdued').
 aeterna_entry('eccentric', 'eccentric — (adj) unconventional and slightly strange\nSynonyms: unconventional, quirky, idiosyncratic\nAntonyms: conventional, normal').
 aeterna_entry('ecclesiastical', 'ecclesiastical — (adj) relating to the Christian church or clergy\nSynonyms: clerical, churchly, priestly\nAntonyms: secular, lay').
@@ -8351,7 +8382,7 @@ aeterna_entry('elapse', 'elapse — (verb) pass by, of time\nSynonyms: pass, go 
 aeterna_entry('elastic', 'elastic — (adj) able to resume normal shape after stretching\nSynonyms: stretchy, springy, flexible, resilient\nAntonyms: rigid, stiff').
 aeterna_entry('elate', 'elate — (verb) make extremely happy and excited\nSynonyms: thrill, delight, exhilarate, overjoy\nAntonyms: depress, sadden').
 aeterna_entry('elated', 'elated — (adj) ecstatically happy\nSynonyms: overjoyed, jubilant, euphoric\nAntonyms: dejected, downcast').
-aeterna_entry('elbow', 'elbow — (verb) push or shove with the elbows; (noun) the joint between the upper and lower arm; (noun) the joint between the upper and lower arm\nSynonyms: jostle, shove, nudge, push, joint').
+aeterna_entry('elbow', 'elbow — (verb) push or shove with the elbows; (noun) the joint between the upper and lower arm\nSynonyms: jostle, shove, nudge, push, joint').
 aeterna_entry('elder', 'elder — (noun) an older, influential person\nSynonyms: senior, patriarch\nAntonyms: youth').
 aeterna_entry('elderly', 'elderly — (adj) old or aging; (noun) old people considered collectively\nSynonyms: aged, aging, senior, old, seniors\nAntonyms: young, youthful').
 aeterna_entry('eldest', 'eldest — (adj) oldest, especially of three or more people in a family\nSynonyms: oldest, firstborn, senior\nAntonyms: youngest').
@@ -8375,7 +8406,7 @@ aeterna_entry('element', 'element — (noun) a substance that cannot be broken d
 aeterna_entry('elemental', 'elemental — (adj) relating to the basic forces of nature; fundamental\nSynonyms: primal, primordial, basic, fundamental\nAntonyms: complex, refined').
 aeterna_entry('elementarily', 'elementarily — (adv) in a basic or fundamental way\nSynonyms: basically, fundamentally, simply\nAntonyms: intricately, elaborately').
 aeterna_entry('elementary', 'elementary — (adj) relating to the basics; straightforward\nSynonyms: basic, rudimentary, fundamental, simple\nAntonyms: advanced, complex').
-aeterna_entry('elephant', 'elephant — (noun) a very large mammal with a trunk and tusks; (noun) a very large mammal with a trunk and tusks\nSynonyms: pachyderm\nBroader: mammal, animal').
+aeterna_entry('elephant', 'elephant — (noun) a very large mammal with a trunk and tusks\nSynonyms: pachyderm\nBroader: mammal, animal').
 aeterna_entry('elephantine', 'elephantine — (adj) huge, clumsy, or ponderous\nSynonyms: massive, ponderous, lumbering, unwieldy\nAntonyms: dainty, nimble').
 aeterna_entry('elevate', 'elevate — (verb) raise to a higher position\nSynonyms: raise, lift, hoist, boost\nAntonyms: lower, drop').
 aeterna_entry('elevated', 'elevated — (adj) situated or placed high up\nSynonyms: raised, high, upraised\nAntonyms: low, sunken').
@@ -8432,7 +8463,7 @@ aeterna_entry('embroider', 'embroider — (verb) decorate with needlework; embel
 aeterna_entry('embroil', 'embroil — (verb) involve deeply in conflict or difficulty\nSynonyms: entangle, implicate, involve, ensnare\nAntonyms: extricate').
 aeterna_entry('embryonic', 'embryonic — (adj) in an early stage of development\nSynonyms: nascent, incipient, rudimentary, undeveloped\nAntonyms: mature, developed').
 aeterna_entry('emcee', 'emcee — (verb) act as master of ceremonies for an event\nSynonyms: host, compere, preside, announce').
-aeterna_entry('emerald', 'emerald — (adj) of a bright green color\nSynonyms: green').
+aeterna_entry('emerald', 'emerald — (adj) of a bright green color; (noun) a precious green gem\nSynonyms: green').
 aeterna_entry('emerge', 'emerge — (verb) come into view; become known\nSynonyms: appear, surface, arise, materialize\nAntonyms: vanish, submerge').
 aeterna_entry('emergency', 'emergency — (noun) a serious situation requiring immediate action\nSynonyms: crisis, urgency').
 aeterna_entry('emergent', 'emergent — (adj) in the process of coming into being or prominence\nSynonyms: emerging, rising, developing, burgeoning\nAntonyms: established, declining').
@@ -8879,7 +8910,7 @@ aeterna_entry('exuberant', 'exuberant — (adj) filled with lively energy and ex
 aeterna_entry('exude', 'exude — (verb) discharge slowly and steadily; radiate\nSynonyms: ooze, emanate, emit, radiate').
 aeterna_entry('exult', 'exult — (verb) show or feel triumphant joy\nSynonyms: rejoice, revel, glory, triumph\nAntonyms: mourn').
 aeterna_entry('exultant', 'exultant — (adj) triumphantly happy\nSynonyms: jubilant, elated, triumphant\nAntonyms: despondent').
-aeterna_entry('eye', 'eye — (verb) look at closely or with interest; (noun) the organ of sight; (noun) the organ of sight\nSynonyms: watch, observe, regard, scrutinize').
+aeterna_entry('eye', 'eye — (verb) look at closely or with interest; (noun) the organ of sight\nSynonyms: watch, observe, regard, scrutinize').
 aeterna_entry('eyeball', 'eyeball — (verb) look at or estimate by sight\nSynonyms: stare, watch, examine, scan').
 aeterna_entry('eyebrow', 'eyebrow — (noun) the strip of hair on the ridge above the eye\nSynonyms: brow').
 aeterna_entry('eyelash', 'eyelash — (noun) one of the short hairs growing on the edge of the eyelid\nSynonyms: lash').
@@ -8971,7 +9002,7 @@ aeterna_entry('fat', 'fat — (adj) having excess body weight\nSynonyms: stout, 
 aeterna_entry('fatal', 'fatal — (adj) causing death or disaster\nSynonyms: deadly, lethal, mortal\nAntonyms: harmless, beneficial').
 aeterna_entry('fate', 'fate — (noun) the development of events beyond one\'s control\nSynonyms: destiny, fortune, providence').
 aeterna_entry('fateful', 'fateful — (adj) having far-reaching, often disastrous consequences\nSynonyms: momentous, decisive, crucial\nAntonyms: trivial, inconsequential').
-aeterna_entry('father', 'father — (verb) be the male parent of; originate; (noun) a male parent; (noun) a male parent\nSynonyms: sire, beget, produce, originate, dad, papa\nAntonyms: mother\nBroader: parent, man, person, human').
+aeterna_entry('father', 'father — (verb) be the male parent of; originate; (noun) a male parent\nSynonyms: sire, beget, produce, originate, dad, papa\nAntonyms: mother\nBroader: parent, man, person, human').
 aeterna_entry('fatherland', 'fatherland — (noun) a person\'s native country, especially as an object of loyalty\nSynonyms: homeland, motherland, native land').
 aeterna_entry('fatherly', 'fatherly — (adj) kind and protective like a father\nSynonyms: paternal, protective, caring\nAntonyms: uncaring, neglectful').
 aeterna_entry('fathom', 'fathom — (verb) understand after much thought\nSynonyms: comprehend, grasp, penetrate').
@@ -9192,7 +9223,7 @@ aeterna_entry('fleck', 'fleck — (verb) mark with small patches of color\nSynon
 aeterna_entry('fledge', 'fledge — (verb) develop feathers for flight; rear until ready\nSynonyms: rear, raise, nurture, feather').
 aeterna_entry('fledgling', 'fledgling — (adj) new and inexperienced; just developing\nSynonyms: budding, emerging, nascent\nAntonyms: mature, established').
 aeterna_entry('flee', 'flee — (verb) run away from danger or pursuit\nSynonyms: escape, run, bolt, retreat\nAntonyms: face, confront').
-aeterna_entry('fleece', 'fleece — (adj) made of or resembling fleece; (verb) swindle out of money; shear wool from\nSynonyms: swindle, cheat, rob, shear').
+aeterna_entry('fleece', 'fleece — (adj) made of or resembling fleece; (verb) swindle out of money; shear wool from; (noun) the woolly coat of a sheep; a soft warm fabric\nSynonyms: swindle, cheat, rob, shear').
 aeterna_entry('fleeting', 'fleeting — (adj) lasting only a short time\nSynonyms: brief, transient, momentary\nAntonyms: lasting, enduring').
 aeterna_entry('flense', 'flense — (verb) strip the blubber or skin from\nSynonyms: strip, skin, flay').
 aeterna_entry('flesh', 'flesh — (verb) give substance to; fill out\nSynonyms: develop, expand, elaborate, amplify').
@@ -9305,7 +9336,7 @@ aeterna_entry('foreboding', 'foreboding — (adj) implying that something bad wi
 aeterna_entry('forecast', 'forecast — (verb) predict a future event or condition\nSynonyms: predict, foresee, project, prophesy').
 aeterna_entry('foreclose', 'foreclose — (verb) repossess property after default; rule out\nSynonyms: repossess, seize, preclude, bar').
 aeterna_entry('foreground', 'foreground — (verb) make a feature prominent\nSynonyms: emphasize, highlight, stress, spotlight\nAntonyms: background').
-aeterna_entry('forehead', 'forehead — (noun) the part of the face above the eyebrows; (noun) the part of the face above the eyebrows\nSynonyms: brow').
+aeterna_entry('forehead', 'forehead — (noun) the part of the face above the eyebrows\nSynonyms: brow').
 aeterna_entry('foreign', 'foreign — (adj) of or from another country; unfamiliar\nSynonyms: alien, overseas, unfamiliar\nAntonyms: domestic, native').
 aeterna_entry('foreigner', 'foreigner — (noun) a person from another country\nSynonyms: alien, outsider, stranger\nAntonyms: native').
 aeterna_entry('foreknow', 'foreknow — (verb) know in advance\nSynonyms: foresee, anticipate, predict, divine').
@@ -9514,7 +9545,7 @@ aeterna_entry('funk', 'funk — (verb) shrink from in fear; avoid; (noun) dance 
 aeterna_entry('funky', 'funky — (adj) stylish and unconventional; having a strong smell\nSynonyms: offbeat, groovy, unconventional, stylish\nAntonyms: conventional, staid').
 aeterna_entry('funnel', 'funnel — (verb) channel or guide through a narrow point\nSynonyms: channel, direct, pour, convey').
 aeterna_entry('funny', 'funny — (adj) causing laughter or amusement\nSynonyms: amusing, humorous, comical, hilarious, witty\nAntonyms: serious, dull, boring').
-aeterna_entry('fur', 'fur — (adj) made of or covered with animal fur').
+aeterna_entry('fur', 'fur — (adj) made of or covered with animal fur; (noun) the thick soft hair that covers many mammals').
 aeterna_entry('furbish', 'furbish — (verb) brighten up; renovate\nSynonyms: polish, burnish, renovate, spruce').
 aeterna_entry('furious', 'furious — (adj) extremely angry\nSynonyms: enraged, livid, irate, angry\nAntonyms: calm, pleased').
 aeterna_entry('furl', 'furl — (verb) roll or fold up neatly\nSynonyms: roll up, fold, wrap, gather\nAntonyms: unfurl').
@@ -10031,7 +10062,7 @@ aeterna_entry('haggard', 'haggard — (adj) looking exhausted and unwell\nSynony
 aeterna_entry('haggle', 'haggle — (verb) dispute over terms or price\nSynonyms: bargain, barter, wrangle').
 aeterna_entry('hail', 'hail — (verb) call out to; acclaim enthusiastically; (noun) frozen rain falling as pellets of ice; (noun) frozen rain falling as small balls of ice\nSynonyms: greet, salute, acclaim, summon, sleet, ice\nBroader: weather, nature').
 aeterna_entry('hailstorm', 'hailstorm — (noun) a storm in which hail falls\nSynonyms: storm, hail').
-aeterna_entry('hair', 'hair — (noun) the fine threadlike strands growing from the skin; (noun) the fine threadlike strands growing from the skin\nSynonyms: locks, mane').
+aeterna_entry('hair', 'hair — (noun) the fine threadlike strands growing from the skin\nSynonyms: locks, mane').
 aeterna_entry('hairbrush', 'hairbrush — (noun) a brush for grooming the hair\nSynonyms: brush, comb').
 aeterna_entry('hairdresser', 'hairdresser — (noun) a person who cuts and styles hair\nSynonyms: stylist, barber, coiffeur').
 aeterna_entry('hairpin', 'hairpin — (noun) a U-shaped pin for holding hair in place\nSynonyms: bobby pin, clip, barrette').
@@ -10065,7 +10096,7 @@ aeterna_entry('hammock', 'hammock — (noun) a hanging bed of canvas or netting 
 aeterna_entry('hamper', 'hamper — (verb) hinder the movement or progress of; (noun) a large basket with a lid\nSynonyms: impede, hinder, obstruct, encumber, basket, laundry basket\nAntonyms: aid, help').
 aeterna_entry('hamster', 'hamster — (noun) a small rodent with cheek pouches, kept as a pet\nSynonyms: rodent').
 aeterna_entry('hamstring', 'hamstring — (verb) severely restrict the efficiency or ability of\nSynonyms: cripple, hamper, hinder, disable\nAntonyms: enable, free').
-aeterna_entry('hand', 'hand — (verb) pass or give with the hand; (noun) the end of the arm beyond the wrist, with fingers and thumb; (noun) the end of the arm beyond the wrist, with fingers and thumb\nSynonyms: pass, give, deliver, convey').
+aeterna_entry('hand', 'hand — (verb) pass or give with the hand; (noun) the end of the arm beyond the wrist, with fingers and thumb\nSynonyms: pass, give, deliver, convey').
 aeterna_entry('handbag', 'handbag — (noun) a small bag carried for personal items\nSynonyms: purse, bag, clutch').
 aeterna_entry('handbook', 'handbook — (noun) a small reference book\nSynonyms: manual, guide, companion').
 aeterna_entry('handcuff', 'handcuff — (verb) restrain with metal shackles; hamper\nSynonyms: shackle, manacle, restrain, hamper\nAntonyms: free').
@@ -10122,7 +10153,7 @@ aeterna_entry('hashtag', 'hashtag — (verb) label an online post with a hashtag
 aeterna_entry('hasten', 'hasten — (verb) be quick to do; cause to happen sooner\nSynonyms: hurry, rush, accelerate, expedite\nAntonyms: delay, slow').
 aeterna_entry('hastily', 'hastily — (adv) with excessive speed or urgency; hurriedly\nSynonyms: hurriedly, quickly, rashly\nAntonyms: slowly, carefully').
 aeterna_entry('hasty', 'hasty — (adj) done with excessive speed; hurried\nSynonyms: hurried, rushed, precipitate\nAntonyms: deliberate, leisurely').
-aeterna_entry('hat', 'hat — (verb) provide or cover with a hat; (noun) a covering for the head; (noun) a covering for the head\nSynonyms: cap, cover, crown, headgear, bonnet\nBroader: garment, clothing').
+aeterna_entry('hat', 'hat — (verb) provide or cover with a hat; (noun) a covering for the head\nSynonyms: cap, cover, crown, headgear, bonnet\nBroader: garment, clothing').
 aeterna_entry('hatch', 'hatch — (verb) emerge from an egg; devise a plan or scheme\nSynonyms: emerge, incubate, devise, concoct').
 aeterna_entry('hatchback', 'hatchback — (noun) a car with a rear door that opens upward\nSynonyms: car, auto').
 aeterna_entry('hatchet', 'hatchet — (noun) a small axe with a short handle for use in one hand\nSynonyms: axe').
@@ -10272,7 +10303,7 @@ aeterna_entry('highway', 'highway — (noun) a main public road connecting major
 aeterna_entry('hijack', 'hijack — (verb) illegally seize control of a vehicle in transit\nSynonyms: commandeer, seize, capture, expropriate').
 aeterna_entry('hike', 'hike — (verb) walk a long distance; raise sharply\nSynonyms: trek, tramp, ramble, raise').
 aeterna_entry('hilarious', 'hilarious — (adj) extremely funny\nSynonyms: uproarious, side-splitting, comical, funny\nAntonyms: unfunny, tedious').
-aeterna_entry('hill', 'hill — (noun) a naturally raised area of land, lower than a mountain; (noun) a naturally raised area of land, lower than a mountain\nSynonyms: mound, knoll, rise\nAntonyms: valley\nBroader: landform, nature').
+aeterna_entry('hill', 'hill — (noun) a naturally raised area of land, lower than a mountain\nSynonyms: mound, knoll, rise\nAntonyms: valley\nBroader: landform, nature').
 aeterna_entry('hilly', 'hilly — (adj) having many hills; uneven and steep\nSynonyms: undulating, rolling, mountainous, rugged\nAntonyms: flat, level').
 aeterna_entry('hinder', 'hinder — (verb) create difficulties for; impede\nSynonyms: impede, obstruct, hamper, block\nAntonyms: help, aid').
 aeterna_entry('hinge', 'hinge — (verb) depend on or be contingent upon\nSynonyms: depend, hang, rest, turn').
@@ -10332,7 +10363,7 @@ aeterna_entry('hone', 'hone — (verb) sharpen; refine over time\nSynonyms: shar
 aeterna_entry('honest', 'honest — (adj) free of deceit; truthful and sincere\nSynonyms: truthful, sincere, trustworthy, frank, candid\nAntonyms: dishonest, deceitful, lying').
 aeterna_entry('honestly', 'honestly — (adv) in a truthful and sincere way\nSynonyms: truthfully, sincerely, frankly, candidly\nAntonyms: dishonestly, deceitfully').
 aeterna_entry('honesty', 'honesty — (noun) the quality of being truthful\nSynonyms: truthfulness, integrity, sincerity\nAntonyms: dishonesty').
-aeterna_entry('honey', 'honey — (noun) a sweet sticky substance made by bees; (noun) a sweet sticky substance made by bees\nSynonyms: nectar, sweetener').
+aeterna_entry('honey', 'honey — (noun) a sweet sticky substance made by bees\nSynonyms: nectar, sweetener').
 aeterna_entry('honeybee', 'honeybee — (noun) a social bee that produces honey\nSynonyms: bee').
 aeterna_entry('honeydew', 'honeydew — (noun) a melon with smooth pale skin and sweet green flesh\nSynonyms: melon, fruit').
 aeterna_entry('honk', 'honk — (verb) sound a horn; make a loud nasal sound\nSynonyms: beep, blare, toot, blast').
@@ -10432,7 +10463,7 @@ aeterna_entry('humor', 'humor — (verb) comply with the wishes of in order to p
 aeterna_entry('humorless', 'humorless — (adj) lacking a sense of humor; serious\nSynonyms: solemn, dour, grave\nAntonyms: witty, jovial').
 aeterna_entry('humorous', 'humorous — (adj) causing laughter and amusement; funny\nSynonyms: funny, amusing, witty\nAntonyms: serious, humorless').
 aeterna_entry('hump', 'hump — (verb) carry a heavy load; arch the back; (noun) a rounded mound on the back of an animal such as a camel\nSynonyms: lug, haul, carry, arch, hunch, lump, bulge').
-aeterna_entry('humpback', 'humpback — (noun) a large baleen whale known for leaping and long flippers\nSynonyms: whale, cetacean').
+aeterna_entry('humpback', 'humpback — (noun) a large baleen whale known for leaping and long flippers').
 aeterna_entry('hunch', 'hunch — (verb) raise the shoulders and bend forward\nSynonyms: crouch, stoop, huddle, arch').
 aeterna_entry('hundred', 'hundred — (adj) being or amounting to 100 in number').
 aeterna_entry('hundredth', 'hundredth — (adj) coming after the ninety-ninth; (noun) one of a hundred equal parts').
@@ -11202,7 +11233,7 @@ aeterna_entry('irritate', 'irritate — (verb) annoy; cause inflammation in\nSyn
 aeterna_entry('irritated', 'irritated — (adj) showing slight anger or annoyance\nSynonyms: annoyed, exasperated, nettled\nAntonyms: soothed, pleased').
 aeterna_entry('irritating', 'irritating — (adj) causing annoyance or anger\nSynonyms: annoying, vexing, aggravating\nAntonyms: soothing, pleasing').
 aeterna_entry('irrupt', 'irrupt — (verb) burst in suddenly and forcibly\nSynonyms: burst, erupt, invade, storm').
-aeterna_entry('island', 'island — (noun) a piece of land surrounded by water; (noun) a piece of land surrounded by water\nSynonyms: isle, islet, atoll\nAntonyms: mainland\nBroader: landform, nature').
+aeterna_entry('island', 'island — (noun) a piece of land surrounded by water\nSynonyms: isle, islet, atoll\nAntonyms: mainland\nBroader: landform, nature').
 aeterna_entry('isle', 'isle — (noun) a small island\nSynonyms: island, islet, cay').
 aeterna_entry('isolate', 'isolate — (verb) set apart from others\nSynonyms: separate, seclude, quarantine, detach\nAntonyms: integrate, unite').
 aeterna_entry('isolated', 'isolated — (adj) far away from others; set apart\nSynonyms: remote, secluded, cut off\nAntonyms: connected, accessible').
@@ -11221,18 +11252,18 @@ aeterna_entry('iterate', 'iterate — (verb) perform or state repeatedly\nSynony
 aeterna_entry('iteratively', 'iteratively — (adv) by repeating a process\nSynonyms: repeatedly, recursively, repetitively\nAntonyms: once').
 aeterna_entry('itinerant', 'itinerant — (adj) traveling from place to place\nSynonyms: nomadic, roving, peripatetic\nAntonyms: settled, stationary').
 aeterna_entry('itinerate', 'itinerate — (verb) travel from place to place\nSynonyms: journey, tour, roam, wander').
-aeterna_entry('ivory', 'ivory — (adj) of the color ivory\nSynonyms: cream, off-white').
+aeterna_entry('ivory', 'ivory — (adj) of the color ivory; (noun) the hard white material of an elephant\'s tusks\nSynonyms: cream, off-white').
 aeterna_entry('ivy', 'ivy — (noun) a woody evergreen climbing plant that clings to surfaces').
 aeterna_entry('jab', 'jab — (verb) poke or thrust sharply\nSynonyms: poke, prod, stab, thrust').
 aeterna_entry('jabber', 'jabber — (verb) talk rapidly and excitedly\nSynonyms: babble, chatter, prattle, gabble').
 aeterna_entry('jack', 'jack — (verb) raise with a mechanical device; increase; (noun) a male donkey\nSynonyms: hoist, lift, raise, boost, donkey, ass\nAntonyms: lower').
 aeterna_entry('jackal', 'jackal — (noun) a wild dog of Africa and Asia that scavenges and hunts\nSynonyms: canine').
 aeterna_entry('jackdaw', 'jackdaw — (noun) a small grey-necked crow that nests in tall structures').
-aeterna_entry('jacket', 'jacket — (noun) a short coat; (noun) a short coat\nSynonyms: coat, blazer\nBroader: garment, clothing').
+aeterna_entry('jacket', 'jacket — (noun) a short coat\nSynonyms: coat, blazer\nBroader: garment, clothing').
 aeterna_entry('jackknife', 'jackknife — (verb) fold or double up sharply\nSynonyms: fold, buckle, bend, double').
 aeterna_entry('jackrabbit', 'jackrabbit — (noun) a large North American hare with long ears and legs\nSynonyms: hare, rabbit').
 aeterna_entry('jaculatory', 'jaculatory — (adj) darting or thrown out abruptly\nSynonyms: abrupt, sudden, darting\nAntonyms: measured, gradual').
-aeterna_entry('jade', 'jade — (adj) of a bluish-green color; (verb) make or become weary or dull through overuse\nSynonyms: green, weary, tire, exhaust, fatigue\nAntonyms: refresh, invigorate').
+aeterna_entry('jade', 'jade — (adj) of a bluish-green color; (verb) make or become weary or dull through overuse; (noun) a hard green stone carved into ornaments\nSynonyms: green, weary, tire, exhaust, fatigue\nAntonyms: refresh, invigorate').
 aeterna_entry('jaded', 'jaded — (adj) tired or bored after too much of something\nSynonyms: weary, blasé, cynical\nAntonyms: fresh, enthusiastic').
 aeterna_entry('jag', 'jag — (verb) cut unevenly with notches\nSynonyms: notch, serrate, indent, nick').
 aeterna_entry('jagged', 'jagged — (adj) having rough, sharp, uneven edges\nSynonyms: serrated, ragged, craggy\nAntonyms: smooth, even').
@@ -11285,7 +11316,7 @@ aeterna_entry('jest', 'jest — (verb) speak or act in a joking manner\nSynonyms
 aeterna_entry('jet', 'jet — (adj) of a glossy deep-black color; (verb) spurt out in a stream; travel by jet\nSynonyms: jet-black, ebony, pitch-black, inky, spurt, gush, stream, spout\nAntonyms: white, pale\nBroader: aircraft, vehicle').
 aeterna_entry('jettison', 'jettison — (verb) throw or drop overboard; discard\nSynonyms: discard, dump, ditch, abandon\nAntonyms: retain').
 aeterna_entry('jew', 'jew — (noun) a member of the Jewish people or follower of Judaism\nSynonyms: hebrew, israelite').
-aeterna_entry('jewel', 'jewel — (adj) resembling a precious gem; ornamental\nSynonyms: jeweled, ornamental').
+aeterna_entry('jewel', 'jewel — (adj) resembling a precious gem; ornamental; (noun) a precious stone, cut and polished\nSynonyms: jeweled, ornamental, gem').
 aeterna_entry('jeweler', 'jeweler — (noun) a person who makes or sells jewelry and watches').
 aeterna_entry('jib', 'jib — (verb) balk or refuse to proceed\nSynonyms: balk, refuse, stop, shy').
 aeterna_entry('jibe', 'jibe — (verb) be consistent or in accord; mock\nSynonyms: agree, tally, match, taunt\nAntonyms: clash').
@@ -11348,7 +11379,7 @@ aeterna_entry('judo', 'judo — (noun) a combat sport of unarmed throwing and gr
 aeterna_entry('jug', 'jug — (verb) stew in an earthenware vessel; imprison; (noun) a deep container with a handle for liquids\nSynonyms: stew, imprison, jail, pitcher, ewer, carafe').
 aeterna_entry('juggle', 'juggle — (verb) keep several objects in motion; manage at once\nSynonyms: balance, manage, handle, alternate').
 aeterna_entry('juggler', 'juggler — (noun) a person who juggles objects for entertainment').
-aeterna_entry('juice', 'juice — (verb) extract liquid from; energize; (noun) the liquid extracted from fruit or vegetables; (noun) the liquid extracted from fruit or vegetables\nSynonyms: squeeze, press, extract, energize, nectar\nBroader: beverage, substance').
+aeterna_entry('juice', 'juice — (verb) extract liquid from; energize; (noun) the liquid extracted from fruit or vegetables\nSynonyms: squeeze, press, extract, energize, nectar\nBroader: beverage, substance').
 aeterna_entry('juicy', 'juicy — (adj) full of juice; richly interesting\nSynonyms: succulent, moist, lush\nAntonyms: dry, arid').
 aeterna_entry('jujube', 'jujube — (noun) a small dark sweet date-like fruit\nSynonyms: fruit').
 aeterna_entry('juke', 'juke — (verb) make a deceptive move to evade an opponent\nSynonyms: dodge, feint, fake, sidestep\nAntonyms: confront, engage').
@@ -11412,7 +11443,7 @@ aeterna_entry('kick', 'kick — (verb) strike with the foot\nSynonyms: boot, pun
 aeterna_entry('kid', 'kid — (verb) tease or deceive playfully; (noun) a young goat\nSynonyms: tease, joke, fool, rib, child, goat').
 aeterna_entry('kiddingly', 'kiddingly — (adv) in a teasing, joking manner\nSynonyms: teasingly, jokingly, playfully\nAntonyms: seriously, earnestly').
 aeterna_entry('kidnap', 'kidnap — (verb) seize and hold a person by force\nSynonyms: abduct, seize, snatch, capture\nAntonyms: release').
-aeterna_entry('kidney', 'kidney — (noun) either of two organs that filter waste from the blood; (noun) either of two organs that filter waste from the blood').
+aeterna_entry('kidney', 'kidney — (noun) either of two organs that filter waste from the blood').
 aeterna_entry('kielbasa', 'kielbasa — (noun) a smoked Polish sausage\nSynonyms: sausage').
 aeterna_entry('kill', 'kill — (verb) cause the death of\nSynonyms: slay, murder, slaughter\nAntonyms: spare, revive').
 aeterna_entry('kiln', 'kiln — (verb) bake or dry in a kiln\nSynonyms: bake, fire, dry, harden').
@@ -11450,7 +11481,7 @@ aeterna_entry('klutzy', 'klutzy — (adj) clumsy and awkward\nSynonyms: clumsy, 
 aeterna_entry('knap', 'knap — (verb) break or chip stone with sharp blows\nSynonyms: chip, break, flake, strike').
 aeterna_entry('knavish', 'knavish — (adj) dishonest or unscrupulous in a roguish way\nSynonyms: roguish, deceitful, unprincipled\nAntonyms: honest, upright').
 aeterna_entry('knead', 'knead — (verb) work dough or muscle by pressing\nSynonyms: work, massage, pummel, press').
-aeterna_entry('knee', 'knee — (verb) strike with the knee; (noun) the joint between the thigh and the lower leg; (noun) the joint between the thigh and the lower leg\nSynonyms: jab, nudge, bump, joint').
+aeterna_entry('knee', 'knee — (verb) strike with the knee; (noun) the joint between the thigh and the lower leg\nSynonyms: jab, nudge, bump, joint').
 aeterna_entry('kneecap', 'kneecap — (verb) disable or undermine, especially deliberately; (noun) the bone at the front of the knee joint\nSynonyms: cripple, hobble, sabotage, incapacitate, patella\nAntonyms: bolster, strengthen').
 aeterna_entry('kneel', 'kneel — (verb) rest on one\'s knees\nSynonyms: genuflect, stoop\nAntonyms: stand, rise').
 aeterna_entry('knell', 'knell — (verb) ring a bell solemnly, especially for a death\nSynonyms: toll, ring, peal, chime').
@@ -11516,7 +11547,7 @@ aeterna_entry('lager', 'lager — (noun) a light effervescent beer brewed by col
 aeterna_entry('laggy', 'laggy — (adj) suffering from delays in responsiveness\nSynonyms: slow, sluggish, delayed, unresponsive\nAntonyms: responsive, snappy').
 aeterna_entry('lagoon', 'lagoon — (noun) a shallow body of water separated from the sea by a reef or sandbar\nSynonyms: lake, pool, basin').
 aeterna_entry('laicize', 'laicize — (verb) release from clerical status; secularize\nSynonyms: secularize, deconsecrate').
-aeterna_entry('lake', 'lake — (noun) a large body of water surrounded by land; (noun) a large body of water surrounded by land\nSynonyms: pond, lagoon, reservoir\nBroader: body of water, nature').
+aeterna_entry('lake', 'lake — (noun) a large body of water surrounded by land\nSynonyms: pond, lagoon, reservoir\nBroader: body of water, nature').
 aeterna_entry('lamb', 'lamb — (noun) the meat of a young sheep\nSynonyms: meat\nBroader: sheep').
 aeterna_entry('lambaste', 'lambaste — (verb) criticize harshly; beat severely\nSynonyms: berate, censure, scold, thrash\nAntonyms: praise').
 aeterna_entry('lambent', 'lambent — (adj) glowing or flickering with a soft radiance\nSynonyms: radiant, luminous, gleaming, flickering\nAntonyms: dull, dark').
@@ -11629,7 +11660,7 @@ aeterna_entry('learning', 'learning — (noun) the acquisition of knowledge or s
 aeterna_entry('lease', 'lease — (verb) grant or hold property under contract\nSynonyms: rent, let, hire, charter').
 aeterna_entry('leash', 'leash — (verb) restrain with or as with a strap\nSynonyms: restrain, tether, curb, check\nAntonyms: unleash').
 aeterna_entry('least', 'least — (adj) smallest in amount or degree; (adv) to the smallest extent or degree\nSynonyms: minimum, slightest, smallest, minimally\nAntonyms: most, greatest').
-aeterna_entry('leather', 'leather — (adj) made of or resembling leather\nBroader: material, substance').
+aeterna_entry('leather', 'leather — (adj) made of or resembling leather; (noun) the skin of an animal, tanned and made ready for use\nBroader: material, substance').
 aeterna_entry('leatherback', 'leatherback — (noun) the largest sea turtle, with a leathery shell\nSynonyms: turtle').
 aeterna_entry('leathery', 'leathery — (adj) having a tough, hard texture like leather\nSynonyms: tough, wrinkled, weathered, coriaceous\nAntonyms: tender, soft').
 aeterna_entry('leave', 'leave — (verb) go away from a place; (noun) permitted absence from work or duty\nSynonyms: depart, exit, quit, vacate, withdraw, abandon, permission, vacation, …\nAntonyms: arrive, stay, remain').
@@ -11669,7 +11700,7 @@ aeterna_entry('lengthy', 'lengthy — (adj) of considerable or unusual length\nS
 aeterna_entry('lenient', 'lenient — (adj) merciful and tolerant; not strict\nSynonyms: merciful, tolerant, indulgent\nAntonyms: strict, harsh').
 aeterna_entry('lens', 'lens — (noun) a piece of curved glass for focusing light\nSynonyms: glass').
 aeterna_entry('leonine', 'leonine — (adj) relating to or resembling a lion\nSynonyms: lionlike, majestic, regal').
-aeterna_entry('leopard', 'leopard — (noun) a large spotted wild cat of Africa and Asia; (noun) a large spotted wild cat of Africa and Asia\nSynonyms: cat, panther, big cat\nBroader: feline, mammal, animal').
+aeterna_entry('leopard', 'leopard — (noun) a large spotted wild cat of Africa and Asia\nSynonyms: cat, panther, big cat\nBroader: feline, mammal, animal').
 aeterna_entry('leprosy', 'leprosy — (noun) a chronic infectious disease affecting the skin and nerves\nSynonyms: hansen\'s disease').
 aeterna_entry('lepton', 'lepton — (noun) a light subatomic particle such as an electron\nSynonyms: particle').
 aeterna_entry('less', 'less — (adj) a smaller amount of; (adv) to a smaller extent or degree\nSynonyms: lesser, reduced, fewer\nAntonyms: more, greater').
@@ -11756,7 +11787,7 @@ aeterna_entry('line', 'line — (verb) cover the inner surface of; arrange in a 
 aeterna_entry('lineage', 'lineage — (noun) direct descent from an ancestor\nSynonyms: ancestry, descent, pedigree').
 aeterna_entry('linear', 'linear — (adj) arranged in or extending along a straight line\nSynonyms: straight, direct, sequential\nAntonyms: nonlinear, curved').
 aeterna_entry('linearly', 'linearly — (adv) in a straight line; in direct proportion\nSynonyms: proportionally, directly\nAntonyms: exponentially, geometrically').
-aeterna_entry('linen', 'linen — (adj) made of flax linen').
+aeterna_entry('linen', 'linen — (adj) made of flax linen; (noun) cloth woven from flax').
 aeterna_entry('linger', 'linger — (verb) stay longer than necessary; be slow to leave\nSynonyms: loiter, dawdle, tarry, remain\nAntonyms: hurry, rush').
 aeterna_entry('lingering', 'lingering — (adj) lasting a long time; slow to end\nSynonyms: persistent, enduring, protracted\nAntonyms: fleeting, brief').
 aeterna_entry('linguistics', 'linguistics — (noun) the scientific study of language').
@@ -11804,7 +11835,7 @@ aeterna_entry('loathe', 'loathe — (verb) feel intense dislike for\nSynonyms: d
 aeterna_entry('loathsome', 'loathsome — (adj) causing hatred or disgust; repulsive\nSynonyms: repulsive, revolting, odious\nAntonyms: delightful, lovable').
 aeterna_entry('lob', 'lob — (verb) throw or hit in a high arc\nSynonyms: toss, lift, loft, pitch').
 aeterna_entry('lobby', 'lobby — (verb) seek to influence legislators or officials; (noun) an entrance hall serving as a waiting or meeting area\nSynonyms: campaign, press, petition, solicit, foyer, vestibule').
-aeterna_entry('lobster', 'lobster — (noun) a large edible marine crustacean with large claws; (noun) a large edible marine crustacean with large claws\nSynonyms: crustacean\nBroader: crustacean, animal').
+aeterna_entry('lobster', 'lobster — (noun) a large edible marine crustacean with large claws\nSynonyms: crustacean\nBroader: crustacean, animal').
 aeterna_entry('local', 'local — (adj) relating to a particular area or neighborhood\nSynonyms: nearby, neighborhood, regional\nAntonyms: national, distant').
 aeterna_entry('localize', 'localize — (verb) restrict or assign to a particular place\nSynonyms: confine, restrict, concentrate, pinpoint\nAntonyms: spread').
 aeterna_entry('locally', 'locally — (adv) in or relating to a particular area\nSynonyms: regionally, nearby\nAntonyms: globally, nationally').
@@ -12140,7 +12171,7 @@ aeterna_entry('may', 'may — (noun) a kind of month\nBroader: month').
 aeterna_entry('maybe', 'maybe — (adv) perhaps; possibly\nSynonyms: perhaps, possibly, conceivably\nAntonyms: definitely, certainly').
 aeterna_entry('mayonnaise', 'mayonnaise — (noun) a thick creamy sauce of egg yolk and oil\nSynonyms: sauce, mayo, dressing').
 aeterna_entry('mayor', 'mayor — (noun) the elected head of a city or town government').
-aeterna_entry('meadow', 'meadow — (noun) a field of grass and wildflowers; (noun) a field of grass and wildflowers\nSynonyms: field, pasture, grassland\nBroader: landform, nature').
+aeterna_entry('meadow', 'meadow — (noun) a field of grass and wildflowers\nSynonyms: field, pasture, grassland\nBroader: landform, nature').
 aeterna_entry('meager', 'meager — (adj) lacking in quantity or quality; scanty\nSynonyms: scanty, paltry, sparse\nAntonyms: abundant, plentiful').
 aeterna_entry('meal', 'meal — (noun) an occasion when food is eaten\nSynonyms: dish, feast, repast, spread').
 aeterna_entry('mealy', 'mealy — (adj) dry, granular, and lacking flavor\nSynonyms: powdery, crumbly, floury\nAntonyms: moist, juicy').
@@ -12543,7 +12574,7 @@ aeterna_entry('motel', 'motel — (noun) a roadside hotel for motorists\nSynonym
 aeterna_entry('moth', 'moth — (noun) a chiefly nocturnal insect related to the butterfly; (noun) a night-flying insect related to the butterfly\nSynonyms: insect\nBroader: insect, animal').
 aeterna_entry('moth-eaten', 'moth-eaten — (adj) damaged by moths; antiquated and shabby\nSynonyms: tattered, threadbare, ragged, outmoded\nAntonyms: pristine, new').
 aeterna_entry('mothball', 'mothball — (verb) put into storage or postpone indefinitely\nSynonyms: shelve, store, suspend, postpone\nAntonyms: reactivate').
-aeterna_entry('mother', 'mother — (verb) care for or protect as a mother; (noun) a female parent; (noun) a female parent\nSynonyms: nurture, nurse, coddle, tend, mom, mama, matriarch, parent, …\nAntonyms: father, child\nBroader: parent, woman, person, human').
+aeterna_entry('mother', 'mother — (verb) care for or protect as a mother; (noun) a female parent\nSynonyms: nurture, nurse, coddle, tend, mom, mama, matriarch, mum, …\nAntonyms: father, child\nBroader: parent, woman, person, human').
 aeterna_entry('motherboard', 'motherboard — (noun) the main circuit board of a computer\nSynonyms: mainboard, board').
 aeterna_entry('motherly', 'motherly — (adj) caring and protective like a mother\nSynonyms: maternal, nurturing, caring\nAntonyms: uncaring, neglectful').
 aeterna_entry('motion', 'motion — (verb) direct with a gesture; (noun) the action or process of moving\nSynonyms: gesture, signal, beckon, wave, movement, motility\nAntonyms: stillness').
@@ -12566,7 +12597,7 @@ aeterna_entry('mountaintop', 'mountaintop — (noun) the summit or highest point
 aeterna_entry('mountainward', 'mountainward — (adv) toward the mountains\nSynonyms: upland\nAntonyms: valleyward').
 aeterna_entry('mourn', 'mourn — (verb) feel or show deep sorrow over a loss\nSynonyms: grieve, lament, sorrow\nAntonyms: rejoice, celebrate').
 aeterna_entry('mournful', 'mournful — (adj) feeling or expressing sorrow\nSynonyms: sorrowful, doleful, melancholy\nAntonyms: cheerful, joyful').
-aeterna_entry('mouse', 'mouse — (verb) hunt for or catch mice; search stealthily; (noun) a small rodent with a pointed snout and long tail; (noun) a small rodent with a pointed snout and long tail\nSynonyms: hunt, stalk, prowl, rodent\nBroader: rodent, mammal, animal').
+aeterna_entry('mouse', 'mouse — (verb) hunt for or catch mice; search stealthily; (noun) a small rodent with a pointed snout and long tail\nSynonyms: hunt, stalk, prowl, rodent\nBroader: rodent, mammal, animal').
 aeterna_entry('moussaka', 'moussaka — (noun) a baked dish of eggplant, meat, and sauce\nSynonyms: casserole').
 aeterna_entry('mousse', 'mousse — (noun) a light airy dessert or savory dish set with cream\nSynonyms: dessert').
 aeterna_entry('mousy', 'mousy — (adj) timid and unassuming; dull brownish\nSynonyms: timid, shy, drab\nAntonyms: bold, striking').
@@ -12626,7 +12657,7 @@ aeterna_entry('murderous', 'murderous — (adj) capable of or intending murder\n
 aeterna_entry('murky', 'murky — (adj) dark and gloomy; obscure\nSynonyms: gloomy, dim, cloudy, dark\nAntonyms: clear, bright').
 aeterna_entry('murmur', 'murmur — (verb) say something in a low, soft voice\nSynonyms: mutter, whisper, mumble, drone\nBroader: speak, communicate').
 aeterna_entry('murmuring', 'murmuring — (adj) making a low, continuous, indistinct sound\nSynonyms: muttering, rumbling, whispering, burbling\nAntonyms: silent, blaring').
-aeterna_entry('muscle', 'muscle — (verb) force one\'s way by strength; (noun) body tissue that contracts to produce movement; (noun) body tissue that contracts to produce movement\nSynonyms: force, shove, push, elbow, sinew').
+aeterna_entry('muscle', 'muscle — (verb) force one\'s way by strength; (noun) body tissue that contracts to produce movement\nSynonyms: force, shove, push, elbow, sinew').
 aeterna_entry('muscular', 'muscular — (adj) having well-developed muscles; powerful\nSynonyms: brawny, sinewy, strapping\nAntonyms: frail, puny').
 aeterna_entry('muse', 'muse — (verb) be absorbed in thought\nSynonyms: ponder, reflect, contemplate, ruminate').
 aeterna_entry('museum', 'museum — (noun) a building where objects of interest are displayed\nSynonyms: gallery, collection\nBroader: building, structure').
@@ -12684,7 +12715,7 @@ aeterna_entry('narrative', 'narrative — (noun) an account of connected events;
 aeterna_entry('narrow', 'narrow — (adj) of small width; (verb) make or become less wide; restrict\nSynonyms: thin, slender, tight, constricted, constrict, taper, limit, restrict\nAntonyms: wide, broad, widen, broaden').
 aeterna_entry('narrower', 'narrower — (adj) comparative of narrow; more narrow').
 aeterna_entry('narrowly', 'narrowly — (adv) by only a small margin; in a limited way\nSynonyms: barely, closely, scarcely\nAntonyms: broadly, widely').
-aeterna_entry('narwhal', 'narwhal — (noun) an Arctic whale, the male of which has a long spiral tusk\nSynonyms: whale, cetacean').
+aeterna_entry('narwhal', 'narwhal — (noun) an Arctic whale, the male of which has a long spiral tusk').
 aeterna_entry('nasal', 'nasal — (adj) relating to the nose\nSynonyms: nose, rhinal, snuffly').
 aeterna_entry('nasalize', 'nasalize — (verb) pronounce with a nasal quality\nSynonyms: intone, twang').
 aeterna_entry('nascent', 'nascent — (adj) just coming into existence; emerging\nSynonyms: emerging, budding, incipient\nAntonyms: mature, established').
@@ -12751,7 +12782,7 @@ aeterna_entry('neighborhood', 'neighborhood — (noun) a district within a town\
 aeterna_entry('neighborly', 'neighborly — (adj) characteristic of a good neighbor; friendly\nSynonyms: friendly, sociable, helpful, amiable\nAntonyms: unfriendly, hostile').
 aeterna_entry('neon', 'neon — (adj) extremely bright and vivid in color\nSynonyms: fluorescent, vivid').
 aeterna_entry('neonatal', 'neonatal — (adj) relating to newborn infants\nSynonyms: newborn, infant, natal').
-aeterna_entry('nephew', 'nephew — (noun) a son of one\'s brother or sister; (noun) a son of one\'s brother or sister\nAntonyms: niece').
+aeterna_entry('nephew', 'nephew — (noun) a son of one\'s brother or sister\nAntonyms: niece').
 aeterna_entry('neptune', 'neptune\nBroader: planet, celestial body').
 aeterna_entry('nerve', 'nerve — (noun) a fiber that carries impulses between the brain and the body; (noun) a fibre that carries signals between the brain and the body').
 aeterna_entry('nervous', 'nervous — (adj) easily agitated or alarmed\nSynonyms: anxious, tense, edgy, jittery, uneasy\nAntonyms: calm, relaxed, composed').
@@ -12795,7 +12826,7 @@ aeterna_entry('nick', 'nick — (verb) make a small cut in; steal\nSynonyms: not
 aeterna_entry('nickel', 'nickel — (adj) made of or resembling nickel; (noun) a silvery-white metallic element\nSynonyms: metal').
 aeterna_entry('nickname', 'nickname — (verb) give an informal descriptive name to; (noun) a familiar or humorous name for a person or thing\nSynonyms: dub, call, label, christen, sobriquet, moniker, epithet, byname').
 aeterna_entry('nictitate', 'nictitate — (verb) blink or wink\nSynonyms: blink, wink, flutter').
-aeterna_entry('niece', 'niece — (noun) a daughter of one\'s brother or sister; (noun) a daughter of one\'s brother or sister\nAntonyms: nephew').
+aeterna_entry('niece', 'niece — (noun) a daughter of one\'s brother or sister\nAntonyms: nephew').
 aeterna_entry('niggardly', 'niggardly — (adj) ungenerous with money or resources\nSynonyms: stingy, miserly, parsimonious\nAntonyms: generous, lavish').
 aeterna_entry('niggle', 'niggle — (verb) cause slight but persistent annoyance; fuss over trifles\nSynonyms: nag, fret, quibble, carp').
 aeterna_entry('night', 'night — (noun) the period of darkness between sunset and sunrise\nSynonyms: nighttime, dark\nAntonyms: day').
@@ -12820,7 +12851,7 @@ aeterna_entry('noble', 'noble — (adj) having high moral qualities; aristocrati
 aeterna_entry('nocturnal', 'nocturnal — (adj) active or occurring at night\nSynonyms: nightly, night-active\nAntonyms: diurnal, daytime').
 aeterna_entry('nocturnally', 'nocturnally — (adv) during the night\nSynonyms: nightly\nAntonyms: diurnally').
 aeterna_entry('nod', 'nod — (verb) lower and raise the head briefly in agreement or greeting\nSynonyms: bow').
-aeterna_entry('noise', 'noise — (noun) a loud or unpleasant sound; (noun) a loud or unpleasant sound\nSynonyms: din, racket, clamor, sound\nAntonyms: silence').
+aeterna_entry('noise', 'noise — (noun) a loud or unpleasant sound\nSynonyms: din, racket, clamor, sound\nAntonyms: silence').
 aeterna_entry('noiseless', 'noiseless — (adj) making little or no sound\nSynonyms: silent, quiet, soundless\nAntonyms: noisy, loud').
 aeterna_entry('noisome', 'noisome — (adj) having an extremely unpleasant smell\nSynonyms: foul, fetid, malodorous\nAntonyms: fragrant, pleasant').
 aeterna_entry('noisy', 'noisy — (adj) making a lot of noise\nSynonyms: loud, clamorous, raucous\nAntonyms: quiet').
@@ -12929,7 +12960,7 @@ aeterna_entry('nutrition', 'nutrition — (noun) the process of obtaining the fo
 aeterna_entry('nutritious', 'nutritious — (adj) nourishing; full of nutrients\nSynonyms: nourishing, wholesome, healthful\nAntonyms: unhealthy, empty').
 aeterna_entry('nutty', 'nutty — (adj) tasting of nuts; eccentric').
 aeterna_entry('nuzzle', 'nuzzle — (verb) rub or push gently with the nose\nSynonyms: nudge, snuggle, cuddle, nestle').
-aeterna_entry('nylon', 'nylon — (adj) made of synthetic nylon').
+aeterna_entry('nylon', 'nylon — (adj) made of synthetic nylon; (noun) a strong light synthetic fiber').
 aeterna_entry('oaf', 'oaf — (noun) a stupid, clumsy man\nSynonyms: lout, boor, dolt').
 aeterna_entry('oafish', 'oafish — (adj) stupid, clumsy, and boorish\nSynonyms: loutish, boorish, doltish\nAntonyms: refined, graceful').
 aeterna_entry('oak', 'oak — (adj) made of or resembling oak; (noun) a large hardwood tree that bears acorns\nBroader: tree, plant').
@@ -13006,7 +13037,7 @@ aeterna_entry('octagon', 'octagon — (noun) a plane figure with eight straight 
 aeterna_entry('octagonal', 'octagonal — (adj) having eight sides').
 aeterna_entry('octave', 'octave — (noun) the interval between two notes, one having twice the pitch of the other').
 aeterna_entry('october', 'october — (noun) a kind of month\nBroader: month').
-aeterna_entry('octopus', 'octopus — (noun) a sea creature with a soft body and eight tentacles; (noun) a sea creature with a soft body and eight tentacles\nSynonyms: cephalopod\nBroader: mollusk, animal').
+aeterna_entry('octopus', 'octopus — (noun) a sea creature with a soft body and eight tentacles\nSynonyms: cephalopod\nBroader: mollusk, animal').
 aeterna_entry('ocular', 'ocular — (adj) relating to the eyes or vision\nSynonyms: optical, visual, ophthalmic').
 aeterna_entry('odd', 'odd — (adj) differing from the usual; strange\nSynonyms: strange, peculiar, unusual, curious\nAntonyms: normal, ordinary').
 aeterna_entry('odious', 'odious — (adj) extremely unpleasant; repulsive\nSynonyms: hateful, detestable, loathsome\nAntonyms: delightful, agreeable').
@@ -13111,7 +13142,7 @@ aeterna_entry('orangutan', 'orangutan — (noun) a large tree-dwelling great ape
 aeterna_entry('orate', 'orate — (verb) speak in a formal, pompous manner\nSynonyms: declaim, hold forth, pontificate, harangue').
 aeterna_entry('orbit', 'orbit — (verb) move in a curved path around a body; (noun) the curved path of a body around a star or planet\nSynonyms: circle, revolve, circuit, path, trajectory').
 aeterna_entry('orbital', 'orbital — (adj) relating to an orbit or the eye socket\nSynonyms: circular, revolving, circumnavigating').
-aeterna_entry('orca', 'orca — (noun) a large black-and-white toothed whale; the killer whale\nSynonyms: whale, cetacean').
+aeterna_entry('orca', 'orca — (noun) a large black-and-white toothed whale; the killer whale').
 aeterna_entry('orchard', 'orchard — (noun) a piece of land planted with fruit trees\nSynonyms: grove, plantation').
 aeterna_entry('orchestra', 'orchestra — (noun) a large group of instrumentalists playing together\nSynonyms: ensemble, philharmonic').
 aeterna_entry('orchestrate', 'orchestrate — (verb) arrange or coordinate to achieve an effect\nSynonyms: arrange, coordinate, engineer, organize').
@@ -13458,7 +13489,7 @@ aeterna_entry('parched', 'parched — (adj) extremely dry; dried out\nSynonyms: 
 aeterna_entry('pardon', 'pardon — (verb) forgive or excuse an offense\nSynonyms: forgive, excuse, absolve, acquit\nAntonyms: punish, condemn').
 aeterna_entry('pardonable', 'pardonable — (adj) able to be forgiven or excused\nSynonyms: excusable, forgivable, venial\nAntonyms: unpardonable, inexcusable').
 aeterna_entry('pare', 'pare — (verb) trim by cutting the edges; reduce gradually\nSynonyms: trim, peel, shave, reduce').
-aeterna_entry('parent', 'parent — (verb) be or act as a parent to; (noun) a father or mother; (noun) a father or mother\nSynonyms: raise, rear, nurture, father, progenitor, guardian\nAntonyms: child\nBroader: adult, person, human\nNarrower: father, mother').
+aeterna_entry('parent', 'parent — (verb) be or act as a parent to; (noun) a father or mother\nSynonyms: raise, rear, nurture, father, progenitor, guardian\nAntonyms: child\nBroader: adult, person, human\nNarrower: father, mother').
 aeterna_entry('parental', 'parental — (adj) relating to or characteristic of a parent\nSynonyms: paternal, maternal, protective').
 aeterna_entry('parfait', 'parfait — (noun) a layered dessert served in a tall glass\nSynonyms: dessert').
 aeterna_entry('parish', 'parish — (noun) a small administrative district with its own church and clergy\nSynonyms: congregation, diocese, district').
@@ -13560,7 +13591,7 @@ aeterna_entry('peal', 'peal — (verb) ring out loudly, as bells\nSynonyms: ring
 aeterna_entry('pealing', 'pealing — (adj) ringing loudly, as bells\nSynonyms: ringing, chiming, tolling\nAntonyms: silent').
 aeterna_entry('peanut', 'peanut — (noun) an edible seed that grows in a pod underground\nSynonyms: groundnut, nut').
 aeterna_entry('pear', 'pear — (noun) a sweet fruit narrow at the top and rounded at the base; (noun) a sweet fruit that is narrow at the top and rounded at the base\nSynonyms: fruit\nBroader: fruit, food').
-aeterna_entry('pearl', 'pearl — (adj) of a pale, lustrous whitish color\nSynonyms: off-white, cream').
+aeterna_entry('pearl', 'pearl — (adj) of a pale, lustrous whitish color; (noun) a hard round gem formed inside the shell of an oyster\nSynonyms: off-white, cream').
 aeterna_entry('peasant', 'peasant — (noun) a poor farmer or farm worker\nSynonyms: farmhand, serf, rustic').
 aeterna_entry('peat', 'peat — (noun) partly decayed vegetable matter used as fuel\nSynonyms: turf').
 aeterna_entry('peaty', 'peaty — (adj) resembling or characteristic of peat').
@@ -13768,7 +13799,7 @@ aeterna_entry('pickled', 'pickled — (adj) preserved in brine or vinegar\nSynon
 aeterna_entry('picnic', 'picnic — (verb) eat an informal meal outdoors; (noun) a meal eaten outdoors on an excursion\nSynonyms: dine, feast, eat out, meal, outing').
 aeterna_entry('picture', 'picture — (verb) form a mental image of; depict; (noun) a painting, drawing, or photograph\nSynonyms: imagine, envision, depict, visualize, image, photograph, illustration, portrait, …').
 aeterna_entry('picturesque', 'picturesque — (adj) visually charming or quaint\nSynonyms: scenic, quaint, charming\nAntonyms: drab, unsightly').
-aeterna_entry('pie', 'pie — (noun) a baked dish of filling enclosed in pastry; (noun) a baked dish of filling enclosed in pastry\nSynonyms: pastry, tart\nBroader: dessert, food').
+aeterna_entry('pie', 'pie — (noun) a baked dish of filling enclosed in pastry\nSynonyms: pastry, tart\nBroader: dessert, food').
 aeterna_entry('piece', 'piece — (verb) assemble from parts\nSynonyms: assemble, join, patch, fit').
 aeterna_entry('pier', 'pier — (noun) a structure built out into water for landing or walking\nSynonyms: jetty, wharf, dock').
 aeterna_entry('pierce', 'pierce — (verb) make a hole through with a sharp point\nSynonyms: puncture, penetrate, perforate, stab').
@@ -13838,7 +13869,7 @@ aeterna_entry('plaintiff', 'plaintiff — (noun) a person who brings a case agai
 aeterna_entry('plaintive', 'plaintive — (adj) sounding sad and mournful\nSynonyms: mournful, melancholy, doleful\nAntonyms: cheerful, joyful').
 aeterna_entry('plait', 'plait — (verb) interlace three or more strands into a braid\nSynonyms: braid, weave, twist, interlace\nAntonyms: unravel').
 aeterna_entry('plan', 'plan — (verb) decide on a course in advance; (noun) a detailed scheme or drawing\nSynonyms: devise, scheme, arrange, design, blueprint').
-aeterna_entry('plane', 'plane — (verb) smooth wood with a tool; glide; (noun) a powered flying vehicle with wings; (noun) a powered flying vehicle with wings\nSynonyms: smooth, level, shave, glide, aircraft, airplane, jet\nBroader: aircraft, vehicle').
+aeterna_entry('plane', 'plane — (verb) smooth wood with a tool; glide; (noun) a powered flying vehicle with wings\nSynonyms: smooth, level, shave, glide, aircraft, airplane, jet\nBroader: aircraft, vehicle').
 aeterna_entry('planet', 'planet — (noun) a large body orbiting a star; (noun) a large round body in space that orbits a star\nSynonyms: world, orb\nBroader: celestial body\nNarrower: earth, jupiter, mars, neptune, saturn, venus').
 aeterna_entry('planetarium', 'planetarium — (noun) a building for showing the night sky\nSynonyms: observatory').
 aeterna_entry('planetary', 'planetary — (adj) relating to a planet or planets; global in scale\nSynonyms: global, worldwide, terrestrial\nAntonyms: local').
@@ -13941,7 +13972,7 @@ aeterna_entry('pollock', 'pollock — (noun) a North Atlantic food fish of the c
 aeterna_entry('pollute', 'pollute — (verb) contaminate with harmful substances\nSynonyms: contaminate, foul, taint, befoul\nAntonyms: purify, cleanse').
 aeterna_entry('polluted', 'polluted — (adj) contaminated with harmful substances\nSynonyms: contaminated, tainted, foul\nAntonyms: clean, pure').
 aeterna_entry('polo', 'polo — (noun) a knitted pullover with a collar\nSynonyms: shirt, pullover').
-aeterna_entry('polyester', 'polyester — (adj) made of synthetic polyester fiber').
+aeterna_entry('polyester', 'polyester — (adj) made of synthetic polyester fiber; (noun) a synthetic fiber used to make cloth').
 aeterna_entry('polymer', 'polymer — (noun) a large molecule built from many repeating units').
 aeterna_entry('polymerize', 'polymerize — (verb) combine molecules into a polymer chain\nSynonyms: bond, link, chain, cross-link\nAntonyms: depolymerize').
 aeterna_entry('polypody', 'polypody — (noun) a creeping fern that grows on rocks and tree trunks').
@@ -13949,7 +13980,7 @@ aeterna_entry('pomegranate', 'pomegranate — (noun) a fruit with many juicy red
 aeterna_entry('pommel', 'pommel — (verb) strike repeatedly with the fists\nSynonyms: pummel, pound, batter, beat').
 aeterna_entry('pompous', 'pompous — (adj) self-important and pretentious\nSynonyms: arrogant, grandiose, bombastic\nAntonyms: modest, humble').
 aeterna_entry('poncho', 'poncho — (noun) a cloak made of a sheet with a hole for the head').
-aeterna_entry('pond', 'pond — (noun) a small body of still water; (noun) a small body of still water\nSynonyms: pool, lake, tarn\nBroader: body of water, nature').
+aeterna_entry('pond', 'pond — (noun) a small body of still water\nSynonyms: pool, lake, tarn\nBroader: body of water, nature').
 aeterna_entry('ponder', 'ponder — (verb) think about carefully\nSynonyms: contemplate, consider, mull, deliberate, think').
 aeterna_entry('ponderous', 'ponderous — (adj) slow and clumsy due to weight; dull\nSynonyms: cumbersome, laborious, plodding\nAntonyms: nimble, lively').
 aeterna_entry('ponderously', 'ponderously — (adv) in a slow and heavy way\nSynonyms: heavily, laboriously, sluggishly\nAntonyms: nimbly, lightly').
@@ -13972,14 +14003,14 @@ aeterna_entry('populate', 'populate — (verb) inhabit or fill with inhabitants\
 aeterna_entry('population', 'population — (noun) the inhabitants of a particular place\nSynonyms: inhabitants, people, populace').
 aeterna_entry('populism', 'populism — (noun) a political approach appealing to ordinary people').
 aeterna_entry('populous', 'populous — (adj) having a large population\nSynonyms: crowded, teeming, thronged\nAntonyms: deserted, sparse').
-aeterna_entry('porcelain', 'porcelain — (adj) made of fine white ceramic').
+aeterna_entry('porcelain', 'porcelain — (adj) made of fine white ceramic; (noun) a fine white ceramic').
 aeterna_entry('porch', 'porch — (noun) a covered shelter at the entrance of a building\nSynonyms: veranda, portico').
 aeterna_entry('porcine', 'porcine — (adj) relating to or resembling a pig\nSynonyms: piggish, swinish, hoggish').
 aeterna_entry('porcupine', 'porcupine — (noun) a large rodent covered with protective spines').
 aeterna_entry('pore', 'pore — (verb) read or study with steady attention\nSynonyms: study, peruse, scrutinize, examine').
 aeterna_entry('pork', 'pork — (noun) the flesh of a pig used as food\nSynonyms: meat').
 aeterna_entry('porous', 'porous — (adj) having tiny holes that let fluid pass through\nSynonyms: permeable, absorbent, spongy\nAntonyms: impermeable, solid').
-aeterna_entry('porpoise', 'porpoise — (noun) a small toothed whale resembling a dolphin\nSynonyms: dolphin, cetacean').
+aeterna_entry('porpoise', 'porpoise — (noun) a small toothed whale resembling a dolphin\nBroader: whale, cetacean, mammal, animal').
 aeterna_entry('porridge', 'porridge — (noun) a soft food made by boiling oats or grain in liquid\nSynonyms: oatmeal, gruel').
 aeterna_entry('port', 'port — (noun) a socket for connecting a cable to a device\nSynonyms: socket, outlet, jack').
 aeterna_entry('portable', 'portable — (adj) able to be easily carried or moved\nSynonyms: movable, transportable, handy\nAntonyms: fixed, stationary').
@@ -14643,7 +14674,7 @@ aeterna_entry('ravioli', 'ravioli — (noun) small pasta pockets with a savory f
 aeterna_entry('ravish', 'ravish — (verb) fill with intense delight; seize forcibly\nSynonyms: enrapture, captivate, enthrall, seize').
 aeterna_entry('ravishing', 'ravishing — (adj) delightful; entrancingly beautiful\nSynonyms: gorgeous, stunning, entrancing\nAntonyms: hideous, plain').
 aeterna_entry('raw', 'raw — (adj) not cooked or processed; in its natural state\nSynonyms: uncooked, unprocessed, natural, crude\nAntonyms: cooked, refined').
-aeterna_entry('rayon', 'rayon — (adj) made of rayon, a synthetic fiber').
+aeterna_entry('rayon', 'rayon — (adj) made of rayon, a synthetic fiber; (noun) a fiber made from cellulose, used to make cloth').
 aeterna_entry('raze', 'raze — (verb) completely demolish\nSynonyms: demolish, level, flatten, destroy\nAntonyms: build, erect').
 aeterna_entry('razor', 'razor — (noun) a bladed instrument for shaving\nSynonyms: blade, shaver').
 aeterna_entry('reach', 'reach — (verb) arrive at; stretch out to\nSynonyms: attain, arrive at, extend').
@@ -14901,7 +14932,7 @@ aeterna_entry('relate', 'relate — (verb) give an account of; make a connection
 aeterna_entry('related', 'related — (adj) connected or associated\nSynonyms: connected, associated, linked\nAntonyms: unrelated, separate').
 aeterna_entry('relation', 'relation — (noun) a connection; a relative\nSynonyms: connection, relationship, link').
 aeterna_entry('relationship', 'relationship — (noun) the way in which people or things are connected\nSynonyms: connection, bond, association').
-aeterna_entry('relative', 'relative — (adj) considered in relation to something else; (noun) a person connected by blood or marriage; (noun) a person connected by blood or marriage\nSynonyms: comparative, relational, proportional, kin, family, relation\nAntonyms: absolute').
+aeterna_entry('relative', 'relative — (adj) considered in relation to something else; (noun) a person connected by blood or marriage\nSynonyms: comparative, relational, proportional, kin, family, relation\nAntonyms: absolute').
 aeterna_entry('relatively', 'relatively — (adv) in comparison with something else; comparatively\nSynonyms: comparatively, proportionally\nAntonyms: absolutely').
 aeterna_entry('relativistic', 'relativistic — (adj) relating to the theory of relativity').
 aeterna_entry('relax', 'relax — (verb) make or become less tense\nSynonyms: unwind, loosen, ease, slacken\nAntonyms: tense, tighten').
@@ -15205,7 +15236,7 @@ aeterna_entry('rhubarb', 'rhubarb — (noun) a plant with tart edible reddish st
 aeterna_entry('rhyme', 'rhyme — (verb) correspond in terminal sounds\nSynonyms: chime, harmonize, match').
 aeterna_entry('rhythm', 'rhythm — (noun) a strong, regular repeated pattern of sound or movement\nSynonyms: beat, tempo').
 aeterna_entry('rhythmic', 'rhythmic — (adj) having a regular, recurring pattern of beats\nSynonyms: pulsing, metrical, cadenced, measured\nAntonyms: arrhythmic').
-aeterna_entry('rib', 'rib — (verb) tease good-naturedly; (noun) any of the curved bones forming the chest wall; (noun) any of the curved bones forming the chest wall\nSynonyms: tease, rag, kid, needle').
+aeterna_entry('rib', 'rib — (verb) tease good-naturedly; (noun) any of the curved bones forming the chest wall\nSynonyms: tease, rag, kid, needle').
 aeterna_entry('ribald', 'ribald — (adj) referring to sex in a rude and humorous way\nSynonyms: bawdy, lewd, coarse, risque\nAntonyms: decorous, prim').
 aeterna_entry('ribbon', 'ribbon — (noun) a narrow strip of fabric for decoration\nSynonyms: band, strip, trim').
 aeterna_entry('rice', 'rice — (noun) the starchy edible grain of a cereal grass; (noun) the edible white or brown grain of a cereal grass\nSynonyms: grain\nBroader: grain, food').
@@ -15292,7 +15323,7 @@ aeterna_entry('rook', 'rook — (verb) cheat or swindle; (noun) a gregarious bla
 aeterna_entry('room', 'room — (noun) a part of a building enclosed by walls\nSynonyms: chamber, space, compartment').
 aeterna_entry('roomy', 'roomy — (adj) having plenty of space; spacious\nSynonyms: spacious, capacious, commodious, ample\nAntonyms: cramped, tight').
 aeterna_entry('roost', 'roost — (verb) settle down to rest or sleep, as birds\nSynonyms: perch, nest, settle, rest').
-aeterna_entry('rooster', 'rooster — (noun) an adult male chicken; (noun) an adult male chicken\nSynonyms: cock, cockerel, chicken\nBroader: bird, animal').
+aeterna_entry('rooster', 'rooster — (noun) an adult male chicken\nSynonyms: cock, cockerel, chicken\nBroader: bird, animal').
 aeterna_entry('root', 'root — (verb) establish firmly; dig with the snout; (noun) the underground part of a plant\nSynonyms: embed, anchor, establish, rummage, taproot, rootstock\nAntonyms: uproot').
 aeterna_entry('rope', 'rope — (verb) catch or secure with a rope; (noun) a length of twisted strands; (noun) a strong thick cord made of twisted strands\nSynonyms: lasso, tie, bind, tether, cord, line, cable, twine').
 aeterna_entry('rose', 'rose — (adj) of a warm pink color; (noun) a fragrant flower borne on a thorny shrub\nSynonyms: pink, blush, rosy\nBroader: flower, plant').
@@ -15329,7 +15360,7 @@ aeterna_entry('rubber', 'rubber — (adj) made of or resembling rubber\nBroader:
 aeterna_entry('rubbery', 'rubbery — (adj) having the firm, elastic texture of rubber\nSynonyms: elastic, springy, tough\nAntonyms: brittle, crisp').
 aeterna_entry('rubbish', 'rubbish — (verb) criticize and dismiss as worthless\nSynonyms: disparage, deride, denigrate, pan\nAntonyms: praise').
 aeterna_entry('rubicund', 'rubicund — (adj) having a ruddy, healthy complexion\nSynonyms: ruddy, florid, flushed, sanguine\nAntonyms: pale, pallid').
-aeterna_entry('ruby', 'ruby — (adj) of a deep red color\nSynonyms: crimson, red').
+aeterna_entry('ruby', 'ruby — (adj) of a deep red color; (noun) a precious red gem\nSynonyms: crimson, red').
 aeterna_entry('ruck', 'ruck — (verb) crease or form into folds\nSynonyms: wrinkle, crease, rumple, crumple\nAntonyms: smooth').
 aeterna_entry('rudder', 'rudder — (noun) a flat piece for steering a boat or aircraft\nSynonyms: helm, steering').
 aeterna_entry('ruddy', 'ruddy — (adj) having a healthy red or rosy color\nSynonyms: rosy, florid, flushed, reddish\nAntonyms: pale, pallid').
@@ -15441,7 +15472,7 @@ aeterna_entry('sandbag', 'sandbag — (verb) coerce by harsh means; ambush\nSyno
 aeterna_entry('sandpaper', 'sandpaper — (noun) paper coated with abrasive grit for smoothing surfaces\nSynonyms: abrasive').
 aeterna_entry('sandstone', 'sandstone — (adj) made of or resembling sandstone; (noun) a sedimentary rock formed of compacted sand').
 aeterna_entry('sandstorm', 'sandstorm — (noun) a strong wind carrying clouds of sand\nSynonyms: dust storm, simoom').
-aeterna_entry('sandwich', 'sandwich — (verb) insert tightly between two things; (noun) two slices of bread with a filling between them; (noun) two slices of bread with a filling between them\nSynonyms: squeeze, wedge, cram, insert, sub, hoagie').
+aeterna_entry('sandwich', 'sandwich — (verb) insert tightly between two things; (noun) two slices of bread with a filling between them\nSynonyms: squeeze, wedge, cram, insert, sub, hoagie').
 aeterna_entry('sandy', 'sandy — (adj) covered with or consisting of sand\nSynonyms: gritty').
 aeterna_entry('sane', 'sane — (adj) of sound mind; sensible\nSynonyms: rational, lucid, level-headed\nAntonyms: insane, deranged').
 aeterna_entry('sanguine', 'sanguine — (adj) optimistic, especially in a difficult situation\nSynonyms: optimistic, hopeful, confident\nAntonyms: pessimistic, gloomy').
@@ -15452,7 +15483,7 @@ aeterna_entry('sap', 'sap — (verb) gradually weaken or drain\nSynonyms: drain,
 aeterna_entry('sapient', 'sapient — (adj) wise or showing great wisdom\nSynonyms: wise, sagacious, discerning, judicious\nAntonyms: foolish').
 aeterna_entry('sapling', 'sapling — (noun) a young, slender tree\nSynonyms: seedling').
 aeterna_entry('saponify', 'saponify — (verb) convert fat into soap by reaction with an alkali\nSynonyms: soapify, hydrolyze').
-aeterna_entry('sapphire', 'sapphire — (adj) of a deep blue color\nSynonyms: blue').
+aeterna_entry('sapphire', 'sapphire — (adj) of a deep blue color; (noun) a precious blue gem\nSynonyms: blue').
 aeterna_entry('sappy', 'sappy — (adj) excessively sentimental\nSynonyms: mawkish, maudlin, saccharine\nAntonyms: unsentimental, hard-edged').
 aeterna_entry('sarcastic', 'sarcastic — (adj) using irony to mock or convey contempt\nSynonyms: mocking, sardonic, caustic\nAntonyms: sincere, earnest').
 aeterna_entry('sarcastically', 'sarcastically — (adv) with mocking or ironic scorn\nSynonyms: mockingly, ironically, derisively, caustically\nAntonyms: sincerely, earnestly').
@@ -15469,7 +15500,7 @@ aeterna_entry('sate', 'sate — (verb) satisfy fully or to excess\nSynonyms: sat
 aeterna_entry('sated', 'sated — (adj) having had as much as one wants\nSynonyms: satisfied, full, gorged\nAntonyms: hungry, unsatisfied').
 aeterna_entry('satellite', 'satellite — (noun) a device placed in orbit to relay signals; (noun) a body or machine that orbits a planet or star').
 aeterna_entry('satiate', 'satiate — (verb) satisfy an appetite fully\nSynonyms: sate, gorge, fill, glut').
-aeterna_entry('satin', 'satin — (adj) made of glossy satin fabric').
+aeterna_entry('satin', 'satin — (adj) made of glossy satin fabric; (noun) a smooth cloth that is glossy on one side').
 aeterna_entry('satiny', 'satiny — (adj) smooth and glossy like satin\nSynonyms: silky, sleek, glossy\nAntonyms: rough').
 aeterna_entry('satirical', 'satirical — (adj) using irony or ridicule to criticize\nSynonyms: mocking, ironic, sardonic\nAntonyms: earnest, laudatory').
 aeterna_entry('satirize', 'satirize — (verb) ridicule by means of satire\nSynonyms: mock, lampoon, parody').
@@ -15917,7 +15948,7 @@ aeterna_entry('shy', 'shy — (adj) nervous or timid in the company of others; (
 aeterna_entry('siamang', 'siamang — (noun) a large black gibbon of Southeast Asia\nSynonyms: gibbon, ape, primate').
 aeterna_entry('sibilant', 'sibilant — (adj) making or characterized by a hissing sound\nSynonyms: hissing, whispering, susurrant').
 aeterna_entry('sibilate', 'sibilate — (verb) pronounce or utter with a hissing sound\nSynonyms: hiss, whistle, sizzle').
-aeterna_entry('sibling', 'sibling — (noun) a brother or sister; (noun) a brother or sister\nSynonyms: brother, sister\nBroader: person, human\nNarrower: brother, sister').
+aeterna_entry('sibling', 'sibling — (noun) a brother or sister\nSynonyms: brother, sister\nBroader: person, human\nNarrower: brother, sister').
 aeterna_entry('sick', 'sick — (adj) affected by physical or mental illness\nSynonyms: ill, unwell, ailing, diseased, poorly\nAntonyms: healthy, well, fit').
 aeterna_entry('sicken', 'sicken — (verb) make or become ill; fill with disgust\nSynonyms: nauseate, disgust, revolt, ail\nAntonyms: heal').
 aeterna_entry('sickening', 'sickening — (adj) causing disgust or revulsion\nSynonyms: nauseating, revolting, repugnant\nAntonyms: pleasing, wholesome').
@@ -15949,7 +15980,7 @@ aeterna_entry('silent', 'silent — (adj) making no sound; not speaking\nSynonym
 aeterna_entry('silently', 'silently — (adv) without any sound; quietly\nSynonyms: quietly, noiselessly, soundlessly, mutely\nAntonyms: loudly, noisily').
 aeterna_entry('silhouette', 'silhouette — (verb) show as a dark outline against a lighter background; (noun) the dark outline of something against a lighter background\nSynonyms: outline, profile, delineate, contour').
 aeterna_entry('silicon', 'silicon — (adj) composed of or relating to silicon').
-aeterna_entry('silk', 'silk — (adj) made of or resembling silk').
+aeterna_entry('silk', 'silk — (adj) made of or resembling silk; (noun) a fine smooth fiber spun by silkworms, or the cloth woven from it').
 aeterna_entry('silken', 'silken — (adj) soft, smooth, and lustrous like silk\nSynonyms: silky, smooth, lustrous\nAntonyms: coarse, rough').
 aeterna_entry('silkworm', 'silkworm — (noun) the caterpillar of a moth that spins silk cocoons\nSynonyms: caterpillar, larva').
 aeterna_entry('silky', 'silky — (adj) soft, smooth, and lustrous like silk\nSynonyms: smooth, sleek, silken, velvety\nAntonyms: coarse, rough').
@@ -15993,7 +16024,7 @@ aeterna_entry('sip', 'sip — (verb) drink in small mouthfuls\nSynonyms: taste, 
 aeterna_entry('sire', 'sire — (verb) be the male parent of\nSynonyms: father, beget, breed, spawn').
 aeterna_entry('siren', 'siren — (noun) a mythical creature whose song lures sailors to wreck').
 aeterna_entry('sis', 'sis — (noun) an informal word for a sister\nSynonyms: sister\nAntonyms: bro').
-aeterna_entry('sister', 'sister — (noun) a female sibling; (noun) a female sibling\nSynonyms: sibling\nAntonyms: brother\nBroader: sibling, woman, person, human').
+aeterna_entry('sister', 'sister — (noun) a female sibling\nSynonyms: sibling\nAntonyms: brother\nBroader: sibling, woman, person, human').
 aeterna_entry('sit', 'sit — (verb) rest with the body supported by the buttocks\nSynonyms: perch, settle, squat\nAntonyms: stand, rise').
 aeterna_entry('site', 'site — (verb) fix or build in a particular place; (noun) the place where something is located\nSynonyms: locate, situate, position, place, location, spot, plot').
 aeterna_entry('situate', 'situate — (verb) place in a particular position or context\nSynonyms: locate, position, place, set').
@@ -16164,7 +16195,7 @@ aeterna_entry('snack', 'snack — (verb) eat a small amount between meals; (noun
 aeterna_entry('snaffle', 'snaffle — (verb) take quickly for oneself\nSynonyms: grab, snatch, nab, pilfer').
 aeterna_entry('snag', 'snag — (verb) catch or tear on a projection; obtain quickly\nSynonyms: catch, tear, hook, grab').
 aeterna_entry('snail', 'snail — (noun) a mollusk with a single coiled shell and a slow gliding foot; (noun) a slow-moving mollusc with a spiral shell\nSynonyms: mollusk, gastropod\nBroader: mollusk, animal').
-aeterna_entry('snake', 'snake — (verb) move with a winding motion; (noun) a long limbless reptile; (noun) a long limbless reptile\nSynonyms: wind, slither, meander, curve, serpent, reptile\nBroader: reptile, animal\nNarrower: cobra, python, viper').
+aeterna_entry('snake', 'snake — (verb) move with a winding motion; (noun) a long limbless reptile\nSynonyms: wind, slither, meander, curve, serpent, reptile\nBroader: reptile, animal\nNarrower: cobra, python, viper').
 aeterna_entry('snap', 'snap — (verb) break suddenly with a sharp sound; speak sharply; (noun) a fastener that closes with a click\nSynonyms: break, crack, snip, press stud, fastener').
 aeterna_entry('snapdragon', 'snapdragon — (noun) a plant with two-lipped flowers borne on tall spikes').
 aeterna_entry('snapping', 'snapping — (adj) making a sudden sharp cracking sound\nSynonyms: cracking, popping, clicking\nAntonyms: silent').
@@ -16271,7 +16302,7 @@ aeterna_entry('sometimes', 'sometimes — (adv) occasionally; now and then\nSyno
 aeterna_entry('somewhat', 'somewhat — (adv) to a moderate extent or degree\nSynonyms: rather, fairly, slightly\nAntonyms: completely').
 aeterna_entry('somewhere', 'somewhere — (adv) in or to an unspecified place\nSynonyms: someplace, anywhere\nAntonyms: nowhere').
 aeterna_entry('somnolent', 'somnolent — (adj) sleepy or causing sleepiness\nSynonyms: drowsy, sleepy, soporific, lethargic\nAntonyms: alert, wakeful').
-aeterna_entry('son', 'son — (noun) a male child in relation to his parents; (noun) a male child in relation to his parents\nAntonyms: daughter').
+aeterna_entry('son', 'son — (noun) a male child in relation to his parents\nAntonyms: daughter').
 aeterna_entry('song', 'song — (noun) a short musical composition with words; (noun) a short piece of music with words for singing\nSynonyms: tune, melody, ballad').
 aeterna_entry('songbird', 'songbird — (noun) a bird with a musical call\nSynonyms: bird, passerine').
 aeterna_entry('sonic', 'sonic — (adj) relating to sound or its speed\nSynonyms: acoustic, audio, sound').
@@ -16331,7 +16362,7 @@ aeterna_entry('spade', 'spade — (verb) dig or turn over soil with a spade; (no
 aeterna_entry('spaghetti', 'spaghetti — (noun) long thin strands of pasta\nSynonyms: pasta, noodles').
 aeterna_entry('spam', 'spam — (verb) send unsolicited messages in bulk\nSynonyms: flood, bombard, deluge').
 aeterna_entry('span', 'span — (verb) extend across; bridge; (noun) the full extent of something from end to end\nSynonyms: bridge, cross, stretch, traverse, extent, range, duration').
-aeterna_entry('spandex', 'spandex — (adj) made of elastic spandex fabric').
+aeterna_entry('spandex', 'spandex — (adj) made of elastic spandex fabric; (noun) a stretchy synthetic fiber').
 aeterna_entry('spangle', 'spangle — (verb) decorate with small sparkling objects\nSynonyms: glitter, stud, bedeck, sparkle').
 aeterna_entry('spangled', 'spangled — (adj) covered with small sparkling decorations\nSynonyms: glittering, sparkling, bejeweled\nAntonyms: plain, dull').
 aeterna_entry('spanish', 'spanish — (noun) the people or language of Spain').
@@ -16679,7 +16710,7 @@ aeterna_entry('straw', 'straw — (noun) dried stalks of grain used as bedding o
 aeterna_entry('strawberry', 'strawberry — (noun) a sweet red juicy fruit dotted with seeds\nSynonyms: berry, fruit\nBroader: fruit, food').
 aeterna_entry('stray', 'stray — (verb) wander away from the proper course\nSynonyms: wander, roam, drift, deviate').
 aeterna_entry('streak', 'streak — (verb) move very fast; mark with lines\nSynonyms: dash, tear, speed, stripe').
-aeterna_entry('stream', 'stream — (verb) flow continuously; move in a steady current; (noun) a small, narrow river; (noun) a small, narrow river\nSynonyms: flow, pour, course, surge, brook, creek, rivulet\nBroader: waterway, nature').
+aeterna_entry('stream', 'stream — (verb) flow continuously; move in a steady current; (noun) a small, narrow river\nSynonyms: flow, pour, course, surge, brook, creek, rivulet\nBroader: waterway, nature').
 aeterna_entry('streamline', 'streamline — (verb) make a process simpler and more efficient\nSynonyms: simplify, rationalize, optimize, expedite\nAntonyms: complicate, encumber').
 aeterna_entry('streamlined', 'streamlined — (adj) designed for efficiency; sleek\nSynonyms: efficient, sleek, aerodynamic\nAntonyms: cumbersome, inefficient').
 aeterna_entry('street', 'street — (noun) a public road in a town lined with buildings\nSynonyms: road, avenue, thoroughfare').
@@ -16813,7 +16844,7 @@ aeterna_entry('sudden', 'sudden — (adj) occurring quickly and unexpectedly\nSy
 aeterna_entry('suddenly', 'suddenly — (adv) quickly and unexpectedly\nSynonyms: abruptly, unexpectedly, instantly, all at once\nAntonyms: gradually, slowly').
 aeterna_entry('sudoku', 'sudoku — (noun) a number-placement puzzle\nSynonyms: puzzle').
 aeterna_entry('sue', 'sue — (verb) take legal action against\nSynonyms: prosecute, litigate, charge, indict').
-aeterna_entry('suede', 'suede — (adj) made of soft napped leather').
+aeterna_entry('suede', 'suede — (adj) made of soft napped leather; (noun) leather with a soft napped surface').
 aeterna_entry('suffer', 'suffer — (verb) experience pain or hardship\nSynonyms: endure, undergo, ache').
 aeterna_entry('suffice', 'suffice — (verb) be enough or adequate\nSynonyms: satisfy, serve, do, answer').
 aeterna_entry('sufficient', 'sufficient — (adj) enough for a particular purpose\nSynonyms: adequate, ample, enough\nAntonyms: insufficient, inadequate').
@@ -16854,9 +16885,9 @@ aeterna_entry('sunglasses', 'sunglasses — (noun) tinted glasses to protect fro
 aeterna_entry('sunlight', 'sunlight — (noun) light from the sun\nSynonyms: sunshine, daylight\nAntonyms: shade, darkness').
 aeterna_entry('sunlit', 'sunlit — (adj) illuminated by sunlight\nSynonyms: bright, sunny, radiant, luminous\nAntonyms: shadowy, dark').
 aeterna_entry('sunny', 'sunny — (adj) bright with sunshine; cheerful\nSynonyms: bright, radiant, cheerful\nAntonyms: gloomy, overcast').
-aeterna_entry('sunrise', 'sunrise — (noun) the daily appearance of the sun above the horizon; (noun) the daily appearance of the sun above the horizon\nSynonyms: dawn, daybreak, sunup\nAntonyms: sunset, dusk').
+aeterna_entry('sunrise', 'sunrise — (noun) the daily appearance of the sun above the horizon\nSynonyms: dawn, daybreak, sunup\nAntonyms: sunset, dusk').
 aeterna_entry('sunroom', 'sunroom — (noun) a room with large windows to admit sunlight\nSynonyms: solarium, conservatory').
-aeterna_entry('sunset', 'sunset — (verb) phase out or discontinue gradually; (noun) the daily disappearance of the sun below the horizon; (noun) the daily disappearance of the sun below the horizon\nSynonyms: retire, phase out, discontinue, wind down, dusk, sundown, nightfall\nAntonyms: launch, introduce, sunrise, dawn').
+aeterna_entry('sunset', 'sunset — (verb) phase out or discontinue gradually; (noun) the daily disappearance of the sun below the horizon\nSynonyms: retire, phase out, discontinue, wind down, dusk, sundown, nightfall\nAntonyms: launch, introduce, sunrise, dawn').
 aeterna_entry('sunshine', 'sunshine — (noun) the light and warmth of the sun').
 aeterna_entry('sunwards', 'sunwards — (adv) toward the sun\nSynonyms: skywards\nAntonyms: earthwards').
 aeterna_entry('superb', 'superb — (adj) of the highest quality; excellent\nSynonyms: excellent, magnificent, first-rate, splendid, good\nAntonyms: poor, inferior').
@@ -16947,7 +16978,7 @@ aeterna_entry('swallow', 'swallow — (verb) cause food or drink to pass down th
 aeterna_entry('swallowtail', 'swallowtail — (noun) a large butterfly with tail-like extensions on its wings\nSynonyms: butterfly').
 aeterna_entry('swamp', 'swamp — (verb) overwhelm or flood; (noun) an area of waterlogged, often forested land; (noun) an area of low, waterlogged ground\nSynonyms: inundate, deluge, overwhelm, engulf, marsh, bog, wetland, mire\nBroader: landform, nature').
 aeterna_entry('swampy', 'swampy — (adj) soft and waterlogged like a swamp\nSynonyms: boggy, marshy, waterlogged\nAntonyms: dry, arid').
-aeterna_entry('swan', 'swan — (noun) a large white waterbird with a long graceful neck; (noun) a large white waterbird with a long graceful neck\nSynonyms: waterfowl\nBroader: bird, animal').
+aeterna_entry('swan', 'swan — (noun) a large white waterbird with a long graceful neck\nSynonyms: waterfowl\nBroader: bird, animal').
 aeterna_entry('swanky', 'swanky — (adj) stylishly luxurious and expensive\nSynonyms: posh, ritzy, lavish\nAntonyms: modest, shabby').
 aeterna_entry('swap', 'swap — (verb) exchange one thing for another\nSynonyms: exchange, trade, switch, barter').
 aeterna_entry('swarm', 'swarm — (verb) move in or fill with a large crowd\nSynonyms: teem, throng, flock, crowd').
@@ -17279,7 +17310,7 @@ aeterna_entry('thicket', 'thicket — (noun) a dense group of bushes or small tr
 aeterna_entry('thickset', 'thickset — (adj) heavily or solidly built\nSynonyms: stocky, burly, sturdy, stout\nAntonyms: slight, slender').
 aeterna_entry('thieve', 'thieve — (verb) steal another\'s property\nSynonyms: steal, pilfer, filch, rob').
 aeterna_entry('thievish', 'thievish — (adj) given to or characteristic of stealing\nSynonyms: light-fingered, larcenous, dishonest\nAntonyms: honest, trustworthy').
-aeterna_entry('thigh', 'thigh — (noun) the part of the leg between the hip and the knee; (noun) the part of the leg between the hip and the knee').
+aeterna_entry('thigh', 'thigh — (noun) the part of the leg between the hip and the knee').
 aeterna_entry('thin', 'thin — (adj) with opposite surfaces close together; not thick; (verb) make or become less dense or thick\nSynonyms: slim, slender, narrow, lean, dilute, rarefy, attenuate, reduce\nAntonyms: thick, fat, broad, thicken').
 aeterna_entry('think', 'think — (verb) have a particular opinion, belief, or idea\nSynonyms: believe, consider, reckon, ponder, reflect').
 aeterna_entry('thinner', 'thinner — (adj) comparative of thin; more thin').
@@ -17329,7 +17360,7 @@ aeterna_entry('throwaway', 'throwaway — (adj) intended to be discarded after u
 aeterna_entry('thrum', 'thrum — (verb) make a continuous rhythmic humming sound\nSynonyms: hum, drone, strum, vibrate').
 aeterna_entry('thrust', 'thrust — (verb) push suddenly and forcibly\nSynonyms: shove, drive, ram, propel').
 aeterna_entry('thud', 'thud — (verb) strike with a dull heavy sound\nSynonyms: thump, thwack, pound, clunk').
-aeterna_entry('thumb', 'thumb — (verb) turn pages with the thumb; hitchhike; (noun) the short thick first digit of the hand; (noun) the short thick first digit of the hand\nSynonyms: leaf, riffle, browse, hitch, digit').
+aeterna_entry('thumb', 'thumb — (verb) turn pages with the thumb; hitchhike; (noun) the short thick first digit of the hand\nSynonyms: leaf, riffle, browse, hitch, digit').
 aeterna_entry('thump', 'thump — (verb) strike heavily with a dull sound\nSynonyms: pound, thud, bang, hammer').
 aeterna_entry('thunder', 'thunder — (verb) make a loud rumbling sound; speak loudly; (noun) the loud rumbling that follows lightning; (noun) the loud sound that follows a flash of lightning\nSynonyms: roar, boom, rumble, bellow\nBroader: weather, nature').
 aeterna_entry('thunderous', 'thunderous — (adj) extremely loud, like thunder\nSynonyms: deafening, booming, resounding, roaring, loud\nAntonyms: quiet, soft').
@@ -17406,7 +17437,7 @@ aeterna_entry('tobacco', 'tobacco — (noun) dried leaves prepared for smoking\n
 aeterna_entry('toboggan', 'toboggan — (verb) ride down a slope on a sled\nSynonyms: sled, coast, slide').
 aeterna_entry('today', 'today — (noun) the present day; (adv) on or during this present day\nSynonyms: nowadays, currently\nAntonyms: yesterday, tomorrow').
 aeterna_entry('toddler', 'toddler — (adj) of or relating to a young child learning to walk; (noun) a young child who is just learning to walk\nSynonyms: infant, babyish, tot, child\nAntonyms: adult').
-aeterna_entry('toe', 'toe — (verb) touch or comply with using the toes; (noun) any of the five digits at the end of the foot; (noun) any of the five digits at the end of the foot\nSynonyms: touch, tap, comply, digit').
+aeterna_entry('toe', 'toe — (verb) touch or comply with using the toes; (noun) any of the five digits at the end of the foot\nSynonyms: touch, tap, comply, digit').
 aeterna_entry('toenail', 'toenail — (noun) the horny covering at the tip of a toe\nSynonyms: nail').
 aeterna_entry('toffee', 'toffee — (noun) a hard or chewy sweet of boiled sugar and butter\nSynonyms: caramel, confection').
 aeterna_entry('together', 'together — (adv) with one another; in combination\nSynonyms: jointly, collectively, simultaneously\nAntonyms: apart, separately').
@@ -17426,7 +17457,7 @@ aeterna_entry('tomb', 'tomb — (verb) place in a burial chamber\nSynonyms: ento
 aeterna_entry('tomorrow', 'tomorrow — (noun) the day after today; (adv) on the day after today\nSynonyms: manana\nAntonyms: yesterday, today').
 aeterna_entry('tone', 'tone — (verb) give a particular quality of sound or color to; (noun) a musical or vocal sound of definite quality\nSynonyms: shade, modulate, temper, soften, pitch, timbre, sound').
 aeterna_entry('tongs', 'tongs — (noun) a tool with two arms joined for gripping and lifting objects').
-aeterna_entry('tongue', 'tongue — (verb) touch or lick with the tongue; (noun) the muscular organ in the mouth used for tasting and speaking; (noun) the muscular organ in the mouth used for tasting and speaking\nSynonyms: lick, lap, taste').
+aeterna_entry('tongue', 'tongue — (verb) touch or lick with the tongue; (noun) the muscular organ in the mouth used for tasting and speaking\nSynonyms: lick, lap, taste').
 aeterna_entry('tonic', 'tonic — (noun) a flavored carbonated mixer\nSynonyms: tonic water, mixer').
 aeterna_entry('tonight', 'tonight — (noun) the night of the present day; (adv) on the present or coming night\nSynonyms: this evening').
 aeterna_entry('tonsil', 'tonsil — (noun) either of two masses of tissue at the back of the throat').
@@ -17442,7 +17473,7 @@ aeterna_entry('topple', 'topple — (verb) overbalance and fall; overthrow\nSyno
 aeterna_entry('torch', 'torch — (verb) set fire to deliberately\nSynonyms: burn, ignite, incinerate, fire\nAntonyms: extinguish').
 aeterna_entry('torment', 'torment — (verb) cause severe physical or mental suffering\nSynonyms: torture, afflict, plague, harass\nAntonyms: soothe').
 aeterna_entry('tormented', 'tormented — (adj) suffering severe mental or physical anguish\nSynonyms: anguished, tortured, plagued\nAntonyms: serene, untroubled').
-aeterna_entry('tornado', 'tornado — (noun) a violently rotating column of air touching the ground; (noun) a violently rotating column of air touching the ground\nSynonyms: twister, cyclone, whirlwind').
+aeterna_entry('tornado', 'tornado — (noun) a violently rotating column of air touching the ground\nSynonyms: twister, cyclone, whirlwind').
 aeterna_entry('torpedo', 'torpedo — (verb) attack with a torpedo; destroy a plan\nSynonyms: sink, destroy, wreck, scuttle').
 aeterna_entry('torpid', 'torpid — (adj) mentally or physically inactive; sluggish\nSynonyms: sluggish, lethargic, listless\nAntonyms: energetic, alert').
 aeterna_entry('torque', 'torque — (verb) apply a twisting force to\nSynonyms: twist, wrench, rotate').
@@ -17577,7 +17608,7 @@ aeterna_entry('trephine', 'trephine — (verb) cut out a disc of bone, especiall
 aeterna_entry('trepid', 'trepid — (adj) timid or fearful\nSynonyms: timid, fearful, apprehensive\nAntonyms: intrepid, fearless').
 aeterna_entry('trespass', 'trespass — (verb) enter unlawfully; offend\nSynonyms: intrude, encroach, invade, infringe').
 aeterna_entry('trial', 'trial — (noun) a formal examination of evidence before a court\nSynonyms: hearing').
-aeterna_entry('triangle', 'triangle — (noun) a plane figure with three straight sides and three angles; (noun) a plane figure with three straight sides and three angles\nSynonyms: trigon, three-sided figure\nBroader: shape').
+aeterna_entry('triangle', 'triangle — (noun) a plane figure with three straight sides and three angles\nSynonyms: trigon, three-sided figure\nBroader: shape').
 aeterna_entry('triangular', 'triangular — (adj) shaped like a triangle').
 aeterna_entry('triannually', 'triannually — (adv) three times a year').
 aeterna_entry('tributary', 'tributary — (noun) a stream feeding a larger river\nSynonyms: branch, stream, feeder').
@@ -17629,7 +17660,7 @@ aeterna_entry('trout', 'trout — (noun) a freshwater food fish related to the s
 aeterna_entry('trowel', 'trowel — (noun) a small hand tool with a flat blade for spreading or digging').
 aeterna_entry('truant', 'truant — (adj) staying away without permission\nSynonyms: absent, wayward, delinquent\nAntonyms: present, dutiful').
 aeterna_entry('truce', 'truce — (noun) an agreement to stop fighting for a time\nSynonyms: ceasefire, armistice, peace').
-aeterna_entry('truck', 'truck — (verb) transport by lorry; have dealings with; (noun) a large road vehicle for carrying goods; (noun) a large road vehicle for carrying goods\nSynonyms: haul, convey, cart, transport, lorry, rig\nBroader: vehicle').
+aeterna_entry('truck', 'truck — (verb) transport by lorry; have dealings with; (noun) a large road vehicle for carrying goods\nSynonyms: haul, convey, cart, transport, lorry, rig\nBroader: vehicle').
 aeterna_entry('truckle', 'truckle — (verb) submit obsequiously to another\'s will\nSynonyms: grovel, kowtow, cringe, fawn\nAntonyms: dominate').
 aeterna_entry('truculent', 'truculent — (adj) eager or quick to argue or fight\nSynonyms: belligerent, combative, pugnacious\nAntonyms: amiable, conciliatory').
 aeterna_entry('trudge', 'trudge — (verb) walk slowly and with effort\nSynonyms: plod, slog, tramp, lumber').
@@ -18281,7 +18312,7 @@ aeterna_entry('valet', 'valet — (verb) act as a personal attendant; park a car
 aeterna_entry('valiant', 'valiant — (adj) possessing or showing courage\nSynonyms: brave, courageous, heroic\nAntonyms: cowardly, craven').
 aeterna_entry('valid', 'valid — (adj) sound, well-founded, or legally acceptable\nSynonyms: sound, legitimate, cogent\nAntonyms: invalid').
 aeterna_entry('validate', 'validate — (verb) confirm the validity or accuracy of\nSynonyms: confirm, verify, authenticate, corroborate\nAntonyms: invalidate').
-aeterna_entry('valley', 'valley — (noun) a low area of land between hills or mountains; (noun) a low area of land between hills or mountains\nSynonyms: vale, dale, glen, hollow\nAntonyms: mountain, hill\nBroader: landform, nature').
+aeterna_entry('valley', 'valley — (noun) a low area of land between hills or mountains\nSynonyms: vale, dale, glen, hollow\nAntonyms: mountain, hill\nBroader: landform, nature').
 aeterna_entry('valleyward', 'valleyward — (adv) toward the valley\nSynonyms: downhill\nAntonyms: mountainward').
 aeterna_entry('valor', 'valor — (noun) great courage in the face of danger\nSynonyms: courage, bravery, heroism\nAntonyms: cowardice').
 aeterna_entry('valorous', 'valorous — (adj) showing great courage in the face of danger\nSynonyms: brave, courageous, gallant, heroic\nAntonyms: cowardly, craven').
@@ -18336,7 +18367,7 @@ aeterna_entry('veiled', 'veiled — (adj) partially concealed or disguised\nSyno
 aeterna_entry('vein', 'vein — (noun) a vessel carrying blood toward the heart; (noun) a vessel that carries blood toward the heart\nSynonyms: blood vessel\nAntonyms: artery').
 aeterna_entry('velociraptor', 'velociraptor — (noun) a small swift carnivorous dinosaur\nSynonyms: dinosaur, raptor').
 aeterna_entry('velocity', 'velocity — (noun) the speed of something in a given direction\nSynonyms: speed, pace, rapidity').
-aeterna_entry('velvet', 'velvet — (adj) made of soft, thick velvet').
+aeterna_entry('velvet', 'velvet — (adj) made of soft, thick velvet; (noun) a soft cloth with a thick short pile on one side').
 aeterna_entry('velvety', 'velvety — (adj) smooth and soft like velvet\nSynonyms: smooth, plush, silky\nAntonyms: rough').
 aeterna_entry('venal', 'venal — (adj) open to bribery; corrupt\nSynonyms: corrupt, bribable, mercenary\nAntonyms: honest').
 aeterna_entry('vend', 'vend — (verb) offer goods for sale\nSynonyms: sell, peddle, hawk, market').
@@ -18606,7 +18637,7 @@ aeterna_entry('water', 'water — (verb) pour water on; dilute; (noun) a clear t
 aeterna_entry('water-resistant', 'water-resistant — (adj) able to resist but not fully prevent water penetration\nSynonyms: water-repellent, showerproof\nAntonyms: absorbent').
 aeterna_entry('waterboard', 'waterboard — (verb) subject to simulated drowning as torture\nSynonyms: torture, interrogate').
 aeterna_entry('watercress', 'watercress — (noun) a peppery aquatic salad leaf\nSynonyms: green, cress').
-aeterna_entry('waterfall', 'waterfall — (noun) a stream of water falling from a height; (noun) a stream of water falling from a height\nSynonyms: cascade, cataract, falls\nBroader: waterway, nature').
+aeterna_entry('waterfall', 'waterfall — (noun) a stream of water falling from a height\nSynonyms: cascade, cataract, falls\nBroader: waterway, nature').
 aeterna_entry('waterfowl', 'waterfowl — (noun) a bird that lives on or near water, such as a duck or goose\nSynonyms: fowl, bird').
 aeterna_entry('waterfront', 'waterfront — (noun) the part of a town beside a body of water\nSynonyms: seafront, quayside, harborside').
 aeterna_entry('waterlogged', 'waterlogged — (adj) saturated with water\nSynonyms: saturated, soaked, sodden\nAntonyms: dry, parched').
@@ -18691,7 +18722,7 @@ aeterna_entry('wether', 'wether — (noun) a castrated ram\nSynonyms: sheep, ram
 aeterna_entry('wetland', 'wetland — (noun) land consisting of marshes or swamps\nSynonyms: marsh, swamp, bog, fen').
 aeterna_entry('wetly', 'wetly — (adv) in a wet or moist manner\nSynonyms: dankly, moistly\nAntonyms: drily').
 aeterna_entry('whack', 'whack — (verb) strike forcefully with a sharp blow\nSynonyms: hit, thwack, wallop, smack').
-aeterna_entry('whale', 'whale — (verb) beat or thrash soundly; (noun) a very large marine mammal that breathes through a blowhole; (noun) a very large marine mammal\nSynonyms: thrash, wallop, pummel, beat, cetacean\nBroader: cetacean, mammal, animal').
+aeterna_entry('whale', 'whale — (verb) beat or thrash soundly; (noun) a marine mammal that breathes through a blowhole, often very large\nSynonyms: thrash, wallop, pummel, beat\nBroader: cetacean, mammal, animal\nNarrower: dolphin, porpoise').
 aeterna_entry('wharf', 'wharf — (noun) a level structure at the water\'s edge for loading ships\nSynonyms: quay, dock, pier').
 aeterna_entry('wheat', 'wheat — (noun) a cereal grass grown for its grain').
 aeterna_entry('wheedle', 'wheedle — (verb) persuade by flattery or coaxing\nSynonyms: cajole, coax, inveigle, flatter').
@@ -19002,7 +19033,7 @@ aeterna_entry('zeal', 'zeal — (noun) great energy or enthusiasm for a cause\nS
 aeterna_entry('zealot', 'zealot — (noun) a person who is fanatical about a cause\nSynonyms: fanatic, extremist, militant').
 aeterna_entry('zealous', 'zealous — (adj) showing great energy or enthusiasm for a cause\nSynonyms: fervent, ardent, passionate\nAntonyms: apathetic, indifferent').
 aeterna_entry('zealously', 'zealously — (adv) with great enthusiasm and fervor\nSynonyms: fervently, ardently, passionately, eagerly\nAntonyms: apathetically, indifferently').
-aeterna_entry('zebra', 'zebra — (noun) an African wild horse with black-and-white stripes; (noun) an African wild horse with black-and-white stripes\nSynonyms: equine\nBroader: equine, mammal, animal').
+aeterna_entry('zebra', 'zebra — (noun) an African wild horse with black-and-white stripes\nSynonyms: equine\nBroader: equine, mammal, animal').
 aeterna_entry('zenithal', 'zenithal — (adj) relating to or situated at the highest point\nSynonyms: peak, culminating, topmost, apical\nAntonyms: nadiral, lowest').
 aeterna_entry('zeppelin', 'zeppelin — (noun) a large rigid airship\nSynonyms: airship, dirigible, blimp').
 aeterna_entry('zeppole', 'zeppole — (noun) an Italian deep-fried dough pastry\nSynonyms: pastry, fritter').

@@ -124,6 +124,34 @@ rest of Eternity.
   - The validation split is held out; an input also in training is dropped
     from it.
 
+## Wizard of Wikipedia (`data/wow.*`)
+
+- Source: Wizard of Wikipedia, from ParlAI,
+  <https://github.com/facebookresearch/ParlAI/tree/main/parlai/tasks/wizard_of_wikipedia>
+  (`wizard_of_wikipedia.tgz`, pinned in `sources/fetch.sh`).
+- Licence: Creative Commons Attribution 4.0
+  (<https://creativecommons.org/licenses/by/4.0/>), compatible with GPLv3.
+  The knowledge sentences come from Wikipedia.
+- Citation: Emily Dinan, Stephen Roller, Kurt Shuster, Angela Fan, Michael
+  Auli and Jason Weston. 2019. Wizard of Wikipedia: Knowledge-Powered
+  Conversational Agents. ICLR.
+- Changes:
+  - `sources/wow_extract.py` keeps only each dialogue's topic, its turns,
+    and the Wikipedia sentence a wizard marked as used
+    (`sources/raw/wow/*.jsonl.xz`); the retrieved passages, personas and
+    ratings are dropped.
+  - `retelling`: a wizard turn that retells its sentence (most of its
+    content words from it) with no claim about the speaker; the context is
+    the sentence as `Entry: …`, the input the turn before. Kept only if it
+    passes the same check Aeterna's guard makes (`passes_guard`).
+  - `conversation`: a reply that is one question, at most 20 words, with no
+    number, no "I" or "we", and no name the conversation had not used; the
+    context is the turn before last.
+  - "i" was capitalised; spacing before punctuation was removed; a final
+    period was added where there was none.
+  - The `test_random_split` dialogues are held out; train and
+    `valid_random_split` are trained on.
+
 ## Considered and left out
 
 | Source | Why it was left out |
@@ -132,3 +160,6 @@ rest of Eternity.
 | MAGPIE | Its sentences are drawn from the British National Corpus |
 | e-SNLI | Its licence could not be confirmed |
 | MultiNLI | Mixed per-genre licences |
+| DailyDialog, EmpatheticDialogues | Non-commercial licences |
+| Blended Skill Talk | One side's turns were suggested by a model |
+| BYU Chit-Chat | Its MIT licence covers the software, not the conversations |

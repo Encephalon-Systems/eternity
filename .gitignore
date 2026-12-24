@@ -6,3 +6,5 @@ saves/
 # redistributed here. See intellectus/DATA.md.
 intellectus/data/boolq.*
 intellectus/sources/raw/boolq/
+# Python byte code.
+__pycache__/

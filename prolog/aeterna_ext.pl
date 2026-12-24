@@ -21,6 +21,10 @@ aeterna_says(about_her_rules_only,
 aeterna_says(how_she_is, 'I\'m doing well, thanks. How are you?').
 aeterna_says(what_is_new, 'Not much. I\'m here to talk. What\'s new with you?').
 aeterna_says(ready_to_talk, 'Of course. What would you like to talk about?').
+aeterna_says(understanding,
+    'In my way. Intellectus reads what you write, and my rules answer from what I know. I don\'t understand things the way a person does, so if I get something wrong, say so.').
+aeterna_says(model_does_not_talk,
+    'No. Intellectus only reads your questions; my rules write every reply.').
 aeterna_says(where_she_is,
     'I\'m a program running on this computer, so I can\'t see where I am.').
 aeterna_says(abilities,
@@ -41,6 +45,14 @@ aeterna_rule_reply(Input, Reply) :-
     aeterna_about_her(Which),
     aeterna_says(Which, About),
     atomic_list_concat_([Base, ' ', About], Reply).
+aeterna_rule_reply(Input, Reply) :-
+    aeterna_words(Input, Ws),
+    aeterna_asks_if_she_understands(Ws), !,
+    aeterna_says(understanding, Reply).
+aeterna_rule_reply(Input, Reply) :-
+    aeterna_words(Input, Ws),
+    aeterna_asks_if_her_model_talks(Ws), !,
+    aeterna_says(model_does_not_talk, Reply).
 aeterna_rule_reply(Input, Reply) :-
     aeterna_words(Input, Ws),
     aeterna_asks_where_she_is(Ws), !,
@@ -66,6 +78,24 @@ aeterna_asks_who_she_is(Ws) :-
     ;   aeterna_memberchk(what, Ws), aeterna_append(_, [X, call, you|_], Ws),
         aeterna_memberchk(X, [i, we])
     ), !.
+
+% "Do you understand me?", "Do you understand what I say?" (Lexi answers it
+% the same way: in her way, and not as a person does).
+aeterna_asks_if_she_understands(Ws) :-
+    (   Ws = [do, you, understand]
+    ;   Ws = [do, you, understand, me]
+    ;   Ws = [can, you, understand, me]
+    ;   aeterna_append([do, you, understand, what, i|_], _, Ws)
+    ;   aeterna_append([can, you, understand, what, i|_], _, Ws)
+    ), !.
+
+% "Can your language model talk to me directly?", "Does Intellectus speak?"
+aeterna_asks_if_her_model_talks(Ws) :-
+    (   aeterna_has_phrase(Ws, [language, model])
+    ;   aeterna_memberchk(intellectus, Ws)
+    ),
+    aeterna_member(V, Ws),
+    aeterna_memberchk(V, [talk, speak, chat, write, answer, reply]), !.
 
 % "Where are you?", "Do you know where you are?": at the end only, so
 % "Where are you from?" and "Where are you going?" are not taken for it.
@@ -180,9 +210,13 @@ aeterna_entry_of(Ws, Entry) :-
 
 % aeterna_followup_replies(+Previous, +Input, -Replies): "Brown bear." after
 % she listed the kinds she knows and asked which one.
+% Also straight after one of them was described ("Polar bear." then
+% "Brown bear."): the offer still stands.
 aeterna_followup_replies(Previous, Input, Replies) :-
     atom_codes(Previous, Pc),
-    aeterna_append([0'I, 0' , 0'k, 0'n, 0'o, 0'w, 0' , 0'o, 0'f, 0' ], _, Pc),
+    (   aeterna_append([0'I, 0' , 0'k, 0'n, 0'o, 0'w, 0' , 0'o, 0'f, 0' ], _, Pc) -> true
+    ;   atom_codes(' of the order ', Oc), aeterna_append(P1, _, Pc), aeterna_append(_, Oc, P1) -> true
+    ),
     aeterna_words(Input, Ws),
     aeterna_strip_det(Ws, Thing), Thing \= [],
     aeterna_resolve(Thing, [K], exact),
@@ -200,6 +234,7 @@ aeterna_asked_thing(Ws, Thing) :-
     ;   Ws = [describe|T], T \= [yourself|_]
     ;   Ws = [look, up|T]
     ;   Ws = [who, Is|T], aeterna_memberchk(Is, [is, was])
+    ;   aeterna_append(_, [know, about|T], Ws)
     ;   aeterna_append(_, [what, about|T], Ws)
     ;   aeterna_append(_, [how, about|T], Ws)
     ;   aeterna_append(_, [know, what|T], Ws)
@@ -432,3 +467,92 @@ aeterna_info_question(Input) :-
         \+ ( aeterna_member(P, Ws), aeterna_memberchk(P, [you, i, we, me, us, your, my, our]) )
     ), !.
 
+
+% ------------------------------------------------------- Intellectus speaking
+%
+% Intellectus may retell an entry Aeterna fetched in its own words, and may
+% reply where no rule applies. Neither is said unless it passes here; then
+% the rules' own wording is said, or nothing. A capital is a name only when
+% its word is unknown too, so a second sentence may start with a word. The word lists and the tests
+% are the training filter's (intellectus/sources/convert.py, passes_guard),
+% so what it learned to say is what passes.
+
+% aeterna_retelling_fits(+Entry, +Question, +Retold): no number and no name
+% the entry and the question lack; every other word is theirs (by its stem)
+% or one a retelling may add; no "I" or "we" they did not use; and not far
+% longer than the entry.
+aeterna_retelling_fits(Entry, Question, Retold) :-
+    ag_tokens(Entry, Et), ag_tokens(Question, Qt), ag_tokens(Retold, Rt),
+    Rt = [_|Later],
+    aeterna_append(Et, Qt, St),
+    ag_lowers(St, Sl), ag_norms(Sl, Known),
+    \+ ( aeterna_member(W, Rt), ag_digit_in(W), \+ aeterna_memberchk(W, St) ),
+    \+ ( aeterna_member(W, Later), ag_capital(W), W \== 'I', \+ aeterna_memberchk(W, St),
+         aeterna_lower_atom(W, L), \+ ag_stop(L), \+ ag_allowed(L),
+         ag_norm(L, N), \+ aeterna_memberchk(N, Known) ),
+    \+ ( aeterna_member(W, Rt), aeterna_lower_atom(W, L), \+ ag_stop(L),
+         ag_norm(L, N), \+ aeterna_memberchk(N, Known), \+ ag_allowed(L) ),
+    \+ ( ag_lowers(Rt, Rl), ag_first_person(Rl), \+ ag_first_person(Sl) ),
+    aeterna_length(Rt, NR), aeterna_length(Et, NE), NR =< 2 * NE + 12, !.
+
+% aeterna_conversation_fits(+Earlier, +Turn, +Reply): one question, at most
+% twenty words, no number, no "I" or "we" (she must not invent a life), and
+% no name the conversation did not use.
+aeterna_conversation_fits(Earlier, Turn, Reply) :-
+    atom_codes(Reply, Cs0), aeterna_trim(Cs0, Cs),
+    aeterna_append(Body, [0'?], Cs),
+    \+ ( aeterna_member(C, Body), aeterna_memberchk(C, [0'?, 0'., 0'!]) ),
+    ag_tokens(Reply, Rt), Rt = [_|Later], aeterna_length(Rt, N), N >= 3, N =< 20,
+    \+ ( aeterna_member(W, Rt), ag_digit_in(W) ),
+    ag_lowers(Rt, Rl), \+ ag_first_person(Rl),
+    ag_tokens(Earlier, Et), ag_tokens(Turn, Tt), aeterna_append(Et, Tt, St),
+    \+ ( aeterna_member(W, Later), ag_capital(W), \+ aeterna_memberchk(W, St) ), !.
+
+ag_tokens(Text, Words) :-
+    atom_codes(Text, Cs), aeterna_curly(Cs, Ss),
+    aeterna_runs(Ss, aeterna_word_code, Runs), aeterna_atoms(Runs, Words).
+
+ag_lowers([], []).
+ag_lowers([W|Ws], [L|Ls]) :- aeterna_lower_atom(W, L), ag_lowers(Ws, Ls).
+
+ag_norms([], []).
+ag_norms([W|Ws], [N|Ns]) :- ag_norm(W, N), ag_norms(Ws, Ns).
+
+% The stem: strip 's, ies (to y), es, s, ed or ing when three letters stay.
+ag_norm(W, N) :-
+    atom_codes(W, Cs0), ag_strip_quotes(Cs0, Cs),
+    (   ag_suffix(Suf, Add), atom_codes(Suf, Sc), aeterna_append(Stem, Sc, Cs),
+        aeterna_length(Stem, L), L >= 3, ag_suffix_fits(Suf, Stem)
+    ->  atom_codes(Add, Ac), aeterna_append(Stem, Ac, Nc), atom_codes(N, Nc)
+    ;   atom_codes(N, Cs)
+    ).
+ag_suffix('\'s', ''). ag_suffix(ies, y). ag_suffix(es, ''). ag_suffix(s, '').
+ag_suffix(ed, ''). ag_suffix(ing, '').
+% "es" only after s, x, z, ch or sh: "lakes" is "lake" + s.
+ag_suffix_fits(es, Stem) :- !, aeterna_append(_, [C], Stem), aeterna_memberchk(C, [0's, 0'x, 0'z, 0'h]).
+ag_suffix_fits(_, _).
+
+ag_strip_quotes(Cs0, Cs) :-
+    ( Cs0 = [0'\'|C1] -> true ; C1 = Cs0 ),
+    ( aeterna_append(C2, [0'\'], C1) -> Cs = C2 ; Cs = C1 ).
+
+ag_digit_in(W) :- atom_codes(W, Cs), aeterna_member(C, Cs), C >= 0'0, C =< 0'9, !.
+ag_capital(W) :- atom_codes(W, [C|_]), C >= 0'A, C =< 0'Z.
+
+ag_first_person(Ws) :-
+    aeterna_member(W, Ws),
+    aeterna_memberchk(W, [i, 'i\'m', 'i\'ve', 'i\'d', 'i\'ll', me, my, mine, myself, we, 'we\'re', our, us]), !.
+
+ag_stop(W) :- aeterna_memberchk(W,
+    [a, an, the, of, and, or, to, in, on, at, for, with, by, is, are, was, were, be, been, it, its, 'it\'s', this,
+     that, these, those, as, from, but, so, if, then, than, you, he, she, they, them, his, her, their, do,
+     does, did, have, has, had, not, no, yes, very, just, also, really, there, here, what, which, who,
+     when, where, how, about, into, over, can, could, would, should, will, may, might, like, one, some,
+     more, most, much, many]).
+
+ag_allowed(W) :- aeterna_memberchk(W,
+    [kind, kinds, type, sort, called, known, name, named, also, find, found, lives, live, living, eats,
+     eat, eating, belongs, belong, family, order, simply, put, every, all, both, thing, things, one, ones,
+     mostly, usually, often, generally, actually, basically, means, mean, refers, refer, word, part,
+     group, member, members, other, another, such, same, either, well, indeed, fact, course, sure, yes,
+     true, being]).

@@ -1,6 +1,6 @@
 """Convert the licensed datasets into Intellectus's corpus format.
 
-    python3 -I intellectus/sources/convert.py SRC OUT
+    python3 -I intellectus/sources/convert.py SRC OUT [SOURCE...]
 
 SRC is the directory fetch.sh filled; OUT receives <source>.train.tsv and
 <source>.heldout.tsv, one example per line:
@@ -15,10 +15,10 @@ Requires pyarrow for the Parquet files.
 """
 import hashlib
 import json
+import lzma
 import re
 import sys
 
-import pyarrow.parquet as pq
 
 # Largest SNLI share kept for training: keeps every file under GitHub's 50 MB
 # warning size. Chosen by a hash of the pair, so it is stable and unbiased.
@@ -26,6 +26,7 @@ SNLI_TRAIN_MAX = 180_000
 
 
 def rows(path):
+    import pyarrow.parquet as pq   # only the Parquet sources need it
     return pq.read_table(path).to_pylist()
 
 
@@ -341,6 +342,107 @@ def boolq(src):
     return out
 
 
+# Wizard of Wikipedia (wow_extract.py keeps the parts used, in raw/wow).
+WOW_STOP = set("""a an the of and or to in on at for with by is are was were be been it its it's this
+that these those as from but so if then than you he she they them his her their do does did have
+has had not no yes very just also really there here what which who when where how about into over
+can could would should will may might like one some more most much many""".split())
+# A claim about the speaker: Aeterna must not invent a life.
+FIRST_PERSON = re.compile(r"\b(i|i'm|im|i've|i'd|i'll|me|my|mine|myself|we|we're|our|us)\b", re.I)
+
+
+def content_words(s):
+    return [w for w in re.findall(r"[a-z0-9']+", s.lower()) if w not in WOW_STOP]
+
+
+def faithful(reply, sentence):
+    """At least 60% of the reply's content words come from the sentence."""
+    c = content_words(reply)
+    s = set(content_words(sentence))
+    return len(c) >= 3 and sum(w in s for w in c) >= 0.6 * len(c)
+
+
+# The words a retelling may add to its entry and question (the same list
+# as Aeterna's guard, prolog/aeterna_ext.pl, and score_talk.py in Encephalon).
+RETELL_ALLOWED = set("""kind kinds type sort called known name named also find found lives live living eats eat
+eating belongs belong family order simply put every all both thing things one ones mostly usually
+often generally actually basically means mean refers refer word part group member members
+other another such same either well indeed fact course sure yes true being""".split())
+
+
+def norm(w):
+    w = w.lower().strip("'")
+    for suffix in ("'s", "ies", "es", "s", "ed", "ing"):
+        if w.endswith(suffix) and len(w) - len(suffix) >= 3:
+            stem = w[: -len(suffix)]
+            if suffix == "es" and not stem.endswith(("s", "x", "z", "ch", "sh")):
+                continue   # "lakes" is "lake" + s
+            return stem + ("y" if suffix == "ies" else "")
+    return w
+
+
+def passes_guard(reply, entry, question):
+    """What Aeterna's guard accepts: no number or name the entry and the
+    question lack, and every content word from them or RETELL_ALLOWED."""
+    source = entry + " " + question
+    known = {norm(w) for w in re.findall(r"[A-Za-z0-9']+", source)}
+    words_ = re.findall(r"[A-Za-z0-9']+", reply)
+    for i, w in enumerate(words_):
+        if any(c.isdigit() for c in w) and w not in source:
+            return False
+        if (i > 0 and w[0].isupper() and w not in source and w.lower() not in WOW_STOP and w != "I"
+                and norm(w) not in known and w.lower() not in RETELL_ALLOWED):
+            return False   # a name the entry lacks (a capital that starts a sentence is a word)
+    return all(norm(w) in known or w.lower() in RETELL_ALLOWED
+               for w in words_ if w.lower() not in WOW_STOP)
+
+
+def casual(s):
+    s = clean(s)
+    s = re.sub(r"\bi\b", "I", s)
+    return sentence(s)
+
+
+def wow_dialogues(src, split):
+    with lzma.open(f"{src}/wow/{split}.jsonl.xz", "rt", encoding="utf-8") as f:
+        for line in f:
+            yield json.loads(line)
+
+
+def wow(src):
+    """Two families. retelling: a wizard's turn that retells the Wikipedia
+    sentence it used, faithfully and with no claim about the wizard; the
+    context is that sentence as an entry, the input the turn before.
+    conversation: a reply that asks the other speaker something (one
+    question, no claim about the speaker, no number)."""
+    out = {"train": [], "heldout": []}
+    for split, dest in (("train", "train"), ("valid", "train"), ("test", "heldout")):
+        for d in wow_dialogues(src, split):
+            turns = d["turns"]
+            for i, t in enumerate(turns):
+                text = casual(t["text"])
+                if i == 0:
+                    before, earlier = f"Tell me about {d['topic']}.", ""
+                else:
+                    before = casual(turns[i - 1]["text"])
+                    earlier = casual(turns[i - 2]["text"]) if i >= 2 else ""
+                if FIRST_PERSON.search(text) or FIRST_PERSON.search(t["sentence"]):
+                    continue
+                if (t["wizard"] and t["sentence"] and faithful(text, t["sentence"]) and not text.endswith("?")
+                        and passes_guard(text, t["sentence"], before)):
+                    entry = "Entry: " + sentence(t["sentence"])
+                    if words(entry) + words(before) + words(text) <= READ_WORDS:
+                        out[dest].append(("retelling", entry, before, text))
+                elif (i > 0 and text.endswith("?") and text.count("?") == 1 and 3 <= words(text) <= 20
+                      and not re.search(r"[0-9]", text) and len(re.findall(r"[.!]", text[:-1])) == 0
+                      and all(w.strip("?,.!") in before + " " + earlier
+                              for j, w in enumerate(text.split()) if j > 0 and w[:1].isupper())):
+                    context = ("Earlier: " + earlier) if earlier else ""
+                    if words(context) + words(before) + words(text) <= READ_WORDS:
+                        out[dest].append(("conversation", context, before, text))
+    return out
+
+
 def write(outdir, name, out):
     train = sorted(set(out["train"]))
     held = sorted(set(out["heldout"]))
@@ -357,7 +459,10 @@ def write(outdir, name, out):
 def main():
     src, outdir = sys.argv[1], sys.argv[2]
     for name, fn in (("snli", snli), ("paws", paws), ("winogrande", winogrande),
-                     ("ambient", ambient), ("figqa", figqa), ("squad", squad), ("boolq", boolq)):
+                     ("ambient", ambient), ("figqa", figqa), ("squad", squad), ("boolq", boolq),
+                     ("wow", wow)):
+        if len(sys.argv) > 3 and name not in sys.argv[3:]:
+            continue   # only the sources named
         write(outdir, name, fn(src))
 
 

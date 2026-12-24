@@ -52,7 +52,7 @@ check() {
 check chronos lexicon_chronos prolog/unicode.pl prolog/chronos.pl prolog/chronos_ext.pl tests/chronos_harness.pl
 check arithmetica lexicon_arithmetica prolog/arithmetica.pl tests/arithmetica_harness.pl
 check cosmos lexicon_cosmos prolog/unicode.pl prolog/cosmos.pl tests/cosmos_harness.pl
-check aeterna_ext - prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_knowledge.pl prolog/aeterna_definitions.pl prolog/aeterna_concepts.pl prolog/aeterna_reason.pl prolog/aeterna_ext.pl
+check aeterna_ext - prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_knowledge.pl prolog/aeterna_definitions.pl prolog/aeterna_concepts.pl prolog/aeterna_reason.pl prolog/aeterna_ext.pl prolog/aeterna_turns.pl
 check aeterna_intellectus - prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_knowledge.pl prolog/aeterna_definitions.pl prolog/aeterna_concepts.pl prolog/aeterna_reason.pl prolog/aeterna_intellectus.pl prolog/aeterna_intellectus_rules.pl prolog/aeterna_ext.pl
 check aeterna_user lexi:user-cases prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_user.pl
 check aeterna_turns lexi:turn-cases prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_user.pl prolog/aeterna_turns.pl

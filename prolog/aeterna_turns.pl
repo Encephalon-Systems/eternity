@@ -13,6 +13,32 @@
 %
 % Strings are atoms and code lists only (portable across Prologs).
 
+% ------------------------------------------------------------ the opener
+
+% aeterna_opener_split(+Input, -Rest): "By the way, what is 8 times 7?" -> 
+% "what is 8 times 7?". A discourse word in front says nothing, and every
+% rule after it read the turn from its first word. Fails when there is no
+% such opener or nothing after it.
+aeterna_opener_split(Input, Rest) :-
+    atom_codes(Input, Cs0),
+    at_trim(Cs0, Cs),
+    at_comma_cut(Cs, Head, RestCs),
+    at_lower(Head, L), at_words(L, Ws),
+    at_opener(Ws),
+    at_words(RestCs, RWs), at_length(RWs, N), N >= 2,
+    atom_codes(Rest, RestCs).
+
+at_opener([by, the, way]).
+at_opener([anyway]).
+at_opener([also]).
+at_opener([oh]).
+at_opener([well]).
+at_opener([so]).
+at_opener([okay]).
+at_opener([ok]).
+at_opener([alright]).
+at_opener([now]).
+
 % ------------------------------------------------------------ the greeting
 
 aeterna_greeting_split(Input, Rest) :-

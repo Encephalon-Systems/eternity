@@ -11741,7 +11741,7 @@ aeterna_word('ambatoarinites', npl, [npl]).
 aeterna_word('ambay', n, [n]).
 aeterna_word('ambays', npl, [npl]).
 aeterna_word('ambe', n, [n]).
-aeterna_word('amber', pn, [adj,pn]).
+aeterna_word('amber', n, [adj,n,pn]).
 aeterna_word('amberfish', adj, [adj]).
 aeterna_word('ambergrease', n, [n]).
 aeterna_word('ambergreases', npl, [npl]).
@@ -11758,6 +11758,7 @@ aeterna_word('amberlike', n, [n]).
 aeterna_word('amberlikes', npl, [npl]).
 aeterna_word('amberoid', adj, [adj]).
 aeterna_word('amberous', adj, [adj]).
+aeterna_word('ambers', npl, [npl]).
 aeterna_word('ambes', npl, [npl]).
 aeterna_word('ambicolorate', vb, [vb,vp]).
 aeterna_word('ambicolorated', vd, [vd]).
@@ -43227,7 +43228,7 @@ aeterna_word('brasilettos', npl, [npl]).
 aeterna_word('brasilia', n, [n]).
 aeterna_word('brasilias', npl, [npl]).
 aeterna_word('brasils', npl, [npl]).
-aeterna_word('brass', adj, [adj]).
+aeterna_word('brass', n, [adj,n]).
 aeterna_word('brassard', n, [n]).
 aeterna_word('brassards', npl, [npl]).
 aeterna_word('brassart', n, [n]).
@@ -44194,11 +44195,11 @@ aeterna_word('brontotheriums', npl, [npl]).
 aeterna_word('bronwyn', pn, [pn]).
 aeterna_word('bronx', n, [n]).
 aeterna_word('bronxes', npl, [npl]).
-aeterna_word('bronze', vb, [adj,vb,vp]).
+aeterna_word('bronze', vb, [adj,n,vb,vp]).
 aeterna_word('bronzed', vd, [vd]).
 aeterna_word('bronzen', n, [n]).
 aeterna_word('bronzens', npl, [npl]).
-aeterna_word('bronzes', vs, [vs]).
+aeterna_word('bronzes', vs, [npl,vs]).
 aeterna_word('bronzesmith', n, [n]).
 aeterna_word('bronzesmiths', npl, [npl]).
 aeterna_word('bronzies', npl, [npl]).
@@ -49598,7 +49599,8 @@ aeterna_word('cashier', n, [n]).
 aeterna_word('cashiers', npl, [npl]).
 aeterna_word('cashing', ving, [ving]).
 aeterna_word('cashless', adj, [adj]).
-aeterna_word('cashmere', adj, [adj]).
+aeterna_word('cashmere', n, [adj,n]).
+aeterna_word('cashmeres', npl, [npl]).
 aeterna_word('cashmone', n, [n]).
 aeterna_word('cashmones', npl, [npl]).
 aeterna_word('casie', pn, [pn]).
@@ -51229,7 +51231,8 @@ aeterna_word('cerambycid', n, [n]).
 aeterna_word('cerambycidae', n, [n]).
 aeterna_word('cerambycidaes', npl, [npl]).
 aeterna_word('cerambycids', npl, [npl]).
-aeterna_word('ceramic', adj, [adj]).
+aeterna_word('ceramic', n, [adj,n]).
+aeterna_word('ceramics', npl, [npl]).
 aeterna_word('ceramium', n, [n]).
 aeterna_word('ceramiums', npl, [npl]).
 aeterna_word('cerargyrite', n, [n]).
@@ -61848,7 +61851,7 @@ aeterna_word('cottid', n, [n]).
 aeterna_word('cottids', npl, [npl]).
 aeterna_word('cotties', npl, [npl]).
 aeterna_word('cottoid', adj, [adj]).
-aeterna_word('cotton', adj, [adj]).
+aeterna_word('cotton', n, [adj,n]).
 aeterna_word('cottonade', n, [n]).
 aeterna_word('cottonades', npl, [npl]).
 aeterna_word('cottonbush', n, [n]).
@@ -61860,6 +61863,7 @@ aeterna_word('cottonmouth', n, [n]).
 aeterna_word('cottonmouths', npl, [npl]).
 aeterna_word('cottonopolis', n, [n]).
 aeterna_word('cottonopolises', npl, [npl]).
+aeterna_word('cottons', npl, [npl]).
 aeterna_word('cottonseed', n, [n]).
 aeterna_word('cottonseeds', npl, [npl]).
 aeterna_word('cottontail', n, [n]).
@@ -68792,7 +68796,8 @@ aeterna_word('denigrate', vb, [vb,vp]).
 aeterna_word('denigrated', vd, [vd]).
 aeterna_word('denigrates', vs, [vs]).
 aeterna_word('denigrating', ving, [ving]).
-aeterna_word('denim', adj, [adj]).
+aeterna_word('denim', n, [adj,n]).
+aeterna_word('denims', npl, [npl]).
 aeterna_word('denis', n, [n,pn]).
 aeterna_word('denise', pn, [pn]).
 aeterna_word('denises', npl, [npl]).
@@ -76125,10 +76130,11 @@ aeterna_word('eboes', npl, [npl]).
 aeterna_word('ebon', n, [n]).
 aeterna_word('eboni', pn, [pn]).
 aeterna_word('ebonie', pn, [pn]).
+aeterna_word('ebonies', npl, [npl]).
 aeterna_word('ebonite', n, [n]).
 aeterna_word('ebonites', npl, [npl]).
 aeterna_word('ebons', npl, [npl]).
-aeterna_word('ebony', adj, [adj]).
+aeterna_word('ebony', n, [adj,n]).
 aeterna_word('ebracteate', vb, [vb,vp]).
 aeterna_word('ebracteated', vd, [vd]).
 aeterna_word('ebracteates', vs, [vs]).
@@ -78050,9 +78056,10 @@ aeterna_word('emendated', vd, [vd]).
 aeterna_word('emendates', vs, [vs]).
 aeterna_word('emendating', ving, [ving]).
 aeterna_word('emends', npl, [npl]).
-aeterna_word('emerald', adj, [adj]).
+aeterna_word('emerald', n, [adj,n]).
 aeterna_word('emeraldine', n, [n]).
 aeterna_word('emeraldines', npl, [npl]).
+aeterna_word('emeralds', npl, [npl]).
 aeterna_word('emeraude', n, [n]).
 aeterna_word('emeraudes', npl, [npl]).
 aeterna_word('emerge', vb, [vb,vp]).
@@ -86826,9 +86833,9 @@ aeterna_word('fledges', vs, [vs]).
 aeterna_word('fledging', ving, [ving]).
 aeterna_word('fledgling', adj, [adj]).
 aeterna_word('flee', vb, [vb,vp]).
-aeterna_word('fleece', vb, [adj,vb,vp]).
+aeterna_word('fleece', vb, [adj,n,vb,vp]).
 aeterna_word('fleeced', vd, [vd]).
-aeterna_word('fleeces', vs, [vs]).
+aeterna_word('fleeces', vs, [npl,vs]).
 aeterna_word('fleecies', npl, [npl]).
 aeterna_word('fleecing', ving, [ving]).
 aeterna_word('fleecy', n, [n]).
@@ -90095,7 +90102,7 @@ aeterna_word('funtimes', npl, [npl]).
 aeterna_word('funts', npl, [npl]).
 aeterna_word('funtumia', n, [n]).
 aeterna_word('funtumias', npl, [npl]).
-aeterna_word('fur', adj, [adj]).
+aeterna_word('fur', n, [adj,n]).
 aeterna_word('furan', n, [n]).
 aeterna_word('furane', n, [n]).
 aeterna_word('furanes', npl, [npl]).
@@ -90199,6 +90206,7 @@ aeterna_word('furrowed', vd, [vd]).
 aeterna_word('furrowing', ving, [ving]).
 aeterna_word('furrows', vs, [vs]).
 aeterna_word('furry', adj, [adj]).
+aeterna_word('furs', npl, [npl]).
 aeterna_word('further', adv, [adv]).
 aeterna_word('furthermore', adv, [adv]).
 aeterna_word('furthermost', n, [n]).
@@ -111768,9 +111776,10 @@ aeterna_word('ivies', npl, [npl]).
 aeterna_word('ivin', n, [n]).
 aeterna_word('ivins', npl, [npl]).
 aeterna_word('ivonne', pn, [pn]).
+aeterna_word('ivories', npl, [npl]).
 aeterna_word('ivorine', n, [n]).
 aeterna_word('ivorines', npl, [npl]).
-aeterna_word('ivory', adj, [adj]).
+aeterna_word('ivory', n, [adj,n]).
 aeterna_word('ivresse', n, [n]).
 aeterna_word('ivresses', npl, [npl]).
 aeterna_word('ivy', n, [n,pn]).
@@ -112026,10 +112035,11 @@ aeterna_word('jacus', npl, [npl]).
 aeterna_word('jacutinga', n, [n]).
 aeterna_word('jacutingas', npl, [npl]).
 aeterna_word('jada', pn, [pn]).
-aeterna_word('jade', pn, [adj,pn]).
+aeterna_word('jade', n, [adj,n,pn]).
 aeterna_word('jaded', adj, [adj]).
 aeterna_word('jadeite', n, [n]).
 aeterna_word('jadeites', npl, [npl]).
+aeterna_word('jades', npl, [npl]).
 aeterna_word('jadestone', n, [n]).
 aeterna_word('jadestones', npl, [npl]).
 aeterna_word('jadies', npl, [npl]).
@@ -112894,7 +112904,7 @@ aeterna_word('jeves', npl, [npl]).
 aeterna_word('jew', n, [n]).
 aeterna_word('jewbird', n, [n]).
 aeterna_word('jewbirds', npl, [npl]).
-aeterna_word('jewel', adj, [adj]).
+aeterna_word('jewel', n, [adj,n]).
 aeterna_word('jeweler', n, [n]).
 aeterna_word('jewelers', npl, [npl]).
 aeterna_word('jewelfish', adj, [adj]).
@@ -112902,6 +112912,7 @@ aeterna_word('jewelhouse', n, [n]).
 aeterna_word('jewelhouses', npl, [npl]).
 aeterna_word('jewelies', npl, [npl]).
 aeterna_word('jewell', pn, [pn]).
+aeterna_word('jewels', npl, [npl]).
 aeterna_word('jewelweed', n, [n]).
 aeterna_word('jewelweeds', npl, [npl]).
 aeterna_word('jewely', n, [n]).
@@ -119815,7 +119826,7 @@ aeterna_word('leastwising', ving, [ving]).
 aeterna_word('leat', n, [n]).
 aeterna_word('leath', n, [n]).
 aeterna_word('leatha', pn, [pn]).
-aeterna_word('leather', adj, [adj]).
+aeterna_word('leather', n, [adj,n]).
 aeterna_word('leatherback', n, [n]).
 aeterna_word('leatherbacks', npl, [npl]).
 aeterna_word('leatherbark', n, [n]).
@@ -119841,6 +119852,7 @@ aeterna_word('leatherneck', n, [n]).
 aeterna_word('leathernecks', npl, [npl]).
 aeterna_word('leatherns', npl, [npl]).
 aeterna_word('leatheroid', adj, [adj]).
+aeterna_word('leathers', npl, [npl]).
 aeterna_word('leatherside', n, [n]).
 aeterna_word('leathersides', npl, [npl]).
 aeterna_word('leatherware', n, [n]).
@@ -121834,9 +121846,10 @@ aeterna_word('lineman', n, [n]).
 aeterna_word('linemans', npl, [npl]).
 aeterna_word('linemen', n, [n]).
 aeterna_word('linemens', npl, [npl]).
-aeterna_word('linen', adj, [adj]).
+aeterna_word('linen', n, [adj,n]).
 aeterna_word('linenfold', n, [n]).
 aeterna_word('linenfolds', npl, [npl]).
+aeterna_word('linens', npl, [npl]).
 aeterna_word('lineolate', vb, [vb,vp]).
 aeterna_word('lineolated', vd, [vd]).
 aeterna_word('lineolates', vs, [vs]).
@@ -142340,7 +142353,8 @@ aeterna_word('nydias', npl, [npl]).
 aeterna_word('nyet', n, [n]).
 aeterna_word('nyets', npl, [npl]).
 aeterna_word('nyla', pn, [pn]).
-aeterna_word('nylon', adj, [adj]).
+aeterna_word('nylon', n, [adj,n]).
+aeterna_word('nylons', npl, [npl]).
 aeterna_word('nymph', n, [n]).
 aeterna_word('nympha', n, [n]).
 aeterna_word('nymphae', n, [n]).
@@ -151053,7 +151067,7 @@ aeterna_word('pearceites', npl, [npl]).
 aeterna_word('pearces', npl, [npl]).
 aeterna_word('pearch', n, [n]).
 aeterna_word('pearches', npl, [npl]).
-aeterna_word('pearl', pn, [adj,pn]).
+aeterna_word('pearl', n, [adj,n,pn]).
 aeterna_word('pearlash', n, [n]).
 aeterna_word('pearlashes', npl, [npl]).
 aeterna_word('pearlbush', n, [n]).
@@ -151074,6 +151088,7 @@ aeterna_word('pearlite', n, [n]).
 aeterna_word('pearlites', npl, [npl]).
 aeterna_word('pearlitic', adj, [adj]).
 aeterna_word('pearlized', adj, [adj]).
+aeterna_word('pearls', npl, [npl]).
 aeterna_word('pearlsides', n, [n]).
 aeterna_word('pearlsideses', npl, [npl]).
 aeterna_word('pearlstone', n, [n]).
@@ -158358,7 +158373,8 @@ aeterna_word('polyenes', npl, [npl]).
 aeterna_word('polyenic', adj, [adj]).
 aeterna_word('polyergus', n, [n]).
 aeterna_word('polyerguses', npl, [npl]).
-aeterna_word('polyester', adj, [adj]).
+aeterna_word('polyester', n, [adj,n]).
+aeterna_word('polyesters', npl, [npl]).
 aeterna_word('polyestrous', adj, [adj]).
 aeterna_word('polyethnic', adj, [adj]).
 aeterna_word('polyethylene', n, [n]).
@@ -159107,7 +159123,8 @@ aeterna_word('poral', adj, [adj]).
 aeterna_word('porbeagle', n, [n]).
 aeterna_word('porbeagles', npl, [npl]).
 aeterna_word('porc', n, [n]).
-aeterna_word('porcelain', adj, [adj]).
+aeterna_word('porcelain', n, [adj,n]).
+aeterna_word('porcelains', npl, [npl]).
 aeterna_word('porcelaneous', adj, [adj]).
 aeterna_word('porcelanite', n, [n]).
 aeterna_word('porcelanites', npl, [npl]).
@@ -167363,13 +167380,14 @@ aeterna_word('raymonde', pn, [pn]).
 aeterna_word('raymonds', npl, [npl]).
 aeterna_word('raymundo', pn, [pn]).
 aeterna_word('rayna', pn, [pn]).
-aeterna_word('rayon', adj, [adj]).
+aeterna_word('rayon', n, [adj,n]).
 aeterna_word('rayonnant', n, [n]).
 aeterna_word('rayonnants', npl, [npl]).
 aeterna_word('rayonne', n, [n]).
 aeterna_word('rayonnes', npl, [npl]).
 aeterna_word('rayonnies', npl, [npl]).
 aeterna_word('rayonny', n, [n]).
+aeterna_word('rayons', npl, [npl]).
 aeterna_word('rays', vs, [vs]).
 aeterna_word('raze', vb, [vb,vp]).
 aeterna_word('razed', vd, [vd]).
@@ -174698,6 +174716,7 @@ aeterna_word('rubicund', adj, [adj]).
 aeterna_word('rubidium', n, [n]).
 aeterna_word('rubidiums', npl, [npl]).
 aeterna_word('rubie', pn, [pn]).
+aeterna_word('rubies', npl, [npl]).
 aeterna_word('rubigo', n, [n]).
 aeterna_word('rubigos', npl, [npl]).
 aeterna_word('rubin', n, [n,pn]).
@@ -174721,7 +174740,7 @@ aeterna_word('rubrospinal', adj, [adj]).
 aeterna_word('rubs', vs, [vs]).
 aeterna_word('rubus', n, [n]).
 aeterna_word('rubuses', npl, [npl]).
-aeterna_word('ruby', pn, [adj,pn]).
+aeterna_word('ruby', n, [adj,n,pn]).
 aeterna_word('ruby throated', n, [n]).
 aeterna_word('ruby throateds', npl, [npl]).
 aeterna_word('rubye', pn, [pn]).
@@ -176851,7 +176870,8 @@ aeterna_word('sapped', vd, [vd]).
 aeterna_word('sapphic', adj, [adj]).
 aeterna_word('sapphira', n, [n]).
 aeterna_word('sapphiras', npl, [npl]).
-aeterna_word('sapphire', adj, [adj]).
+aeterna_word('sapphire', n, [adj,n]).
+aeterna_word('sapphires', npl, [npl]).
 aeterna_word('sapphirine', n, [n]).
 aeterna_word('sapphirines', npl, [npl]).
 aeterna_word('sappho', n, [n]).
@@ -177226,7 +177246,7 @@ aeterna_word('satiates', vs, [vs]).
 aeterna_word('satiating', ving, [ving]).
 aeterna_word('satieties', npl, [npl]).
 aeterna_word('satiety', n, [n]).
-aeterna_word('satin', adj, [adj]).
+aeterna_word('satin', n, [adj,n]).
 aeterna_word('satinay', n, [n]).
 aeterna_word('satinays', npl, [npl]).
 aeterna_word('satine', n, [n]).
@@ -177240,6 +177260,7 @@ aeterna_word('satinfins', npl, [npl]).
 aeterna_word('sating', ving, [ving]).
 aeterna_word('satinleaf', n, [n]).
 aeterna_word('satinleaves', npl, [npl]).
+aeterna_word('satins', npl, [npl]).
 aeterna_word('satinwood', n, [n]).
 aeterna_word('satinwoods', npl, [npl]).
 aeterna_word('satiny', adj, [adj]).
@@ -183944,7 +183965,7 @@ aeterna_word('siliquarias', npl, [npl]).
 aeterna_word('siliquas', npl, [npl]).
 aeterna_word('silique', n, [n]).
 aeterna_word('siliques', npl, [npl]).
-aeterna_word('silk', adj, [adj]).
+aeterna_word('silk', n, [adj,n]).
 aeterna_word('silk moth', n, [n]).
 aeterna_word('silk moths', npl, [npl]).
 aeterna_word('silke', pn, [pn]).
@@ -183958,6 +183979,7 @@ aeterna_word('silkmen', n, [n]).
 aeterna_word('silkmens', npl, [npl]).
 aeterna_word('silkolene', n, [n]).
 aeterna_word('silkolenes', npl, [npl]).
+aeterna_word('silks', npl, [npl]).
 aeterna_word('silkscreen', n, [n]).
 aeterna_word('silkscreens', npl, [npl]).
 aeterna_word('silkstone', n, [n]).
@@ -187864,7 +187886,8 @@ aeterna_word('spams', vs, [vs]).
 aeterna_word('span', vb, [n,vb,vp]).
 aeterna_word('spancel', n, [n]).
 aeterna_word('spancels', npl, [npl]).
-aeterna_word('spandex', adj, [adj]).
+aeterna_word('spandex', n, [adj,n]).
+aeterna_word('spandexes', npl, [npl]).
 aeterna_word('spandrel', n, [n]).
 aeterna_word('spandrels', npl, [npl]).
 aeterna_word('spandril', n, [n]).
@@ -193912,7 +193935,8 @@ aeterna_word('sudsy', n, [n]).
 aeterna_word('sue', vb, [n,vb,vp]).
 aeterna_word('sueann', pn, [pn]).
 aeterna_word('sued', vd, [vd]).
-aeterna_word('suede', adj, [adj]).
+aeterna_word('suede', n, [adj,n]).
+aeterna_word('suedes', npl, [npl]).
 aeterna_word('suellen', pn, [pn]).
 aeterna_word('suerre', n, [n]).
 aeterna_word('suerres', npl, [npl]).
@@ -214135,13 +214159,14 @@ aeterna_word('velutina', n, [n]).
 aeterna_word('velutinas', npl, [npl]).
 aeterna_word('velutinous', adj, [adj]).
 aeterna_word('velva', pn, [pn]).
-aeterna_word('velvet', adj, [adj]).
+aeterna_word('velvet', n, [adj,n]).
 aeterna_word('velvetbreast', n, [n]).
 aeterna_word('velvetbreasts', npl, [npl]).
 aeterna_word('velveteen', n, [n]).
 aeterna_word('velveteens', npl, [npl]).
 aeterna_word('velvetleaf', n, [n]).
 aeterna_word('velvetleaves', npl, [npl]).
+aeterna_word('velvets', npl, [npl]).
 aeterna_word('velvety', adj, [adj]).
 aeterna_word('vena', n, [n,pn]).
 aeterna_word('venada', n, [n]).

@@ -29,6 +29,7 @@ with Aeterna;
 with Hardware;
 with Transcript_Markdown;
 with Aeterna_Saves;
+with Voice;
 
 procedure Aeterna_Chat is
    --  An institutional palette: navy bands, slate rules, labels in small
@@ -85,8 +86,11 @@ procedure Aeterna_Chat is
       (+":new",    +"",        +"start a new conversation (she still remembers what you told her)"),
       (+":clear",  +"",        +"empty this conversation, on screen and in its save file"),
       (+":forget", +"",        +"forget what she remembers about you"),
+      (+":voice",  +" [on|off]", +"turn her voice on or off"),
       (+":quit",   +"",        +"leave; every conversation is saved as you go")];
    type Index_Array is array (Positive range <>) of Positive;
+   --  Her voice speaks each reply while this is set (:voice).
+   Voice_On : Boolean := False;
    Suggested   : Positive := 1;                 --  the highlighted command
    Hidden_For  : Unbounded_String;              --  Esc closed the list for this text
    --  The picker :load opens: the save files, newest first.
@@ -863,6 +867,34 @@ procedure Aeterna_Chat is
       elsif Word = ":forget" then
          Aeterna.Forget_User (Everything => True);
          Note ("She has forgotten what you told her about yourself.");
+      elsif Word = ":voice" then
+         if Rest = "off" or else (Rest'Length = 0 and then Voice_On) then
+            Voice_On := False;
+            Voice.Stop;
+            Note ("Her voice is off.");
+         elsif Rest'Length > 0 and then Rest /= "on" then
+            Note (":voice takes on or off.");
+         else
+            --  The pronouncing dictionary is in eternity/voice, beside the
+            --  Prolog folder the launcher names.
+            declare
+               Dictionary : constant String :=
+                 Ada.Directories.Containing_Directory (Ada.Directories.Full_Name (Argument (1))) & "/voice/cmudict.dict";
+               Ok         : Boolean := Voice.Ready;
+            begin
+               if not Ok then
+                  Voice.Start (Dictionary, Ok);
+               end if;
+               if not Ok then
+                  Note ("Her voice needs " & Dictionary & ", which cannot be read.");
+               elsif not Voice.Can_Play then
+                  Note ("Her voice needs a sound player (aplay or paplay), and neither was found.");
+               else
+                  Voice_On := True;
+                  Note ("Her voice is on. :voice turns it off.");
+               end if;
+            end;
+         end if;
       elsif Word = ":quit" or else Word = ":exit" then
          Quit := True;
       elsif Word = ":clear" then
@@ -900,6 +932,9 @@ procedure Aeterna_Chat is
             Status := To_Unbounded_String ("Source: none");
          when others =>
             Say (Aeterna.Name, Them, To_String (R.Text));
+            if Voice_On then
+               Voice.Speak (To_String (R.Text));
+            end if;
             Previous := R.Text;
             Status := To_Unbounded_String
               ("Source: "
@@ -970,8 +1005,8 @@ begin
          Say (Aeterna.Name, Them, "Hello! I'm " & Aeterna.Name & ".");
       else
          Load_Save (To_String (Saved.First_Element.Path));
-         Note ("Session opened " & Long_Date & ". :load picks another conversation, :new starts one; "
-               & "type a colon for the rest.");
+         --  The session was announced above; this is only the hint.
+         Note (":load picks another conversation, :new starts one; type a colon for the rest.");
       end if;
    end;
    Status := To_Unbounded_String ("Ready");
@@ -1079,9 +1114,11 @@ begin
             end case;
          end if;
       end loop;
+      Voice.Stop;
       Leave (T);
    exception
       when others =>
+         Voice.Stop;
          Leave (T);
          raise;
    end;

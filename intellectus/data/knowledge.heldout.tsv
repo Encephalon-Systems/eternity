@@ -106,6 +106,8 @@ question_reading		Explain what a charcoal is.	This is a request to say what a ch
 question_reading		What can you tell me about the charcoal?	The question asks what a charcoal is.
 question_reading		What do you know about chickweeds?	The question asks what a chickweed is.
 question_reading		What's a chickweed?	The question asks what a chickweed is.
+question_reading		Do you know what a chinchilla is?	The question asks what a chinchilla is.
+question_reading		Tell me about the chinchilla.	This is a request to say what a chinchilla is.
 question_reading		Explain what a choreography is.	This is a request to say what a choreography is.
 question_reading		What can you tell me about the choreography?	The question asks what a choreography is.
 question_reading		Tell me about the cider.	This is a request to say what a cider is.
@@ -428,6 +430,8 @@ question_reading		What's an intersection?	The question asks what an intersection
 question_reading		Do you know what an intersection is?	The question asks what an intersection is.
 question_reading		Explain what an isle is.	This is a request to say what an isle is.
 question_reading		What can you tell me about the isle?	The question asks what an isle is.
+question_reading		Tell me about the ivory.	This is a request to say what an ivory is.
+question_reading		What is an ivory?	The question asks what an ivory is.
 question_reading		Do you know what a jumpy is?	The question asks what a jumpy is.
 question_reading		Tell me about the jumpy.	This is a request to say what a jumpy is.
 question_reading		Explain what a kale is.	This is a request to say what a kale is.
@@ -718,6 +722,8 @@ question_reading		What do you know about shrimps?	The question asks what a shrim
 question_reading		What's a shrimp?	The question asks what a shrimp is.
 question_reading		Tell me about sides.	This is a request to say what a side is.
 question_reading		Explain what a side is.	This is a request to say what a side is.
+question_reading		Tell me about the sideboard.	This is a request to say what a sideboard is.
+question_reading		What is a sideboard?	The question asks what a sideboard is.
 question_reading		What do you know about silences?	The question asks what a silence is.
 question_reading		What's a silence?	The question asks what a silence is.
 question_reading		Do you know what a sketchy is?	The question asks what a sketchy is.
@@ -748,6 +754,8 @@ question_reading		What do you know about soots?	The question asks what a soot is
 question_reading		What's a soot?	The question asks what a soot is.
 question_reading		What is a soul	The question asks what a soul is.
 question_reading		What do you know about souls?	The question asks what a soul is.
+question_reading		Describe a spandex.	This is a request to say what a spandex is.
+question_reading		Tell me about spandexes.	This is a request to say what a spandex is.
 question_reading		Do you know what a spearmint is?	The question asks what a spearmint is.
 question_reading		Tell me about the spearmint.	This is a request to say what a spearmint is.
 question_reading		Explain what a spinner is.	This is a request to say what a spinner is.
@@ -1175,6 +1183,7 @@ question_reading		Would you say an amphibian is a vehicle?	The question asks whe
 question_reading		Are amphibians a kind of vertebrate?	The question asks whether an amphibian is a vertebrate.
 question_reading		Is an amphibian a vessel	The question asks whether an amphibian is a vessel.
 question_reading		Is the amphibian a kind of weapon?	The question asks whether an amphibian is a weapon.
+question_reading		Is an amphibian a type of whale?	The question asks whether an amphibian is a whale.
 question_reading		Is an amphibian a type of woman?	The question asks whether an amphibian is a woman.
 question_reading		Would you say an announce is a communicate?	The question asks whether an announce is a communicate.
 question_reading		Is an announce a type of speak?	The question asks whether an announce is a speak.
@@ -1244,6 +1253,7 @@ question_reading		Is the bat a kind of vehicle?	The question asks whether a bat 
 question_reading		Are bats a kind of vertebrate?	The question asks whether a bat is a vertebrate.
 question_reading		Is a bat a vessel?	The question asks whether a bat is a vessel.
 question_reading		Are bats weapons?	The question asks whether a bat is a weapon.
+question_reading		Would you say a bat is a whale?	The question asks whether a bat is a whale.
 question_reading		Would you say a bat is a woman?	The question asks whether a bat is a woman.
 question_reading		Is a beach a landform?	The question asks whether a beach is a landform.
 question_reading		Is a beach a type of nature?	The question asks whether a beach is a nature.
@@ -1310,6 +1320,7 @@ question_reading		Are bovines a kind of vehicle?	The question asks whether a bov
 question_reading		Is the bovine a kind of vertebrate?	The question asks whether a bovine is a vertebrate.
 question_reading		Is the bovine a kind of vessel?	The question asks whether a bovine is a vessel.
 question_reading		Is a bovine a weapon	The question asks whether a bovine is a weapon.
+question_reading		Is a bovine a whale?	The question asks whether a bovine is a whale.
 question_reading		Would you say a bovine is a woman?	The question asks whether a bovine is a woman.
 question_reading		Is a box an adult	The question asks whether a box is an adult.
 question_reading		Is a box an amphibian?	The question asks whether a box is an amphibian.
@@ -1356,6 +1367,7 @@ question_reading		Are boxes snakes?	The question asks whether a box is a snake.
 question_reading		Are boxes trees?	The question asks whether a box is a tree.
 question_reading		Would you say a box is an ungulate?	The question asks whether a box is an ungulate.
 question_reading		Are boxes a kind of vertebrate?	The question asks whether a box is a vertebrate.
+question_reading		Would you say a box is a whale?	The question asks whether a box is a whale.
 question_reading		Is a box a woman	The question asks whether a box is a woman.
 question_reading		Are cannons adults?	The question asks whether a cannon is an adult.
 question_reading		Would you say a cannon is an amphibian?	The question asks whether a cannon is an amphibian.
@@ -1404,6 +1416,7 @@ question_reading		Is the cannon a kind of tree?	The question asks whether a cann
 question_reading		Are cannons ungulates?	The question asks whether a cannon is an ungulate.
 question_reading		Is the cannon a kind of vertebrate?	The question asks whether a cannon is a vertebrate.
 question_reading		Is the cannon a kind of weapon?	The question asks whether a cannon is a weapon.
+question_reading		Would you say a cannon is a whale?	The question asks whether a cannon is a whale.
 question_reading		Is a cannon a woman	The question asks whether a cannon is a woman.
 question_reading		Is a chew a type of consume?	The question asks whether a chew is a consume.
 question_reading		Are chews a kind of eat?	The question asks whether a chew is an eat.
@@ -1453,6 +1466,7 @@ question_reading		Is a coat a snake?	The question asks whether a coat is a snake
 question_reading		Is a coat a tree	The question asks whether a coat is a tree.
 question_reading		Would you say a coat is an ungulate?	The question asks whether a coat is an ungulate.
 question_reading		Is a coat a vertebrate?	The question asks whether a coat is a vertebrate.
+question_reading		Are coats whales?	The question asks whether a coat is a whale.
 question_reading		Are coats a kind of woman?	The question asks whether a coat is a woman.
 question_reading		Are computers adults?	The question asks whether a computer is an adult.
 question_reading		Are computers amphibians?	The question asks whether a computer is an amphibian.
@@ -1502,6 +1516,7 @@ question_reading		Is a computer a snake?	The question asks whether a computer is
 question_reading		Is a computer a tree	The question asks whether a computer is a tree.
 question_reading		Are computers a kind of ungulate?	The question asks whether a computer is an ungulate.
 question_reading		Would you say a computer is a vertebrate?	The question asks whether a computer is a vertebrate.
+question_reading		Would you say a computer is a whale?	The question asks whether a computer is a whale.
 question_reading		Would you say a computer is a woman?	The question asks whether a computer is a woman.
 question_reading		Is the cow a kind of adult?	The question asks whether a cow is an adult.
 question_reading		Is the cow a kind of aircraft?	The question asks whether a cow is an aircraft.
@@ -1568,6 +1583,7 @@ question_reading		Is the cow a kind of vehicle?	The question asks whether a cow 
 question_reading		Is a cow a vertebrate?	The question asks whether a cow is a vertebrate.
 question_reading		Is the cow a kind of vessel?	The question asks whether a cow is a vessel.
 question_reading		Would you say a cow is a weapon?	The question asks whether a cow is a weapon.
+question_reading		Is a cow a whale?	The question asks whether a cow is a whale.
 question_reading		Would you say a cow is a woman?	The question asks whether a cow is a woman.
 question_reading		Is a dentist a type of aircraft?	The question asks whether a dentist is an aircraft.
 question_reading		Are dentists amphibians?	The question asks whether a dentist is an amphibian.
@@ -1629,6 +1645,7 @@ question_reading		Would you say a dentist is a vehicle?	The question asks whethe
 question_reading		Is a dentist a vertebrate?	The question asks whether a dentist is a vertebrate.
 question_reading		Is a dentist a vessel	The question asks whether a dentist is a vessel.
 question_reading		Is a dentist a type of weapon?	The question asks whether a dentist is a weapon.
+question_reading		Are dentists whales?	The question asks whether a dentist is a whale.
 question_reading		Would you say a desert is a landform?	The question asks whether a desert is a landform.
 question_reading		Is a desert a type of nature?	The question asks whether a desert is a nature.
 question_reading		Is a doll an adult?	The question asks whether a doll is an adult.
@@ -1676,6 +1693,7 @@ question_reading		Is a doll a type of toy?	The question asks whether a doll is a
 question_reading		Is a doll a type of tree?	The question asks whether a doll is a tree.
 question_reading		Is a doll an ungulate	The question asks whether a doll is an ungulate.
 question_reading		Are dolls vertebrates?	The question asks whether a doll is a vertebrate.
+question_reading		Would you say a doll is a whale?	The question asks whether a doll is a whale.
 question_reading		Would you say a doll is a woman?	The question asks whether a doll is a woman.
 question_reading		Is a dress an adult?	The question asks whether a dress is an adult.
 question_reading		Would you say a dress is an amphibian?	The question asks whether a dress is an amphibian.
@@ -1726,6 +1744,7 @@ question_reading		Are dresses a kind of snake?	The question asks whether a dress
 question_reading		Are dresses a kind of tree?	The question asks whether a dress is a tree.
 question_reading		Are dresses ungulates?	The question asks whether a dress is an ungulate.
 question_reading		Is a dress a type of vertebrate?	The question asks whether a dress is a vertebrate.
+question_reading		Is a dress a whale	The question asks whether a dress is a whale.
 question_reading		Is the dress a kind of woman?	The question asks whether a dress is a woman.
 question_reading		Is an elephant a type of adult?	The question asks whether an elephant is an adult.
 question_reading		Is an elephant a type of aircraft?	The question asks whether an elephant is an aircraft.
@@ -1793,6 +1812,7 @@ question_reading		Is an elephant a vehicle?	The question asks whether an elephan
 question_reading		Is an elephant a vertebrate	The question asks whether an elephant is a vertebrate.
 question_reading		Would you say an elephant is a vessel?	The question asks whether an elephant is a vessel.
 question_reading		Are elephants a kind of weapon?	The question asks whether an elephant is a weapon.
+question_reading		Is the elephant a kind of whale?	The question asks whether an elephant is a whale.
 question_reading		Are elephants a kind of woman?	The question asks whether an elephant is a woman.
 question_reading		Is an emotion an adult	The question asks whether an emotion is an adult.
 question_reading		Is an emotion an aircraft?	The question asks whether an emotion is an aircraft.
@@ -1858,6 +1878,7 @@ question_reading		Is the emotion a kind of vehicle?	The question asks whether an
 question_reading		Is an emotion a vertebrate?	The question asks whether an emotion is a vertebrate.
 question_reading		Is an emotion a vessel?	The question asks whether an emotion is a vessel.
 question_reading		Would you say an emotion is a weapon?	The question asks whether an emotion is a weapon.
+question_reading		Would you say an emotion is a whale?	The question asks whether an emotion is a whale.
 question_reading		Are emotions women?	The question asks whether an emotion is a woman.
 question_reading		Is a football a type of game?	The question asks whether a football is a game.
 question_reading		Is a football a sport	The question asks whether a football is a sport.
@@ -1926,6 +1947,7 @@ question_reading		Is the fox a kind of vehicle?	The question asks whether a fox 
 question_reading		Are foxes vertebrates?	The question asks whether a fox is a vertebrate.
 question_reading		Are foxes vessels?	The question asks whether a fox is a vessel.
 question_reading		Is a fox a weapon	The question asks whether a fox is a weapon.
+question_reading		Are foxes a kind of whale?	The question asks whether a fox is a whale.
 question_reading		Is a fox a type of woman?	The question asks whether a fox is a woman.
 question_reading		Is the gibbon a kind of adult?	The question asks whether a gibbon is an adult.
 question_reading		Is the gibbon a kind of aircraft?	The question asks whether a gibbon is an aircraft.
@@ -1994,6 +2016,7 @@ question_reading		Are gibbons a kind of vehicle?	The question asks whether a gib
 question_reading		Is the gibbon a kind of vertebrate?	The question asks whether a gibbon is a vertebrate.
 question_reading		Would you say a gibbon is a vessel?	The question asks whether a gibbon is a vessel.
 question_reading		Is a gibbon a weapon?	The question asks whether a gibbon is a weapon.
+question_reading		Are gibbons a kind of whale?	The question asks whether a gibbon is a whale.
 question_reading		Are gibbons a kind of woman?	The question asks whether a gibbon is a woman.
 question_reading		Are gloves a kind of adult?	The question asks whether a glove is an adult.
 question_reading		Is a glove a type of amphibian?	The question asks whether a glove is an amphibian.
@@ -2043,6 +2066,7 @@ question_reading		Is a glove a structure	The question asks whether a glove is a 
 question_reading		Is the glove a kind of tree?	The question asks whether a glove is a tree.
 question_reading		Is the glove a kind of ungulate?	The question asks whether a glove is an ungulate.
 question_reading		Is a glove a type of vertebrate?	The question asks whether a glove is a vertebrate.
+question_reading		Are gloves whales?	The question asks whether a glove is a whale.
 question_reading		Is a glove a type of woman?	The question asks whether a glove is a woman.
 question_reading		Are geese a kind of adult?	The question asks whether a goose is an adult.
 question_reading		Is the goose a kind of aircraft?	The question asks whether a goose is an aircraft.
@@ -2111,6 +2135,7 @@ question_reading		Are geese a kind of vehicle?	The question asks whether a goose
 question_reading		Would you say a goose is a vertebrate?	The question asks whether a goose is a vertebrate.
 question_reading		Is a goose a vessel?	The question asks whether a goose is a vessel.
 question_reading		Are geese weapons?	The question asks whether a goose is a weapon.
+question_reading		Are geese a kind of whale?	The question asks whether a goose is a whale.
 question_reading		Are geese a kind of woman?	The question asks whether a goose is a woman.
 question_reading		Is a hat an adult	The question asks whether a hat is an adult.
 question_reading		Would you say a hat is an amphibian?	The question asks whether a hat is an amphibian.
@@ -2158,6 +2183,7 @@ question_reading		Would you say a hat is a snake?	The question asks whether a ha
 question_reading		Is a hat a tree?	The question asks whether a hat is a tree.
 question_reading		Are hats ungulates?	The question asks whether a hat is an ungulate.
 question_reading		Are hats a kind of vertebrate?	The question asks whether a hat is a vertebrate.
+question_reading		Is the hat a kind of whale?	The question asks whether a hat is a whale.
 question_reading		Is a hat a woman	The question asks whether a hat is a woman.
 question_reading		Is a hippopotamus an adult?	The question asks whether a hippopotamus is an adult.
 question_reading		Would you say a hippopotamus is an aircraft?	The question asks whether a hippopotamus is an aircraft.
@@ -2225,6 +2251,7 @@ question_reading		Would you say a hippopotamus is a vehicle?	The question asks w
 question_reading		Is a hippopotamus a vertebrate	The question asks whether a hippopotamus is a vertebrate.
 question_reading		Is the hippopotamus a kind of vessel?	The question asks whether a hippopotamus is a vessel.
 question_reading		Are hippopotamuses weapons?	The question asks whether a hippopotamus is a weapon.
+question_reading		Is a hippopotamus a whale?	The question asks whether a hippopotamus is a whale.
 question_reading		Is a hippopotamus a woman?	The question asks whether a hippopotamus is a woman.
 question_reading		Is the hop a kind of jump?	The question asks whether a hop is a jump.
 question_reading		Is a hop a move	The question asks whether a hop is a move.
@@ -2291,6 +2318,7 @@ question_reading		Is a human a vehicle	The question asks whether a human is a ve
 question_reading		Are humans a kind of vertebrate?	The question asks whether a human is a vertebrate.
 question_reading		Are humans vessels?	The question asks whether a human is a vessel.
 question_reading		Is a human a type of weapon?	The question asks whether a human is a weapon.
+question_reading		Are humans whales?	The question asks whether a human is a whale.
 question_reading		Would you say a human is a woman?	The question asks whether a human is a woman.
 question_reading		Is an invertebrate an adult	The question asks whether an invertebrate is an adult.
 question_reading		Is an invertebrate a type of aircraft?	The question asks whether an invertebrate is an aircraft.
@@ -2358,6 +2386,7 @@ question_reading		Is an invertebrate a type of vehicle?	The question asks whethe
 question_reading		Are invertebrates vertebrates?	The question asks whether an invertebrate is a vertebrate.
 question_reading		Are invertebrates a kind of vessel?	The question asks whether an invertebrate is a vessel.
 question_reading		Is an invertebrate a weapon	The question asks whether an invertebrate is a weapon.
+question_reading		Is an invertebrate a whale	The question asks whether an invertebrate is a whale.
 question_reading		Is an invertebrate a woman	The question asks whether an invertebrate is a woman.
 question_reading		Is the knife a kind of adult?	The question asks whether a knife is an adult.
 question_reading		Are knives a kind of amphibian?	The question asks whether a knife is an amphibian.
@@ -2405,6 +2434,7 @@ question_reading		Is a knife a type of tool?	The question asks whether a knife i
 question_reading		Is a knife a type of tree?	The question asks whether a knife is a tree.
 question_reading		Are knives a kind of ungulate?	The question asks whether a knife is an ungulate.
 question_reading		Is a knife a vertebrate?	The question asks whether a knife is a vertebrate.
+question_reading		Are knives whales?	The question asks whether a knife is a whale.
 question_reading		Are knives a kind of woman?	The question asks whether a knife is a woman.
 question_reading		Is a mansion a type of adult?	The question asks whether a mansion is an adult.
 question_reading		Is a mansion a type of amphibian?	The question asks whether a mansion is an amphibian.
@@ -2453,6 +2483,7 @@ question_reading		Is a mansion a structure?	The question asks whether a mansion 
 question_reading		Is the mansion a kind of tree?	The question asks whether a mansion is a tree.
 question_reading		Is a mansion an ungulate?	The question asks whether a mansion is an ungulate.
 question_reading		Is the mansion a kind of vertebrate?	The question asks whether a mansion is a vertebrate.
+question_reading		Is the mansion a kind of whale?	The question asks whether a mansion is a whale.
 question_reading		Is the mansion a kind of woman?	The question asks whether a mansion is a woman.
 question_reading		Is a mosquito an adult?	The question asks whether a mosquito is an adult.
 question_reading		Is a mosquito a type of aircraft?	The question asks whether a mosquito is an aircraft.
@@ -2571,6 +2602,7 @@ question_reading		Are mothers a kind of vehicle?	The question asks whether a mot
 question_reading		Are mothers vertebrates?	The question asks whether a mother is a vertebrate.
 question_reading		Are mothers a kind of vessel?	The question asks whether a mother is a vessel.
 question_reading		Is the mother a kind of weapon?	The question asks whether a mother is a weapon.
+question_reading		Is the mother a kind of whale?	The question asks whether a mother is a whale.
 question_reading		Are mothers women?	The question asks whether a mother is a woman.
 question_reading		Would you say a mouse is an adult?	The question asks whether a mouse is an adult.
 question_reading		Would you say a mouse is an aircraft?	The question asks whether a mouse is an aircraft.
@@ -2639,6 +2671,7 @@ question_reading		Are mice vehicles?	The question asks whether a mouse is a vehi
 question_reading		Is the mouse a kind of vertebrate?	The question asks whether a mouse is a vertebrate.
 question_reading		Is a mouse a vessel	The question asks whether a mouse is a vessel.
 question_reading		Are mice weapons?	The question asks whether a mouse is a weapon.
+question_reading		Is a mouse a type of whale?	The question asks whether a mouse is a whale.
 question_reading		Are mice a kind of woman?	The question asks whether a mouse is a woman.
 question_reading		Is a mutter a communicate?	The question asks whether a mutter is a communicate.
 question_reading		Is the mutter a kind of speak?	The question asks whether a mutter is a speak.
@@ -2708,6 +2741,7 @@ question_reading		Are orangutans a kind of vehicle?	The question asks whether an
 question_reading		Is the orangutan a kind of vertebrate?	The question asks whether an orangutan is a vertebrate.
 question_reading		Is an orangutan a vessel?	The question asks whether an orangutan is a vessel.
 question_reading		Is an orangutan a weapon?	The question asks whether an orangutan is a weapon.
+question_reading		Is an orangutan a whale	The question asks whether an orangutan is a whale.
 question_reading		Is an orangutan a woman	The question asks whether an orangutan is a woman.
 question_reading		Is an orchid an adult	The question asks whether an orchid is an adult.
 question_reading		Is an orchid an aircraft?	The question asks whether an orchid is an aircraft.
@@ -2775,6 +2809,7 @@ question_reading		Is an orchid a type of vehicle?	The question asks whether an o
 question_reading		Is an orchid a vertebrate	The question asks whether an orchid is a vertebrate.
 question_reading		Is an orchid a vessel	The question asks whether an orchid is a vessel.
 question_reading		Is an orchid a weapon?	The question asks whether an orchid is a weapon.
+question_reading		Is the orchid a kind of whale?	The question asks whether an orchid is a whale.
 question_reading		Is an orchid a woman?	The question asks whether an orchid is a woman.
 question_reading		Is a plant an adult	The question asks whether a plant is an adult.
 question_reading		Is a plant a type of aircraft?	The question asks whether a plant is an aircraft.
@@ -2838,6 +2873,7 @@ question_reading		Are plants a kind of vehicle?	The question asks whether a plan
 question_reading		Are plants vertebrates?	The question asks whether a plant is a vertebrate.
 question_reading		Is a plant a type of vessel?	The question asks whether a plant is a vessel.
 question_reading		Is a plant a weapon	The question asks whether a plant is a weapon.
+question_reading		Would you say a plant is a whale?	The question asks whether a plant is a whale.
 question_reading		Is a plant a woman?	The question asks whether a plant is a woman.
 question_reading		Would you say a rake is an adult?	The question asks whether a rake is an adult.
 question_reading		Are rakes a kind of amphibian?	The question asks whether a rake is an amphibian.
@@ -2886,6 +2922,7 @@ question_reading		Are rakes tools?	The question asks whether a rake is a tool.
 question_reading		Are rakes a kind of tree?	The question asks whether a rake is a tree.
 question_reading		Is a rake a type of ungulate?	The question asks whether a rake is an ungulate.
 question_reading		Is a rake a vertebrate?	The question asks whether a rake is a vertebrate.
+question_reading		Is a rake a whale	The question asks whether a rake is a whale.
 question_reading		Is a rake a type of woman?	The question asks whether a rake is a woman.
 question_reading		Are rats adults?	The question asks whether a rat is an adult.
 question_reading		Is the rat a kind of aircraft?	The question asks whether a rat is an aircraft.
@@ -2954,6 +2991,7 @@ question_reading		Would you say a rat is a vehicle?	The question asks whether a 
 question_reading		Is a rat a type of vertebrate?	The question asks whether a rat is a vertebrate.
 question_reading		Would you say a rat is a vessel?	The question asks whether a rat is a vessel.
 question_reading		Is a rat a type of weapon?	The question asks whether a rat is a weapon.
+question_reading		Is a rat a type of whale?	The question asks whether a rat is a whale.
 question_reading		Is a rat a type of woman?	The question asks whether a rat is a woman.
 question_reading		Is a reptile a type of adult?	The question asks whether a reptile is an adult.
 question_reading		Is a reptile an aircraft	The question asks whether a reptile is an aircraft.
@@ -3020,6 +3058,7 @@ question_reading		Is a reptile a vehicle	The question asks whether a reptile is 
 question_reading		Are reptiles a kind of vertebrate?	The question asks whether a reptile is a vertebrate.
 question_reading		Is a reptile a type of vessel?	The question asks whether a reptile is a vessel.
 question_reading		Is a reptile a type of weapon?	The question asks whether a reptile is a weapon.
+question_reading		Is the reptile a kind of whale?	The question asks whether a reptile is a whale.
 question_reading		Is the reptile a kind of woman?	The question asks whether a reptile is a woman.
 question_reading		Are restaurants adults?	The question asks whether a restaurant is an adult.
 question_reading		Are restaurants a kind of amphibian?	The question asks whether a restaurant is an amphibian.
@@ -3066,6 +3105,7 @@ question_reading		Is a restaurant a structure	The question asks whether a restau
 question_reading		Are restaurants trees?	The question asks whether a restaurant is a tree.
 question_reading		Are restaurants a kind of ungulate?	The question asks whether a restaurant is an ungulate.
 question_reading		Is a restaurant a vertebrate	The question asks whether a restaurant is a vertebrate.
+question_reading		Are restaurants a kind of whale?	The question asks whether a restaurant is a whale.
 question_reading		Is a restaurant a type of woman?	The question asks whether a restaurant is a woman.
 question_reading		Would you say a rose is an adult?	The question asks whether a rose is an adult.
 question_reading		Is a rose a type of aircraft?	The question asks whether a rose is an aircraft.
@@ -3132,6 +3172,7 @@ question_reading		Are roses vehicles?	The question asks whether a rose is a vehi
 question_reading		Would you say a rose is a vertebrate?	The question asks whether a rose is a vertebrate.
 question_reading		Are roses vessels?	The question asks whether a rose is a vessel.
 question_reading		Is a rose a weapon	The question asks whether a rose is a weapon.
+question_reading		Are roses a kind of whale?	The question asks whether a rose is a whale.
 question_reading		Is a rose a woman?	The question asks whether a rose is a woman.
 question_reading		Is a run a move	The question asks whether a run is a move.
 question_reading		Is a sadness an adult	The question asks whether a sadness is an adult.
@@ -3186,6 +3227,7 @@ question_reading		Is the sadness a kind of toy?	The question asks whether a sadn
 question_reading		Is a sadness a vertebrate?	The question asks whether a sadness is a vertebrate.
 question_reading		Is a sadness a vessel	The question asks whether a sadness is a vessel.
 question_reading		Is the sadness a kind of weapon?	The question asks whether a sadness is a weapon.
+question_reading		Is a sadness a whale	The question asks whether a sadness is a whale.
 question_reading		Is a sadness a woman	The question asks whether a sadness is a woman.
 question_reading		Are sandals a kind of adult?	The question asks whether a sandal is an adult.
 question_reading		Is a sandal an amphibian?	The question asks whether a sandal is an amphibian.
@@ -3233,6 +3275,7 @@ question_reading		Are sandals a kind of structure?	The question asks whether a s
 question_reading		Is a sandal a tree	The question asks whether a sandal is a tree.
 question_reading		Is the sandal a kind of ungulate?	The question asks whether a sandal is an ungulate.
 question_reading		Is a sandal a vertebrate	The question asks whether a sandal is a vertebrate.
+question_reading		Would you say a sandal is a whale?	The question asks whether a sandal is a whale.
 question_reading		Is a sandal a type of woman?	The question asks whether a sandal is a woman.
 question_reading		Is a shrimp a type of adult?	The question asks whether a shrimp is an adult.
 question_reading		Are shrimps amphibians?	The question asks whether a shrimp is an amphibian.
@@ -3299,6 +3342,7 @@ question_reading		Is a shrimp a vehicle?	The question asks whether a shrimp is a
 question_reading		Would you say a shrimp is a vertebrate?	The question asks whether a shrimp is a vertebrate.
 question_reading		Would you say a shrimp is a vessel?	The question asks whether a shrimp is a vessel.
 question_reading		Are shrimps a kind of weapon?	The question asks whether a shrimp is a weapon.
+question_reading		Is the shrimp a kind of whale?	The question asks whether a shrimp is a whale.
 question_reading		Are shrimps women?	The question asks whether a shrimp is a woman.
 question_reading		Is a skip a move?	The question asks whether a skip is a move.
 question_reading		Is a skirt an adult?	The question asks whether a skirt is an adult.
@@ -3349,6 +3393,7 @@ question_reading		Are skirts a kind of snake?	The question asks whether a skirt 
 question_reading		Are skirts trees?	The question asks whether a skirt is a tree.
 question_reading		Is a skirt an ungulate	The question asks whether a skirt is an ungulate.
 question_reading		Are skirts vertebrates?	The question asks whether a skirt is a vertebrate.
+question_reading		Is a skirt a type of whale?	The question asks whether a skirt is a whale.
 question_reading		Is a skirt a type of woman?	The question asks whether a skirt is a woman.
 question_reading		Would you say a smell is a perceive?	The question asks whether a smell is a perceive.
 question_reading		Is the sofa a kind of adult?	The question asks whether a sofa is an adult.
@@ -3395,6 +3440,7 @@ question_reading		Is the sofa a kind of snake?	The question asks whether a sofa 
 question_reading		Would you say a sofa is a tree?	The question asks whether a sofa is a tree.
 question_reading		Are sofas a kind of ungulate?	The question asks whether a sofa is an ungulate.
 question_reading		Is a sofa a vertebrate	The question asks whether a sofa is a vertebrate.
+question_reading		Is a sofa a whale?	The question asks whether a sofa is a whale.
 question_reading		Is the sofa a kind of woman?	The question asks whether a sofa is a woman.
 question_reading		Is the spear a kind of adult?	The question asks whether a spear is an adult.
 question_reading		Are spears amphibians?	The question asks whether a spear is an amphibian.
@@ -3444,6 +3490,7 @@ question_reading		Are spears trees?	The question asks whether a spear is a tree.
 question_reading		Would you say a spear is an ungulate?	The question asks whether a spear is an ungulate.
 question_reading		Would you say a spear is a vertebrate?	The question asks whether a spear is a vertebrate.
 question_reading		Are spears weapons?	The question asks whether a spear is a weapon.
+question_reading		Is a spear a whale?	The question asks whether a spear is a whale.
 question_reading		Is the spear a kind of woman?	The question asks whether a spear is a woman.
 question_reading		Are squares a kind of shape?	The question asks whether a square is a shape.
 question_reading		Is a stadium an adult	The question asks whether a stadium is an adult.
@@ -3493,6 +3540,7 @@ question_reading		Are stadiums a kind of structure?	The question asks whether a 
 question_reading		Are stadiums a kind of tree?	The question asks whether a stadium is a tree.
 question_reading		Is a stadium an ungulate?	The question asks whether a stadium is an ungulate.
 question_reading		Are stadiums vertebrates?	The question asks whether a stadium is a vertebrate.
+question_reading		Would you say a stadium is a whale?	The question asks whether a stadium is a whale.
 question_reading		Is a stadium a woman?	The question asks whether a stadium is a woman.
 question_reading		Is a stare a type of look?	The question asks whether a stare is a look.
 question_reading		Are stares perceives?	The question asks whether a stare is a perceive.
@@ -3559,6 +3607,7 @@ question_reading		Are students vehicles?	The question asks whether a student is 
 question_reading		Is a student a type of vertebrate?	The question asks whether a student is a vertebrate.
 question_reading		Is a student a vessel	The question asks whether a student is a vessel.
 question_reading		Is a student a weapon?	The question asks whether a student is a weapon.
+question_reading		Is the student a kind of whale?	The question asks whether a student is a whale.
 question_reading		Is the swan a kind of adult?	The question asks whether a swan is an adult.
 question_reading		Is a swan a type of aircraft?	The question asks whether a swan is an aircraft.
 question_reading		Are swans a kind of amphibian?	The question asks whether a swan is an amphibian.
@@ -3626,6 +3675,7 @@ question_reading		Are swans a kind of vehicle?	The question asks whether a swan 
 question_reading		Is a swan a vertebrate	The question asks whether a swan is a vertebrate.
 question_reading		Is a swan a vessel	The question asks whether a swan is a vessel.
 question_reading		Is a swan a weapon?	The question asks whether a swan is a weapon.
+question_reading		Is a swan a type of whale?	The question asks whether a swan is a whale.
 question_reading		Would you say a swan is a woman?	The question asks whether a swan is a woman.
 question_reading		Is a tiger an adult?	The question asks whether a tiger is an adult.
 question_reading		Is the tiger a kind of aircraft?	The question asks whether a tiger is an aircraft.
@@ -3693,6 +3743,7 @@ question_reading		Is a tiger a vehicle?	The question asks whether a tiger is a v
 question_reading		Is a tiger a vertebrate	The question asks whether a tiger is a vertebrate.
 question_reading		Is a tiger a type of vessel?	The question asks whether a tiger is a vessel.
 question_reading		Are tigers a kind of weapon?	The question asks whether a tiger is a weapon.
+question_reading		Is a tiger a whale?	The question asks whether a tiger is a whale.
 question_reading		Is a tiger a woman?	The question asks whether a tiger is a woman.
 question_reading		Would you say a tower is an adult?	The question asks whether a tower is an adult.
 question_reading		Is a tower an amphibian?	The question asks whether a tower is an amphibian.
@@ -3740,6 +3791,7 @@ question_reading		Would you say a tower is a structure?	The question asks whethe
 question_reading		Would you say a tower is a tree?	The question asks whether a tower is a tree.
 question_reading		Would you say a tower is an ungulate?	The question asks whether a tower is an ungulate.
 question_reading		Would you say a tower is a vertebrate?	The question asks whether a tower is a vertebrate.
+question_reading		Is a tower a type of whale?	The question asks whether a tower is a whale.
 question_reading		Is a tower a type of woman?	The question asks whether a tower is a woman.
 question_reading		Is a wasp a type of adult?	The question asks whether a wasp is an adult.
 question_reading		Is a wasp an aircraft?	The question asks whether a wasp is an aircraft.
@@ -3808,6 +3860,7 @@ question_reading		Would you say a wasp is a vehicle?	The question asks whether a
 question_reading		Are wasps vertebrates?	The question asks whether a wasp is a vertebrate.
 question_reading		Would you say a wasp is a vessel?	The question asks whether a wasp is a vessel.
 question_reading		Are wasps a kind of weapon?	The question asks whether a wasp is a weapon.
+question_reading		Is a wasp a whale?	The question asks whether a wasp is a whale.
 question_reading		Are wasps a kind of woman?	The question asks whether a wasp is a woman.
 question_reading		Are woodpeckers a kind of adult?	The question asks whether a woodpecker is an adult.
 question_reading		Is a woodpecker an amphibian?	The question asks whether a woodpecker is an amphibian.
@@ -3875,4 +3928,528 @@ question_reading		Is the woodpecker a kind of vehicle?	The question asks whether
 question_reading		Is the woodpecker a kind of vertebrate?	The question asks whether a woodpecker is a vertebrate.
 question_reading		Would you say a woodpecker is a vessel?	The question asks whether a woodpecker is a vessel.
 question_reading		Would you say a woodpecker is a weapon?	The question asks whether a woodpecker is a weapon.
+question_reading		Are woodpeckers whales?	The question asks whether a woodpecker is a whale.
 question_reading		Is a woodpecker a woman	The question asks whether a woodpecker is a woman.
+retelling	Entry: Known about the African grey parrot: class Aves (bird), order Psittaciformes, family Psittacidae; continents: Africa; habitats: tropical rainforest, coastal forest, woodland; diet: herbivore.	What is an African grey parrot	The African grey parrot is a bird in the family Psittacidae. You find it in tropical rainforests, coastal forests and woodlands.
+retelling	Entry: Known about the African grey parrot: class Aves (bird), order Psittaciformes, family Psittacidae; continents: Africa; habitats: tropical rainforest, coastal forest, woodland; diet: herbivore.	What do you know about African grey parrots?	The African grey parrot is a bird in the family Psittacidae. You find it in tropical rainforests, coastal forests and woodlands.
+retelling	Entry: Known about the African grey parrot: class Aves (bird), order Psittaciformes, family Psittacidae; continents: Africa; habitats: tropical rainforest, coastal forest, woodland; diet: herbivore.	What does an African grey parrot eat?	By diet, it is a herbivore.
+retelling	Entry: Known about the African grey parrot: class Aves (bird), order Psittaciformes, family Psittacidae; continents: Africa; habitats: tropical rainforest, coastal forest, woodland; diet: herbivore.	What do African grey parrots feed on?	By diet, it is a herbivore.
+retelling	Entry: Known about the African grey parrot: class Aves (bird), order Psittaciformes, family Psittacidae; continents: Africa; habitats: tropical rainforest, coastal forest, woodland; diet: herbivore.	Where can you find African grey parrots?	You find African grey parrots in tropical rainforests, coastal forests and woodlands, in Africa.
+retelling	Entry: Known about the African grey parrot: class Aves (bird), order Psittaciformes, family Psittacidae; continents: Africa; habitats: tropical rainforest, coastal forest, woodland; diet: herbivore.	Where does an African grey parrot live?	You find African grey parrots in tropical rainforests, coastal forests and woodlands, in Africa.
+retelling	Entry: Known about the African grey parrot: class Aves (bird), order Psittaciformes, family Psittacidae; continents: Africa; habitats: tropical rainforest, coastal forest, woodland; diet: herbivore.	What kind of animal is the African grey parrot?	It is a bird of the family Psittacidae.
+retelling	Entry: Known about the fat-tailed scorpion: class Arachnida (arachnid), order Scorpiones, family Buthidae; continents: Africa, Asia; habitats: desert; diet: carnivore.	What's a fat-tailed scorpion?	The fat-tailed scorpion is an arachnid from Africa and Asia, a carnivore by diet. It belongs to the order Scorpiones and the family Buthidae.
+retelling	Entry: Known about the fat-tailed scorpion: class Arachnida (arachnid), order Scorpiones, family Buthidae; continents: Africa, Asia; habitats: desert; diet: carnivore.	What do you know about fat-tailed scorpions?	A fat-tailed scorpion is an arachnid of the family Buthidae, in the order Scorpiones. It lives in Africa and Asia, and it is a carnivore.
+retelling	Entry: Known about the fat-tailed scorpion: class Arachnida (arachnid), order Scorpiones, family Buthidae; continents: Africa, Asia; habitats: desert; diet: carnivore.	What do fat-tailed scorpions eat?	The fat-tailed scorpion is a carnivore.
+retelling	Entry: Known about the fat-tailed scorpion: class Arachnida (arachnid), order Scorpiones, family Buthidae; continents: Africa, Asia; habitats: desert; diet: carnivore.	Tell me what fat-tailed scorpions eat.	The fat-tailed scorpion is a carnivore.
+retelling	Entry: Known about the fat-tailed scorpion: class Arachnida (arachnid), order Scorpiones, family Buthidae; continents: Africa, Asia; habitats: desert; diet: carnivore.	What is the habitat of the fat-tailed scorpion?	The fat-tailed scorpion lives in Africa and Asia, in deserts.
+retelling	Entry: Known about the fat-tailed scorpion: class Arachnida (arachnid), order Scorpiones, family Buthidae; continents: Africa, Asia; habitats: desert; diet: carnivore.	Tell me where fat-tailed scorpions live.	You find fat-tailed scorpions in deserts, in Africa and Asia.
+retelling	Entry: Known about the fat-tailed scorpion: class Arachnida (arachnid), order Scorpiones, family Buthidae; continents: Africa, Asia; habitats: desert; diet: carnivore.	What type of animal is the fat-tailed scorpion?	It is an arachnid of the family Buthidae.
+retelling	Entry: Known about the fire salamander: class Amphibia (amphibian), order Urodela, family Salamandridae; continents: Europe; habitats: forest, woodland; diet: carnivore.	Tell me about fire salamanders.	The fire salamander is an amphibian from Europe, a carnivore by diet. It belongs to the order Urodela and the family Salamandridae.
+retelling	Entry: Known about the fire salamander: class Amphibia (amphibian), order Urodela, family Salamandridae; continents: Europe; habitats: forest, woodland; diet: carnivore.	Describe a fire salamander.	The fire salamander is an amphibian from Europe, a carnivore by diet. It belongs to the order Urodela and the family Salamandridae.
+retelling	Entry: Known about the fire salamander: class Amphibia (amphibian), order Urodela, family Salamandridae; continents: Europe; habitats: forest, woodland; diet: carnivore.	Do you know what fire salamanders eat?	The fire salamander is a carnivore.
+retelling	Entry: Known about the fire salamander: class Amphibia (amphibian), order Urodela, family Salamandridae; continents: Europe; habitats: forest, woodland; diet: carnivore.	What is the diet of the fire salamander?	The fire salamander is a carnivore.
+retelling	Entry: Known about the fire salamander: class Amphibia (amphibian), order Urodela, family Salamandridae; continents: Europe; habitats: forest, woodland; diet: carnivore.	Where do fire salamanders live	The fire salamander lives in Europe, in forests and woodlands.
+retelling	Entry: Known about the fire salamander: class Amphibia (amphibian), order Urodela, family Salamandridae; continents: Europe; habitats: forest, woodland; diet: carnivore.	Where do fire salamanders live?	The fire salamander lives in Europe, in forests and woodlands.
+retelling	Entry: Known about the fire salamander: class Amphibia (amphibian), order Urodela, family Salamandridae; continents: Europe; habitats: forest, woodland; diet: carnivore.	What kind of animal is a fire salamander?	It is an amphibian of the family Salamandridae.
+retelling	Entry: Known about the great white shark: class Chondrichthyes (cartilaginous fish), order Lamniformes, family Lamnidae; continents: All oceans; habitats: open ocean, coastal waters, deep sea; diet: carnivore.	What is a great white shark?	The great white shark is a cartilaginous fish in the family Lamnidae. You find it in open ocean, coastal waters and deep seas.
+retelling	Entry: Known about the great white shark: class Chondrichthyes (cartilaginous fish), order Lamniformes, family Lamnidae; continents: All oceans; habitats: open ocean, coastal waters, deep sea; diet: carnivore.	Describe a great white shark.	The great white shark is a cartilaginous fish in the family Lamnidae. You find it in open ocean, coastal waters and deep seas.
+retelling	Entry: Known about the great white shark: class Chondrichthyes (cartilaginous fish), order Lamniformes, family Lamnidae; continents: All oceans; habitats: open ocean, coastal waters, deep sea; diet: carnivore.	What does a great white shark eat?	By diet, it is a carnivore.
+retelling	Entry: Known about the great white shark: class Chondrichthyes (cartilaginous fish), order Lamniformes, family Lamnidae; continents: All oceans; habitats: open ocean, coastal waters, deep sea; diet: carnivore.	What do great white sharks feed on?	By diet, it is a carnivore.
+retelling	Entry: Known about the great white shark: class Chondrichthyes (cartilaginous fish), order Lamniformes, family Lamnidae; continents: All oceans; habitats: open ocean, coastal waters, deep sea; diet: carnivore.	Where can you find great white sharks?	The great white shark lives in open ocean, coastal waters and deep seas.
+retelling	Entry: Known about the great white shark: class Chondrichthyes (cartilaginous fish), order Lamniformes, family Lamnidae; continents: All oceans; habitats: open ocean, coastal waters, deep sea; diet: carnivore.	Where does a great white shark live?	The great white shark lives in open ocean, coastal waters and deep seas.
+retelling	Entry: Known about the great white shark: class Chondrichthyes (cartilaginous fish), order Lamniformes, family Lamnidae; continents: All oceans; habitats: open ocean, coastal waters, deep sea; diet: carnivore.	What kind of animal is a great white shark?	It is a cartilaginous fish of the family Lamnidae.
+retelling	Entry: Known about the reticulated python: class Reptilia (reptile), order Squamata, family Pythonidae; continents: Asia, Southeast Asia; habitats: tropical rainforest, grassland, swamp, river, mangrove; diet: carnivore.	What are reticulated pythons?	A reticulated python is a reptile of the family Pythonidae, in the order Squamata. It lives in Asia and Southeast Asia, and it is a carnivore.
+retelling	Entry: Known about the reticulated python: class Reptilia (reptile), order Squamata, family Pythonidae; continents: Asia, Southeast Asia; habitats: tropical rainforest, grassland, swamp, river, mangrove; diet: carnivore.	What can you tell me about the reticulated python?	The reticulated python is a reptile from Asia and Southeast Asia, a carnivore by diet. It belongs to the order Squamata and the family Pythonidae.
+retelling	Entry: Known about the reticulated python: class Reptilia (reptile), order Squamata, family Pythonidae; continents: Asia, Southeast Asia; habitats: tropical rainforest, grassland, swamp, river, mangrove; diet: carnivore.	What do reticulated pythons eat	By diet, it is a carnivore.
+retelling	Entry: Known about the reticulated python: class Reptilia (reptile), order Squamata, family Pythonidae; continents: Asia, Southeast Asia; habitats: tropical rainforest, grassland, swamp, river, mangrove; diet: carnivore.	What does the reticulated python eat?	By diet, it is a carnivore.
+retelling	Entry: Known about the reticulated python: class Reptilia (reptile), order Squamata, family Pythonidae; continents: Asia, Southeast Asia; habitats: tropical rainforest, grassland, swamp, river, mangrove; diet: carnivore.	Where does a reticulated python live?	You find reticulated pythons in tropical rainforests, grasslands and swamps, in Asia and Southeast Asia.
+retelling	Entry: Known about the reticulated python: class Reptilia (reptile), order Squamata, family Pythonidae; continents: Asia, Southeast Asia; habitats: tropical rainforest, grassland, swamp, river, mangrove; diet: carnivore.	Where can you find reticulated pythons?	You find reticulated pythons in tropical rainforests, grasslands and swamps, in Asia and Southeast Asia.
+retelling	Entry: Known about the reticulated python: class Reptilia (reptile), order Squamata, family Pythonidae; continents: Asia, Southeast Asia; habitats: tropical rainforest, grassland, swamp, river, mangrove; diet: carnivore.	What sort of animal are reticulated pythons?	It is a reptile of the family Pythonidae.
+retelling	Entry: Known about the tiger: class Mammalia (mammal), order Carnivora, family Felidae; continents: Asia; habitats: tropical rainforest, mangrove swamp, grassland, taiga; diet: carnivore.	What is a tiger	A tiger is a mammal of the family Felidae, in the order Carnivora. It lives in Asia, and it is a carnivore.
+retelling	Entry: Known about the tiger: class Mammalia (mammal), order Carnivora, family Felidae; continents: Asia; habitats: tropical rainforest, mangrove swamp, grassland, taiga; diet: carnivore.	What do you know about tigers?	A tiger is a mammal of the family Felidae, in the order Carnivora. It lives in Asia, and it is a carnivore.
+retelling	Entry: Known about the tiger: class Mammalia (mammal), order Carnivora, family Felidae; continents: Asia; habitats: tropical rainforest, mangrove swamp, grassland, taiga; diet: carnivore.	What does the tiger eat?	By diet, it is a carnivore.
+retelling	Entry: Known about the tiger: class Mammalia (mammal), order Carnivora, family Felidae; continents: Asia; habitats: tropical rainforest, mangrove swamp, grassland, taiga; diet: carnivore.	What do tigers eat	By diet, it is a carnivore.
+retelling	Entry: Known about the tiger: class Mammalia (mammal), order Carnivora, family Felidae; continents: Asia; habitats: tropical rainforest, mangrove swamp, grassland, taiga; diet: carnivore.	Where do tigers live?	The tiger lives in Asia, in tropical rainforests, mangrove swamps and grasslands.
+retelling	Entry: Known about the tiger: class Mammalia (mammal), order Carnivora, family Felidae; continents: Asia; habitats: tropical rainforest, mangrove swamp, grassland, taiga; diet: carnivore.	Where do tigers live	The tiger lives in Asia, in tropical rainforests, mangrove swamps and grasslands.
+retelling	Entry: Known about the tiger: class Mammalia (mammal), order Carnivora, family Felidae; continents: Asia; habitats: tropical rainforest, mangrove swamp, grassland, taiga; diet: carnivore.	What type of animal is the tiger?	It is a mammal of the family Felidae.
+retelling	Entry: An abolitionist is a person who advocated the ending of slavery.	What are abolitionists?	It's a person who advocated the ending of slavery.
+retelling	Entry: An accident is an unfortunate unplanned event.	Tell me about accidents.	It's an unfortunate unplanned event.
+retelling	Entry: An algorithm is a step-by-step procedure for solving a problem or computation.	Tell me about the algorithm.	It's a step-by-step procedure for solving a problem or computation.
+retelling	Entry: An amphibian is a cold-blooded vertebrate living both in water and on land.	Do you know what an amphibian is?	It's a cold-blooded vertebrate living both in water and on land.
+retelling	Entry: Anyway is regardless; in any case.	Tell me about the anyway.	It's regardless; in any case.
+retelling	Entry: An appeal is an application to a higher court to review a decision.	Tell me about the appeal.	It's an application to a higher court to review a decision.
+retelling	Entry: An architect is a person who designs buildings and oversees their construction.	Describe an architect.	It's a person who designs buildings and oversees their construction.
+retelling	Entry: An armchair is a comfortable chair with side supports for the arms.	Tell me about armchairs.	It's a comfortable chair with side supports for the arms.
+retelling	Entry: An aster is a plant with star-shaped daisy-like flowers.	What is an aster	It's a plant with star-shaped daisy-like flowers.
+retelling	Entry: Astonishment is great surprise.	What are astonishments?	It's great surprise.
+retelling	Entry: An attic is a space or room just below the roof of a building.	What is an attic?	It's a space or room just below the roof of a building.
+retelling	Entry: Attire is clothing, especially of a fine or formal kind.	What's an attire?	It's clothing, especially of a fine or formal kind.
+retelling	Entry: Awkward is causing or feeling embarrassment; clumsy.	What do you know about awkwards?	It's causing or feeling embarrassment; clumsy.
+retelling	Entry: Bacon is cured meat from the back or sides of a pig.	What can you tell me about the bacon?	It's cured meat from the back or sides of a pig.
+retelling	Entry: A bagpipes is a wind instrument with a bag and pipes, played by squeezing air.	What can you tell me about the bagpipes?	It's a wind instrument with a bag and pipes, played by squeezing air.
+retelling	Entry: A band is a group of musicians or people.	What's a band?	It's a group of musicians or people.
+retelling	Entry: A banteng is a wild ox of Southeast Asia.	What are bantengs?	It's a wild ox of Southeast Asia.
+retelling	Entry: A beach is a pebbly or sandy shore by the sea. It is a kind of landform.	What are beaches?	It's a pebbly or sandy shore by the sea. It is a kind of landform.
+retelling	Entry: A beach is a pebbly or sandy shore by the sea. It is a kind of landform.	What is a beach	A beach is a kind of landform: a pebbly or sandy shore by the sea.
+retelling	Entry: A beam is a long sturdy piece of timber or metal supporting a structure.	What do you know about beams?	It's a long sturdy piece of timber or metal supporting a structure.
+retelling	Entry: A bike is a two-wheeled vehicle propelled by pedals.	Describe a bike.	It's a two-wheeled vehicle propelled by pedals.
+retelling	Entry: A bin is a container for storage or waste.	What is a bin?	It's a container for storage or waste.
+retelling	Entry: A blister is a small bubble on the skin filled with fluid.	Tell me about blisters.	It's a small bubble on the skin filled with fluid.
+retelling	Entry: A block is a group of buildings bounded by streets.	Tell me about blocks.	It's a group of buildings bounded by streets.
+retelling	Entry: Botany is the study of plants.	Tell me about the botany.	It's the study of plants.
+retelling	Entry: A bottlenose is a dolphin with a short rounded snout.	What can you tell me about the bottlenose?	It's a dolphin with a short rounded snout.
+retelling	Entry: A bovine is an animal of the cattle family, such as a cow, ox or bison. It is a kind of ungulate, and like all mammals it is warm-blooded and live-bearing.	Tell me about bovines.	A bovine is an animal of the cattle family, such as a cow, ox or bison. Being a mammal, it is warm-blooded and live-bearing.
+retelling	Entry: A box is a container with flat sides and a lid. Like all artifacts, it is man-made and inanimate.	What do you know about boxes?	It's a container with flat sides and a lid. Every artifact is man-made and inanimate, and so is this one.
+retelling	Entry: Bran is the husk of cereal grain separated from flour.	Tell me about the bran.	It's the husk of cereal grain separated from flour.
+retelling	Entry: A brat is a badly behaved child.	What are brats?	It's a badly behaved child.
+retelling	Entry: A broadcast is a radio or television transmission.	Describe a broadcast.	It's a radio or television transmission.
+retelling	Entry: Broadcasting is the transmission of programs by radio or television.	What is a broadcasting?	It's the transmission of programs by radio or television.
+retelling	Entry: A bud is a part of a plant.	Tell me about the bud.	It's a part of a plant.
+retelling	Entry: A bulldozer is a tracked vehicle with a broad blade for moving earth.	What is a bulldozer	It's a tracked vehicle with a broad blade for moving earth.
+retelling	Entry: A bumblebee is a large hairy social bee.	Tell me about the bumblebee.	It's a large hairy social bee.
+retelling	Entry: A bun is a small round bread roll, often sweet.	What's a bun?	It's a small round bread roll, often sweet.
+retelling	Entry: A bungalow is a low house with a single story.	What can you tell me about the bungalow?	It's a low house with a single story.
+retelling	Entry: A bushel is a container or measure holding a large quantity.	What can you tell me about the bushel?	It's a container or measure holding a large quantity.
+retelling	Entry: A cafe is a small restaurant serving light meals and drinks.	Describe a cafe.	It's a small restaurant serving light meals and drinks.
+retelling	Entry: A caller is a person who makes a visit or phone call.	What is a caller?	It's a person who makes a visit or phone call.
+retelling	Entry: A camp is a place with temporary accommodations, or one used to confine people.	What can you tell me about the camp?	It's a place with temporary accommodations, or one used to confine people.
+retelling	Entry: Cane is the hollow jointed stem of certain tall plants.	Explain what a cane is.	It's the hollow jointed stem of certain tall plants.
+retelling	Entry: A canister is a small container for storing dry goods.	What's a canister?	It's a small container for storing dry goods.
+retelling	Entry: Capybara is the largest living rodent, native to South America.	Explain what a capybara is.	It's the largest living rodent, native to South America.
+retelling	Entry: A caramel is a chewy sweet made by heating sugar.	Explain what a caramel is.	It's a chewy sweet made by heating sugar.
+retelling	Entry: A carnivore is an animal that feeds on flesh.	Tell me about carnivores.	It's an animal that feeds on flesh.
+retelling	Entry: Cash is money in the form of coins or banknotes.	What's a cash?	It's money in the form of coins or banknotes.
+retelling	Entry: A cast is a rigid casing to support a broken bone.	What do you know about casts?	It's a rigid casing to support a broken bone.
+retelling	Entry: A cellar is an underground room beneath a building, used for storage.	Tell me about cellars.	It's an underground room beneath a building, used for storage.
+retelling	Entry: A chai is a spiced tea brewed with milk.	What is a chai?	It's a spiced tea brewed with milk.
+retelling	Entry: Character is the mental and moral qualities of a person.	What's a character?	It's the mental and moral qualities of a person.
+retelling	Entry: A charcoal is a black porous fuel made by burning wood slowly.	What's a charcoal?	It's a black porous fuel made by burning wood slowly.
+retelling	Entry: A chickweed is a small low-growing weed with tiny white flowers.	Describe a chickweed.	It's a small low-growing weed with tiny white flowers.
+retelling	Entry: A chinchilla is a small South American rodent with soft gray fur.	What can you tell me about the chinchilla?	It's a small South American rodent with soft gray fur.
+retelling	Entry: Choreography is the art of designing dance sequences.	What is a choreography	It's the art of designing dance sequences.
+retelling	Entry: A cider is a drink made from fermented or pressed apple juice.	Explain what a cider is.	It's a drink made from fermented or pressed apple juice.
+retelling	Entry: A civet is a small nocturnal cat-like mammal with a musky scent.	What is a civet?	It's a small nocturnal cat-like mammal with a musky scent.
+retelling	Entry: Civil is relating to citizens; courteous and polite.	Explain what a civil is.	It's relating to citizens; courteous and polite.
+retelling	Entry: A clover is a low plant with three-lobed leaves, often a lawn weed.	What's a clover?	It's a low plant with three-lobed leaves, often a lawn weed.
+retelling	Entry: Clutch is grasp tightly with the hands.	Tell me about the clutch.	It's grasp tightly with the hands.
+retelling	Entry: A coat is an outer garment with sleeves. Like all artifacts, it is man-made and inanimate.	Describe a coat.	It's an outer garment with sleeves. Every artifact is man-made and inanimate, and so is this one.
+retelling	Entry: A collard is a leafy green vegetable of the cabbage family.	What are collards?	It's a leafy green vegetable of the cabbage family.
+retelling	Entry: A command is an authoritative order; control over a group or situation.	Tell me about the command.	It's an authoritative order; control over a group or situation.
+retelling	Entry: A commencement is a beginning or start.	What's a commencement?	It's a beginning or start.
+retelling	Entry: Commerce is the activity of buying and selling on a large scale.	Do you know what a commerce is?	It's the activity of buying and selling on a large scale.
+retelling	Entry: A communist is a supporter of communism.	What are communists?	It's a supporter of communism.
+retelling	Entry: Compliant is inclined to agree or yield to others.	What is a compliant	It's inclined to agree or yield to others.
+retelling	Entry: A computer is an electronic device for storing and processing data. It is a kind of machine, and like all machines it is man-made and powered.	Describe a computer.	A computer is a kind of machine: an electronic device for storing and processing data. Machines are all man-made and powered, and so is a computer.
+retelling	Entry: A computer is an electronic device for storing and processing data. It is a kind of machine, and like all machines it is man-made and powered.	Tell me about computers.	A computer is an electronic device for storing and processing data. Being a machine, it is man-made and powered.
+retelling	Entry: A condition is an illness or disorder; a state of being.	Describe a condition.	It's an illness or disorder; a state of being.
+retelling	Entry: Congruent is in agreement or harmony; corresponding.	Describe a congruent.	It's in agreement or harmony; corresponding.
+retelling	Entry: Consensus is general agreement among a group.	Describe a consensus.	It's general agreement among a group.
+retelling	Entry: A construction is a structure that is being or has been built.	What is a construction	It's a structure that is being or has been built.
+retelling	Entry: Content is the things contained; a state of satisfaction.	What is a content?	It's the things contained; a state of satisfaction.
+retelling	Entry: A copper is a reddish-brown metallic element. It is a kind of metal, and like all metals it is solid and conductive.	What is a copper?	A copper is a reddish-brown metallic element. Being a metal, it is solid and conductive.
+retelling	Entry: A copper is a reddish-brown metallic element. It is a kind of metal, and like all metals it is solid and conductive.	Describe a copper.	It's a reddish-brown metallic element. It is a kind of metal. Every metal is solid and conductive, and so is this one.
+retelling	Entry: A cougar is a large tawny American wild cat.	What are cougars?	It's a large tawny American wild cat.
+retelling	Entry: A coupling is a connection joining two things.	Do you know what a coupling is?	It's a connection joining two things.
+retelling	Entry: A courier is a person who delivers messages or packages.	What is a courier?	It's a person who delivers messages or packages.
+retelling	Entry: A courthouse is a building where law courts meet.	What is a courthouse	It's a building where law courts meet.
+retelling	Entry: A cow is a fully grown female of domestic cattle. It is a kind of bovine, and like all mammals it is warm-blooded and live-bearing.	Tell me about the cow.	It's a fully grown female of domestic cattle. It is a kind of bovine. Every mammal is warm-blooded and live-bearing, and so is this one.
+retelling	Entry: A cow is a fully grown female of domestic cattle. It is a kind of bovine, and like all mammals it is warm-blooded and live-bearing.	What is a cow?	A cow is a kind of bovine: a fully grown female of domestic cattle. Mammals are all warm-blooded and live-bearing, and so is a cow.
+retelling	Entry: A cramp is a painful involuntary contraction of a muscle.	What is a cramp?	It's a painful involuntary contraction of a muscle.
+retelling	Entry: A crane is a tall long-legged, long-necked wading bird.	Tell me about cranes.	It's a tall long-legged, long-necked wading bird.
+retelling	Entry: A crew is a group working together.	Tell me about the crew.	It's a group working together.
+retelling	Entry: A curiosity is a strong desire to know or learn.	Explain what a curiosity is.	It's a strong desire to know or learn.
+retelling	Entry: A curry is a spiced savory dish of Indian origin.	What is a curry?	It's a spiced savory dish of Indian origin.
+retelling	Entry: A cushion is a soft padded bag used for sitting or leaning on.	Do you know what a cushion is?	It's a soft padded bag used for sitting or leaning on.
+retelling	Entry: Cuticle is the dead skin at the base of a fingernail or toenail.	Tell me about cuticles.	It's the dead skin at the base of a fingernail or toenail.
+retelling	Entry: A cutter is a tool or machine for cutting.	What can you tell me about the cutter?	It's a tool or machine for cutting.
+retelling	Entry: A cyclone is a violent rotating windstorm.	What can you tell me about the cyclone?	It's a violent rotating windstorm.
+retelling	Entry: A dad is an informal word for a father.	Tell me about dads.	It's an informal word for a father.
+retelling	Entry: A dance is a series of rhythmic movements to music.	Describe a dance.	It's a series of rhythmic movements to music.
+retelling	Entry: A danish is a sweet glazed pastry of light flaky dough.	Tell me about the danish.	It's a sweet glazed pastry of light flaky dough.
+retelling	Entry: A daycare is a place providing care for young children.	What is a daycare?	It's a place providing care for young children.
+retelling	Entry: A dealer is a person who buys and sells goods.	What are dealers?	It's a person who buys and sells goods.
+retelling	Entry: Deception is the act of deceiving.	Tell me about the deception.	It's the act of deceiving.
+retelling	Entry: Defiant is boldly resisting authority or opposition.	What do you know about defiants?	It's boldly resisting authority or opposition.
+retelling	Entry: A democrat is a member or supporter of the Democratic Party; an advocate of democracy.	What is a democrat	It's a member or supporter of the Democratic Party; an advocate of democracy.
+retelling	Entry: A demon is an evil supernatural being.	Tell me about demons.	It's an evil supernatural being.
+retelling	Entry: A dentist is a person qualified to treat the teeth and gums. Like all humans, it is intelligent and bipedal.	Tell me about dentists.	A dentist is a person qualified to treat the teeth and gums. Being a human, it is intelligent and bipedal.
+retelling	Entry: A dentist is a person qualified to treat the teeth and gums. Like all humans, it is intelligent and bipedal.	Explain what a dentist is.	It's a person qualified to treat the teeth and gums. Every human is intelligent and bipedal, and so is this one.
+retelling	Entry: A desert is a barren, waterless region. It is a kind of landform.	Do you know what a desert is?	It's a barren, waterless region. It is a kind of landform.
+retelling	Entry: A desert is a barren, waterless region. It is a kind of landform.	Tell me about the desert.	A desert is a kind of landform: a barren, waterless region.
+retelling	Entry: Determination is firmness of purpose.	Tell me about determinations.	It's firmness of purpose.
+retelling	Entry: Deviant is departing from accepted standards.	What do you know about deviants?	It's departing from accepted standards.
+retelling	Entry: Diffident is modest or shy from lack of self-confidence.	Explain what a diffident is.	It's modest or shy from lack of self-confidence.
+retelling	Entry: A discount is a reduction in the usual price of something.	What's a discount?	It's a reduction in the usual price of something.
+retelling	Entry: Disorient is cause to lose one's bearings.	Explain what a disorient is.	It's cause to lose one's bearings.
+retelling	Entry: Division is the act of separating into parts; a section.	Do you know what a division is?	It's the act of separating into parts; a section.
+retelling	Entry: A dizziness is a sensation of spinning and loss of balance.	What's a dizziness?	It's a sensation of spinning and loss of balance.
+retelling	Entry: Dna is the molecule carrying genetic instructions in living things.	Describe a dna.	It's the molecule carrying genetic instructions in living things.
+retelling	Entry: A doll is a small model of a person, used as a toy. Like all artifacts, it is man-made and inanimate.	Describe a doll.	A doll is a small model of a person, used as a toy. Being an artifact, it is man-made and inanimate.
+retelling	Entry: A dormitory is a large bedroom for several people.	What is a dormitory?	It's a large bedroom for several people.
+retelling	Entry: A drawer is a sliding storage compartment in a piece of furniture.	What do you know about drawers?	It's a sliding storage compartment in a piece of furniture.
+retelling	Entry: A dress is a one-piece garment worn by women and girls. Like all artifacts, it is man-made and inanimate.	Explain what a dress is.	It's a one-piece garment worn by women and girls. Every artifact is man-made and inanimate, and so is this one.
+retelling	Entry: Dysentery is infection of the intestines causing severe diarrhea.	Do you know what a dysentery is?	It's infection of the intestines causing severe diarrhea.
+retelling	Entry: Eight is being or amounting to 8 in number.	Tell me about the eight.	It's being or amounting to 8 in number.
+retelling	Entry: Eighteen is being or amounting to 18 in number.	What are eighteens?	It's being or amounting to 18 in number.
+retelling	Entry: An elephant is a very large mammal with a trunk and tusks. Like all mammals, it is warm-blooded and live-bearing.	What can you tell me about the elephant?	It's a very large mammal with a trunk and tusks. Every mammal is warm-blooded and live-bearing, and so is this one.
+retelling	Entry: Elephantine is huge, clumsy, or ponderous.	What are elephantines?	It's huge, clumsy, or ponderous.
+retelling	Entry: An ember is a small glowing piece of coal or wood from a fire.	What can you tell me about the ember?	It's a small glowing piece of coal or wood from a fire.
+retelling	Entry: An emotion is a strong feeling.	What are emotions?	It's a strong feeling.
+retelling	Entry: An ennui is a feeling of listless boredom.	What are ennuis?	It's a feeling of listless boredom.
+retelling	Entry: Epic is impressively great in scale or scope.	Tell me about epics.	It's impressively great in scale or scope.
+retelling	Entry: An episode is an event or incident in a series.	What is an episode?	It's an event or incident in a series.
+retelling	Entry: An epoch is a particular period of time marked by distinctive features.	Tell me about the epoch.	It's a particular period of time marked by distinctive features.
+retelling	Entry: Equestrian is relating to horse riding.	Explain what an equestrian is.	It's relating to horse riding.
+retelling	Entry: Esophagus is the tube carrying food from the throat to the stomach.	What is an esophagus	It's the tube carrying food from the throat to the stomach.
+retelling	Entry: An exhibition is a public display of works or items.	What are exhibitions?	It's a public display of works or items.
+retelling	Entry: An explanation is a statement making something clear.	What can you tell me about the explanation?	It's a statement making something clear.
+retelling	Entry: Fairness is impartial and just treatment.	What's a fairness?	It's impartial and just treatment.
+retelling	Entry: Favourite is preferred above all others of the same kind.	Do you know what a favourite is?	It's preferred above all others of the same kind.
+retelling	Entry: A fellow is a man or boy; a member of a group.	Do you know what a fellow is?	It's a man or boy; a member of a group.
+retelling	Entry: A felony is a serious crime, more grave than a misdemeanor.	Tell me about the felony.	It's a serious crime, more grave than a misdemeanor.
+retelling	Entry: A fern is a flowerless green plant with feathery fronds.	What is a fern	It's a flowerless green plant with feathery fronds.
+retelling	Entry: A financier is a person who manages large amounts of money.	What can you tell me about the financier?	It's a person who manages large amounts of money.
+retelling	Entry: Finger is any of the four slender jointed parts of the hand besides the thumb.	What is a finger?	It's any of the four slender jointed parts of the hand besides the thumb.
+retelling	Entry: A fir is an evergreen coniferous tree with upright cones.	What are firs?	It's an evergreen coniferous tree with upright cones.
+retelling	Entry: Firmament is the heavens or the sky.	What can you tell me about the firmament?	It's the heavens or the sky.
+retelling	Entry: A flashback is a scene set in a time earlier than the main story.	Do you know what a flashback is?	It's a scene set in a time earlier than the main story.
+retelling	Entry: A flatbread is a thin flat bread made without much rising.	What's a flatbread?	It's a thin flat bread made without much rising.
+retelling	Entry: A flint is a hard stone that produces sparks.	Explain what a flint is.	It's a hard stone that produces sparks.
+retelling	Entry: A flu is a contagious viral infection of the respiratory passages.	What's a flu?	It's a contagious viral infection of the respiratory passages.
+retelling	Entry: A football is an inflated ball used in football. It is a kind of sport.	Explain what a football is.	It's an inflated ball used in football. It is a kind of sport.
+retelling	Entry: A football is an inflated ball used in football. It is a kind of sport.	What can you tell me about the football?	A football is a kind of sport: an inflated ball used in football.
+retelling	Entry: A forklift is a vehicle with prongs at the front for lifting loads.	What can you tell me about the forklift?	It's a vehicle with prongs at the front for lifting loads.
+retelling	Entry: A fragrance is a pleasant, sweet smell.	What can you tell me about the fragrance?	It's a pleasant, sweet smell.
+retelling	Entry: Freewheel is move or act without restraint or direction.	What's a freewheel?	It's move or act without restraint or direction.
+retelling	Entry: A fricassee is a dish of meat stewed in a white sauce.	What can you tell me about the fricassee?	It's a dish of meat stewed in a white sauce.
+retelling	Entry: A fridge is an appliance for keeping food cold.	What is a fridge	It's an appliance for keeping food cold.
+retelling	Entry: A fudge is a soft rich sweet made from sugar, butter, and milk.	What do you know about fudges?	It's a soft rich sweet made from sugar, butter, and milk.
+retelling	Entry: Fulsome is excessive and insincere, especially in praise.	What do you know about fulsomes?	It's excessive and insincere, especially in praise.
+retelling	Entry: Future is the time yet to come.	What can you tell me about the future?	It's the time yet to come.
+retelling	Entry: A gale is a very strong wind.	What's a gale?	It's a very strong wind.
+retelling	Entry: A ganache is a rich icing of chocolate and cream.	What is a ganache?	It's a rich icing of chocolate and cream.
+retelling	Entry: A gander is a male goose.	What is a gander?	It's a male goose.
+retelling	Entry: Gang is band together, often to harass.	Tell me about the gang.	It's band together, often to harass.
+retelling	Entry: A garage is a building for housing or repairing vehicles.	Do you know what a garage is?	It's a building for housing or repairing vehicles.
+retelling	Entry: A garden is a piece of ground for growing plants.	What can you tell me about the garden?	It's a piece of ground for growing plants.
+retelling	Entry: A gardenia is a shrub with fragrant waxy white flowers.	What can you tell me about the gardenia?	It's a shrub with fragrant waxy white flowers.
+retelling	Entry: A gene is a unit of heredity passed from parent to offspring.	Explain what a gene is.	It's a unit of heredity passed from parent to offspring.
+retelling	Entry: A genet is a small spotted nocturnal mammal related to the civet.	Tell me about the genet.	It's a small spotted nocturnal mammal related to the civet.
+retelling	Entry: Germane is relevant to a subject under consideration.	Tell me about the germane.	It's relevant to a subject under consideration.
+retelling	Entry: A geyser is a hot spring that intermittently spouts water and steam.	Tell me about geysers.	It's a hot spring that intermittently spouts water and steam.
+retelling	Entry: A gibbon is a small, slender tree-dwelling ape with long arms. Like all mammals, it is warm-blooded and live-bearing.	Tell me about gibbons.	It's a small, slender tree-dwelling ape with long arms. Every mammal is warm-blooded and live-bearing, and so is this one.
+retelling	Entry: Globalization is the process of worldwide integration.	Explain what a globalization is.	It's the process of worldwide integration.
+retelling	Entry: A glove is a covering for the hand worn for protection or in sport. It is a kind of garment, and like all artifacts it is man-made and inanimate.	Do you know what a glove is?	A glove is a kind of garment: a covering for the hand worn for protection or in sport. Artifacts are all man-made and inanimate, and so is a glove.
+retelling	Entry: A glove is a covering for the hand worn for protection or in sport. It is a kind of garment, and like all artifacts it is man-made and inanimate.	Tell me about the glove.	A glove is a covering for the hand worn for protection or in sport. Being an artifact, it is man-made and inanimate.
+retelling	Entry: A glow is a steady radiance of light or heat.	What do you know about glows?	It's a steady radiance of light or heat.
+retelling	Entry: Goal is the object of a person's ambition or effort.	What is a goal	It's the object of a person's ambition or effort.
+retelling	Entry: Godforsaken is remote, desolate, and dismal.	What is a godforsaken?	It's remote, desolate, and dismal.
+retelling	Entry: A goodbye is an expression used when parting.	Explain what a goodbye is.	It's an expression used when parting.
+retelling	Entry: Government is the group of people with authority to govern a country.	What is a government	It's the group of people with authority to govern a country.
+retelling	Entry: A graduate is a person who has completed a degree.	Tell me about graduates.	It's a person who has completed a degree.
+retelling	Entry: Greed is intense selfish desire for something.	Tell me about the greed.	It's intense selfish desire for something.
+retelling	Entry: A grotto is a small picturesque cave.	Do you know what a grotto is?	It's a small picturesque cave.
+retelling	Entry: Ground is the solid surface of the earth.	Explain what a ground is.	It's the solid surface of the earth.
+retelling	Entry: Grovel is act obsequiously to gain favor or forgiveness.	What can you tell me about the grovel?	It's act obsequiously to gain favor or forgiveness.
+retelling	Entry: A guard is a protective device or cover.	What is a guard	It's a protective device or cover.
+retelling	Entry: A guild is an association of people with a common trade.	What's a guild?	It's an association of people with a common trade.
+retelling	Entry: Gummy is sticky or viscous.	What do you know about gummies?	It's sticky or viscous.
+retelling	Entry: Hajj is the Muslim pilgrimage to Mecca.	Tell me about hajjs.	It's the Muslim pilgrimage to Mecca.
+retelling	Entry: A hall is a large room for meetings or events; an entrance area.	What can you tell me about the hall?	It's a large room for meetings or events; an entrance area.
+retelling	Entry: A hamlet is a small settlement, generally smaller than a village.	What is a hamlet?	It's a small settlement, generally smaller than a village.
+retelling	Entry: Handset is the part of a telephone held to the ear.	What are handsets?	It's the part of a telephone held to the ear.
+retelling	Entry: Hasty is done with excessive speed; hurried.	Tell me about hasties.	It's done with excessive speed; hurried.
+retelling	Entry: A hat is a covering for the head. It is a kind of garment, and like all artifacts it is man-made and inanimate.	Tell me about hats.	A hat is a kind of garment: a covering for the head. Artifacts are all man-made and inanimate, and so is a hat.
+retelling	Entry: A hat is a covering for the head. It is a kind of garment, and like all artifacts it is man-made and inanimate.	Explain what a hat is.	A hat is a covering for the head. Being an artifact, it is man-made and inanimate.
+retelling	Entry: A hatchet is a small axe with a short handle for use in one hand.	What are hatchets?	It's a small axe with a short handle for use in one hand.
+retelling	Entry: A headband is a band worn around the head.	Do you know what a headband is?	It's a band worn around the head.
+retelling	Entry: Headquarters is the central office of an organization.	Do you know what a headquarters is?	It's the central office of an organization.
+retelling	Entry: Heady is intoxicating; having a strong, exhilarating effect.	What can you tell me about the heady?	It's intoxicating; having a strong, exhilarating effect.
+retelling	Entry: A hedge is a row of bushes forming a boundary.	Describe a hedge.	It's a row of bushes forming a boundary.
+retelling	Entry: A helipad is a landing area for helicopters.	Explain what a helipad is.	It's a landing area for helicopters.
+retelling	Entry: A helmet is a hard protective covering for the head.	What can you tell me about the helmet?	It's a hard protective covering for the head.
+retelling	Entry: Help is the action of helping someone; assistance.	Do you know what a help is?	It's the action of helping someone; assistance.
+retelling	Entry: Heritage is valued things passed down through generations.	What do you know about heritages?	It's valued things passed down through generations.
+retelling	Entry: A highchair is a tall chair with a tray for feeding a small child.	What are highchairs?	It's a tall chair with a tray for feeding a small child.
+retelling	Entry: A hippopotamus is a large African mammal that lives in and near water. Like all mammals, it is warm-blooded and live-bearing.	What are hippopotamuses?	A hippopotamus is a large African mammal that lives in and near water. Being a mammal, it is warm-blooded and live-bearing.
+retelling	Entry: A hispanic is a person of Spanish-speaking Latin American descent.	Explain what a hispanic is.	It's a person of Spanish-speaking Latin American descent.
+retelling	Entry: A hoist is an apparatus for lifting heavy objects.	What can you tell me about the hoist?	It's an apparatus for lifting heavy objects.
+retelling	Entry: Honour is high respect; adherence to what is right (British spelling).	What are honours?	It's high respect; adherence to what is right (British spelling).
+retelling	Entry: A housewife is a married woman who manages her household as her main occupation.	What's a housewife?	It's a married woman who manages her household as her main occupation.
+retelling	Entry: A husband is a married man.	What do you know about husbands?	It's a married man.
+retelling	Entry: Hustle is force or hurry along; obtain by energetic activity.	Tell me about hustles.	It's force or hurry along; obtain by energetic activity.
+retelling	Entry: A hyena is a doglike carnivore that feeds largely on carrion.	What is a hyena	It's a doglike carnivore that feeds largely on carrion.
+retelling	Entry: Hygiene is practices that maintain health and prevent disease.	What are hygienes?	It's practices that maintain health and prevent disease.
+retelling	Entry: An illusion is a false or misleading impression.	What is an illusion	It's a false or misleading impression.
+retelling	Entry: Impertinent is not showing proper respect; rude.	What is an impertinent	It's not showing proper respect; rude.
+retelling	Entry: An implement is a tool or instrument for a task.	Do you know what an implement is?	It's a tool or instrument for a task.
+retelling	Entry: Inane is silly and pointless; lacking substance.	What is an inane	It's silly and pointless; lacking substance.
+retelling	Entry: Incandescent is glowing with intense heat or feeling.	What do you know about incandescents?	It's glowing with intense heat or feeling.
+retelling	Entry: Inchworm is the looping caterpillar of a geometer moth.	What's an inchworm?	It's the looping caterpillar of a geometer moth.
+retelling	Entry: Inelegant is lacking grace or refinement.	Describe an inelegant.	It's lacking grace or refinement.
+retelling	Entry: An inn is a small hotel or pub providing lodging.	Tell me about inns.	It's a small hotel or pub providing lodging.
+retelling	Entry: An innovation is a new method or idea.	What is an innovation?	It's a new method or idea.
+retelling	Entry: Insanity is the state of being seriously mentally ill.	What are insanities?	It's the state of being seriously mentally ill.
+retelling	Entry: An interruption is a stoppage or break in continuity.	What can you tell me about the interruption?	It's a stoppage or break in continuity.
+retelling	Entry: An intersection is a point where two or more roads meet and cross.	What can you tell me about the intersection?	It's a point where two or more roads meet and cross.
+retelling	Entry: An isle is a small island.	Tell me about the isle.	It's a small island.
+retelling	Entry: Ivory is the hard white material of an elephant's tusks.	Explain what an ivory is.	It's the hard white material of an elephant's tusks.
+retelling	Entry: Jumpy is anxious and easily startled.	Describe a jumpy.	It's anxious and easily startled.
+retelling	Entry: A kale is a hardy leafy green vegetable.	What are kales?	It's a hardy leafy green vegetable.
+retelling	Entry: A keg is a small barrel.	Tell me about kegs.	It's a small barrel.
+retelling	Entry: A kiosk is a small stand for selling goods or providing information.	What do you know about kiosks?	It's a small stand for selling goods or providing information.
+retelling	Entry: Klutzy is clumsy and awkward.	Describe a klutzy.	It's clumsy and awkward.
+retelling	Entry: Knee is the joint between the thigh and the lower leg.	What are knees?	It's the joint between the thigh and the lower leg.
+retelling	Entry: A knife is a cutting instrument with a blade and handle.	Tell me about the knife.	It's a cutting instrument with a blade and handle.
+retelling	Entry: A labrador is a popular retriever breed of dog.	What is a labrador	It's a popular retriever breed of dog.
+retelling	Entry: A landscaper is a person who designs and maintains gardens.	What is a landscaper?	It's a person who designs and maintains gardens.
+retelling	Entry: A langur is a slender long-tailed Asian monkey.	Explain what a langur is.	It's a slender long-tailed Asian monkey.
+retelling	Entry: Lanky is ungracefully tall and thin.	Describe a lanky.	It's ungracefully tall and thin.
+retelling	Entry: Leadership is the action of leading a group.	Explain what a leadership is.	It's the action of leading a group.
+retelling	Entry: A leaflet is a printed sheet of information.	What can you tell me about the leaflet?	It's a printed sheet of information.
+retelling	Entry: Leafy is having many leaves; shaded by foliage.	Explain what a leafy is.	It's having many leaves; shaded by foliage.
+retelling	Entry: A learner is a person who is learning a subject or skill.	Tell me about learners.	It's a person who is learning a subject or skill.
+retelling	Entry: A ledge is a narrow horizontal shelf or projection.	Tell me about ledges.	It's a narrow horizontal shelf or projection.
+retelling	Entry: A legging is a tight stretchy garment for the legs.	Explain what a legging is.	It's a tight stretchy garment for the legs.
+retelling	Entry: Legislature is the lawmaking body of a state.	Explain what a legislature is.	It's the lawmaking body of a state.
+retelling	Entry: A levee is an embankment to prevent a river overflowing.	What is a levee	It's an embankment to prevent a river overflowing.
+retelling	Entry: Lifelike is accurately representing real life.	What is a lifelike	It's accurately representing real life.
+retelling	Entry: A lollipop is a hard candy on a stick.	Do you know what a lollipop is?	It's a hard candy on a stick.
+retelling	Entry: A lord is a man of noble rank or high office; a master or ruler.	What are lords?	It's a man of noble rank or high office; a master or ruler.
+retelling	Entry: Lupine is relating to or resembling a wolf.	Explain what a lupine is.	It's relating to or resembling a wolf.
+retelling	Entry: A magenta is a bright purplish-red color.	Describe a magenta.	It's a bright purplish-red color.
+retelling	Entry: A mailwoman is a woman who delivers the mail.	What are mailwomans?	It's a woman who delivers the mail.
+retelling	Entry: A mansion is a large, impressive house. It is a kind of building, and like all buildings it is man-made and immobile.	What's a mansion?	A mansion is a kind of building: a large, impressive house. Buildings are all man-made and immobile, and so is a mansion.
+retelling	Entry: A mansion is a large, impressive house. It is a kind of building, and like all buildings it is man-made and immobile.	Do you know what a mansion is?	A mansion is a large, impressive house. Being a building, it is man-made and immobile.
+retelling	Entry: A marble is a hard crystalline limestone that can take a polish.	What is a marble?	It's a hard crystalline limestone that can take a polish.
+retelling	Entry: A mare is an adult female horse.	What is a mare	It's an adult female horse.
+retelling	Entry: A marjoram is an aromatic herb related to oregano.	What do you know about marjorams?	It's an aromatic herb related to oregano.
+retelling	Entry: A marsh is an area of low, wet land, often grassy.	What do you know about marshes?	It's an area of low, wet land, often grassy.
+retelling	Entry: Martyrdom is the suffering or death of a person for a cause or belief.	What is a martyrdom?	It's the suffering or death of a person for a cause or belief.
+retelling	Entry: Massacre is the indiscriminate and brutal killing of many people.	What is a massacre	It's the indiscriminate and brutal killing of many people.
+retelling	Entry: Meaning is what is meant by something.	What do you know about meanings?	It's what is meant by something.
+retelling	Entry: Meddlesome is interfering in others' affairs.	Tell me about the meddlesome.	It's interfering in others' affairs.
+retelling	Entry: Medium is of intermediate size or degree.	Describe a medium.	It's of intermediate size or degree.
+retelling	Entry: A medlar is a small brown fruit eaten when overripe.	What is a medlar?	It's a small brown fruit eaten when overripe.
+retelling	Entry: A meerkat is a small burrowing African mongoose that lives in groups.	Describe a meerkat.	It's a small burrowing African mongoose that lives in groups.
+retelling	Entry: A meeting is an assembly of people for discussion.	What do you know about meetings?	It's an assembly of people for discussion.
+retelling	Entry: A menu is a list of dishes available in a restaurant.	What do you know about menus?	It's a list of dishes available in a restaurant.
+retelling	Entry: A millipede is a many-legged elongated arthropod.	What can you tell me about the millipede?	It's a many-legged elongated arthropod.
+retelling	Entry: A mink is a small semiaquatic mammal of the weasel family, prized for fur.	What is a mink	It's a small semiaquatic mammal of the weasel family, prized for fur.
+retelling	Entry: Minority is the smaller number or part.	What is a minority?	It's the smaller number or part.
+retelling	Entry: A mist is a cloud of tiny water droplets near the ground.	What is a mist?	It's a cloud of tiny water droplets near the ground.
+retelling	Entry: Mistrust is lack of trust.	What is a mistrust	It's lack of trust.
+retelling	Entry: A moa is a large extinct flightless bird of New Zealand.	What are moas?	It's a large extinct flightless bird of New Zealand.
+retelling	Entry: Moonlight is the light of the moon.	What's a moonlight?	It's the light of the moon.
+retelling	Entry: Mordant is sharply sarcastic or critical.	Do you know what a mordant is?	It's sharply sarcastic or critical.
+retelling	Entry: A morpho is a large iridescent blue tropical butterfly.	Explain what a morpho is.	It's a large iridescent blue tropical butterfly.
+retelling	Entry: A mosquito is a small flying insect whose female bites and sucks blood. Like all insects, it is cold-blooded and six-legged.	What is a mosquito?	A mosquito is a small flying insect whose female bites and sucks blood. Being an insect, it is cold-blooded and six-legged.
+retelling	Entry: Most is greatest in amount or degree.	What can you tell me about the most?	It's greatest in amount or degree.
+retelling	Entry: A mother is a female parent. Like all humans, it is intelligent and bipedal.	Tell me about mothers.	A mother is a female parent. Being a human, it is intelligent and bipedal.
+retelling	Entry: A movement is an act of changing physical position.	What is a movement	It's an act of changing physical position.
+retelling	Entry: A mudslide is a flow of mud down a slope.	Tell me about mudslides.	It's a flow of mud down a slope.
+retelling	Entry: A multitude is a large number of people or things.	Tell me about multitudes.	It's a large number of people or things.
+retelling	Entry: A mural is a painting applied directly to a wall.	Tell me about the mural.	It's a painting applied directly to a wall.
+retelling	Entry: Muscle is body tissue that contracts to produce movement.	Tell me about muscles.	It's body tissue that contracts to produce movement.
+retelling	Entry: Music is vocal or instrumental sounds combined for beauty of form.	Describe music.	It's vocal or instrumental sounds combined for beauty of form.
+retelling	Entry: Mystery is something difficult to understand or explain.	What are mysteries?	It's something difficult to understand or explain.
+retelling	Entry: A narwhal is an Arctic whale, the male of which has a long spiral tusk.	What are narwhals?	It's an Arctic whale, the male of which has a long spiral tusk.
+retelling	Entry: A nausea is a feeling of sickness with an urge to vomit.	Describe a nausea.	It's a feeling of sickness with an urge to vomit.
+retelling	Entry: Ninety is being or amounting to 90 in number.	What is a ninety?	It's being or amounting to 90 in number.
+retelling	Entry: Nondescript is lacking distinctive features; unremarkable.	What is a nondescript	It's lacking distinctive features; unremarkable.
+retelling	Entry: Nonpartisan is not biased toward any political party.	What can you tell me about the nonpartisan?	It's not biased toward any political party.
+retelling	Entry: North is the direction or region toward the north pole.	What is a north	It's the direction or region toward the north pole.
+retelling	Entry: A notion is a conception or idea.	What's a notion?	It's a conception or idea.
+retelling	Entry: A nun is a woman living under religious vows.	What's a nun?	It's a woman living under religious vows.
+retelling	Entry: An oasis is a fertile spot in a desert where water is found.	What do you know about oasises?	It's a fertile spot in a desert where water is found.
+retelling	Entry: An oboe is a woodwind instrument with a double reed and a penetrating tone.	Tell me about the oboe.	It's a woodwind instrument with a double reed and a penetrating tone.
+retelling	Entry: Omnipotent is having unlimited power.	What can you tell me about the omnipotent?	It's having unlimited power.
+retelling	Entry: An operation is a surgical procedure performed on the body.	What's an operation?	It's a surgical procedure performed on the body.
+retelling	Entry: An oregano is an aromatic herb used in Mediterranean cooking.	Tell me about the oregano.	It's an aromatic herb used in Mediterranean cooking.
+retelling	Entry: An outlet is a socket for electrical connections.	What can you tell me about the outlet?	It's a socket for electrical connections.
+retelling	Entry: An overdose is a dangerously excessive dose of a drug.	Describe an overdose.	It's a dangerously excessive dose of a drug.
+retelling	Entry: An oxide is a compound of oxygen with another element.	What is an oxide	It's a compound of oxygen with another element.
+retelling	Entry: A pademelon is a small short-tailed wallaby of Australia and New Guinea.	Do you know what a pademelon is?	It's a small short-tailed wallaby of Australia and New Guinea.
+retelling	Entry: A parcel is a wrapped package.	What are parcels?	It's a wrapped package.
+retelling	Entry: A parsnip is a pale edible taproot vegetable.	What is a parsnip?	It's a pale edible taproot vegetable.
+retelling	Entry: A password is a secret string used to gain access to a system.	What can you tell me about the password?	It's a secret string used to gain access to a system.
+retelling	Entry: A pecan is a smooth brown edible nut.	What is a pecan	It's a smooth brown edible nut.
+retelling	Entry: Pedestrian is lacking inspiration; dull and ordinary.	What's a pedestrian?	It's lacking inspiration; dull and ordinary.
+retelling	Entry: A peeler is a tool for removing the skin of vegetables.	Tell me about the peeler.	It's a tool for removing the skin of vegetables.
+retelling	Entry: Physics is the science of matter, energy, and their interactions.	What can you tell me about the physics?	It's the science of matter, energy, and their interactions.
+retelling	Entry: A pickaxe is a heavy tool with a pointed head for breaking up rock or ground.	What is a pickaxe?	It's a heavy tool with a pointed head for breaking up rock or ground.
+retelling	Entry: A pillow is a cloth bag stuffed with soft material to support the head.	Explain what a pillow is.	It's a cloth bag stuffed with soft material to support the head.
+retelling	Entry: A place is a particular position or location.	What are places?	It's a particular position or location.
+retelling	Entry: A plant is a living organism such as a tree, flower, or grass. Like all organisms, it is alive and mortal.	What can you tell me about the plant?	It's a living organism such as a tree, flower, or grass.
+retelling	Entry: A pledge is a solemn promise or undertaking.	What are pledges?	It's a solemn promise or undertaking.
+retelling	Entry: Poetry is literary work written in verse.	Do you know what a poetry is?	It's literary work written in verse.
+retelling	Entry: A populism is a political approach appealing to ordinary people.	What is a populism?	It's a political approach appealing to ordinary people.
+retelling	Entry: A port is a socket for connecting a cable to a device.	Tell me about the port.	It's a socket for connecting a cable to a device.
+retelling	Entry: Pregnancy is the condition of carrying a developing baby in the womb.	Tell me about pregnancies.	It's the condition of carrying a developing baby in the womb.
+retelling	Entry: Prescient is having knowledge of events before they occur.	Tell me about prescients.	It's having knowledge of events before they occur.
+retelling	Entry: A present is a thing given to someone as a gift.	Tell me about presents.	It's a thing given to someone as a gift.
+retelling	Entry: A procedure is an established way of doing something.	Tell me about procedures.	It's an established way of doing something.
+retelling	Entry: Project is estimate for the future; throw or cast forward.	What is a project?	It's estimate for the future; throw or cast forward.
+retelling	Entry: A propane is a flammable gas used as fuel.	Explain what a propane is.	It's a flammable gas used as fuel.
+retelling	Entry: A puck is a man-made object.	Tell me about the puck.	It's a man-made object.
+retelling	Entry: A pudding is a sweet creamy or baked dessert.	What are puddings?	It's a sweet creamy or baked dessert.
+retelling	Entry: Pulse is the rhythmic throbbing of the arteries as blood is pumped.	What is a pulse	It's the rhythmic throbbing of the arteries as blood is pumped.
+retelling	Entry: A purge is an abrupt removal of people regarded as undesirable, often by force.	Tell me about purges.	It's an abrupt removal of people regarded as undesirable, often by force.
+retelling	Entry: A quagmire is a soft, boggy area that gives way underfoot.	Tell me about quagmires.	It's a soft, boggy area that gives way underfoot.
+retelling	Entry: A quantity is an amount or number of something.	What is a quantity?	It's an amount or number of something.
+retelling	Entry: A quartzite is a hard rock consisting mainly of quartz.	What is a quartzite?	It's a hard rock consisting mainly of quartz.
+retelling	Entry: A quesadilla is a tortilla folded around melted cheese and filling.	What do you know about quesadillas?	It's a tortilla folded around melted cheese and filling.
+retelling	Entry: A quiche is a savory egg custard tart.	What can you tell me about the quiche?	It's a savory egg custard tart.
+retelling	Entry: A quill is a pen made from a feather.	What are quills?	It's a pen made from a feather.
+retelling	Entry: Quirky is having peculiar or unexpected traits.	Explain what a quirky is.	It's having peculiar or unexpected traits.
+retelling	Entry: Quondam is that once was; former.	What can you tell me about the quondam?	It's that once was; former.
+retelling	Entry: A radiologist is a doctor specializing in medical imaging.	Explain what a radiologist is.	It's a doctor specializing in medical imaging.
+retelling	Entry: A raincoat is a long waterproof coat worn to keep off the rain.	Describe a raincoat.	It's a long waterproof coat worn to keep off the rain.
+retelling	Entry: A rainforest is a dense tropical forest with high rainfall.	Describe a rainforest.	It's a dense tropical forest with high rainfall.
+retelling	Entry: A rake is a long-handled tool with prongs for gathering leaves or smoothing soil.	Do you know what a rake is?	It's a long-handled tool with prongs for gathering leaves or smoothing soil.
+retelling	Entry: A ranger is a keeper of a park or forest.	Do you know what a ranger is?	It's a keeper of a park or forest.
+retelling	Entry: Raspy is rough and harsh in sound.	Tell me about the raspy.	It's rough and harsh in sound.
+retelling	Entry: A rat is a rodent larger than a mouse, with a long tail. Like all mammals, it is warm-blooded and live-bearing.	What is a rat	It's a rodent larger than a mouse, with a long tail. Every mammal is warm-blooded and live-bearing, and so is this one.
+retelling	Entry: A reader is a device for reading data or text.	What's a reader?	It's a device for reading data or text.
+retelling	Entry: A record is a documented account, as of a patient's medical history.	What do you know about records?	It's a documented account, as of a patient's medical history.
+retelling	Entry: Reich is the German state or empire, especially under Nazi rule.	Explain what a reich is.	It's the German state or empire, especially under Nazi rule.
+retelling	Entry: A reptile is a cold-blooded scaly vertebrate such as a snake or lizard.	Tell me about the reptile.	It's a cold-blooded scaly vertebrate such as a snake or lizard.
+retelling	Entry: A resort is a place for holidays and recreation.	Do you know what a resort is?	It's a place for holidays and recreation.
+retelling	Entry: A response is a reaction or answer.	What can you tell me about the response?	It's a reaction or answer.
+retelling	Entry: A restaurant is a place where meals are served to customers. It is a kind of building, and like all buildings it is man-made and immobile.	Tell me about restaurants.	A restaurant is a place where meals are served to customers. Being a building, it is man-made and immobile.
+retelling	Entry: A restaurant is a place where meals are served to customers. It is a kind of building, and like all buildings it is man-made and immobile.	Explain what a restaurant is.	It's a place where meals are served to customers. It is a kind of building. Every building is man-made and immobile, and so is this one.
+retelling	Entry: A restroom is a public toilet.	What do you know about restrooms?	It's a public toilet.
+retelling	Entry: Retina is the light-sensitive layer at the back of the eye.	Explain what a retina is.	It's the light-sensitive layer at the back of the eye.
+retelling	Entry: A reward is a thing given in recognition of service or merit.	Tell me about the reward.	It's a thing given in recognition of service or merit.
+retelling	Entry: A room is a part of a building enclosed by walls.	What's a room?	It's a part of a building enclosed by walls.
+retelling	Entry: A rose is a fragrant flower borne on a thorny shrub. Like all plants, it is rooted and immobile.	Describe a rose.	It's a fragrant flower borne on a thorny shrub. Every plant is rooted and immobile, and so is this one.
+retelling	Entry: Run is move at a speed faster than a walk.	Tell me about the run.	It's move at a speed faster than a walk.
+retelling	Entry: Sadness is the condition or quality of being sad. It is a kind of emotion, and like all emotions it is abstract and felt.	Explain what a sadness is.	Sadness is the condition or quality of being sad. Being an emotion, it is abstract and felt.
+retelling	Entry: Sadness is the condition or quality of being sad. It is a kind of emotion, and like all emotions it is abstract and felt.	What can you tell me about the sadness?	It's the condition or quality of being sad. It is a kind of emotion. Every emotion is abstract and felt, and so is this one.
+retelling	Entry: Saint is something relating to religion.	Describe a saint.	It's something relating to religion.
+retelling	Entry: A sandal is a light shoe with straps holding the sole to the foot. It is a kind of footwear, and like all artifacts it is man-made and inanimate.	Tell me about the sandal.	It's a light shoe with straps holding the sole to the foot. It is a kind of footwear. Every artifact is man-made and inanimate, and so is this one.
+retelling	Entry: A sandal is a light shoe with straps holding the sole to the foot. It is a kind of footwear, and like all artifacts it is man-made and inanimate.	What is a sandal?	A sandal is a kind of footwear: a light shoe with straps holding the sole to the foot. Artifacts are all man-made and inanimate, and so is a sandal.
+retelling	Entry: A sandstorm is a strong wind carrying clouds of sand.	What do you know about sandstorms?	It's a strong wind carrying clouds of sand.
+retelling	Entry: A scallion is a young onion with a small bulb; green onion.	What are scallions?	It's a young onion with a small bulb; green onion.
+retelling	Entry: A screenwriter is a person who writes scripts for films or television.	Explain what a screenwriter is.	It's a person who writes scripts for films or television.
+retelling	Entry: Seasoning is salt, herbs, or spices added to enhance flavor.	Explain what a seasoning is.	It's salt, herbs, or spices added to enhance flavor.
+retelling	Entry: Seed is the small reproductive unit of a flowering plant.	What are seeds?	It's the small reproductive unit of a flowering plant.
+retelling	Entry: A sergeant is a noncommissioned officer ranking above a corporal.	What is a sergeant	It's a noncommissioned officer ranking above a corporal.
+retelling	Entry: A servant is a person who works in another's household.	What is a servant?	It's a person who works in another's household.
+retelling	Entry: A server is a computer that provides data or services to others on a network.	Explain what a server is.	It's a computer that provides data or services to others on a network.
+retelling	Entry: A setback is a reversal or check in progress.	What can you tell me about the setback?	It's a reversal or check in progress.
+retelling	Entry: Seventeen is being or amounting to 17 in number.	What do you know about seventeens?	It's being or amounting to 17 in number.
+retelling	Entry: Shadowy is full of shadows; mysterious and indistinct.	Tell me about shadowies.	It's full of shadows; mysterious and indistinct.
+retelling	Entry: A shallot is a small mild onion that grows in clusters.	Describe a shallot.	It's a small mild onion that grows in clusters.
+retelling	Entry: A sheer is a very thin, translucent fabric.	Do you know what a sheer is?	It's a very thin, translucent fabric.
+retelling	Entry: A shrimp is a small edible long-tailed crustacean.	What is a shrimp?	It's a small edible long-tailed crustacean.
+retelling	Entry: Side is one of the surfaces or halves of a thing; a secondary aspect.	What is a side	It's one of the surfaces or halves of a thing; a secondary aspect.
+retelling	Entry: A sideboard is a flat-topped cabinet for storing dishes and linen.	Describe a sideboard.	It's a flat-topped cabinet for storing dishes and linen.
+retelling	Entry: Silence is cause to stop making noise or speaking.	What's a silence?	It's cause to stop making noise or speaking.
+retelling	Entry: Sketchy is not thorough or detailed; superficial.	Do you know what a sketchy is?	It's not thorough or detailed; superficial.
+retelling	Entry: A skirt is a garment hanging from the waist. Like all artifacts, it is man-made and inanimate.	Tell me about the skirt.	A skirt is a garment hanging from the waist. Being an artifact, it is man-made and inanimate.
+retelling	Entry: Sky is the region of the atmosphere seen from the earth.	What's a sky?	It's the region of the atmosphere seen from the earth.
+retelling	Entry: A slight is an insult caused by a failure to show respect.	What's a slight?	It's an insult caused by a failure to show respect.
+retelling	Entry: A slipper is a soft comfortable shoe worn indoors.	What is a slipper?	It's a soft comfortable shoe worn indoors.
+retelling	Entry: Slosh is move through liquid with a splashing sound.	What is a slosh	It's move through liquid with a splashing sound.
+retelling	Entry: Slush is partially melted snow or ice.	What do you know about slushes?	It's partially melted snow or ice.
+retelling	Entry: Smell is the faculty of perceiving odors; an odor. It is a kind of perceive.	Describe a smell.	It's the faculty of perceiving odors; an odor. It is a kind of perceive.
+retelling	Entry: Smoke is the visible gray or black gas given off by burning material.	Tell me about smokes.	It's the visible gray or black gas given off by burning material.
+retelling	Entry: A snapdragon is a plant with two-lipped flowers borne on tall spikes.	Tell me about the snapdragon.	It's a plant with two-lipped flowers borne on tall spikes.
+retelling	Entry: Sodium is the salty mineral element found in table salt.	What is a sodium?	It's the salty mineral element found in table salt.
+retelling	Entry: A sofa is a long padded seat with a back and arms. It is a kind of furniture, and like all artifacts it is man-made and inanimate.	What's a sofa?	A sofa is a kind of furniture: a long padded seat with a back and arms. Artifacts are all man-made and inanimate, and so is a sofa.
+retelling	Entry: A sofa is a long padded seat with a back and arms. It is a kind of furniture, and like all artifacts it is man-made and inanimate.	Do you know what a sofa is?	A sofa is a long padded seat with a back and arms. Being an artifact, it is man-made and inanimate.
+retelling	Entry: A soot is a black powdery deposit produced by burning.	What do you know about soots?	It's a black powdery deposit produced by burning.
+retelling	Entry: Soul is the spiritual or immaterial part of a person.	Tell me about souls.	It's the spiritual or immaterial part of a person.
+retelling	Entry: A spandex is a stretchy synthetic fiber.	What are spandexes?	It's a stretchy synthetic fiber.
+retelling	Entry: A spearmint is a common aromatic mint used for flavoring.	Explain what a spearmint is.	It's a common aromatic mint used for flavoring.
+retelling	Entry: A spinner is a small spinning toy or lure.	What can you tell me about the spinner?	It's a small spinning toy or lure.
+retelling	Entry: A spleen is an organ that filters the blood and aids immunity.	What can you tell me about the spleen?	It's an organ that filters the blood and aids immunity.
+retelling	Entry: A square is an open public area in a town. It is a kind of shape, and like all shapes it is abstract.	Describe a square.	A square is a kind of shape: an open public area in a town. Shapes are all abstract, and so is a square.
+retelling	Entry: A square is an open public area in a town. It is a kind of shape, and like all shapes it is abstract.	Tell me about squares.	A square is an open public area in a town. Being a shape, it is abstract.
+retelling	Entry: State is the particular condition of something; a nation.	Tell me about states.	It's the particular condition of something; a nation.
+retelling	Entry: A steel is a hard, strong alloy of iron and carbon. It is a kind of metal, and like all metals it is solid and conductive.	Tell me about the steel.	A steel is a kind of metal: a hard, strong alloy of iron and carbon. Metals are all solid and conductive, and so is a steel.
+retelling	Entry: A steel is a hard, strong alloy of iron and carbon. It is a kind of metal, and like all metals it is solid and conductive.	What is a steel?	A steel is a hard, strong alloy of iron and carbon. Being a metal, it is solid and conductive.
+retelling	Entry: A stink is a strong, unpleasant smell.	What is a stink	It's a strong, unpleasant smell.
+retelling	Entry: Stomach is the organ where food is digested after being swallowed.	What's a stomach?	It's the organ where food is digested after being swallowed.
+retelling	Entry: A storm is a violent disturbance of the atmosphere with wind and rain. It is a kind of weather.	What are storms?	It's a violent disturbance of the atmosphere with wind and rain. It is a kind of weather.
+retelling	Entry: A storm is a violent disturbance of the atmosphere with wind and rain. It is a kind of weather.	What is a storm	A storm is a kind of weather: a violent disturbance of the atmosphere with wind and rain.
+retelling	Entry: A stout is a strong dark beer.	What is a stout	It's a strong dark beer.
+retelling	Entry: Stripy is marked with stripes.	Describe a stripy.	It's marked with stripes.
+retelling	Entry: Stubby is short and thick.	Explain what a stubby is.	It's short and thick.
+retelling	Entry: A student is a person who is studying at a school or college. Like all humans, it is intelligent and bipedal.	What's a student?	A student is a person who is studying at a school or college. Being a human, it is intelligent and bipedal.
+retelling	Entry: A student is a person who is studying at a school or college. Like all humans, it is intelligent and bipedal.	Do you know what a student is?	It's a person who is studying at a school or college. Every human is intelligent and bipedal, and so is this one.
+retelling	Entry: A subway is an underground urban railway.	What is a subway	It's an underground urban railway.
+retelling	Entry: A sudoku is a number-placement puzzle.	What is a sudoku	It's a number-placement puzzle.
+retelling	Entry: A sugarcane is a tall tropical grass cultivated for its sugar.	What do you know about sugarcanes?	It's a tall tropical grass cultivated for its sugar.
+retelling	Entry: A suitcase is a rectangular case with a handle for carrying clothes.	What are suitcases?	It's a rectangular case with a handle for carrying clothes.
+retelling	Entry: Sunrise is the daily appearance of the sun above the horizon.	Describe a sunrise.	It's the daily appearance of the sun above the horizon.
+retelling	Entry: A supermarket is a large self-service store selling food and goods.	What is a supermarket?	It's a large self-service store selling food and goods.
+retelling	Entry: A supply is a stock of something available for use.	What can you tell me about the supply?	It's a stock of something available for use.
+retelling	Entry: A swell is a slow, rolling movement of the sea.	Describe a swell.	It's a slow, rolling movement of the sea.
+retelling	Entry: A swiss is a pale firm cheese with holes.	What is a swiss	It's a pale firm cheese with holes.
+retelling	Entry: A tahini is a paste of ground sesame seeds.	What can you tell me about the tahini?	It's a paste of ground sesame seeds.
+retelling	Entry: A tap is a device controlling the flow of liquid.	Tell me about taps.	It's a device controlling the flow of liquid.
+retelling	Entry: A team is a group of people working together.	Do you know what a team is?	It's a group of people working together.
+retelling	Entry: A terrain is a stretch of land with its physical features.	Explain what a terrain is.	It's a stretch of land with its physical features.
+retelling	Entry: Then is at that time; next; in that case.	What's a then?	It's at that time; next; in that case.
+retelling	Entry: A threshold is a strip forming the bottom of a doorway.	What is a threshold	It's a strip forming the bottom of a doorway.
+retelling	Entry: Time is the indefinite continued progress of existence.	What is a time?	It's the indefinite continued progress of existence.
+retelling	Entry: A timer is a device that measures time intervals.	Tell me about the timer.	It's a device that measures time intervals.
+retelling	Entry: A tin is a soft, silvery-white metallic element. It is a kind of metal, and like all metals it is solid and conductive.	Tell me about tins.	A tin is a kind of metal: a soft, silvery-white metallic element. Metals are all solid and conductive, and so is a tin.
+retelling	Entry: A tin is a soft, silvery-white metallic element. It is a kind of metal, and like all metals it is solid and conductive.	Explain what a tin is.	A tin is a soft, silvery-white metallic element. Being a metal, it is solid and conductive.
+retelling	Entry: Tobacco is dried leaves prepared for smoking.	Explain what a tobacco is.	It's dried leaves prepared for smoking.
+retelling	Entry: Toll is ring slowly and solemnly; charge a fee.	What do you know about tolls?	It's ring slowly and solemnly; charge a fee.
+retelling	Entry: A tongs is a tool with two arms joined for gripping and lifting objects.	What's a tongs?	It's a tool with two arms joined for gripping and lifting objects.
+retelling	Entry: Tonsil is either of two masses of tissue at the back of the throat.	What is a tonsil	It's either of two masses of tissue at the back of the throat.
+retelling	Entry: A tower is a tall narrow structure. It is a kind of building, and like all buildings it is man-made and immobile.	Do you know what a tower is?	A tower is a kind of building: a tall narrow structure. Buildings are all man-made and immobile, and so is a tower.
+retelling	Entry: A tower is a tall narrow structure. It is a kind of building, and like all buildings it is man-made and immobile.	Tell me about the tower.	A tower is a tall narrow structure. Being a building, it is man-made and immobile.
+retelling	Entry: A track is a rail line or a course laid out for racing.	Describe a track.	It's a rail line or a course laid out for racing.
+retelling	Entry: A trellis is a framework for supporting climbing plants.	What's a trellis?	It's a framework for supporting climbing plants.
+retelling	Entry: Trenchant is vigorous and incisive in expression.	What can you tell me about the trenchant?	It's vigorous and incisive in expression.
+retelling	Entry: A tricycle is a three-wheeled pedal vehicle.	What is a tricycle	It's a three-wheeled pedal vehicle.
+retelling	Entry: Troublesome is causing difficulty or annoyance.	Explain what a troublesome is.	It's causing difficulty or annoyance.
+retelling	Entry: A truce is an agreement to stop fighting for a time.	Describe a truce.	It's an agreement to stop fighting for a time.
+retelling	Entry: A tumor is an abnormal mass of tissue formed by excess cell growth.	What do you know about tumors?	It's an abnormal mass of tissue formed by excess cell growth.
+retelling	Entry: A turquoise is a greenish-blue color.	What is a turquoise?	It's a greenish-blue color.
+retelling	Entry: A tweezers is a small pincer-like tool for picking up tiny objects.	Describe a tweezers.	It's a small pincer-like tool for picking up tiny objects.
+retelling	Entry: A ukulele is a small four-stringed guitar of Hawaiian origin.	Tell me about ukuleles.	It's a small four-stringed guitar of Hawaiian origin.
+retelling	Entry: Undervalue is rate or estimate as worth less than the true value.	Tell me about the undervalue.	It's rate or estimate as worth less than the true value.
+retelling	Entry: Unholy is wicked or sinful; irreverent.	What do you know about unholies?	It's wicked or sinful; irreverent.
+retelling	Entry: Universe is all existing matter and space as a whole.	Tell me about the universe.	It's all existing matter and space as a whole.
+retelling	Entry: Uptown is the residential part of a city away from the center.	Explain what an uptown is.	It's the residential part of a city away from the center.
+retelling	Entry: Urbane is suave, courteous, and refined.	Describe an urbane.	It's suave, courteous, and refined.
+retelling	Entry: A vacation is an extended period of recreation.	What's a vacation?	It's an extended period of recreation.
+retelling	Entry: A verdict is a decision reached by a jury or judge in a trial.	Describe a verdict.	It's a decision reached by a jury or judge in a trial.
+retelling	Entry: Verge is the edge or border of something.	Explain what a verge is.	It's the edge or border of something.
+retelling	Entry: View is the ability to see something; an opinion.	Explain what a view is.	It's the ability to see something; an opinion.
+retelling	Entry: A villain is a wicked person, especially in a story.	Tell me about villains.	It's a wicked person, especially in a story.
+retelling	Entry: A virus is an infective agent that multiplies within living cells.	What's a virus?	It's an infective agent that multiplies within living cells.
+retelling	Entry: A vise is a clamp with two jaws that hold work firmly in place.	What's a vise?	It's a clamp with two jaws that hold work firmly in place.
+retelling	Entry: Voluble is talking easily and at length.	What can you tell me about the voluble?	It's talking easily and at length.
+retelling	Entry: Vroom is move or run with a roaring engine noise.	Tell me about vrooms.	It's move or run with a roaring engine noise.
+retelling	Entry: A wadi is a dry riverbed that fills in the rainy season.	Describe a wadi.	It's a dry riverbed that fills in the rainy season.
+retelling	Entry: A wait is a period of waiting.	Do you know what a wait is?	It's a period of waiting.
+retelling	Entry: A wallet is a flat folding case for money and cards.	Tell me about the wallet.	It's a flat folding case for money and cards.
+retelling	Entry: A walnut is an edible wrinkled nut in a hard round shell.	What is a walnut?	It's an edible wrinkled nut in a hard round shell.
+retelling	Entry: A wasp is a stinging winged insect with a narrow waist. Like all insects, it is cold-blooded and six-legged.	What can you tell me about the wasp?	It's a stinging winged insect with a narrow waist. Every insect is cold-blooded and six-legged, and so is this one.
+retelling	Entry: A water is a clear tasteless liquid essential for life. It is a kind of beverage, and like all beverages it is liquid and drinkable.	Tell me about the water.	It's a clear tasteless liquid essential for life. It is a kind of beverage.
+retelling	Entry: A water is a clear tasteless liquid essential for life. It is a kind of beverage, and like all beverages it is liquid and drinkable.	What is a water?	A water is a kind of beverage: a clear tasteless liquid essential for life. Beverages are all liquid and drinkable, and so is a water.
+retelling	Entry: Watertight is impervious to water; allowing no flaws.	Explain what a watertight is.	It's impervious to water; allowing no flaws.
+retelling	Entry: West is the direction or region toward the sunset.	Tell me about the west.	It's the direction or region toward the sunset.
+retelling	Entry: White is the lightest color, like snow or milk.	What do you know about whites?	It's the lightest color, like snow or milk.
+retelling	Entry: A wife is a married woman.	Do you know what a wife is?	It's a married woman.
+retelling	Entry: A winner is a person who wins.	What is a winner?	It's a person who wins.
+retelling	Entry: A wonder is a feeling of amazement and admiration.	What can you tell me about the wonder?	It's a feeling of amazement and admiration.
+retelling	Entry: A woodlouse is a small land crustacean that rolls into a ball.	What is a woodlouse?	It's a small land crustacean that rolls into a ball.
+retelling	Entry: A woodpecker is a bird that pecks holes in trees to find insects. Like all birds, it is warm-blooded and feathered.	What is a woodpecker	It's a bird that pecks holes in trees to find insects. Every bird is warm-blooded and feathered, and so is this one.
+retelling	Entry: A wool is a part of a sheep.	Tell me about the wool.	It's a part of a sheep.
+retelling	Entry: A workspace is an area or environment for working.	What are workspaces?	It's an area or environment for working.
+retelling	Entry: A workstation is a desk and computer for one worker.	What are workstations?	It's a desk and computer for one worker.
+retelling	Entry: Worldwide is extending throughout the entire world.	What is a worldwide?	It's extending throughout the entire world.
+retelling	Entry: Worrisome is causing anxiety or concern.	What do you know about worrisomes?	It's causing anxiety or concern.
+retelling	Entry: A wyvern is a mythical two-legged winged dragon.	What is a wyvern?	It's a mythical two-legged winged dragon.
+retelling	Entry: A yam is a starchy edible tuber of a tropical vine.	Explain what a yam is.	It's a starchy edible tuber of a tropical vine.
+retelling	Entry: Yappy is given to making short, sharp barks; talkative.	What can you tell me about the yappy?	It's given to making short, sharp barks; talkative.
+retelling	Entry: A year is a period of three hundred sixty-five days.	What is a year	It's a period of three hundred sixty-five days.
+retelling	Entry: Yucky is disgusting or unpleasant.	What are yuckies?	It's disgusting or unpleasant.
