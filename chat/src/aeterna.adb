@@ -211,6 +211,40 @@ package body Aeterna is
 
    function Last_Reading return String is (To_String (I_Reading));
 
+   I_Retold : Boolean := False;
+   function Last_Retold return Boolean is (I_Retold);
+
+   --  Reply, or Intellectus's retelling of the entry it came from when the
+   --  retelling passes Aeterna's check. Rules first: the rules worked out
+   --  Reply; Intellectus only says it again, in other words, or is not heard.
+   function Own_Words (Input, Reply : String) return String is
+   begin
+      if not I_Loaded then
+         return Reply;
+      end if;
+      declare
+         Entry_Text : constant String := Answer ("aeterna_retelling_entry", [Atom (Input), Atom (Reply)]);
+      begin
+         if Entry_Text'Length = 0 then
+            return Reply;
+         end if;
+         Set_Stage (Reading);
+         declare
+            Retold : constant String :=
+              Intellectus.Reader.Reading (I_Model, "Entry: " & Entry_Text, Input);
+         begin
+            Set_Stage (Fetching);
+            if Retold'Length > 0
+              and then Holds ("aeterna_retelling_ok", [Atom (Entry_Text), Atom (Retold)])
+            then
+               I_Retold := True;
+               return Retold;
+            end if;
+         end;
+         return Reply;
+      end;
+   end Own_Words;
+
    function User_Name (Which : Name_Kind) return String is
      (Answer ("aeterna_user_saved", [1 => Atom (if Which = Memory then "memory" else "intro")]));
 
@@ -322,8 +356,13 @@ package body Aeterna is
       Rule : constant String :=
         (if Sum'Length > 0 or else Mine'Length > 0 or else Taste'Length > 0 then ""
          else Answer ("aeterna_rule_reply", [1 => Atom (Input)]));
+      --  "What types of bears are there?": the kinds she knows.
+      Kinds : constant String :=
+        (if Sum'Length > 0 or else Mine'Length > 0 or else Taste'Length > 0 or else Rule'Length > 0 then ""
+         else Answer ("aeterna_kinds_reply", [1 => Atom (Input)]));
    begin
       pragma Assert (Heard);
+      I_Retold := False;
       if Sum'Length > 0 then
          return (By_Calculation, To_Unbounded_String (Sum));
       end if;
@@ -336,11 +375,14 @@ package body Aeterna is
       if Rule'Length > 0 then
          return (By_Rule, To_Unbounded_String (Rule));
       end if;
+      if Kinds'Length > 0 then
+         return (By_Knowledge, To_Unbounded_String (Kinds));
+      end if;
       declare
          Read : constant String := Understood (Input, Previous);
       begin
          if Read'Length > 0 then
-            return (By_Intellectus, To_Unbounded_String (Read));
+            return (By_Intellectus, To_Unbounded_String (Own_Words (Input, Read)));
          end if;
       end;
       Set_Stage (Reasoning);
@@ -356,7 +398,16 @@ package body Aeterna is
          Known : constant String := Knowledge (Input, Previous);
       begin
          if Known'Length > 0 then
-            return (By_Knowledge, To_Unbounded_String (Known));
+            return (By_Knowledge, To_Unbounded_String (Own_Words (Input, Known)));
+         end if;
+      end;
+      --  However the question is worded: anything she knows that it names
+      --  (aeterna_topic_reply/2), before plans and before "I don't know".
+      declare
+         Topic : constant String := Answer ("aeterna_topic_reply", [1 => Atom (Input)]);
+      begin
+         if Topic'Length > 0 and then Topic /= Previous then
+            return (By_Knowledge, To_Unbounded_String (Own_Words (Input, Topic)));
          end if;
       end;
       Set_Stage (Rules);

@@ -949,6 +949,7 @@ procedure Aeterna_Chat is
                     when Aeterna.Silent   => "none")
                & (if Aeterna."=" (R.Kind, Aeterna.By_Intellectus)
                   then "  |  reading: " & Aeterna.Last_Reading else "")
+               & (if Aeterna.Last_Retold then "  |  in Intellectus's own words, checked against the entry" else "")
                & "  |  " & Fixed (Secs) & " s");
       end case;
    end Finish_Answer;

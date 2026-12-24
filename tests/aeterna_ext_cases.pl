@@ -31,7 +31,7 @@ expect(t_first(aeterna_followup_replies('A polar bear is a mammal of the order C
 expect(aeterna_followup_replies('I\'m doing well, thanks. How are you?', 'Brown bear.'), none).
 expect(aeterna_rule_reply('Do you understand me?'), some('In my way. Intellectus reads what you write, and my rules answer from what I know. I don\'t understand things the way a person does, so if I get something wrong, say so.')).
 expect(aeterna_rule_reply('Do you understand fractions?'), none).
-expect(aeterna_rule_reply('Can your language model talk to me directly?'), some('No. Intellectus only reads your questions; my rules write every reply.')).
+expect(aeterna_rule_reply('Can your language model talk to me directly?'), some('A little. Intellectus reads your questions, and it may say what I looked up in its own words, but only when my rules have checked that it adds nothing the entry does not say. My rules work out every answer.')).
 expect(aeterna_rule_reply('What is a language model?'), none).
 expect(aeterna_opener_split('By the way, what is 8 times 7?'), some('what is 8 times 7?')).
 expect(aeterna_opener_split('So, what is a koala?'), some('what is a koala?')).
@@ -48,6 +48,28 @@ expect(t_retelling_fits('Known about the koala: class Mammalia (mammal), order D
 expect(t_retelling_fits('A boat is a small vessel for travel on water. Like all vehicles, it is mobile and man-made.', 'What is a boat?', 'It\'s a small vessel for travel on water. Every vehicle is mobile and man-made, and so is this one.'), some(yes)).
 expect(t_retelling_fits('Known about the Nile crocodile: class Reptilia (reptile), order Crocodylia, family Crocodylidae; continents: Africa; habitats: river, lake, swamp; diet: carnivore.', 'Where do Nile crocodiles live?', 'The Nile crocodile lives in Africa, in rivers, lakes and swamps.'), some(yes)).
 expect(t_retelling_fits('Known about the Nile crocodile: class Reptilia (reptile), order Crocodylia, family Crocodylidae; continents: Africa; habitats: river, lake, swamp; diet: carnivore.', 'Where do Nile crocodiles live?', 'The Nile crocodile eats plants.'), none).
+% However a question is worded: the kinds of a thing, and any question or
+% request naming something she knows; not "it", the user, or a taste.
+expect(aeterna_kinds_reply('What types of bears are there?'), some('I know of two kinds: the Brown Bear and the Polar Bear. Ask me about one of them.')).
+expect(aeterna_kinds_reply('How many kinds of eagles do you know?'), some('I know of two kinds: the Bald Eagle and the Golden Eagle. Ask me about one of them.')).
+expect(aeterna_kinds_reply('What kind of animal is a koala?'), none).
+expect(aeterna_topic_reply('Any info on bears?'), some('A bear is a large heavy mammal with thick fur and a short tail. Like all mammals, it is warm-blooded and live-bearing.')).
+expect(aeterna_topic_reply('Can you tell me something about polar bears?'), some('A polar bear is a mammal of the order Carnivora and the family Ursidae. It is found in the Arctic and is a carnivore.')).
+expect(aeterna_topic_reply('I\'d like to learn about giraffes.'), some('A giraffe is a tall African mammal with a very long neck and legs. It is a kind of ungulate. Like all mammals, it is warm-blooded and live-bearing.')).
+expect(aeterna_topic_reply('Are bears dangerous?'), some('I can\'t answer that exactly, but here is what I know about bears: A bear is a large heavy mammal with thick fur and a short tail. Like all mammals, it is warm-blooded and live-bearing.')).
+expect(aeterna_topic_reply('What day is it?'), none).
+expect(aeterna_topic_reply('Do you like bears?'), none).
+expect(aeterna_topic_reply('Is it a bear?'), none).
+expect(aeterna_topic_reply('Tell me about my dog.'), none).
+expect(aeterna_topic_reply('I saw a bear yesterday.'), none).
+% Intellectus's retelling as Aeterna checks it: the entry's words only, the
+% subject named, and a list never named in part.
+expect(t_retelling_ok('Known about the polar bear: class Mammalia (mammal), order Carnivora, family Ursidae; continents: Arctic; habitats: arctic sea ice, coastal areas; diet: carnivore.', 'The polar bear lives in Arctic, in arctic sea ices and coastal areas.'), some(yes)).
+expect(t_retelling_ok('Known about the polar bear: class Mammalia (mammal), order Carnivora, family Ursidae; continents: Arctic; habitats: arctic sea ice, coastal areas; diet: carnivore.', 'You find in arctic sea ices and coastal areas.'), none).
+expect(t_retelling_ok('Known about the brown bear (also called the grizzly bear): class Mammalia (mammal), order Carnivora, family Ursidae; continents: North America, Europe, Asia; habitats: forests, mountains, tundra; diet: omnivore.', 'The brown bear is a mammal in North America and Europe, in forests, mountains and tundras.'), none).
+expect(t_retelling_ok('Known about the brown bear (also called the grizzly bear): class Mammalia (mammal), order Carnivora, family Ursidae; continents: North America, Europe, Asia; habitats: forests, mountains, tundra; diet: omnivore.', 'It is a mammal of the family Ursidae.'), some(yes)).
+expect(t_retelling_ok('A bear is a large heavy mammal with thick fur and a short tail. Like all mammals, it is warm-blooded and live-bearing.', 'Bears are dangerous.'), none).
+expect(t_retelling_ok('A bear is a large heavy mammal with thick fur and a short tail. Like all mammals, it is warm-blooded and live-bearing.', 'It\'s a large heavy mammal with thick fur and a short tail.'), some(yes)).
 expect(t_conversation_fits('', 'I went hiking last weekend.', 'Where did you go hiking?'), some(yes)).
 expect(t_conversation_fits('', 'I went hiking last weekend.', 'I love hiking. Where did you go?'), none).
 expect(t_conversation_fits('', 'I went hiking last weekend.', 'Did you go with Maria?'), none).
@@ -85,3 +107,4 @@ t_identity_reading(Input, Reply) :-
 t_first(Goal, First) :- call(Goal, [First|_]).
 t_retelling_fits(E, Q, R, yes) :- aeterna_retelling_fits(E, Q, R).
 t_conversation_fits(E, T, R, yes) :- aeterna_conversation_fits(E, T, R).
+t_retelling_ok(E, R, yes) :- aeterna_retelling_ok(E, R).

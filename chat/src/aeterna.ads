@@ -36,6 +36,12 @@ package Aeterna is
    --  What Intellectus made of the last question it read, or "".
    function Last_Reading return String;
 
+   --  True when the last reply was Intellectus's retelling of the entry it
+   --  was fetched from, in its own words: said only because it passed
+   --  aeterna_retelling_ok/2 (no word, number or name the entry lacks, no
+   --  list named in part). Otherwise the rules' wording was said.
+   function Last_Retold return Boolean;
+
    --  What she remembers of the user (aeterna_user.pl), for the save file:
    --  a name given as "My name is …" (Memory, kept across conversations) or
    --  in an introduction (Intro, this conversation's). "" when none.

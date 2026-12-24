@@ -17,5 +17,9 @@ expect(aeterna_intellectus_reply('The question asks what a gorilla eats.', 'What
 expect(t_worth('What do koalas eat?'), some(yes)).
 expect(t_worth('Tell me about owls.'), some(yes)).
 expect(t_worth('I had a long day.'), none).
+% The entry a fetched reply came from, for Intellectus to retell.
+expect(aeterna_retelling_entry('What is a bear?', 'A bear is a large heavy mammal with thick fur and a short tail. Like all mammals, it is warm-blooded and live-bearing.'), some('A bear is a large heavy mammal with thick fur and a short tail. Like all mammals, it is warm-blooded and live-bearing.')).
+expect(aeterna_retelling_entry('Tell me about polar bears.', 'A polar bear is a mammal of the order Carnivora and the family Ursidae. It is found in the Arctic and is a carnivore.'), some('Known about the polar bear: class Mammalia (mammal), order Carnivora, family Ursidae; continents: Arctic; habitats: arctic sea ice, coastal areas; diet: carnivore.')).
+expect(aeterna_retelling_entry('What types of bears are there?', 'I know of two kinds: the Brown Bear and the Polar Bear. Ask me about one of them.'), none).
 
 t_worth(I, yes) :- aeterna_intellectus_worth_reading(I).

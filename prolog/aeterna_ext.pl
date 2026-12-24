@@ -24,7 +24,7 @@ aeterna_says(ready_to_talk, 'Of course. What would you like to talk about?').
 aeterna_says(understanding,
     'In my way. Intellectus reads what you write, and my rules answer from what I know. I don\'t understand things the way a person does, so if I get something wrong, say so.').
 aeterna_says(model_does_not_talk,
-    'No. Intellectus only reads your questions; my rules write every reply.').
+    'A little. Intellectus reads your questions, and it may say what I looked up in its own words, but only when my rules have checked that it adds nothing the entry does not say. My rules work out every answer.').
 aeterna_says(where_she_is,
     'I\'m a program running on this computer, so I can\'t see where I am.').
 aeterna_says(abilities,
@@ -556,3 +556,268 @@ ag_allowed(W) :- aeterna_memberchk(W,
      mostly, usually, often, generally, actually, basically, means, mean, refers, refer, word, part,
      group, member, members, other, another, such, same, either, well, indeed, fact, course, sure, yes,
      true, being]).
+
+% ---------------------------------------------- however a question is worded
+%
+% Her frames ("what is X", "tell me about X", ...) are tried first. These
+% catch what they miss: questions about the KINDS of a thing, and, last of
+% all, any question or request that names something she knows.
+
+% aeterna_kinds_reply(+Input, -Reply): "What types of bears are there?",
+% "How many kinds of eagles do you know?", "Name some sorts of sharks.",
+% "Which bears are there?". The kinds are the animals whose names end in
+% the word (the zoology pack), else the taxonomy's kinds of it, less the
+% young and the sexes (a cub is a bear, not a kind of bear). "What kind of
+% animal is a koala?" asks something else, and is left alone.
+aeterna_kinds_reply(Input, Reply) :-
+    aeterna_words(Input, Ws),
+    aeterna_kinds_asked(Ws, Thing),
+    (   aeterna_word_forms(Thing, Forms),
+        aeterna_keys_named(Forms, kind, Keys), Keys \= []
+    ->  aeterna_describe(Keys, kind, Thing, [Reply|_])
+    ;   Thing = [W], aeterna_word_forms([W], Fs), aeterna_member([C], Fs),
+        aeterna_neighbours(C, Es),
+        findall(K, ( aeterna_member(has_kind-K, Es), \+ aeterna_young_or_sex(K) ), Ks), Ks \= []
+    ->  aeterna_kinds_listed(C, Ks, Reply)
+    ), !.
+
+aeterna_kinds_asked(Ws, Thing) :-
+    (   aeterna_append(Front, [K, of|T], Ws), aeterna_kind_word(K),
+        aeterna_kinds_front(Front)
+    ;   Ws = [Wh|T], aeterna_memberchk(Wh, [which, what])
+    ),
+    aeterna_append(Thing, Tail, T), Thing \= [],
+    \+ ( aeterna_member(W, Thing), aeterna_kinds_stop(W) ),
+    aeterna_length(Thing, N), N =< 3,
+    aeterna_kinds_tail(Tail), !.
+
+aeterna_kind_word(W) :- aeterna_memberchk(W,
+    [kinds, kind, types, type, sorts, sort, species, breeds, breed, varieties, variety]).
+
+% What may come before "kinds of": a question word, a request, nothing.
+aeterna_kinds_front([]).
+aeterna_kinds_front(F) :- aeterna_append(_, [L], F), aeterna_memberchk(L,
+    [what, which, many, some, the, all, any, different, other, name, list, there, know, are, of]).
+
+aeterna_kinds_stop(W) :- aeterna_memberchk(W,
+    [is, are, was, were, do, does, did, can, there, you, i, a, an, the, that, which, exist, exists]).
+
+% What may follow the thing: the end, "are there", "exist", "do you know (of)".
+aeterna_kinds_tail([]).
+aeterna_kinds_tail([are, there|R]) :- aeterna_kinds_rest(R).
+aeterna_kinds_tail([there, are|R]) :- aeterna_kinds_rest(R).
+aeterna_kinds_tail([exist|R]) :- aeterna_kinds_rest(R).
+aeterna_kinds_tail([do, you, know|R]) :- aeterna_kinds_rest(R).
+aeterna_kinds_tail([can, you, name|R]) :- aeterna_kinds_rest(R).
+aeterna_kinds_tail([are, you, aware, of]).
+aeterna_kinds_rest([]).
+aeterna_kinds_rest([of]).
+aeterna_kinds_rest([in, the, world]).
+aeterna_kinds_rest([about]).
+
+aeterna_young_or_sex(W) :- aeterna_memberchk(W,
+    [cub, calf, foal, colt, filly, puppy, pup, kitten, chick, lamb, kid, piglet, fawn, joey,
+     duckling, gosling, cygnet, tadpole, larva, nymph, hatchling, fledgling, juvenile,
+     bull, cow, mare, stallion, ram, ewe, hen, rooster, cock, boar, sow, doe, buck, drake,
+     gander, vixen, jenny, jack, male, female]).
+
+aeterna_kinds_listed(C, [K], Reply) :- !,
+    aeterna_a_n(K, A),
+    atomic_list_concat_(['The kind of ', C, ' I know of is ', A, ' ', K, '.'], Reply).
+aeterna_kinds_listed(C, Ks, Reply) :-
+    aeterna_length(Ks, N), aeterna_number_word(N, NW),
+    aeterna_join_list(Ks, List),
+    atomic_list_concat_(['I know of ', NW, ' kinds of ', C, ': ', List, '.'], Reply).
+
+% aeterna_topic_reply(+Input, -Reply): the last resort before "I don't know
+% that one". A question ("...?") or a request ("tell me something about
+% bears") that names a thing she knows gets what she knows about it, however
+% it is worded. The thing must be an animal of the zoology pack or a
+% concrete thing (an organism, artifact, substance or food in the taxonomy,
+% or a dictionary noun the taxonomy does not hold: "an aardvark is ..."),
+% so "What day is it?" is not answered with a definition of "day". When the
+% question asked something more ("Are bears dangerous?"), she says she
+% cannot answer that, then what she knows. Not for a question about the
+% user, about her, or about "it" or "this": what those mean is not hers to
+% guess.
+aeterna_topic_reply(Input, Reply) :-
+    aeterna_words(Input, Ws),
+    (   aeterna_ends_in_question(Input) ; aeterna_topic_request(Ws) ),
+    \+ ( aeterna_member(W, Ws), aeterna_topic_unsafe(W) ),
+    % "I" and "me" only in a request ("I'd like to learn about ...",
+    % "tell me about ..."): "Do I look like a bear?" is about the user.
+    (   aeterna_member(W, Ws), aeterna_memberchk(W, [i, me, 'i\'d']) -> aeterna_topic_request(Ws) ; true ),
+    aeterna_you_only_asking(Ws),
+    aeterna_topic(Ws, Thing, Rest),
+    aeterna_topic_known(Thing, [R0|_]),
+    (   aeterna_topic_more(Rest)
+    ->  aeterna_join_words(Thing, Typed),
+        atomic_list_concat_(['I can\'t answer that exactly, but here is what I know about ', Typed, ': ', R0], Reply)
+    ;   Reply = R0
+    ), !.
+
+aeterna_ends_in_question(Input) :-
+    atom_codes(Input, Cs0), aeterna_trim(Cs0, Cs), aeterna_append(_, [0'?], Cs), !.
+
+% "Tell me something about bears.", "Explain bears to me.", "I'd like to
+% learn about bears.", "Please describe a koala."
+aeterna_topic_request(Ws) :-
+    aeterna_append(Front, [V|_], Ws), aeterna_memberchk(V,
+        [tell, explain, describe, teach, show, give, share, inform]),
+    aeterna_request_front(Front), !.
+aeterna_topic_request(Ws) :-
+    aeterna_append(_, [L, to, V|_], Ws), aeterna_memberchk(L, [like, love, want, wanted, wish, need]),
+    aeterna_memberchk(V, [learn, know, hear, read]), !.
+aeterna_request_front([]).
+aeterna_request_front([please]).
+aeterna_request_front([P, you]) :- aeterna_memberchk(P, [can, could, would, will]).
+aeterna_request_front([P, you, please]) :- aeterna_memberchk(P, [can, could, would, will]).
+aeterna_request_front([so]).
+aeterna_request_front([now]).
+
+aeterna_topic_unsafe(W) :- aeterna_memberchk(W,
+    [it, this, that, these, those, today, tonight, tomorrow, yesterday, now, my, mine, your, yours,
+     yourself, we, our, us, 'i\'m', 'i\'ve', 'you\'re', 'it\'s', 'that\'s']).
+
+% "you" only as the one asked: "do you know", "can you tell me".
+aeterna_you_only_asking(Ws) :-
+    \+ ( aeterna_append(Before, [you|After], Ws),
+         \+ ( aeterna_append(_, [B], Before), aeterna_memberchk(B, [do, can, could, would, will, did]),
+              After = [V|_], aeterna_memberchk(V, [know, tell, explain, describe, give, say, show, teach,
+                                                   name, list, share, think]) ) ).
+
+% The longest run of words naming something she knows (at most three), the
+% first such run when two are as long; Rest is the turn without it.
+aeterna_topic(Ws, Thing, Rest) :-
+    aeterna_member(N, [3, 2, 1]),
+    aeterna_append(Before, T0, Ws), aeterna_list_of(N, Thing), aeterna_append(Thing, After, T0),
+    \+ ( aeterna_member(W, Thing), aeterna_topic_filler(W) ),
+    aeterna_topic_known(Thing, _), !,
+    aeterna_append(Before, After, Rest).
+
+% A list of N fresh variables (aeterna_length/2 would count, not build).
+aeterna_list_of(0, []) :- !.
+aeterna_list_of(N, [_|T]) :- N1 is N - 1, aeterna_list_of(N1, T).
+
+aeterna_topic_known(Thing, Replies) :-
+    (   Thing = [W], aeterna_concrete_word(W), aeterna_defined([W], Replies) -> true
+    ;   aeterna_resolve(Thing, Keys, How), aeterna_describe(Keys, How, Thing, Replies)
+    ).
+
+aeterna_concrete_word(W) :-
+    aeterna_word_forms([W], Forms), aeterna_member([F], Forms),
+    (   aeterna_neighbours(F, _) -> aeterna_reaches_concrete(F, 8)
+    ;   aeterna_definition(F, [D|_]), atom_codes(D, Dc),
+        ( atom_codes('A ', A) ; atom_codes('An ', A) ), aeterna_append(A, _, Dc)
+    ), !.
+
+aeterna_reaches_concrete(C, _) :-
+    aeterna_memberchk(C, [organism, animal, plant, artifact, substance, food]), !.
+aeterna_reaches_concrete(C, D) :-
+    D > 0, D1 is D - 1,
+    aeterna_neighbours(C, Es), aeterna_member(isa-P, Es), aeterna_reaches_concrete(P, D1), !.
+
+% Words that ask rather than name: they are not the topic, and they do not
+% count as "something more" asked.
+aeterna_topic_filler(W) :- ag_stop(W), !.
+aeterna_topic_filler(W) :- aeterna_memberchk(W,
+    [know, tell, explain, describe, teach, show, give, share, inform, learn, hear, read, say,
+     me, please, anything, something, everything, info, information, fact, facts, thing, things,
+     detail, details, regarding, concerning, any, all, kind, sort, bit, little, lot, little,
+     want, wanted, like, love, wish, need, curious, wondering, wonder, interested, okay, ok, so,
+     hey, hi, hello, well, now, then, again, else, quick, quickly, briefly, basics, overview,
+     whats, 'what\'s', 'what\'re', 'who\'s', even, exactly, actually, really, generally,
+     you, i, 'i\'d', 'i\'m', are, is, there, describe]).
+
+aeterna_topic_more(Rest) :-
+    aeterna_member(W, Rest), \+ aeterna_topic_filler(W), !.
+
+% aeterna_retelling_entry(+Input, +Reply, -Entry): the entry a reply was
+% fetched from, as Intellectus was trained to retell it: Lexi's definition
+% as said, or the animal's fact line (aeterna_animal_context/2). Fails for
+% a list of kinds, a full dictionary entry, or a reply that says it could
+% not answer exactly: those are said as the rules word them.
+aeterna_retelling_entry(Input, Reply, Entry) :-
+    atom_codes(Reply, Rc),
+    \+ ( ( atom_codes('I can\'t answer', P) ; atom_codes('I know of', P) ; atom_codes('The one I know of', P)
+         ; atom_codes('The kind of', P) ), aeterna_append(P, _, Rc) ),
+    aeterna_words(Input, Ws),
+    (   aeterna_asked_thing(Ws, Thing) ; aeterna_topic(Ws, Thing, _) ),
+    (   aeterna_defined(Thing, Rs), aeterna_memberchk(Reply, Rs) -> Entry = Reply
+    ;   aeterna_resolve(Thing, [K], exact), aeterna_animal_context(K, Entry)
+    ), !.
+
+% aeterna_retelling_ok(+Entry, +Retold): Aeterna's check on a retelling.
+% Only the ENTRY's words count as known, not the question's: a retelling of
+% "Are bears dangerous?" may not take "dangerous" from it. And a list of
+% the entry's ("continents: North America, Europe, Asia", under a one-word
+% label) is named whole or
+% by its first three items, never in part: "in North America and Europe"
+% would say less than the entry, and mean something else.
+aeterna_retelling_ok(Entry, Retold) :-
+    aeterna_retelling_fits(Entry, '', Retold),
+    aeterna_names_its_subject(Entry, Retold),
+    \+ ( aeterna_entry_list(Entry, Items), aeterna_partial_list(Items, Retold) ), !.
+
+% It says what it is about: its first sentence holds the entry's subject
+% (the last word of "A polar bear is ..." or "Known about the polar bear"),
+% or it opens with "It". "You find in arctic sea ice." names nothing.
+aeterna_names_its_subject(Entry, Retold) :-
+    atom_codes(Retold, Rc),
+    (   aeterna_append(First, [0'.|_], Rc) -> true ; First = Rc ),
+    atom_codes(F, First), ag_tokens(F, Ft0), ag_lowers(Ft0, Ft),
+    (   Ft = [W0|_], aeterna_memberchk(W0, [it, 'it\'s'])
+    ->  true
+    ;   aeterna_entry_subject(Entry, Head),
+        aeterna_member(W, Ft), ag_norm(W, N), ag_norm(Head, N)
+    ), !.
+
+aeterna_entry_subject(Entry, Head) :-
+    atom_codes(Entry, Cs),
+    (   atom_codes('Known about the ', K), aeterna_append(K, Rest, Cs)
+    ->  aeterna_append(Before, [0':|_], Rest), \+ aeterna_memberchk(0':, Before),
+        ( aeterna_append(Name, [0' , 0'(|_], Before) -> true ; Name = Before )
+    ;   atom_codes(' is ', Is), aeterna_append(Name, Tail, Cs), aeterna_append(Is, _, Tail)
+    ), !,
+    atom_codes(N, Name), ag_tokens(N, Ws0), ag_lowers(Ws0, Ws),
+    aeterna_append(_, [Head], Ws).
+
+aeterna_entry_list(Entry, Items) :-
+    atom_codes(Entry, Cs),
+    aeterna_split_codes(Cs, 0';, Parts),
+    aeterna_member(P, Parts),
+    aeterna_append(Label0, [0':|L], P), \+ aeterna_memberchk(0':, L),
+    aeterna_trim(Label0, Label), Label \= [], \+ aeterna_memberchk(0' , Label),   % "habitats", not "Known about the koala"
+    aeterna_split_codes(L, 0',, Raw),
+    aeterna_items(Raw, Items), Items = [_, _|_].
+
+aeterna_items([], []).
+aeterna_items([R|Rs], [I|Is]) :-
+    aeterna_trim(R, T0),
+    ( aeterna_append(T, [0'.], T0) -> true ; T = T0 ),
+    aeterna_lower_codes(T, L), atom_codes(I, L), aeterna_items(Rs, Is).
+
+aeterna_split_codes(Cs, Sep, [P|Ps]) :-
+    (   aeterna_append(P, [Sep|Rest], Cs) -> aeterna_split_codes(Rest, Sep, Ps)
+    ;   P = Cs, Ps = []
+    ).
+
+aeterna_partial_list(Items, Retold) :-
+    atom_codes(Retold, Rc0), aeterna_lower_codes(Rc0, Rc),
+    findall(I, ( aeterna_member(I, Items), aeterna_mentions(Rc, I) ), Named),
+    Named \= [],
+    aeterna_length(Items, N), aeterna_length(Named, M), M < N,
+    \+ ( M >= 3, aeterna_first_n(3, Items, F3), aeterna_all_in(F3, Named) ).
+
+% By the stem of its last word: "forests" names the item "forest".
+aeterna_mentions(Rc, Item) :-
+    atom_codes(Item, Ic),
+    (   aeterna_append(_, Tail, Rc), aeterna_append(Ic, _, Tail) -> true
+    ;   aeterna_append(Stem, [0's], Ic), Stem \= [], aeterna_append(_, Tail, Rc), aeterna_append(Stem, _, Tail)
+    ), !.
+
+aeterna_first_n(0, _, []) :- !.
+aeterna_first_n(_, [], []) :- !.
+aeterna_first_n(N, [X|Xs], [X|Ys]) :- N1 is N - 1, aeterna_first_n(N1, Xs, Ys).
+aeterna_all_in([], _).
+aeterna_all_in([X|Xs], L) :- aeterna_memberchk(X, L), aeterna_all_in(Xs, L).
