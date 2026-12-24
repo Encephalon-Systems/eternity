@@ -371,7 +371,9 @@ aeterna_fits(ask_about(_, A, Name), Ws, _, false, _, _) :-
 aeterna_fits(meet_practice(N, A), Ws, _, false, _, _) :-
     aeterna_has(Ws, N), aeterna_doing(Ws, A), aeterna_has_any(Ws, introduction), aeterna_has_any(Ws, liking).
 aeterna_fits(meet_how(N), Ws, _, _, _, _) :- aeterna_has(Ws, N), aeterna_has_any(Ws, introduction).
-aeterna_fits(state_likes(N, A), Ws, _, _, _, true) :- aeterna_has(Ws, N), aeterna_has(Ws, A).
+% Only a question about liking ("Does Ada like jazz?"): "What is the capital
+% of France?" names a name and a noun too.
+aeterna_fits(state_likes(N, A), Ws, _, _, _, true) :- aeterna_has(Ws, N), aeterna_has(Ws, A), aeterna_has_any(Ws, liking).
 aeterna_fits(ask_shared(_, N, A), Ws, Lower, false, false, _) :-
     aeterna_doing(Ws, A), aeterna_with_user(Lower, N), aeterna_has_any(Ws, did).
 aeterna_fits(both_about(N, A), Ws, Lower, false, _, _) :-

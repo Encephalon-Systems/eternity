@@ -17,7 +17,9 @@ Sermo, which used to rank her plans and offer small talk, was removed on
 | `Intellectus.Vocab` | the vocabulary table, character classes, UTF-8 |
 | `Intellectus.Network` | weights (in Discere arrays), the transformer step, a key/value cache, greedy decoding |
 | `Intellectus.Reader` | the tokenizer, the prompt, a reading |
+| `Intellectus.Network.Learning` | the adapter: low-rank updates to the top layers, trained with Discere |
 | `aeterna_chat` | talk to Aeterna, on Fenestra |
+| `aeterna_learn` | trains the adapter on your lessons, in the background |
 | `aeterna_oracle` | the Ada side of the plan test (`../tests/aeterna`) |
 | `intellectus_oracle` | the Ada side of `tests/intellectus_parity.sh` |
 | `test_aeterna` | who she is, a few plans and whole turns |
@@ -36,8 +38,33 @@ bin/test_aeterna ../prolog
 
 `tools/chat.sh` passes Encephalon's `experiments/intellectus/intellectus.bin`
 (or `INTELLECTUS`); without it she runs on her rules alone.
-`AETERNA_HOME` moves `saves/` and `transcripts/` (the tests use it, so they
-never touch your conversations).
+`AETERNA_HOME` moves `saves/`, `transcripts/` and `learned/` (the tests use
+it, so they never touch your conversations).
+
+## Commands
+
+Type `:` for the list. Among them:
+
+- `:read <file>`: keep a text file (up to 256 KB; Markdown marks stripped)
+  as notes, word for word; she answers questions from it.
+- `:learn [text | file]`: keep it, then have Intellectus learn everything
+  you have told her (`aeterna_memory_lessons`), in the background on half
+  the cores, with a progress bar. On quit she relearns anything new.
+- `:rules on|off`: with the rules off, Intellectus answers alone and nothing
+  checks it (`passage || question` gives it a passage).
+- `:voice on|off`: speak her replies.
+
+## What she learns
+
+Her rules keep every fact and note you give her (`../prolog/aeterna_memory.pl`,
+saved with the conversation); they never depend on Intellectus remembering.
+Intellectus learns them too, into an adapter in `learned/intellectus.dsc`:
+retelling each entry, and answering it closed-book (no entry given). The
+adapter is never written into the model; it is merged in memory, and only
+into the model whose fingerprint `intellectus.dsc.model` names. A new model
+needs `:learn` again. Facts are recalled closed-book; a whole text is too
+much for the adapter, so with the rules on, notes are answered from the
+text itself.
 
 ## Intellectus in Ada
 

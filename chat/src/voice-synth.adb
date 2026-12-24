@@ -18,6 +18,15 @@ package body Voice.Synth is
    Breath        : constant Float := 0.035;   --  aspiration in the voiced source
    Tempo         : constant Float := 0.92;    --  durations are scaled by this
 
+   --  A woman's schwa, where unstressed vowels go.
+   Schwa_F1 : constant Float := 560.0;
+   Schwa_F2 : constant Float := 1650.0;
+   Schwa_F3 : constant Float := 2850.0;
+
+   --  How fast the pitch moves to its target each sample: a time constant
+   --  of about 30 ms, so the contour glides rather than steps.
+   F0_Glide : constant Float := 1.0 / (0.030 * Float (Rate));
+
    F4 : constant Float := 4300.0;
    F5 : constant Float := 5200.0;
 
@@ -63,6 +72,10 @@ package body Voice.Synth is
       Ph       : Phoneme := Sil;
       Samples  : Natural := 0;
       Accent   : Boolean := False;
+      Height   : Float := 0.0;       --  the accent's height over the baseline, Hz
+      Nuclear  : Boolean := False;   --  the phrase's last accent: it falls (or rises)
+      Reduced  : Boolean := False;   --  an unstressed vowel, centralised
+      Released : Boolean := True;    --  a stop before a vowel or sonorant
       Final    : Boolean := False;   --  the phrase's last vowel
       Question : Boolean := False;
       Phrase_Start, Phrase_Len : Natural := 0;   --  in samples
@@ -95,11 +108,52 @@ package body Voice.Synth is
                      D := D * 0.8;   --  a function word's vowel
                   end if;
                   Result.Append (Segment'(Ph => U.Ph, Samples => Ms (D), Accent => U.Accent and then U.Ph in Vowel,
+                                  Reduced => U.Ph in Vowel and then U.Stress = 0,
                                   Question => P.Question, others => <>));
                   if U.Ph in Vowel then
                      Last_Vowel := Result.Last_Index;
                   end if;
                end;
+            end loop;
+            --  Accents step down through the phrase, as English does: the
+            --  first is the highest, each later one lower, and the last, the
+            --  nucleus, is where the phrase's fall (or a question's rise)
+            --  starts. Equal peaks on every content word sound sing-song.
+            --  An accent's height is held through the consonants after it,
+            --  so the pitch does not jump back between syllables.
+            declare
+               Count : Natural := 0;
+               Seen  : Natural := 0;
+               Hold  : Float := 0.0;
+            begin
+               for I in First .. Result.Last_Index loop
+                  if Result (I).Accent then
+                     Count := Count + 1;
+                  end if;
+               end loop;
+               for I in First .. Result.Last_Index loop
+                  if Result (I).Accent then
+                     Seen := Seen + 1;
+                     Result (I).Height :=
+                       (if Seen = 1 then Accent_F0 else Accent_F0 * 0.75 * 0.85 ** (Seen - 2));
+                     Result (I).Nuclear := Seen = Count;
+                     Hold := Result (I).Height * 0.6;
+                  elsif Result (I).Ph in Vowel then
+                     Hold := 0.0;
+                  else
+                     Result (I).Height := Hold;
+                  end if;
+               end loop;
+            end;
+            --  A stop releases audibly only into a vowel or a sonorant;
+            --  before a pause or another consonant it is held, so no vowel
+            --  is heard after it ("dog", not "dog-uh").
+            for I in First .. Result.Last_Index loop
+               if Library (Result (I).Ph).Kind = Stop then
+                  Result (I).Released :=
+                    I < Result.Last_Index
+                    and then Library (Result (I + 1).Ph).Kind in Vowel_Sound | Glide | Liquid;
+               end if;
             end loop;
             --  The last syllable of a phrase is drawn out.
             if Last_Vowel /= 0 then
@@ -195,6 +249,18 @@ package body Voice.Synth is
                else
                   T1 := L.F1; T2 := L.F2; T3 := L.F3;
                end if;
+               --  An unstressed vowel moves towards schwa: AH0 all the way
+               --  ("about", "the"), the others part of it; IY0 ("happy"),
+               --  ER0 and the diphthongs keep their colour.
+               if S.Reduced and then S.Ph not in IY | ER | EY | AY | AW | OY | OW then
+                  declare
+                     K : constant Float := (if S.Ph = Voice.Phonemes.AH then 1.0 else 0.4);
+                  begin
+                     T1 := T1 + (Schwa_F1 - T1) * K;
+                     T2 := T2 + (Schwa_F2 - T2) * K;
+                     T3 := T3 + (Schwa_F3 - T3) * K;
+                  end;
+               end if;
                if L.Noise_Hz > 0.0 then
                   Tune (Rf, L.Noise_Hz, Float'Max (600.0, L.Noise_Hz * 0.3));
                   Fric_Norm := 1.0 / Peak_Gain (Rf, L.Noise_Hz);
@@ -232,7 +298,14 @@ package body Voice.Synth is
                            Want_Af := L.Noise_Amp;
                            Want_Av := (if L.Voiced then 0.35 else 0.0);
                         when Stop =>
-                           if U < 0.6 then
+                           if not S.Released then
+                              --  Held: the closure, then a faint release.
+                              if U < 0.7 then
+                                 Want_Av := (if L.Voiced then 0.1 else 0.0);
+                              elsif U < 0.8 then
+                                 Want_Af := L.Noise_Amp * 0.5;
+                              end if;
+                           elsif U < 0.6 then
                               Want_Av := (if L.Voiced then 0.1 else 0.0);
                            elsif U < 0.75 then
                               Want_Af := L.Noise_Amp * 1.3;
@@ -265,8 +338,13 @@ package body Voice.Synth is
                         begin
                            Want_F0 := Base_F0 - Fall_By * P;
                         end;
-                        if S.Accent then
-                           Want_F0 := Want_F0 + Accent_F0 * Float'Min (1.0, U * 3.0);
+                        if S.Accent and then S.Nuclear and then not S.Question then
+                           --  The nucleus: high at its start, falling through it.
+                           Want_F0 := Want_F0 + S.Height * (1.0 - Smooth (U));
+                        elsif S.Accent and then S.Nuclear then
+                           Want_F0 := Want_F0 - 8.0 * U;   --  a question's low before its rise
+                        else
+                           Want_F0 := Want_F0 + S.Height;
                         end if;
                         if S.Final then
                            Want_F0 := (if S.Question then Want_F0 + 75.0 * U else Want_F0 - 32.0 * U);
@@ -274,7 +352,7 @@ package body Voice.Synth is
                      else
                         Want_F0 := F0;
                      end if;
-                     F0 := F0 + (Want_F0 - F0) * 0.0025;
+                     F0 := F0 + (Want_F0 - F0) * F0_Glide;
 
                      if T mod 16 = 0 then
                         Tune (R1, C1, (if Nas > 0.5 then 200.0 else 90.0));

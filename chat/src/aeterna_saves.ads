@@ -11,6 +11,9 @@
 --     updated<TAB>2026-12-23 16:02
 --     memory<TAB>user-name<TAB>Joey          a name given as "My name is …"
 --     conversation<TAB>user-name<TAB>Joey    a name given in an introduction
+--     memory<TAB>fact<TAB>user<TAB>named:dog<TAB>Rex<TAB>Your dog is called Rex.
+--                                    a fact the user told her (aeterna_memory.pl):
+--                                    subject, relation, value, entry
 --     entry<TAB>2026-12-23<TAB>15:33<TAB>USER<TAB>What is my name?
 --     entry<TAB>2026-12-23<TAB>15:33<TAB>AETERNA<TAB>You're Joey.
 --     entry<TAB>2026-12-23<TAB>15:34<TAB><TAB>a note of the session
@@ -37,11 +40,18 @@ package Aeterna_Saves is
    end record;
    package Entry_Vectors is new Ada.Containers.Vectors (Positive, Saved_Entry);
 
+   --  A fact the user told her: subject, relation, value, entry.
+   type Saved_Fact is record
+      Subject, Relation, Value, Said : Unbounded_String;
+   end record;
+   package Fact_Vectors is new Ada.Containers.Vectors (Positive, Saved_Fact);
+
    type Save_Data is record
       Created     : Unbounded_String;
       Updated     : Unbounded_String;
       Memory_Name : Unbounded_String;   --  "" when none
       Intro_Name  : Unbounded_String;
+      Facts       : Fact_Vectors.Vector;
       Entries     : Entry_Vectors.Vector;
    end record;
 

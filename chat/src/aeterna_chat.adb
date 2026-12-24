@@ -87,6 +87,9 @@ procedure Aeterna_Chat is
       (+":clear",  +"",        +"empty this conversation, on screen and in its save file"),
       (+":forget", +"",        +"forget what she remembers about you"),
       (+":voice",  +" [on|off]", +"turn her voice on or off"),
+      (+":rules",  +" [on|off]", +"off: Intellectus answers alone, unchecked (passage || question to give it a passage)"),
+      (+":read",   +" <file>", +"read a text file for her to keep and answer from"),
+      (+":learn",  +" [fact|file]", +"let Intellectus learn what you told her now, with a bar until it is done (it also learns when you leave); with a fact, teach it first"),
       (+":quit",   +"",        +"leave; every conversation is saved as you go")];
    type Index_Array is array (Positive range <>) of Positive;
    --  Her voice speaks each reply while this is set (:voice).
@@ -231,6 +234,7 @@ procedure Aeterna_Chat is
    --  What she remembers of the user, read from Prolog only when it is free
    --  (not while Replier works) and kept here for the file.
    Known_Memory, Known_Intro : Unbounded_String;
+   Known_Facts : Aeterna.Fact_Lists.Vector;   --  as Known_Memory: read while she is not busy
 
    --  The command being captured, written as a code block.
    procedure Flush_Command is
@@ -241,6 +245,111 @@ procedure Aeterna_Chat is
          Captured := Null_Unbounded_String;
       end if;
    end Flush_Command;
+
+   --  A text file as prose for her notes. "~/" is the home folder. At most
+   --  Max_Read bytes are read; a NUL byte means it is not text. Each line's
+   --  Markdown marks (headings, quotes, list bullets, emphasis) go; a
+   --  paragraph, heading or list item that does not end a sentence gets a
+   --  full stop, so it is a sentence of its own. Problem is "" when the
+   --  text was read.
+   Max_Read : constant := 262_144;
+
+   function Path_Of (Name : String) return String is
+     (if Name'Length >= 2 and then Name (Name'First .. Name'First + 1) = "~/"
+      then Ada.Environment_Variables.Value ("HOME", "") & Name (Name'First + 1 .. Name'Last)
+      else Name);
+
+   function Is_Text_File (Name : String) return Boolean is
+     (Ada.Directories.Exists (Path_Of (Name))
+      and then Ada.Directories."=" (Ada.Directories.Kind (Path_Of (Name)), Ada.Directories.Ordinary_File));
+
+   procedure Read_Text (Name : String; Prose : out Unbounded_String; Problem : out Unbounded_String) is
+      use Ada.Text_IO;
+      F     : File_Type;
+      Bytes : Natural := 0;
+      Para  : Unbounded_String;
+
+      procedure Close_Para is
+         T : constant String := Ada.Strings.Fixed.Trim (To_String (Para), Ada.Strings.Both);
+      begin
+         if T'Length > 0 then
+            Append (Prose, T);
+            if T (T'Last) not in '.' | '!' | '?' | ':' | ';' then
+               Append (Prose, ".");
+            end if;
+            Append (Prose, " ");
+         end if;
+         Para := Null_Unbounded_String;
+      end Close_Para;
+   begin
+      Prose := Null_Unbounded_String;
+      Problem := Null_Unbounded_String;
+      Open (F, In_File, Path_Of (Name));
+      while not End_Of_File (F) and then Bytes < Max_Read loop
+         declare
+            Raw  : constant String := Get_Line (F);
+            Line : Unbounded_String;
+            First : Positive := Raw'First;
+         begin
+            Bytes := Bytes + Raw'Length + 1;
+            for C of Raw loop
+               if C = ASCII.NUL then
+                  Close (F);
+                  Problem := To_Unbounded_String ("is not a text file");
+                  return;
+               end if;
+            end loop;
+            --  Leading marks: spaces, #, >, a bullet.
+            while First <= Raw'Last and then Raw (First) in ' ' | '#' | '>' | ASCII.HT loop
+               First := First + 1;
+            end loop;
+            if First < Raw'Last and then Raw (First) in '-' | '*' | '+' and then Raw (First + 1) = ' ' then
+               Close_Para;
+               First := First + 2;
+            end if;
+            for I in First .. Raw'Last loop
+               case Raw (I) is
+                  when ASCII.HT | ASCII.CR => Append (Line, ' ');
+                  when '*' | '`' | '_' =>
+                     --  Emphasis and code marks; a snake_case word keeps its _.
+                     if Raw (I) = '_' and then I > Raw'First and then I < Raw'Last
+                       and then Raw (I - 1) /= ' ' and then Raw (I + 1) /= ' '
+                     then
+                        Append (Line, '_');
+                     end if;
+                  when others => Append (Line, Raw (I));
+               end case;
+            end loop;
+            declare
+               T : constant String := Ada.Strings.Fixed.Trim (To_String (Line), Ada.Strings.Both);
+            begin
+               if T'Length = 0 then
+                  Close_Para;
+               elsif Raw'Length > 0 and then Raw (Raw'First) = '#' then
+                  Close_Para;
+                  Para := To_Unbounded_String (T);
+                  Close_Para;
+               else
+                  if Length (Para) > 0 then
+                     Append (Para, " ");
+                  end if;
+                  Append (Para, T);
+               end if;
+            end;
+         end;
+      end loop;
+      Close_Para;
+      Close (F);
+      if Length (Prose) = 0 then
+         Problem := To_Unbounded_String ("has no text in it");
+      end if;
+   exception
+      when others =>
+         if Is_Open (F) then
+            Close (F);
+         end if;
+         Problem := To_Unbounded_String ("could not be read");
+   end Read_Text;
 
    --  Where saves/ and transcripts/ go: AETERNA_HOME, else the folder
    --  holding the Prolog (eternity/). Tests set AETERNA_HOME so they never
@@ -258,11 +367,15 @@ procedure Aeterna_Chat is
       if not Busy then
          Known_Memory := To_Unbounded_String (Aeterna.User_Name (Aeterna.Memory));
          Known_Intro := To_Unbounded_String (Aeterna.User_Name (Aeterna.Intro));
+         Known_Facts := Aeterna.Facts;
       end if;
       Data.Created := Save_Created;
       Data.Updated := To_Unbounded_String (Iso_Date & " " & Clock_Time);
       Data.Memory_Name := Known_Memory;
       Data.Intro_Name := Known_Intro;
+      for F of Known_Facts loop
+         Data.Facts.Append (Aeterna_Saves.Saved_Fact'(F.Subject, F.Relation, F.Value, F.Said));
+      end loop;
       for E of Record_Log loop
          Data.Entries.Append (Aeterna_Saves.Saved_Entry'(To_Unbounded_String (E.Date),
                               To_Unbounded_String (E.Stamp), E.Tag, E.Body_Text));
@@ -398,6 +511,41 @@ procedure Aeterna_Chat is
          return (if Room >= Label'Length + Bar_W + 10 then Line else Stage_Label (S) & "…");
       end;
    end Progress_Line;
+
+   --  Intellectus learning in the background (aeterna_learn): watched from
+   --  :learn, or from start-up when a learner from the last session still
+   --  runs. Its bar takes the status line while no reply is worked out.
+   Watching    : Boolean := False;
+   Learn_State : Aeterna.Learning_State;
+
+   function Learning_Line (Room : Natural) return String is
+      S     : constant Aeterna.Learning_State := Learn_State;
+      Bar_W : constant Natural := 24;
+      Full  : constant Natural := Natural'Min (Bar_W, Natural (Float'Floor (S.Fraction * Float (Bar_W))));
+      Bar   : Unbounded_String;
+      Label : constant String :=
+        (if Aeterna."=" (S.Phase, Aeterna.Preparing) then "Intellectus preparing lessons  " else "Intellectus learning  ");
+      Left  : constant String :=
+        (if S.Fraction < 0.03 then ""
+         else (declare
+                  Secs : constant Float := S.Seconds * (1.0 - S.Fraction) / S.Fraction;
+                  Mins : constant Natural := Natural (Float'Ceiling (Secs / 60.0));
+               begin
+                  (if Secs < 60.0 then "  under a minute left"
+                   else "  about " & Trimmed (Mins) & " min left")));
+   begin
+      for I in 0 .. Bar_W - 1 loop
+         Append (Bar, (if I < Full then "█" else "░"));
+      end loop;
+      declare
+         Line : constant String :=
+           Label & To_String (Bar) & " " & Trimmed (Natural (S.Fraction * 100.0)) & "%" & Left;
+      begin
+         --  Each block is three bytes and one column.
+         return (if Room >= Line'Length - 2 * Bar_W then Line
+                 else "Intellectus learning " & Trimmed (Natural (S.Fraction * 100.0)) & "%");
+      end;
+   end Learning_Line;
 
    --  The hardware panel: a coloured cell per CPU core (its height and colour
    --  are its load), then bars for the whole CPU, memory, the GPU and its
@@ -626,6 +774,8 @@ procedure Aeterna_Chat is
          Room : constant Integer := Rows (5).Width - Keys'Length - 5;
          Shown : constant String :=
            (if Busy then Progress_Line (Natural'Max (0, Room))
+            elsif Watching and then Learn_State.Phase in Aeterna.Preparing | Aeterna.Training
+            then Learning_Line (Natural'Max (0, Room))
             elsif Save_Failed then "Could not write the save file; the conversation is not being kept"
             else To_String (Status));
       begin
@@ -760,6 +910,10 @@ procedure Aeterna_Chat is
       if Length (D.Intro_Name) > 0 then
          Aeterna.Set_User_Name (Aeterna.Intro, To_String (D.Intro_Name));
       end if;
+      for F of D.Facts loop
+         Aeterna.Restore_Fact (Aeterna.Fact'(F.Subject, F.Relation, F.Value, F.Said));
+      end loop;
+      Known_Facts := Aeterna.Facts;
       Save_Path := To_Unbounded_String (Path);
       Save_Created := D.Created;
       Misses := 0;
@@ -895,6 +1049,90 @@ procedure Aeterna_Chat is
                end if;
             end;
          end if;
+      elsif Word = ":read" or else (Word = ":learn" and then Rest'Length > 0 and then Is_Text_File (Rest)) then
+         if Rest'Length = 0 then
+            Note (":read takes a text file: :read ~/notes.txt");
+         elsif not Is_Text_File (Rest) then
+            Note ("There is no file " & Rest & ".");
+         else
+            declare
+               Prose, Problem : Unbounded_String;
+            begin
+               Read_Text (Rest, Prose, Problem);
+               if Length (Problem) > 0 then
+                  Note (Ada.Directories.Simple_Name (Path_Of (Rest)) & " " & To_String (Problem) & ".");
+               else
+                  declare
+                     Ack : constant String := Aeterna.Keep_Text (To_String (Prose));
+                  begin
+                     Note ("She has read " & Ada.Directories.Simple_Name (Path_Of (Rest)) & ". "
+                           & (if Ack'Length > 0 then Ack else "There was no sentence in it to keep."));
+                     if Word = ":learn" and then Ack'Length > 0 then
+                        case Aeterna.Learn_In_Background (Home, Force => True) is
+                           when Aeterna.Learning_Started =>
+                              Watching := True;
+                              Note ("Intellectus is learning it in the background; the bar below shows how far it is.");
+                           when Aeterna.Still_Learning =>
+                              Watching := True;
+                              Note ("Intellectus is still learning from the last time; it learns this when you leave.");
+                           when others =>
+                              null;
+                        end case;
+                     end if;
+                  end;
+               end if;
+            end;
+         end if;
+      elsif Word = ":learn" then
+         declare
+            Ack : constant String := (if Rest'Length > 0 then Aeterna.Teach (Rest) else "");
+         begin
+            if Rest'Length > 0 and then Ack'Length = 0 then
+               Note ("She can't keep that as a fact. She takes sentences such as "
+                     & """My dog is called Rex."", ""I live in Lisbon."", ""A quokka is a small wallaby."" "
+                     & "or ""Intellectus is a language model."", with more about it after (""It ..."").");
+            else
+               if Ack'Length > 0 then
+                  Note (Ack);
+               end if;
+               case Aeterna.Learn_In_Background (Home, Force => True) is
+                  when Aeterna.Learning_Started =>
+                     Watching := True;
+                     Note ("Intellectus is learning what you told her, in the background on half the cores; "
+                           & "the bar below shows how far it is, and she uses it as soon as it is done. "
+                           & "It is kept in " & Home & "/learned, apart from the model.");
+                  when Aeterna.Still_Learning =>
+                     Watching := True;
+                     Note ("Intellectus is still learning from the last time. When you leave, "
+                           & "it learns again whatever it has not learned yet.");
+                  when Aeterna.Nothing_To_Learn =>
+                     Note ("You haven't told her anything for Intellectus to learn yet.");
+                  when Aeterna.Already_Learned =>
+                     Note ("Intellectus has already learned what you told her.");
+                  when Aeterna.No_Model =>
+                     Note ("Intellectus is off, so there is nothing to teach.");
+                  when Aeterna.Cannot_Start =>
+                     Note ("The learner (bin/aeterna_learn) could not be started.");
+               end case;
+            end if;
+         end;
+      elsif Word = ":rules" then
+         if Rest'Length > 0 and then Rest /= "on" and then Rest /= "off" then
+            Note (":rules takes on or off.");
+         elsif Rest = "off" or else (Rest'Length = 0 and then Aeterna.Rules_On) then
+            if not Aeterna.Has_Intellectus then
+               Note ("Intellectus is not loaded, so the rules stay on.");
+            else
+               Aeterna.Set_Rules (False);
+               Note ("Rules off: Intellectus answers alone, and nothing checks it. "
+                     & "To give it a passage, write passage || question. :rules on brings her back.");
+               Status := To_Unbounded_String ("Rules off: Intellectus alone, unchecked");
+            end if;
+         else
+            Aeterna.Set_Rules (True);
+            Note ("Rules on: Aeterna answers again.");
+            Status := To_Unbounded_String ("Ready");
+         end if;
       elsif Word = ":quit" or else Word = ":exit" then
          Quit := True;
       elsif Word = ":clear" then
@@ -930,6 +1168,14 @@ procedure Aeterna_Chat is
          when Aeterna.Silent =>
             Note ("No response. No rule or plan applies to this entry.");
             Status := To_Unbounded_String ("Source: none");
+         when Aeterna.By_Model =>
+            Say ("Intellectus", Them, To_String (R.Text));
+            if Voice_On then
+               Voice.Speak (To_String (R.Text));
+            end if;
+            Previous := R.Text;
+            Status := To_Unbounded_String
+              ("Source: Intellectus alone, unchecked (rules off)  |  " & Fixed (Secs) & " s");
          when others =>
             Say (Aeterna.Name, Them, To_String (R.Text));
             if Voice_On then
@@ -946,6 +1192,7 @@ procedure Aeterna_Chat is
                     when Aeterna.By_Reasoning => "reasoning over the taxonomy (Prolog)",
                     when Aeterna.By_Knowledge => "knowledge base (Prolog)",
                     when Aeterna.By_Plan  => "plan, from your words (Prolog)",
+                    when Aeterna.By_Model => "Intellectus alone",
                     when Aeterna.Silent   => "none")
                & (if Aeterna."=" (R.Kind, Aeterna.By_Intellectus)
                   then "  |  reading: " & Aeterna.Last_Reading else "")
@@ -963,6 +1210,14 @@ begin
    Aeterna.Start (Argument (1));
    if Argument_Count = 2 and then Ada.Directories.Exists (Argument (2)) then
       Aeterna.Load_Intellectus (Argument (2));
+      declare
+         Applied : Boolean;
+      begin
+         Aeterna.Apply_Learned (Home, Applied);
+      end;
+      --  A learner from the last session may still be at work.
+      Learn_State := Aeterna.Learning_Status (Home);
+      Watching := Learn_State.Phase in Aeterna.Preparing | Aeterna.Training;
    end if;
    --  The conversation is written as CommonMark beside the Prolog, in
    --  eternity/transcripts/, one file per session, after every entry.
@@ -978,7 +1233,9 @@ begin
       when others => null;   --  no transcript; the conversation still works
    end;
    Note ("Session opened " & Long_Date & ". Intellectus: "
-         & (if Aeterna.Has_Intellectus then "on (it reads your questions)" else "off (no weights found)") & ".");
+         & (if not Aeterna.Has_Intellectus then "off (no weights found)"
+            elsif Aeterna.Learned_Applied then "on (it reads your questions, with what it learned from you)"
+            else "on (it reads your questions)") & ".");
    if Transcript_Markdown.Path'Length > 0 then
       Note ("This conversation is being written as Markdown to "
             & Ada.Directories.Simple_Name (Transcript_Markdown.Path) & " in the transcripts folder.");
@@ -1024,6 +1281,38 @@ begin
                   Finish_Answer (D);
                end if;
             end;
+         end if;
+         if Watching then
+            Learn_State := Aeterna.Learning_Status (Home);
+            case Learn_State.Phase is
+               when Aeterna.Finished =>
+                  --  Not while a reply uses the model.
+                  if not Busy then
+                     Watching := False;
+                     declare
+                        Applied : Boolean;
+                        Mins    : constant Natural := Natural (Float'Ceiling (Learn_State.Seconds / 60.0));
+                     begin
+                        Aeterna.Apply_Learned (Home, Applied);
+                        if Applied then
+                           Note ("✓ Intellectus has finished learning what you told her ("
+                                 & Trimmed (Mins) & " min); she uses it from now on.");
+                           Status := To_Unbounded_String ("✓ Intellectus learned what you told her");
+                        else
+                           Note ("Intellectus finished learning, but what it learned could not be read; "
+                                 & "see " & Home & "/learned/learning.log.");
+                        end if;
+                     end;
+                  end if;
+               when Aeterna.Stopped =>
+                  Watching := False;
+                  Note ("Intellectus stopped learning before it finished; see " & Home
+                        & "/learned/learning.log. :learn tries again.");
+               when Aeterna.Not_Learning =>
+                  Watching := False;
+               when Aeterna.Preparing | Aeterna.Training =>
+                  null;
+            end case;
          end if;
          Draw_Frame;
          Next_Event (T, (if Busy then 80 else 1000), E);
@@ -1116,6 +1405,15 @@ begin
          end if;
       end loop;
       Voice.Stop;
+      --  Intellectus learns what was told, between sessions.
+      if not Busy then
+         declare
+            Started : constant Aeterna.Learning_Start := Aeterna.Learn_In_Background (Home, Force => False);
+            pragma Unreferenced (Started);
+         begin
+            null;
+         end;
+      end if;
       Leave (T);
    exception
       when others =>

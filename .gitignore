@@ -2,6 +2,8 @@
 transcripts/
 # Aeterna's saved conversations (aeterna_chat): personal, never committed.
 saves/
+# What Intellectus learned from you (aeterna_learn): personal, never committed.
+learned/
 # BoolQ (CC BY-SA 3.0, not GPLv3-compatible): trained on locally, never
 # redistributed here. See intellectus/DATA.md.
 intellectus/data/boolq.*

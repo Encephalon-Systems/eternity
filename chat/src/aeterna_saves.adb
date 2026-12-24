@@ -82,6 +82,10 @@ package body Aeterna_Saves is
       if Length (Data.Intro_Name) > 0 then
          Line ("conversation" & TAB & "user-name" & TAB & Escape (To_String (Data.Intro_Name)));
       end if;
+      for F of Data.Facts loop
+         Line ("memory" & TAB & "fact" & TAB & Escape (To_String (F.Subject)) & TAB & Escape (To_String (F.Relation))
+               & TAB & Escape (To_String (F.Value)) & TAB & Escape (To_String (F.Said)));
+      end loop;
       for I in First .. Data.Entries.Last_Index loop
          declare
             E : Saved_Entry renames Data.Entries (I);
@@ -128,6 +132,8 @@ package body Aeterna_Saves is
                Data.Updated := V (2);
             elsif Kind = "memory" and then N >= 3 and then To_String (V (2)) = "user-name" then
                Data.Memory_Name := V (3);
+            elsif Kind = "memory" and then N >= 6 and then To_String (V (2)) = "fact" then
+               Data.Facts.Append (Saved_Fact'(V (3), V (4), V (5), V (6)));
             elsif Kind = "conversation" and then N >= 3 and then To_String (V (2)) = "user-name" then
                Data.Intro_Name := V (3);
             elsif Kind = "entry" and then N >= 5 then

@@ -3,6 +3,14 @@ with Prolog.Engine;
 with Prolog.Terms;  use Prolog.Terms;
 with Intellectus.Network;
 with Intellectus.Reader;
+with Intellectus.Network.Learning;
+with Ada.Command_Line;
+with Ada.Directories;
+with Ada.IO_Exceptions;
+with Ada.Text_IO;
+with Ada.Calendar;
+with Ada.Strings.Fixed;
+with GNAT.OS_Lib;
 
 package body Aeterna is
 
@@ -82,6 +90,7 @@ package body Aeterna is
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_ext.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_math.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_user.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_memory.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_turns.pl");
       Started := True;
    end Start;
@@ -197,9 +206,14 @@ package body Aeterna is
    I_Loaded  : Boolean := False;
    I_Reading : Unbounded_String;
 
+   I_Path    : Unbounded_String;
+   I_Learned : Boolean := False;
+   I_Adapter : Intellectus.Network.Learning.Adapter;   --  merged into I_Model when I_Learned
+
    procedure Load_Intellectus (Path : String) is
    begin
       Intellectus.Network.Load (I_Model, Path);
+      I_Path := To_Unbounded_String (Path);
       I_Loaded := True;
       --  Who she says she is names Intellectus only when it is loaded.
       if not Holds ("aeterna_set_intellectus", [1 => Atom ("on")]) then
@@ -208,6 +222,259 @@ package body Aeterna is
    end Load_Intellectus;
 
    function Has_Intellectus return Boolean is (I_Loaded);
+
+   function Learned_Path (Home : String) return String is (Home & "/learned/intellectus.dsc");
+
+   procedure Apply_Learned (Home : String; Applied : out Boolean) is
+      use Ada.Directories;
+      P : constant String := Learned_Path (Home);
+   begin
+      Applied := False;
+      if not I_Loaded or else not Exists (P) or else not Exists (P & ".model") then
+         return;
+      end if;
+      declare
+         F : Ada.Text_IO.File_Type;
+      begin
+         Ada.Text_IO.Open (F, Ada.Text_IO.In_File, P & ".model");
+         declare
+            Print : constant String := Ada.Text_IO.Get_Line (F);
+         begin
+            Ada.Text_IO.Close (F);
+            if Print /= Intellectus.Network.Learning.Fingerprint (To_String (I_Path)) then
+               return;
+            end if;
+         end;
+      end;
+      --  Read it whole before touching the model: a file that does not load
+      --  leaves the model as it was.
+      declare
+         Fresh : Intellectus.Network.Learning.Adapter;
+      begin
+         Intellectus.Network.Learning.Load (Fresh, I_Model, P);
+         if I_Learned then
+            Intellectus.Network.Learning.Merge (I_Model, I_Adapter, Sign => -1.0);
+            I_Learned := False;
+         end if;
+         Intellectus.Network.Learning.Merge (I_Model, Fresh);
+      end;
+      Intellectus.Network.Learning.Load (I_Adapter, I_Model, P);
+      I_Learned := True;
+      Applied := True;
+   exception
+      when others =>
+         Applied := False;
+   end Apply_Learned;
+
+   function Learned_Applied return Boolean is (I_Learned);
+
+   function Teach (Text : String) return String is
+      Ack : constant String := Answer ("aeterna_memory_hear", [1 => Atom (Text)]);
+   begin
+      if Ack'Length > 0 then
+         return Ack;
+      end if;
+      --  A liking is kept with no reply of its own.
+      declare
+         Late : constant String := Answer ("aeterna_memory_late_ack", [1 => Atom (Text)]);
+      begin
+         return (if Late'Length > 0 then Late else Keep_Text (Text));
+      end;
+   end Teach;
+
+   function Keep_Text (Text : String) return String is
+     (Answer ("aeterna_memory_note_ack", [1 => Atom (Text)]));
+
+   --  The learner started last, if it is still running (Linux's /proc).
+   function Learner_Running (Dir : String) return Boolean is
+      use Ada.Directories;
+      Pid_File : constant String := Dir & "/learning.pid";
+      F        : Ada.Text_IO.File_Type;
+   begin
+      if not Exists (Pid_File) then
+         return False;
+      end if;
+      Ada.Text_IO.Open (F, Ada.Text_IO.In_File, Pid_File);
+      declare
+         Pid : constant String := Ada.Text_IO.Get_Line (F);
+      begin
+         Ada.Text_IO.Close (F);
+         if not Exists ("/proc/" & Pid & "/cmdline") then
+            return False;
+         end if;
+         Ada.Text_IO.Open (F, Ada.Text_IO.In_File, "/proc/" & Pid & "/cmdline");
+         declare
+            Line : constant String := Ada.Text_IO.Get_Line (F);
+         begin
+            Ada.Text_IO.Close (F);
+            return Ada.Strings.Fixed.Index (Line, "aeterna_learn") > 0;
+         end;
+      end;
+   exception
+      when others =>
+         if Ada.Text_IO.Is_Open (F) then
+            Ada.Text_IO.Close (F);
+         end if;
+         return False;
+   end Learner_Running;
+
+   function Learning_Status (Home : String) return Learning_State is
+      use Ada.Directories;
+      Dir    : constant String := Home & "/learned";
+      Result : Learning_State;
+      F      : Ada.Text_IO.File_Type;
+   begin
+      if Exists (Dir & "/learning.progress") then
+         Ada.Text_IO.Open (F, Ada.Text_IO.In_File, Dir & "/learning.progress");
+         declare
+            Line : constant String := Ada.Text_IO.Get_Line (F);
+            S1   : constant Natural := Ada.Strings.Fixed.Index (Line, " ");
+            S2   : constant Natural := (if S1 = 0 then 0 else Ada.Strings.Fixed.Index (Line (S1 + 1 .. Line'Last), " "));
+         begin
+            Ada.Text_IO.Close (F);
+            if S2 > 0 then
+               Result.Phase := (if Line (Line'First .. S1 - 1) = "done" then Finished
+                                elsif Line (Line'First .. S1 - 1) = "learning" then Training
+                                else Preparing);
+               Result.Fraction := Float'Value (Line (S1 + 1 .. S2 - 1));
+               Result.Seconds := Float'Value (Line (S2 + 1 .. Line'Last));
+            end if;
+         end;
+      end if;
+      --  Stopped: no learner runs, and none has just been started (a new
+      --  one writes its process id once it has loaded the model).
+      if Result.Phase /= Finished and then Result.Phase /= Not_Learning
+        and then not Learner_Running (Dir)
+        and then Ada.Calendar."-" (Ada.Calendar.Clock, Modification_Time (Dir & "/learning.progress")) > 15.0
+      then
+         Result.Phase := Stopped;
+      end if;
+      return Result;
+   exception
+      when others =>
+         if Ada.Text_IO.Is_Open (F) then
+            Ada.Text_IO.Close (F);
+         end if;
+         return (Phase => (if Learner_Running (Dir) then Preparing else Not_Learning), others => <>);
+   end Learning_Status;
+
+   function Learn_In_Background (Home : String; Force : Boolean) return Learning_Start is
+      use Ada.Directories;
+      Dir     : constant String := Home & "/learned";
+      Lessons : constant String := Dir & "/lessons.tsv";
+      Told    : Unbounded_String;
+      Taught  : Natural := 0;
+      procedure Keep (L : Cell) is
+      begin
+         for Item of List_Items (L) loop
+            declare
+               S : constant String := Text (Item);
+            begin
+               Append (Told, S & ASCII.LF);
+               if S'Length > 0 and then S (S'Last) /= ASCII.HT then
+                  Taught := Taught + 1;
+               end if;
+            end;
+         end loop;
+      end Keep;
+      procedure Run is new Query (Keep);
+      Found : Boolean;
+
+      procedure Remove (P : String) is
+      begin
+         if Exists (P) then
+            Delete_File (P);
+         end if;
+      end Remove;
+
+      function Old_Lessons return String is
+         F      : Ada.Text_IO.File_Type;
+         Result : Unbounded_String;
+      begin
+         if not Exists (Lessons) then
+            return "";
+         end if;
+         Ada.Text_IO.Open (F, Ada.Text_IO.In_File, Lessons);
+         while not Ada.Text_IO.End_Of_File (F) loop
+            Append (Result, Ada.Text_IO.Get_Line (F) & ASCII.LF);
+         end loop;
+         Ada.Text_IO.Close (F);
+         return To_String (Result);
+      end Old_Lessons;
+   begin
+      if not I_Loaded then
+         return No_Model;
+      end if;
+      if Learner_Running (Dir) then
+         return Still_Learning;
+      end if;
+      Run ("aeterna_memory_lessons", [1 .. 0 => <>], Found);
+      if Taught = 0 then
+         Remove (Learned_Path (Home));
+         Remove (Learned_Path (Home) & ".model");
+         Remove (Lessons);
+         return Nothing_To_Learn;
+      end if;
+      if not Force and then Exists (Learned_Path (Home)) and then Old_Lessons = To_String (Told) then
+         return Already_Learned;
+      end if;
+      Create_Path (Dir);
+      --  A fresh start for the bar: the last run's "done" must not show,
+      --  and the last run's process id is not this one's (the learner
+      --  writes its own when it starts).
+      if Exists (Dir & "/learning.pid") then
+         Delete_File (Dir & "/learning.pid");
+      end if;
+      declare
+         F : Ada.Text_IO.File_Type;
+      begin
+         Ada.Text_IO.Create (F, Ada.Text_IO.Out_File, Dir & "/learning.progress");
+         Ada.Text_IO.Put_Line (F, "preparing 0.0 0.0");
+         Ada.Text_IO.Close (F);
+      end;
+      declare
+         F : Ada.Text_IO.File_Type;
+      begin
+         Ada.Text_IO.Create (F, Ada.Text_IO.Out_File, Lessons);
+         Ada.Text_IO.Put (F, To_String (Told));
+         Ada.Text_IO.Close (F);
+      end;
+      declare
+         use GNAT.OS_Lib;
+         Learner : constant String :=
+           Containing_Directory (Full_Name (Ada.Command_Line.Command_Name)) & "/aeterna_learn";
+         Setsid  : GNAT.OS_Lib.String_Access := Locate_Exec_On_Path ("setsid");
+         Args    : Argument_List :=
+           [new String'(Learner), new String'(To_String (I_Path)), new String'(Lessons),
+            new String'(Learned_Path (Home))];
+         Pid     : Process_Id;
+      begin
+         if not Exists (Learner) then
+            Free (Setsid);
+            for A of Args loop
+               Free (A);
+            end loop;
+            return Cannot_Start;
+         end if;
+         --  Its own session, so closing the terminal does not end it.
+         if Setsid /= null then
+            Pid := Non_Blocking_Spawn (Setsid.all, Args, Dir & "/learning.log", Err_To_Out => True);
+         else
+            Pid := Non_Blocking_Spawn (Learner, Args (2 .. 4), Dir & "/learning.log", Err_To_Out => True);
+         end if;
+         Free (Setsid);
+         for A of Args loop
+            Free (A);
+         end loop;
+         if Pid = Invalid_Pid then
+            return Cannot_Start;
+         end if;
+         return Learning_Started;
+      end;
+   exception
+      when Ada.IO_Exceptions.Name_Error | Ada.IO_Exceptions.Use_Error =>
+         return Cannot_Start;
+   end Learn_In_Background;
 
    function Last_Reading return String is (To_String (I_Reading));
 
@@ -223,7 +490,10 @@ package body Aeterna is
          return Reply;
       end if;
       declare
-         Entry_Text : constant String := Answer ("aeterna_retelling_entry", [Atom (Input), Atom (Reply)]);
+         Fetched    : constant String := Answer ("aeterna_retelling_entry", [Atom (Input), Atom (Reply)]);
+         --  A fact the user told her is retold from its own entry.
+         Entry_Text : constant String :=
+           (if Fetched'Length > 0 then Fetched else Answer ("aeterna_memory_entry", [1 => Atom (Reply)]));
       begin
          if Entry_Text'Length = 0 then
             return Reply;
@@ -256,10 +526,51 @@ package body Aeterna is
    end Set_User_Name;
 
    procedure Forget_User (Everything : Boolean) is
-      Ok : constant Boolean := Holds ("aeterna_user_clear", [1 => Atom (if Everything then "all" else "intro")]);
+      Which : constant String := (if Everything then "all" else "intro");
+      Ok    : constant Boolean := Holds ("aeterna_user_clear", [1 => Atom (Which)])
+        and then Holds ("aeterna_memory_clear", [1 => Atom (Which)]);
    begin
       pragma Assert (Ok);
    end Forget_User;
+
+   function Facts return Fact_Lists.Vector is
+      Result : Fact_Lists.Vector;
+      procedure Keep (L : Cell) is
+      begin
+         for Item of List_Items (L) loop
+            declare
+               S     : constant String := Text (Item);
+               Parts : array (1 .. 4) of Unbounded_String;
+               P     : Positive := 1;
+            begin
+               for C of S loop
+                  if C = ASCII.HT and then P < 4 then
+                     P := P + 1;
+                  else
+                     Append (Parts (P), C);
+                  end if;
+               end loop;
+               if P = 4 then
+                  Result.Append (Fact'(Parts (1), Parts (2), Parts (3), Parts (4)));
+               end if;
+            end;
+         end loop;
+      end Keep;
+      procedure Run is new Query (Keep);
+      Found : Boolean;
+   begin
+      Run ("aeterna_memory_lines", [1 .. 0 => <>], Found);
+      return Result;
+   end Facts;
+
+   procedure Restore_Fact (F : Fact) is
+      Ok : constant Boolean :=
+        Holds ("aeterna_memory_restore",
+               [Atom (To_String (F.Subject)), Atom (To_String (F.Relation)),
+                Atom (To_String (F.Value)), Atom (To_String (F.Said))]);
+   begin
+      pragma Assert (Ok);
+   end Restore_Fact;
 
    --  Intellectus reads the question; the rules answer what the reading
    --  names, in their own words. Intellectus only understands: it does not
@@ -307,11 +618,46 @@ package body Aeterna is
 
    function Converse_Staged (Input, Previous : String; Misses : in out Natural) return Response;
 
+   Rules_Enabled : Boolean := True;
+
+   procedure Set_Rules (On : Boolean) is
+   begin
+      Rules_Enabled := On;
+   end Set_Rules;
+
+   function Rules_On return Boolean is (Rules_Enabled);
+
+   --  Intellectus alone: "passage || question", or the turn by itself.
+   function Model_Alone (Input : String) return Response is
+      Bar : constant Natural := Ada.Strings.Fixed.Index (Input, "||");
+      Ctx : constant String :=
+        (if Bar = 0 then "" else Ada.Strings.Fixed.Trim (Input (Input'First .. Bar - 1), Ada.Strings.Both));
+      Q   : constant String :=
+        (if Bar = 0 then Input else Ada.Strings.Fixed.Trim (Input (Bar + 2 .. Input'Last), Ada.Strings.Both));
+   begin
+      if not I_Loaded then
+         return (By_Model, To_Unbounded_String ("(Intellectus is not loaded.)"));
+      end if;
+      Set_Stage (Reading);
+      declare
+         Read : constant String := Intellectus.Reader.Reading (I_Model, Ctx, Q);
+      begin
+         I_Reading := To_Unbounded_String (Read);
+         Set_Stage (Done);
+         return (By_Model, To_Unbounded_String
+                   (if Read'Length > 0 then Read else "(no reading: the prompt does not fit its context)"));
+      end;
+   end Model_Alone;
+
    function Converse (Input, Previous : String; Misses : in out Natural) return Response is
       R : Response;
       --  "By the way, what is 8 times 7?": the opener says nothing.
       Plain : constant String := Answer ("aeterna_opener_split", [1 => Atom (Input)]);
    begin
+      I_Retold := False;
+      if not Rules_Enabled then
+         return Model_Alone (Input);
+      end if;
       if Plain'Length > 0 then
          return Converse (Plain, Previous, Misses);
       end if;
@@ -347,8 +693,26 @@ package body Aeterna is
       --  Every turn is heard for a name the user gives ("My name is Joey.").
       Heard : constant Boolean := Holds ("aeterna_user_hear", [1 => Atom (Input)]);
       Sum  : constant String := Answer ("aeterna_math_reply", [1 => Atom (Input)]);
-      Mine : constant String :=
+      Named : constant String :=
         (if Sum'Length > 0 then "" else Answer ("aeterna_user_reply", [1 => Atom (Input)]));
+      --  What the user told her (aeterna_memory.pl): "Forget my favourite
+      --  colour.", "What is my dog called?", then a fact told ("My dog is
+      --  called Rex."), kept and acknowledged; a liking is kept silently
+      --  and the turn goes on to its plan ("I love rowing.").
+      Forgot : constant String :=
+        (if Sum'Length > 0 or else Named'Length > 0 then ""
+         else Answer ("aeterna_memory_forget_reply", [1 => Atom (Input)]));
+      Recall : constant String :=
+        (if Sum'Length > 0 or else Named'Length > 0 or else Forgot'Length > 0 then ""
+         else Answer ("aeterna_memory_reply", [1 => Atom (Input)]));
+      Told : constant String :=
+        (if Sum'Length > 0 or else Named'Length > 0 or else Forgot'Length > 0 or else Recall'Length > 0 then ""
+         else Answer ("aeterna_memory_hear", [1 => Atom (Input)]));
+      Mine : constant String :=
+        (if Named'Length > 0 then Named
+         elsif Forgot'Length > 0 then Forgot
+         elsif Recall'Length > 0 then Own_Words (Input, Recall)
+         else Told);
       --  A question about her tastes ("Is there any kind of music you like?").
       Taste : constant String :=
         (if Sum'Length > 0 or else Mine'Length > 0 then ""
@@ -362,7 +726,6 @@ package body Aeterna is
          else Answer ("aeterna_kinds_reply", [1 => Atom (Input)]));
    begin
       pragma Assert (Heard);
-      I_Retold := False;
       if Sum'Length > 0 then
          return (By_Calculation, To_Unbounded_String (Sum));
       end if;
@@ -378,6 +741,30 @@ package body Aeterna is
       if Kinds'Length > 0 then
          return (By_Knowledge, To_Unbounded_String (Kinds));
       end if;
+      --  What was given to learn, word for word: the sentences that share
+      --  most with the question. Intellectus reads them to answer; its
+      --  answer is said only if it holds to them, else the sentence is.
+      declare
+         Passage : constant String := Answer ("aeterna_memory_note_passage_text", [1 => Atom (Input)]);
+      begin
+         if Passage'Length > 0 then
+            if I_Loaded then
+               Set_Stage (Reading);
+               declare
+                  Read : constant String := Intellectus.Reader.Reading (I_Model, Passage, Input);
+               begin
+                  if Read'Length > 0
+                    and then Holds ("aeterna_memory_reading_ok", [Atom (Passage), Atom (Read)])
+                  then
+                     I_Retold := True;
+                     return (By_Memory, To_Unbounded_String ("From what you gave me: " & Read));
+                  end if;
+               end;
+            end if;
+            return (By_Memory, To_Unbounded_String
+                      ("From what you gave me: " & Answer ("aeterna_memory_note_best_text", [1 => Atom (Input)])));
+         end if;
+      end;
       declare
          Read : constant String := Understood (Input, Previous);
       begin
@@ -424,6 +811,14 @@ package body Aeterna is
       begin
          if Stock'Length > 0 and then Stock /= Previous then
             return (By_Rule, To_Unbounded_String (Stock));
+         end if;
+      end;
+      --  A liking kept for a plan that did not come ("I love jazz.").
+      declare
+         Ack : constant String := Answer ("aeterna_memory_late_ack", [1 => Atom (Input)]);
+      begin
+         if Ack'Length > 0 then
+            return (By_Memory, To_Unbounded_String (Ack));
          end if;
       end;
       --  A question asking for information that nothing answered is

@@ -353,6 +353,7 @@ package body Intellectus.Network is
 
    type LP_Access is access Log_Probs;
    procedure Free is new Ada.Unchecked_Deallocation (Log_Probs, LP_Access);
+   procedure Free is new Ada.Unchecked_Deallocation (Discere.Real_Array, Real_Access);
 
    --  Log-softmax of the tied output layer for one row of H.
    function Log_Probs_Of (M : Model; H : Matrix; R : Positive) return LP_Access is
@@ -405,9 +406,15 @@ package body Intellectus.Network is
    --  row's arithmetic is exactly that of feeding its token alone. With
    --  Only_Last, only the last row gets log-probabilities (the output
    --  layer is the largest matrix in the model).
+   --
+   --  With Stream, only layers 0 .. Last_Layer run and their output, the
+   --  residual stream, is copied to Stream (row R at (R - 1) * D); no
+   --  log-probabilities are made and the caches' lengths do not move.
    procedure Step (M : Model; Caches : Cache_List; Steps : Token_List;
                    Result : out LP_List; Ok : out Boolean;
-                   Only_Last : Boolean := False) is
+                   Only_Last : Boolean := False;
+                   Last_Layer : Integer := Integer'Last;
+                   Stream : Real_Access := null) is
       D     : constant Natural := M.C.D_Model;
       Heads : constant Natural := M.C.Heads;
       HD    : constant Natural := D / Heads;
@@ -439,6 +446,7 @@ package body Intellectus.Network is
          end loop;
       end loop;
       for LI in M.Layers'Range loop
+         exit when LI > Last_Layer;
          declare
             L   : Layer renames M.Layers (LI);
          begin
@@ -527,6 +535,15 @@ package body Intellectus.Network is
             end;
          end;
       end loop;
+      if Stream /= null then
+         for R in 1 .. N loop
+            for I in 0 .. D - 1 loop
+               Stream ((R - 1) * D + I) := X (R, I);
+            end loop;
+         end loop;
+         Ok := True;
+         return;
+      end if;
       for R in 1 .. N loop
          Caches (R).Len := Caches (R).Len + 1;
          if not Only_Last or else R = N then
@@ -601,5 +618,59 @@ package body Intellectus.Network is
       Free (LP);
       return Result;
    end Greedy;
+
+   function Residual (M : Model; Tokens : Ids; Layers : Natural) return Discere.Real_Array is
+      N : constant Natural := Natural (Tokens.Length);
+      D : constant Natural := M.C.D_Model;
+   begin
+      if N = 0 or else N > M.C.Context then
+         return [1 .. 0 => 0.0];
+      end if;
+      declare
+         C      : Cache_Access := Empty_Cache (M);
+         Rows   : constant Cache_List (1 .. N) := [others => C];
+         Toks   : Token_List (1 .. N);
+         Outs   : LP_List (1 .. N);
+         Stream : Real_Access := new Discere.Real_Array (0 .. N * D - 1);
+         Ok     : Boolean;
+      begin
+         for I in 1 .. N loop
+            Toks (I) := Tokens (I);
+         end loop;
+         Step (M, Rows, Toks, Outs, Ok, Last_Layer => Layers - 1, Stream => Stream);
+         Free (C);
+         declare
+            Result : constant Discere.Real_Array := (if Ok then Stream.all else [1 .. 0 => 0.0]);
+         begin
+            Free (Stream);
+            return Result;
+         end;
+      end;
+   end Residual;
+
+   function Next_Log_Probs (M : Model; Tokens : Ids) return Discere.Real_Array is
+      C  : Cache_Access;
+      LP : LP_Access;
+      Ok : Boolean;
+   begin
+      if Natural (Tokens.Length) > M.C.Context then
+         return [1 .. 0 => 0.0];
+      end if;
+      Prefill (M, Tokens, C, LP, Ok);
+      Free (C);
+      if not Ok then
+         Free (LP);
+         return [1 .. 0 => 0.0];
+      end if;
+      declare
+         Result : Discere.Real_Array (0 .. LP'Length - 1);
+      begin
+         for V in LP'Range loop
+            Result (V) := LP (V);
+         end loop;
+         Free (LP);
+         return Result;
+      end;
+   end Next_Log_Probs;
 
 end Intellectus.Network;

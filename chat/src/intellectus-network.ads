@@ -29,6 +29,14 @@ package Intellectus.Network is
    --  lexi_test::intellectus::Model::greedy.
    function Greedy (M : Model; Prompt : Ids; Stop : Token_Id; Max : Positive) return Ids;
 
+   --  The residual stream after the first Layers layers (0 .. Layers - 1),
+   --  one row of D_Model per token of Tokens, row-major: what the layers
+   --  above them read. Empty if Tokens is empty or longer than the context.
+   function Residual (M : Model; Tokens : Ids; Layers : Natural) return Discere.Real_Array;
+
+   --  The next-token log-probabilities after Tokens (empty as Residual).
+   function Next_Log_Probs (M : Model; Tokens : Ids) return Discere.Real_Array;
+
 private
 
    type Log_Probs is array (Natural range <>) of Float;

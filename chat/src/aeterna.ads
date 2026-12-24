@@ -33,6 +33,42 @@ package Aeterna is
    procedure Load_Intellectus (Path : String);
 
    function Has_Intellectus return Boolean;
+
+   --  What Intellectus has learned between sessions (aeterna_learn) is
+   --  kept in Home/learned/intellectus.dsc, apart from the model, beside
+   --  the fingerprint of the model it was learned on. Apply_Learned adds
+   --  it to the model in memory, when it was learned on this model, in
+   --  place of any it added before. Not while a reply is worked out.
+   procedure Apply_Learned (Home : String; Applied : out Boolean);
+   function Learned_Applied return Boolean;
+
+   --  Start aeterna_learn in the background on what the user has told her
+   --  (aeterna_memory_lessons). Without Force, not when it has learned
+   --  exactly these lessons already. With nothing told, the learned file
+   --  is removed, so what was forgotten is unlearned too. One learner at a
+   --  time: its process id is kept in Home/learned/learning.pid, and while
+   --  it runs no other is started (Still_Learning).
+   --  How a background learner is doing, from Home/learned/learning.progress
+   --  (written by aeterna_learn) and whether its process still runs.
+   type Learning_Phase is (Not_Learning, Preparing, Training, Finished, Stopped);
+   type Learning_State is record
+      Phase    : Learning_Phase := Not_Learning;
+      Fraction : Float := 0.0;   --  of the whole run
+      Seconds  : Float := 0.0;   --  since it started
+   end record;
+   function Learning_Status (Home : String) return Learning_State;
+
+   --  Hear Text as something to remember (aeterna_memory_hear): her
+   --  acknowledgement, or "" when it is not a fact she can keep.
+   function Teach (Text : String) return String;
+
+   --  Keep Text word for word, a sentence at a time (aeterna_memory_note):
+   --  for what her rules cannot read as a fact, and for text files. Her
+   --  acknowledgement, or "" when there was no sentence in it.
+   function Keep_Text (Text : String) return String;
+
+   type Learning_Start is (Learning_Started, Still_Learning, Nothing_To_Learn, Already_Learned, No_Model, Cannot_Start);
+   function Learn_In_Background (Home : String; Force : Boolean) return Learning_Start;
    --  What Intellectus made of the last question it read, or "".
    function Last_Reading return String;
 
@@ -48,8 +84,19 @@ package Aeterna is
    type Name_Kind is (Memory, Intro);
    function User_Name (Which : Name_Kind) return String;
    procedure Set_User_Name (Which : Name_Kind; Name : String);
-   --  Forget the user: everything, or only this conversation's introduction.
+   --  Forget the user: everything (the name and every fact told), or only
+   --  this conversation's introduction.
    procedure Forget_User (Everything : Boolean);
+
+   --  What the user told her (aeterna_memory.pl), for the save file: each
+   --  fact as Subject, Relation, Value and its entry. Kept across
+   --  conversations, as the name given as "My name is ..." is.
+   type Fact is record
+      Subject, Relation, Value, Said : Unbounded_String;
+   end record;
+   package Fact_Lists is new Ada.Containers.Vectors (Positive, Fact);
+   function Facts return Fact_Lists.Vector;
+   procedure Restore_Fact (F : Fact);
 
    --  The reply to a question about who she is, or "".
    function Identity_Reply (Input : String) return String;
@@ -81,7 +128,15 @@ package Aeterna is
    --  the turn, in the rules' own order.
    function Chosen (Input : String) return Plan_Vectors.Vector;
 
-   type Reply_Kind is (By_Rule, By_Calculation, By_Memory, By_Intellectus, By_Reasoning, By_Knowledge, By_Plan, Silent);
+   type Reply_Kind is (By_Rule, By_Calculation, By_Memory, By_Intellectus, By_Reasoning, By_Knowledge, By_Plan,
+                       By_Model, Silent);
+
+   --  With the rules off (:rules off), a turn is Intellectus alone: its
+   --  reading of the turn, unchecked, and no rule, memory or guard runs
+   --  (By_Model). "passage || question" gives it a passage to read. For
+   --  testing the model; the rules are on at every start.
+   procedure Set_Rules (On : Boolean);
+   function Rules_On return Boolean;
 
    type Response is record
       Kind : Reply_Kind := Silent;
