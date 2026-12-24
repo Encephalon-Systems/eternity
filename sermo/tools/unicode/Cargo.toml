@@ -1,9 +1,0 @@
-[package]
-name = "sermo_unicode"
-version = "0.1.0"
-edition = "2021"
-publish = false
-
-# Generates src/sermo-unicode.ads: Rust's char::is_alphanumeric and
-# char::is_whitespace, which Sermo's tokenizer cuts text with.
-[workspace]

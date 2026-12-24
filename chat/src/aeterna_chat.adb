@@ -1,13 +1,12 @@
 --  Talk to Aeterna, the Eternity Edition's assistant: her rules in Prolog
---  (eternity/prolog/aeterna.pl), Sermo as her voice (see package Aeterna).
---  The status line says where each reply came from: a rule, a plan Sermo
---  chose, or Sermo's own words past every guard. Tab shows what else Sermo
---  proposed.
+--  (eternity/prolog), which decide and word every reply, and Intellectus,
+--  which reads her questions (see package Aeterna). The status line says
+--  where each reply came from.
 --
---     sermo_chat <sermo.bin> <eternity/prolog>      (tools/chat.sh finds both)
+--     aeterna_chat <eternity/prolog> [intellectus.bin]   (tools/chat.sh finds both)
 --
---  Enter sends; Tab shows what Sermo proposed for the last turn, and why each was or was not said; Page
---  Up/Down scroll; Esc or Ctrl+C quits.
+--  Enter sends; Page Up/Down scroll; a line starting with ":" is a command
+--  (typing the colon lists them); Esc or Ctrl+C quits.
 with Ada.Calendar;          use Ada.Calendar;
 with Ada.Containers.Vectors;
 with Ada.Directories;
@@ -30,9 +29,8 @@ with Aeterna;
 with Hardware;
 with Transcript_Markdown;
 with Aeterna_Saves;
-with Sermo.Models;          use Sermo.Models;
 
-procedure Sermo_Chat is
+procedure Aeterna_Chat is
    --  An institutional palette: navy bands, slate rules, labels in small
    --  capitals. Body text keeps the terminal's own colour, so it reads on a
    --  light background as on a dark one.
@@ -47,7 +45,6 @@ procedure Sermo_Chat is
    Them   : constant Style := (Fg => Rgb (70, 110, 160), Bold => True, others => <>);
    Label_Width : constant := 9;   --  "AETERNA" and "USER", padded to one column
 
-   M        : Model;
    T        : Terminal;
    --  The record, kept as entries and wrapped to the window on every draw,
    --  so a long entry continues under its text, not under the time.
@@ -69,8 +66,6 @@ procedure Sermo_Chat is
    Previous : Unbounded_String;
    Misses   : Natural := 0;   --  questions she has admitted not knowing
    Status   : Unbounded_String := To_Unbounded_String ("Loading…");
-   Last     : Candidate_Vectors.Vector;
-   Last_In  : Unbounded_String;   --  the turn Last answers
    Busy     : Boolean := False;   --  a reply is being worked out
    --  While a command runs, its notes are gathered here and written to the
    --  Markdown transcript as one code block (Flush_Command) rather than as
@@ -78,6 +73,22 @@ procedure Sermo_Chat is
    Capturing     : Boolean := False;
    Captured      : Unbounded_String;
    Capture_Stamp : String (1 .. 5) := [others => ' '];
+   --  The commands, for the list that opens when a line
+   --  starts with a colon. Args: "" (none), " [x]" (optional), " <x>" (needed).
+   type Command_Info is record
+      Name, Args, What : Unbounded_String;
+   end record;
+   function "+" (S : String) return Unbounded_String renames To_Unbounded_String;
+   Commands : constant array (Positive range <>) of Command_Info :=
+     [(+":load",   +" [name]", +"choose a saved conversation to continue; with a name, load that one"),
+      (+":save",   +" <name>", +"keep this conversation under a name of your own"),
+      (+":new",    +"",        +"start a new conversation (she still remembers what you told her)"),
+      (+":clear",  +"",        +"empty this conversation, on screen and in its save file"),
+      (+":forget", +"",        +"forget what she remembers about you"),
+      (+":quit",   +"",        +"leave; every conversation is saved as you go")];
+   type Index_Array is array (Positive range <>) of Positive;
+   Suggested   : Positive := 1;                 --  the highlighted command
+   Hidden_For  : Unbounded_String;              --  Esc closed the list for this text
    --  The picker :load opens: the save files, newest first.
    Picking : Boolean := False;
    Choices : Aeterna_Saves.Info_Vectors.Vector;
@@ -86,10 +97,9 @@ procedure Sermo_Chat is
 
    --  The reply is worked out by Replier while the main loop keeps drawing
    --  (the progress bar, scrolling, typing ahead). Only Replier touches the
-   --  models and the Prolog engine while Busy; Enter and Tab wait for it.
+   --  model and the Prolog engine while Busy; Enter waits for it.
    type Outcome_Data is record
-      R          : Aeterna.Response;
-      Candidates : Candidate_Vectors.Vector;
+      R : Aeterna.Response;
    end record;
 
    protected Outcome is
@@ -135,51 +145,21 @@ procedure Sermo_Chat is
          declare
             D : Outcome_Data;
          begin
-            D.R := Aeterna.Converse (M, To_String (Msg), To_String (Prev), Misses);
-            if Aeterna.Has_Sermo then
-               Aeterna.Set_Stage (Aeterna.Wording);
-               D.Candidates := Replies (M, Prompt (M, To_String (Prev), To_String (Msg)),
-                                        Width => 4, Max_Tokens => 32);
-            end if;
+            D.R := Aeterna.Converse (To_String (Msg), To_String (Prev), Misses);
             Outcome.Put (D);
          exception
             when others =>
-               D.R := (Aeterna.Silent, Null_Unbounded_String, 0.0);
+               D.R := (Aeterna.Silent, Null_Unbounded_String);
                Outcome.Put (D);
          end;
       end loop;
    end Replier;
-
-   --  Why Aeterna would or would not say a reply Sermo proposed.
-   function Verdict (Input, Reply : String; Score : Float) return String is
-   begin
-      if Score < Aeterna.FLOOR then
-         return "below the floor";
-      elsif Aeterna.Plan_Of (Reply)'Length > 0 then
-         return (if Aeterna.Plan_Said (Input, Reply)'Length > 0 then "a plan that fits"
-                 else "a plan that does not fit this turn");
-      elsif Aeterna.Names_Itself (Reply) then
-         return "names itself";
-      elsif (for some C of Input => C = '?') then
-         return "free text never answers a question";
-      else
-         declare
-            Why : constant String := Aeterna.Free_Refusal (Input, Reply);
-         begin
-            return (if Why'Length = 0 then "passes the guards" else "refused: " & Why);
-         end;
-      end if;
-   end Verdict;
 
    function Trimmed (N : Natural) return String is
       S : constant String := Natural'Image (N);
    begin
       return S (S'First + 1 .. S'Last);
    end Trimmed;
-
-   function Guard_Name return String is
-     (case Aeterna.Guards is
-        when Aeterna.Full => "full", when Aeterna.Targeted => "targeted", when Aeterna.Off => "off");
 
    function Fixed (X : Float) return String is
       N : constant Integer := Integer (X * 100.0);
@@ -263,7 +243,7 @@ procedure Sermo_Chat is
    --  touch the user's conversations.
    function Home return String is
      (Ada.Environment_Variables.Value
-        ("AETERNA_HOME", Ada.Directories.Containing_Directory (Ada.Directories.Full_Name (Argument (2)))));
+        ("AETERNA_HOME", Ada.Directories.Containing_Directory (Ada.Directories.Full_Name (Argument (1)))));
 
    procedure Save_Now is
       Data : Aeterna_Saves.Save_Data;
@@ -388,18 +368,18 @@ procedure Sermo_Chat is
    end Right;
 
    --  While a reply is worked out: the stage, a bar, and the seconds so far.
-   --  The bar fills by stage (rules, reading, fetching, reasoning, wording);
+   --  The bar fills by stage (rules, reading, reasoning, fetching);
    --  a pulse runs through the current stage's part, so it moves while one
-   --  stage takes long (a knowledge-base fetch, Sermo scoring).
+   --  stage takes long (a knowledge-base fetch, Intellectus reading).
    function Progress_Line (Room : Natural) return String is
       use Aeterna;
       S     : constant Stage := Current_Stage;
       Index : constant Natural :=
-        (case S is when Idle | Rules => 0, when Reading => 1, when Fetching => 2,
-                   when Reasoning => 3, when Wording => 4, when Done => 5);
+        (case S is when Idle | Rules => 0, when Reading => 1, when Reasoning => 2,
+                   when Fetching => 3, when Done => 4);
       Secs  : constant Float := Float (Clock - Asked_At);
       Bar_W : constant Natural := 30;
-      Part  : constant Natural := Bar_W / 5;
+      Part  : constant Natural := Bar_W / 4;
       Full  : constant Natural := Index * Part;
       Pulse : constant Natural := Full + (Natural (Secs * 8.0) mod Natural'Max (1, Part));
       Bar   : Unbounded_String;
@@ -514,6 +494,31 @@ procedure Sermo_Chat is
       return Result;
    end Hardware_Panel;
 
+   --  The commands the typed text could be the start of: while it is a
+   --  colon and a word, with no space yet.
+   function Matches return Index_Array is
+      V     : constant String := To_String (Field.Value);
+      Found : Index_Array (1 .. Commands'Length);
+      N     : Natural := 0;
+   begin
+      if V'Length = 0 or else V (V'First) /= ':' or else Ada.Strings.Fixed.Index (V, " ") > 0
+        or else Field.Value = Hidden_For
+      then
+         return Found (1 .. 0);
+      end if;
+      for I in Commands'Range loop
+         declare
+            Name : constant String := To_String (Commands (I).Name);
+         begin
+            if Name'Length >= V'Length and then Name (Name'First .. Name'First + V'Length - 1) = V then
+               N := N + 1;
+               Found (N) := I;
+            end if;
+         end;
+      end loop;
+      return Found (1 .. N);
+   end Matches;
+
    procedure Draw_Frame is
       Frame  : Buffer (Width (T), Height (T));
       Rows   : constant Rect_Array :=
@@ -579,12 +584,9 @@ procedure Sermo_Chat is
       Set_String (Frame, Rows (1).X + 1, Rows (1).Y, "ETERNITY EDITION  |  " & Upper (Aeterna.Name),
                   Band_B, Rows (1).Width - 2);
       Right (Frame, Rows (1), "Intellectus: " & (if Aeterna.Has_Intellectus then "on" else "off")
-             & "  |  Sermo: " & (if Aeterna.Has_Sermo then "on" else "off")
-             & "  |  Guards: " & Guard_Name & "  |  " & Long_Date, Band);
+             & "  |  " & Long_Date, Band);
       Set_String (Frame, Rows (2).X + 1, Rows (2).Y,
-                  (if Aeterna.Has_Sermo
-                   then "Conversational assistant. Rules in Prolog; Intellectus reads questions, the rules answer, Sermo talks."
-                   else "Conversational assistant. Rules in Prolog; Intellectus reads questions, the rules answer."),
+                  "Conversational assistant. Rules in Prolog; Intellectus reads questions, the rules answer.",
                   Muted, Rows (2).Width - 2);
       if Inside.Width > 0 then
          declare
@@ -616,7 +618,7 @@ procedure Sermo_Chat is
       Render (Field, Inner (Box, Rows (4)), Frame, Plain, Cx);
       Set_Style (Frame, Rows (5), Band);
       declare
-         Keys : constant String := "Enter Submit  Tab Proposals  PgUp/PgDn Scroll  :help Commands  Esc Exit";
+         Keys : constant String := "Enter Submit  PgUp/PgDn Scroll  : Commands  Esc Exit";
          Room : constant Integer := Rows (5).Width - Keys'Length - 5;
          Shown : constant String :=
            (if Busy then Progress_Line (Natural'Max (0, Room))
@@ -630,6 +632,53 @@ procedure Sermo_Chat is
             Set_String (Frame, Rows (5).X + 1, Rows (5).Y, Shown, Band, Rows (5).Width - 2);
          end if;
       end;
+      if not Picking and then Matches'Length > 0 then
+         --  The commands the line could be, just above the entry box.
+         declare
+            M     : constant Index_Array := Matches;
+            Room  : constant Integer := Rows (4).Y - Rows (3).Y - 2;
+            Shown : constant Natural := Natural'Min (M'Length, Natural'Max (0, Room));
+            W     : constant Natural := Main.Width;   --  over the transcript, not the panel
+            Box_R : constant Rect := (X => Main.X, Y => Rows (4).Y - (Shown + 2),
+                                      Width => W, Height => Shown + 2);
+            Pick  : constant Positive := Positive'Min (Suggested, M'Length);
+            First : constant Positive := (if Pick > Shown then Pick - Shown + 1 else 1);
+            Lines : Text;
+            Pad   : constant String (1 .. W) := [others => ' '];
+         begin
+            if Shown > 0 then
+               for R in 0 .. Box_R.Height - 1 loop
+                  Set_String (Frame, Box_R.X, Box_R.Y + R, Pad, Plain, W);
+               end loop;
+               for I in First .. First + Shown - 1 loop
+                  declare
+                     C    : constant Command_Info := Commands (M (I));
+                     Head : constant String := To_String (C.Name) & To_String (C.Args);
+                     Col  : constant String := " " & Head & [1 .. Natural'Max (1, 17 - Head'Length) => ' '];
+                     What : constant String := To_String (C.What);
+                     --  One row per command: cut what does not fit (ASCII, so
+                     --  a character is a cell), or the row wraps and the box,
+                     --  sized one row a command, hides the last ones.
+                     Fits : constant Integer := W - 2 - Col'Length;
+                     Said : constant String :=
+                       (if What'Length <= Fits then What
+                        elsif Fits <= 1 then ""
+                        else What (What'First .. What'First + Fits - 2) & "…");
+                     L    : Line;
+                  begin
+                     Append (L, Raw (Col, (if I = Pick then Band_B else You)));
+                     Append (L, Raw (Said, (if I = Pick then Band_B else Muted)));
+                     Lines.Append (L);
+                  end;
+               end loop;
+               Render (Paragraph'(Content => Lines, Has_Block => True,
+                                  Frame => (Titled (" COMMANDS  |  Up/Down choose  Tab complete  Enter run  Esc close ",
+                                                    Plain_Border) with delta Border_Style => Rule),
+                                  others => <>),
+                       Box_R, Frame);
+            end if;
+         end;
+      end if;
       if Picking then
          --  The saved conversations, over the transcript.
          declare
@@ -694,7 +743,7 @@ procedure Sermo_Chat is
             Stamp (1 .. Natural'Min (5, S'Length)) := S (S'First .. S'First + Natural'Min (5, S'Length) - 1);
             Date (1 .. Natural'Min (10, Dt'Length)) := Dt (Dt'First .. Dt'First + Natural'Min (10, Dt'Length) - 1);
             Record_Log.Append (Entry_Line'(Stamp, Date, E.Tag, Saved_Style (Tag), E.Text,
-                                           (if Tag = "" or else Tag = "SERMO" then Muted else Plain)));
+                                           (if Tag = "USER" or else Tag = Upper (Aeterna.Name) then Plain else Muted)));
             if Tag = Upper (Aeterna.Name) then
                Previous := E.Text;
             end if;
@@ -710,7 +759,6 @@ procedure Sermo_Chat is
       Save_Path := To_Unbounded_String (Path);
       Save_Created := D.Created;
       Misses := 0;
-      Last.Clear;
       Back := 0;
       declare
          Name : constant String := Ada.Directories.Base_Name (Path);
@@ -729,7 +777,6 @@ procedure Sermo_Chat is
       Record_Log.Clear;
       Previous := Null_Unbounded_String;
       Misses := 0;
-      Last.Clear;
       Back := 0;
       Aeterna.Forget_User (Everything => False);
       Save_Created := To_Unbounded_String (Iso_Date & " " & Clock_Time);
@@ -750,22 +797,9 @@ procedure Sermo_Chat is
       Record_Log.Clear;
       Previous := Null_Unbounded_String;
       Misses := 0;
-      Last.Clear;
       Back := 0;
       Note ("Conversation cleared.");
    end Clear_Conversation;
-
-   procedure Help is
-   begin
-      Note (":help  this list.");
-      Note (":load  choose a saved conversation to continue (Up/Down, Enter; Esc cancels). "
-            & ":load <name> loads one directly.");
-      Note (":save <name>  keep this conversation under a name of your own.");
-      Note (":new  start a new conversation (she still remembers what you told her).");
-      Note (":clear  empty this conversation, on screen and in its save file (she still remembers you).");
-      Note (":forget  forget what she remembers about you.");
-      Note (":quit  leave. Every conversation is saved as you go, in eternity/saves.");
-   end Help;
 
    procedure Command (Line : String) is
       Space : constant Natural := Ada.Strings.Fixed.Index (Line, " ");
@@ -773,13 +807,18 @@ procedure Sermo_Chat is
       Rest  : constant String :=
         (if Space = 0 then "" else Ada.Strings.Fixed.Trim (Line (Space + 1 .. Line'Last), Ada.Strings.Both));
    begin
+      if Word = ":help" then
+         --  There is no :help any more; the habit opens the list instead.
+         Field := (Value => To_Unbounded_String (":"), Cursor => 1);
+         Hidden_For := Null_Unbounded_String;
+         Suggested := 1;
+         return;
+      end if;
       Capture_Stamp := Clock_Time;
       Captured := Null_Unbounded_String;
       Capturing := True;
       Note ("> " & Line);
-      if Word = ":help" then
-         Help;
-      elsif Word = ":load" and then Rest'Length = 0 then
+      if Word = ":load" and then Rest'Length = 0 then
          Choices := Aeterna_Saves.List (To_String (Saves_Dir));
          if Choices.Is_Empty then
             Note ("There are no saved conversations yet.");
@@ -829,7 +868,7 @@ procedure Sermo_Chat is
       elsif Word = ":clear" then
          Clear_Conversation;
       else
-         Note ("There is no command " & Word & ". :help lists them.");
+         Note ("There is no command " & Word & ". Type a colon to list them.");
       end if;
       Flush_Command;
    exception
@@ -845,7 +884,6 @@ procedure Sermo_Chat is
       Back := 0;
       Busy := True;
       Asked_At := Clock;
-      Last_In := To_Unbounded_String (Msg);
       Aeterna.Set_Stage (Aeterna.Rules);
       Replier.Ask (Msg, To_String (Previous));
    end Answer;
@@ -856,11 +894,10 @@ procedure Sermo_Chat is
    begin
       Busy := False;
       Aeterna.Set_Stage (Aeterna.Idle);
-      Last := D.Candidates;
       case R.Kind is
          when Aeterna.Silent =>
-            Note ("No response. No rule or plan applies to this entry, and no proposal passed review.");
-            Status := To_Unbounded_String ("Source: none  |  Tab lists the proposals declined, with reasons");
+            Note ("No response. No rule or plan applies to this entry.");
+            Status := To_Unbounded_String ("Source: none");
          when others =>
             Say (Aeterna.Name, Them, To_String (R.Text));
             Previous := R.Text;
@@ -872,13 +909,8 @@ procedure Sermo_Chat is
                     when Aeterna.By_Memory => "what she remembers of you (Prolog)",
                     when Aeterna.By_Intellectus => "knowledge base, read by Intellectus, answered by rule",
                     when Aeterna.By_Reasoning => "reasoning over the taxonomy (Prolog)",
-                    when Aeterna.By_Knowledge =>
-                      (if Aeterna.Has_Sermo then "knowledge base, worded by Sermo (" & Fixed (R.Score) & ")"
-                       else "knowledge base, rule wording"),
-                    when Aeterna.By_Plan  =>
-                      (if Aeterna.Has_Sermo then "plan, chosen by Sermo (" & Fixed (R.Score) & ")"
-                       else "plan, rule order"),
-                    when Aeterna.By_Sermo => "Sermo (" & Fixed (R.Score) & ")",
+                    when Aeterna.By_Knowledge => "knowledge base (Prolog)",
+                    when Aeterna.By_Plan  => "plan, from your words (Prolog)",
                     when Aeterna.Silent   => "none")
                & (if Aeterna."=" (R.Kind, Aeterna.By_Intellectus)
                   then "  |  reading: " & Aeterna.Last_Reading else "")
@@ -887,26 +919,15 @@ procedure Sermo_Chat is
    end Finish_Answer;
 
 begin
-   if Argument_Count not in 2 .. 3 then
-      Ada.Text_IO.Put_Line ("usage: sermo_chat <sermo.bin | -> <eternity/prolog> [intellectus.bin]");
-      Ada.Text_IO.Put_Line ("  - (or a missing file) runs without Sermo");
+   if Argument_Count not in 1 .. 2 then
+      Ada.Text_IO.Put_Line ("usage: aeterna_chat <eternity/prolog> [intellectus.bin]");
       Set_Exit_Status (Failure);
       return;
    end if;
-   Aeterna.Start (Argument (2));
-   if Argument (1) /= "-" and then Ada.Directories.Exists (Argument (1)) then
-      Load (M, Argument (1));
-   else
-      Aeterna.Set_Sermo (False);
+   Aeterna.Start (Argument (1));
+   if Argument_Count = 2 and then Ada.Directories.Exists (Argument (2)) then
+      Aeterna.Load_Intellectus (Argument (2));
    end if;
-   if Argument_Count = 3 and then Ada.Directories.Exists (Argument (3)) then
-      Aeterna.Load_Intellectus (Argument (3));
-   end if;
-   declare
-      V : constant String := Ada.Environment_Variables.Value ("AETERNA_GUARDS", "targeted");
-   begin
-      Aeterna.Guards := (if V = "on" then Aeterna.Full elsif V = "off" then Aeterna.Off else Aeterna.Targeted);
-   end;
    --  The conversation is written as CommonMark beside the Prolog, in
    --  eternity/transcripts/, one file per session, after every entry.
    declare
@@ -920,9 +941,8 @@ begin
    exception
       when others => null;   --  no transcript; the conversation still works
    end;
-   Note ("Session opened " & Long_Date & ". Guards: " & Guard_Name & ". Intellectus: "
-         & (if Aeterna.Has_Intellectus then "on (questions are read by it first)" else "off (no weights found)")
-         & ". Sermo: " & (if Aeterna.Has_Sermo then "on" else "off (the rules choose every wording)") & ".");
+   Note ("Session opened " & Long_Date & ". Intellectus: "
+         & (if Aeterna.Has_Intellectus then "on (it reads your questions)" else "off (no weights found)") & ".");
    if Transcript_Markdown.Path'Length > 0 then
       Note ("This conversation is being written as Markdown to "
             & Ada.Directories.Simple_Name (Transcript_Markdown.Path) & " in the transcripts folder.");
@@ -950,8 +970,8 @@ begin
          Say (Aeterna.Name, Them, "Hello! I'm " & Aeterna.Name & ".");
       else
          Load_Save (To_String (Saved.First_Element.Path));
-         Note ("Session opened " & Long_Date & ". :load picks another conversation, :new starts one, "
-               & ":help lists the commands.");
+         Note ("Session opened " & Long_Date & ". :load picks another conversation, :new starts one; "
+               & "type a colon for the rest.");
       end if;
    end;
    Status := To_Unbounded_String ("Ready");
@@ -986,6 +1006,39 @@ begin
                   end;
                when others => null;
             end case;
+         elsif E.Kind = Key_Press and then Matches'Length > 0
+           and then E.K.Code in Esc | Up | Down | Tab | Enter
+         then
+            declare
+               M    : constant Index_Array := Matches;
+               Pick : constant Positive := Positive'Min (Suggested, M'Length);
+               C    : constant Command_Info := Commands (M (Pick));
+               Typed : constant String := To_String (Field.Value);
+               procedure Complete is
+               begin
+                  Field := (Value  => C.Name & (if Length (C.Args) > 0 then " " else ""),
+                            Cursor => Length (C.Name) + (if Length (C.Args) > 0 then 1 else 0));
+               end Complete;
+            begin
+               case E.K.Code is
+                  when Esc  => Hidden_For := Field.Value;
+                  when Up   => Suggested := (if Pick > 1 then Pick - 1 else Pick);
+                  when Down => Suggested := (if Pick < M'Length then Pick + 1 else Pick);
+                  when Tab  => Complete;
+                  when Enter =>
+                     if Busy then
+                        null;   --  as for a message: Enter waits for the reply
+                     elsif Typed = To_String (C.Name) or else Ada.Strings.Fixed.Index (To_String (C.Args), "<") = 0 then
+                        --  A whole command, or one that needs nothing more: run it.
+                        Field := (others => <>);
+                        Suggested := 1;
+                        Command (To_String (C.Name));
+                     else
+                        Complete;   --  :save needs a name first
+                     end if;
+                  when others => null;
+               end case;
+            end;
          elsif E.Kind = Key_Press then
             case E.K.Code is
                when Esc => Quit := True;
@@ -994,8 +1047,9 @@ begin
                      Quit := True;
                   elsif not E.K.Ctrl then
                      Insert (Field, Fenestra.UTF8.Encode (E.K.Ch));
+                     Suggested := 1;
                   end if;
-               --  While a reply is worked out, Enter and Tab wait (the
+               --  While a reply is worked out, Enter waits (the
                --  typed text stays in the field).
                when Enter =>
                   if not Busy then
@@ -1010,16 +1064,8 @@ begin
                         end if;
                      end;
                   end if;
-               when Tab =>
-                  if not Busy then
-                     for C of Last loop
-                        Say ("Sermo", Muted, To_String (C.Text) & "  [score " & Fixed (C.Score) & "; "
-                             & Verdict (To_String (Last_In), To_String (C.Text), C.Score) & "]", Muted);
-                     end loop;
-                     Last.Clear;
-                  end if;
-               when Backspace => Backspace (Field);
-               when Delete    => Delete (Field);
+               when Backspace => Backspace (Field); Suggested := 1;
+               when Delete    => Delete (Field); Suggested := 1;
                when Left      => Move_Left (Field);
                when Right     => Move_Right (Field);
                when Home      => Home (Field);
@@ -1039,4 +1085,4 @@ begin
          Leave (T);
          raise;
    end;
-end Sermo_Chat;
+end Aeterna_Chat;

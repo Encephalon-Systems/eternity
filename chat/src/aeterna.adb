@@ -1,8 +1,8 @@
 with Prolog.Atoms;  use Prolog.Atoms;
 with Prolog.Engine;
 with Prolog.Terms;  use Prolog.Terms;
-with Intellectus;
-with Sermo.Vocab;
+with Intellectus.Network;
+with Intellectus.Reader;
 
 package body Aeterna is
 
@@ -89,9 +89,6 @@ package body Aeterna is
    function Identity_Reply (Input : String) return String is
      (Answer ("aeterna_identity", [1 => Atom (Input)]));
 
-   function Names_Itself (Reply : String) return Boolean is
-     (Holds ("aeterna_names_itself", [1 => Atom (Reply)]));
-
    function Candidates (Input : String) return Plan_Vectors.Vector is
       Result : Plan_Vectors.Vector;
       procedure Keep (L : Cell) is
@@ -111,32 +108,6 @@ package body Aeterna is
       Run ("aeterna_candidates", [1 => Atom (Input)], Found);
       return Result;
    end Candidates;
-
-   function Plan_Of (Reply : String) return String is
-      Result : Unbounded_String;
-      procedure Keep (Written : Cell) is
-      begin
-         Result := To_Unbounded_String (Text (Written));
-      end Keep;
-      procedure Run is new Query (Keep);
-      Found : Boolean;
-   begin
-      --  aeterna_plan_of gives the plan; aeterna_write its text.
-      Run ("aeterna_plan_text", [1 => Atom (Reply)], Found);
-      return To_String (Result);
-   end Plan_Of;
-
-   function Plan_Said (Input, Reply : String) return String is
-     (Answer ("aeterna_plan_said", [Atom (Input), Atom (Reply)]));
-
-   function Free_Fits (Input, Reply : String) return Boolean is
-     (Holds ("aeterna_free_fits", [Atom (Input), Atom (Reply)]));
-
-   function Free_Guard (Input, Reply : String) return Boolean is
-     (Holds ("aeterna_free_guard_ok", [Atom (Input), Atom (Reply)]));
-
-   function Free_Refusal (Input, Reply : String) return String is
-     (Answer ("aeterna_free_refusal", [Atom (Input), Atom (Reply)]));
 
    function Fit_Lines (Input : String) return Fit_Vectors.Vector is
       Result : Fit_Vectors.Vector;
@@ -159,72 +130,19 @@ package body Aeterna is
 
    ------------------------------------------------------------ a turn
 
-   function Chosen (M : Model; Input, Previous : String) return Scored_Vectors.Vector is
+   function Chosen (Input : String) return Plan_Vectors.Vector is
       Cands  : constant Plan_Vectors.Vector := Candidates (Input);
-      Result : Scored_Vectors.Vector;
+      Result : Plan_Vectors.Vector;
    begin
-      if not Has_Sermo then
-         --  The rules' own order within the fullest tier.
-         for Tier in reverse 0 .. 2 loop
-            for C of Cands loop
-               if C.Slots = Tier then
-                  Result.Append (Scored'(C.Text, 0.0));
-               end if;
-            end loop;
-            exit when not Result.Is_Empty;
-         end loop;
-         return Result;
-      end if;
-      declare
-         P : constant Sermo.Vocab.Ids := Prompt (M, Previous, Input);
-      begin
-      --  The plans that carry the most of the turn first; within a tier,
-      --  by Sermo's likelihood, above the tier's floor.
+      --  The fullest tier, in the rules' own order.
       for Tier in reverse 0 .. 2 loop
-         declare
-            N : Natural := 0;
-         begin
-            for C of Cands loop
-               if C.Slots = Tier then
-                  N := N + 1;
-               end if;
-            end loop;
-            if N > 0 then
-               declare
-                  Texts : Reply_List (1 .. N);
-                  K     : Natural := 0;
-                  Floor : constant Float := PLAN_FLOOR - SLOT_CREDIT * Float (Tier);
-                  Kept  : Scored_Vectors.Vector;
-               begin
-                  for C of Cands loop
-                     if C.Slots = Tier then
-                        K := K + 1;
-                        Texts (K) := C.Text;
-                     end if;
-                  end loop;
-                  declare
-                     S : constant Score_List := Score_All (M, P, Texts);
-                  begin
-                     for J in S'Range loop
-                        if S (J) >= Floor then
-                           --  Insert keeping best first; equal scores keep order.
-                           declare
-                              At_K : Positive := Natural (Kept.Length) + 1;
-                           begin
-                              while At_K > 1 and then S (J) > Kept (At_K - 1).Score loop
-                                 At_K := At_K - 1;
-                              end loop;
-                              Kept.Insert (At_K, Scored'(Texts (J), S (J)));
-                           end;
-                        end if;
-                     end loop;
-                  end;
-                  Result.Append_Vector (Kept);
-               end;
+         for C of Cands loop
+            if C.Slots = Tier then
+               Result.Append (C);
             end if;
-         end;
+         end loop;
+         exit when not Result.Is_Empty;
       end loop;
-      end;
       return Result;
    end Chosen;
 
@@ -238,55 +156,32 @@ package body Aeterna is
       return False;
    end Has_Question;
 
-   function Respond (M : Model; Input, Previous : String) return Response is
+   function Respond (Input : String) return Response is
       Rule : constant String := Identity_Reply (Input);
    begin
       if Rule'Length > 0 then
-         return (By_Rule, To_Unbounded_String (Rule), 0.0);
+         return (By_Rule, To_Unbounded_String (Rule));
       end if;
       declare
-         Plans : constant Scored_Vectors.Vector := Chosen (M, Input, Previous);
+         Plans : constant Plan_Vectors.Vector := Chosen (Input);
       begin
          if not Plans.Is_Empty then
-            return (By_Plan, Plans.First_Element.Text, Plans.First_Element.Score);
+            return (By_Plan, Plans.First_Element.Text);
          end if;
       end;
-      if not Has_Sermo then
-         return (Silent, Null_Unbounded_String, 0.0);
-      end if;
-      for C of Replies (M, Prompt (M, Previous, Input), WIDTH, MAX_TOKENS) loop
-         exit when C.Score < FLOOR;
-         declare
-            Reply   : constant String := To_String (C.Text);
-            Written : constant String := Plan_Of (Reply);
-         begin
-            if Written'Length > 0 then
-               declare
-                  Said : constant String := Plan_Said (Input, Reply);
-               begin
-                  if Said'Length > 0 then
-                     return (By_Plan, To_Unbounded_String (Said), C.Score);
-                  end if;
-               end;
-            elsif Guards = Off
-              or else (not Has_Question (Input)
-                       and then not Names_Itself (Reply)
-                       and then Free_Fits (Input, Reply))
-            then
-               return (By_Sermo, C.Text, C.Score);
-            end if;
-         end;
-      end loop;
-      return (Silent, Null_Unbounded_String, 0.0);
+      return (Silent, Null_Unbounded_String);
    end Respond;
 
-   function Knowledge (Input, Previous : String) return Reply_List is
-      Result : Scored_Vectors.Vector;
+   --  What she knows about the thing the turn asks about: the first of the
+   --  rules' wordings of the facts, or "".
+   function Knowledge (Input, Previous : String) return String is
+      Result : Unbounded_String;
       procedure Keep (L : Cell) is
+         Items : constant Cell_Array := List_Items (L);
       begin
-         for C of List_Items (L) loop
-            Result.Append (Scored'(To_Unbounded_String (Text (C)), 0.0));
-         end loop;
+         if Items'Length > 0 then
+            Result := To_Unbounded_String (Text (Items (Items'First)));
+         end if;
       end Keep;
       procedure Run is new Query (Keep);
       Found : Boolean;
@@ -295,20 +190,16 @@ package body Aeterna is
       if not Found then
          Run ("aeterna_knowledge_replies", [1 => Atom (Input)], Found);
       end if;
-      return List : Reply_List (1 .. Natural (Result.Length)) do
-         for I in List'Range loop
-            List (I) := Result (I).Text;
-         end loop;
-      end return;
+      return To_String (Result);
    end Knowledge;
 
-   I_Model   : Sermo.Models.Model;
+   I_Model   : Intellectus.Network.Model;
    I_Loaded  : Boolean := False;
    I_Reading : Unbounded_String;
 
    procedure Load_Intellectus (Path : String) is
    begin
-      Sermo.Models.Load (I_Model, Path);
+      Intellectus.Network.Load (I_Model, Path);
       I_Loaded := True;
       --  Who she says she is names Intellectus only when it is loaded.
       if not Holds ("aeterna_set_intellectus", [1 => Atom ("on")]) then
@@ -318,17 +209,6 @@ package body Aeterna is
 
    function Has_Intellectus return Boolean is (I_Loaded);
 
-   S_Loaded : Boolean := True;
-
-   procedure Set_Sermo (On : Boolean) is
-   begin
-      S_Loaded := On;
-      if not Holds ("aeterna_set_sermo", [1 => Atom (if On then "on" else "off")]) then
-         raise Program_Error with "aeterna_set_sermo/1 failed";
-      end if;
-   end Set_Sermo;
-
-   function Has_Sermo return Boolean is (S_Loaded);
    function Last_Reading return String is (To_String (I_Reading));
 
    function User_Name (Which : Name_Kind) return String is
@@ -357,7 +237,7 @@ package body Aeterna is
          return "";
       end if;
       Set_Stage (Reading);
-      I_Reading := To_Unbounded_String (Intellectus.Reading (I_Model, "", Input));
+      I_Reading := To_Unbounded_String (Intellectus.Reader.Reading (I_Model, "", Input));
       Set_Stage (Fetching);
       declare
          Said : constant String :=
@@ -391,12 +271,9 @@ package body Aeterna is
       Progress.Set (S);
    end Set_Stage;
 
-   function Converse_Staged
-     (M : Model; Input, Previous : String; Misses : in out Natural) return Response;
+   function Converse_Staged (Input, Previous : String; Misses : in out Natural) return Response;
 
-   function Converse
-     (M : Model; Input, Previous : String; Misses : in out Natural) return Response
-   is
+   function Converse (Input, Previous : String; Misses : in out Natural) return Response is
       R : Response;
    begin
       Set_Stage (Rules);
@@ -407,7 +284,7 @@ package body Aeterna is
          Rest : constant String := Answer ("aeterna_greeting_split", [1 => Atom (Input)]);
       begin
          if Rest'Length > 0 then
-            R := Converse_Staged (M, Rest, Previous, Misses);
+            R := Converse_Staged (Rest, Previous, Misses);
             if R.Kind /= Silent and then Length (R.Text) > 0 then
                R.Text := "Hello! " & R.Text;
                Set_Stage (Done);
@@ -416,7 +293,7 @@ package body Aeterna is
             Set_Stage (Rules);
          end if;
       end;
-      R := Converse_Staged (M, Input, Previous, Misses);
+      R := Converse_Staged (Input, Previous, Misses);
       Set_Stage (Done);
       return R;
    exception
@@ -425,9 +302,7 @@ package body Aeterna is
          raise;
    end Converse;
 
-   function Converse_Staged
-     (M : Model; Input, Previous : String; Misses : in out Natural) return Response
-   is
+   function Converse_Staged (Input, Previous : String; Misses : in out Natural) return Response is
       --  Arithmetic first, as Lexi's answer does: worked out exactly by
       --  aeterna_math.pl, never worded by a model.
       --  Every turn is heard for a name the user gives ("My name is Joey.").
@@ -445,22 +320,22 @@ package body Aeterna is
    begin
       pragma Assert (Heard);
       if Sum'Length > 0 then
-         return (By_Calculation, To_Unbounded_String (Sum), 0.0);
+         return (By_Calculation, To_Unbounded_String (Sum));
       end if;
       if Mine'Length > 0 then
-         return (By_Memory, To_Unbounded_String (Mine), 0.0);
+         return (By_Memory, To_Unbounded_String (Mine));
       end if;
       if Taste'Length > 0 then
-         return (By_Rule, To_Unbounded_String (Taste), 0.0);
+         return (By_Rule, To_Unbounded_String (Taste));
       end if;
       if Rule'Length > 0 then
-         return (By_Rule, To_Unbounded_String (Rule), 0.0);
+         return (By_Rule, To_Unbounded_String (Rule));
       end if;
       declare
          Read : constant String := Understood (Input, Previous);
       begin
          if Read'Length > 0 then
-            return (By_Intellectus, To_Unbounded_String (Read), 0.0);
+            return (By_Intellectus, To_Unbounded_String (Read));
          end if;
       end;
       Set_Stage (Reasoning);
@@ -468,76 +343,45 @@ package body Aeterna is
          Verdict : constant String := Answer ("aeterna_isa_reply", [1 => Atom (Input)]);
       begin
          if Verdict'Length > 0 then
-            return (By_Reasoning, To_Unbounded_String (Verdict), 0.0);
+            return (By_Reasoning, To_Unbounded_String (Verdict));
          end if;
       end;
       Set_Stage (Fetching);
       declare
-         Known : constant Reply_List := Knowledge (Input, Previous);
+         Known : constant String := Knowledge (Input, Previous);
       begin
-         if Known'Length > 0 and then not Has_Sermo then
-            return (By_Knowledge, Known (Known'First), 0.0);
-         elsif Known'Length > 0 then
-            --  Every wording states the same facts; Sermo picks the likeliest.
-            Set_Stage (Wording);
-            declare
-               S    : constant Score_List := Score_All (M, Prompt (M, Previous, Input), Known);
-               Best : Positive := S'First;
-            begin
-               for J in S'Range loop
-                  if S (J) > S (Best) then
-                     Best := J;
-                  end if;
-               end loop;
-               return (By_Knowledge, Known (Best), S (Best));
-            end;
+         if Known'Length > 0 then
+            return (By_Knowledge, To_Unbounded_String (Known));
          end if;
       end;
-      Set_Stage (if Has_Sermo then Wording else Rules);
+      Set_Stage (Rules);
       declare
-         R : constant Response := Respond (M, Input, Previous);
+         R : constant Response := Respond (Input);
       begin
          if R.Kind /= Silent and then To_String (R.Text) /= Previous then
             return R;
          end if;
       end;
-      if not Has_Sermo then
-         --  No model to word small talk: a plain reply by rule.
-         declare
-            Stock : constant String := Answer ("aeterna_social_stock", [1 => Atom (Input)]);
-         begin
-            if Stock'Length > 0 and then Stock /= Previous then
-               return (By_Rule, To_Unbounded_String (Stock), 0.0);
-            end if;
-         end;
-      end if;
-      if not Has_Question (Input) or else Guards = Off then
-         return (Silent, Null_Unbounded_String, 0.0);
-      end if;
-      if Guards = Targeted then
-         if Holds ("aeterna_social_question", [1 => Atom (Input)]) then
-            if not Has_Sermo then
-               return (Silent, Null_Unbounded_String, 0.0);
-            end if;
-            for C of Replies (M, Prompt (M, Previous, Input), WIDTH, MAX_TOKENS) loop
-               exit when C.Score < FLOOR;
-               if To_String (C.Text) /= Previous
-                 and then Plan_Of (To_String (C.Text))'Length = 0
-                 and then Holds ("aeterna_social_fits", [Atom (Input), Atom (To_String (C.Text))])
-               then
-                  return (By_Sermo, C.Text, C.Score);
-               end if;
-            end loop;
-            return (Silent, Null_Unbounded_String, 0.0);
-         elsif not Holds ("aeterna_info_question", [1 => Atom (Input)]) then
-            return (Silent, Null_Unbounded_String, 0.0);
+      --  A plain reply to a social question ("How are you?").
+      declare
+         Stock : constant String := Answer ("aeterna_social_stock", [1 => Atom (Input)]);
+      begin
+         if Stock'Length > 0 and then Stock /= Previous then
+            return (By_Rule, To_Unbounded_String (Stock));
          end if;
+      end;
+      --  A question asking for information that nothing answered is
+      --  admitted; any other turn (a statement, a request, an offer, a
+      --  social question with no stock reply) gets no reply.
+      if not Has_Question (Input)
+        or else not Holds ("aeterna_info_question", [1 => Atom (Input)])
+      then
+         return (Silent, Null_Unbounded_String);
       end if;
       Misses := Misses + 1;
       return (By_Rule,
               To_Unbounded_String
-                (Answer ("aeterna_dont_know", [1 => Mk_Int (Long_Long_Integer (Misses))])),
-              0.0);
+                (Answer ("aeterna_dont_know", [1 => Mk_Int (Long_Long_Integer (Misses))])));
    end Converse_Staged;
 
 end Aeterna;

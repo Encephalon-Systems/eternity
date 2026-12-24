@@ -1,0 +1,9 @@
+[package]
+name = "intellectus_unicode"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Generates src/intellectus-unicode.ads: Rust's char::is_alphanumeric and
+# char::is_whitespace, which Intellectus's tokenizer cuts text with.
+[workspace]

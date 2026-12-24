@@ -1,13 +1,13 @@
-name = "sermo"
-description = "Encephalon's language model Sermo in Ada, and Aeterna"
+name = "aeterna_chat"
+description = "Aeterna, the Eternity Edition's assistant, and Intellectus in Ada"
 version = "0.1.0"
 authors = ["VulpesPhantasma"]
 maintainers-logins = ["VulpesPhantasma"]
 licenses = "GPL-3.0-only"
 website = "https://github.com/Encephalon-Systems/eternity"
-tags = ["language-model", "transformer", "chatbot"]
-project-files = ["sermo.gpr"]
-executables = ["sermo_chat", "sermo_oracle", "test_aeterna", "aeterna_oracle"]
+tags = ["chatbot", "prolog", "transformer"]
+project-files = ["aeterna_chat.gpr"]
+executables = ["aeterna_chat", "test_aeterna", "aeterna_oracle", "intellectus_oracle"]
 
 [[depends-on]]
 discere = "*"

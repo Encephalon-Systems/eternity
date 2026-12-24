@@ -7,7 +7,7 @@ with Interfaces.C;
 with System.Multiprocessors;
 with Ada.Environment_Variables;
 
-package body Sermo.Models is
+package body Intellectus.Network is
 
    use Ada.Streams;
    subtype Real_Array is Discere.Real_Array;
@@ -25,7 +25,7 @@ package body Sermo.Models is
 
    ------------------------------------------------------------- the weights
 
-   --  IEEE half to single precision, as lexi::sermo::f16_to_f32.
+   --  IEEE half to single precision, as Encephalon's f16_to_f32.
    function F16_To_F32 (H : Unsigned_16) return Float is
       Sign : constant Unsigned_32 := Shift_Left (Unsigned_32 (Shift_Right (H, 15)), 31);
       Exp  : constant Unsigned_32 := Unsigned_32 (Shift_Right (H, 10) and 16#1F#);
@@ -52,10 +52,6 @@ package body Sermo.Models is
       end if;
       return To_Float (Bits);
    end F16_To_F32;
-
-   Magic : constant Stream_Element_Array :=
-     [Character'Pos ('S'), Character'Pos ('E'), Character'Pos ('R'), Character'Pos ('M'),
-      Character'Pos ('O'), 0, 1, 0];
 
    function Bytes_Of (S : String) return Stream_Element_Array is
       Result : Stream_Element_Array (1 .. Stream_Element_Offset (S'Length));
@@ -108,15 +104,13 @@ package body Sermo.Models is
       end Halves;
    begin
       Open (File, In_File, Path);
-      Read (File, Bytes.all, Last);
+      Ada.Streams.Stream_IO.Read (File, Bytes.all, Last);   --  not Intellectus.READ
       Close (File);
-      if Last = Size and then Size >= 8 and then Bytes (1 .. 8) = Magic then
-         At_B := 9;
-      elsif Last = Size and then Size >= 12 and then Bytes (1 .. 12) = Intellectus_Magic then
+      if Last = Size and then Size >= 12 and then Bytes (1 .. 12) = Intellectus_Magic then
          At_B := 13;
       else
          Free (Bytes);
-         raise Format_Error with Path & ": not a Sermo or Intellectus weight file";
+         raise Format_Error with Path & ": not an Intellectus weight file";
       end if;
       M.C.Vocab := U32;
       M.C.D_Model := U32;
@@ -215,7 +209,7 @@ package body Sermo.Models is
    type Range_Work is access procedure (First, Last : Natural);
 
    function Parts_Wanted return Positive is
-      Env : constant String := Ada.Environment_Variables.Value ("SERMO_THREADS", "");
+      Env : constant String := Ada.Environment_Variables.Value ("INTELLECTUS_THREADS", "");
    begin
       if Env /= "" then
          return Positive'Max (1, Integer'Value (Env));
@@ -543,26 +537,6 @@ package body Sermo.Models is
       Ok := True;
    end Step;
 
-   ------------------------------------------------------------ the prompt
-
-   function Prompt (M : Model; Previous : String; Input : String) return Ids is
-      Result : Ids;
-      Room   : constant Natural := (if M.C.Context > 40 then M.C.Context - 40 else 0);
-   begin
-      --  A previous reply that is only white space is no context.
-      if not Pieces (To_Wide (Previous)).Is_Empty then
-         Result.Append (LEXI);
-         Result.Append_Vector (Encode (M.V, Previous));
-      end if;
-      Result.Append (USER);
-      Result.Append_Vector (Encode (M.V, Input));
-      Result.Append (LEXI);
-      if Natural (Result.Length) > Room then
-         Result.Delete_First (Ada.Containers.Count_Type (Natural (Result.Length) - Room));
-      end if;
-      return Result;
-   end Prompt;
-
    --  Run a prompt into a fresh cache.
    procedure Prefill (M : Model; P : Ids; C : out Cache_Access; Next : out LP_Access; Ok : out Boolean) is
    begin
@@ -589,25 +563,6 @@ package body Sermo.Models is
          end if;
       end;
    end Prefill;
-
-   function Next (M : Model; Prompt : Ids) return Log_Probs is
-      C  : Cache_Access;
-      LP : LP_Access;
-      Ok : Boolean;
-   begin
-      Prefill (M, Prompt, C, LP, Ok);
-      Free (C);
-      if not Ok then
-         Free (LP);
-         raise Constraint_Error with "Sermo: prompt does not fit the context";
-      end if;
-      declare
-         Result : constant Log_Probs := LP.all;
-      begin
-         Free (LP);
-         return Result;
-      end;
-   end Next;
 
    function Greedy (M : Model; Prompt : Ids; Stop : Token_Id; Max : Positive) return Ids is
       C      : Cache_Access;
@@ -647,234 +602,4 @@ package body Sermo.Models is
       return Result;
    end Greedy;
 
-   ------------------------------------------------------------- scoring
-
-   function Log_Sum_Exp (A, B : Float) return Float is
-      Max : constant Float := Float'Max (A, B);
-   begin
-      return Max + Logf (Expf (A - Max) + Expf (B - Max));
-   end Log_Sum_Exp;
-
-   function Score_From (M : Model; C0 : Cache_Access; Next0 : LP_Access; Reply : String) return Float is
-      C     : Cache_Access := new Cache'(C0.all);
-      Next  : LP_Access := new Log_Probs'(Next0.all);
-      T     : Ids := Encode (M.V, Reply);
-      Total : Float := 0.0;
-      Out_L : LP_List (1 .. 1);
-      Ok    : Boolean;
-   begin
-      T.Append (USER);
-      for I in 1 .. Natural (T.Length) loop
-         --  The reply may end with any turn boundary, not just <user>.
-         Total := Total + (if I = Natural (T.Length) then Log_Sum_Exp (Next (USER), Next (EOT))
-                           else Next (T (I)));
-         if I < Natural (T.Length) then
-            Step (M, [1 => C], [1 => T (I)], Out_L, Ok);
-            if not Ok then
-               Free (C);
-               Free (Next);
-               raise Constraint_Error with "Sermo: reply does not fit the context";
-            end if;
-            Free (Next);
-            Next := Out_L (1);
-         end if;
-      end loop;
-      Free (C);
-      Free (Next);
-      return Total / Float (T.Length);
-   end Score_From;
-
-   function Score_All (M : Model; Prompt : Ids; Replies : Reply_List) return Score_List is
-      C      : Cache_Access;
-      LP     : LP_Access;
-      Ok     : Boolean;
-      Result : Score_List (Replies'Range);
-   begin
-      Prefill (M, Prompt, C, LP, Ok);
-      if not Ok then
-         Free (C);
-         Free (LP);
-         raise Constraint_Error with "Sermo: prompt does not fit the context";
-      end if;
-      for K in Replies'Range loop
-         Result (K) := Score_From (M, C, LP, To_String (Replies (K)));
-      end loop;
-      Free (C);
-      Free (LP);
-      return Result;
-   end Score_All;
-
-   ---------------------------------------------------------- beam search
-
-   type Beam is record
-      C       : Cache_Access;
-      Tokens  : Ids;
-      Logprob : Float := 0.0;
-      Next    : LP_Access;
-   end record;
-   package Beam_Vectors is new Ada.Containers.Vectors (Positive, Beam);
-
-   type Option is record
-      B   : Positive;
-      Tok : Token_Id;
-      LP  : Float;
-   end record;
-   package Option_Vectors is new Ada.Containers.Vectors (Positive, Option);
-
-   function Repeats_Trigram (T : Ids; Next : Token_Id) return Boolean is
-      N : constant Natural := Natural (T.Length);
-   begin
-      if N < 2 then
-         return False;
-      end if;
-      for K in 1 .. N - 2 loop
-         if T (K) = T (N - 1) and then T (K + 1) = T (N) and then T (K + 2) = Next then
-            return True;
-         end if;
-      end loop;
-      return False;
-   end Repeats_Trigram;
-
-   function Replies (M : Model; Prompt : Ids; Width : Positive; Max_Tokens : Positive)
-      return Candidate_Vectors.Vector
-   is
-      Beams : Beam_Vectors.Vector;
-      Done  : Candidate_Vectors.Vector;
-      C0    : Cache_Access;
-      LP0   : LP_Access;
-      Ok    : Boolean;
-
-      procedure Free_All (V : in out Beam_Vectors.Vector) is
-      begin
-         for B of V loop
-            Free (B.C);
-            Free (B.Next);
-         end loop;
-         V.Clear;
-      end Free_All;
-   begin
-      Prefill (M, Prompt, C0, LP0, Ok);
-      if not Ok then
-         Free (C0);
-         Free (LP0);
-         return Done;
-      end if;
-      Beams.Append (Beam'(C => C0, Tokens => <>, Logprob => 0.0, Next => LP0));
-      for Step_No in 1 .. Max_Tokens loop
-         declare
-            Options : Option_Vectors.Vector;
-            Kept    : Option_Vectors.Vector;
-         begin
-            for B in 1 .. Natural (Beams.Length) loop
-               declare
-                  Next : Log_Probs renames Beams (B).Next.all;
-                  Top  : array (1 .. 2 * Width) of Token_Id := [others => 0];
-                  Have : Natural := 0;
-               begin
-                  --  The 2 * Width likeliest tokens, best first (ties by id).
-                  for Tok in Next'Range loop
-                     if Have < Top'Last or else Next (Tok) > Next (Top (Have)) then
-                        declare
-                           P : Natural := (if Have < Top'Last then Have + 1 else Have);
-                        begin
-                           while P > 1 and then Next (Tok) > Next (Top (P - 1)) loop
-                              Top (P) := Top (P - 1);
-                              P := P - 1;
-                           end loop;
-                           Top (P) := Tok;
-                           Have := Natural'Min (Have + 1, Top'Last);
-                        end;
-                     end if;
-                  end loop;
-                  for K in 1 .. Have loop
-                     if not Repeats_Trigram (Beams (B).Tokens, Top (K)) then
-                        Options.Append (Option'(B, Top (K), Beams (B).Logprob + Next (Top (K))));
-                     end if;
-                  end loop;
-               end;
-            end loop;
-            --  Best first; equal scores keep their order.
-            for K in 2 .. Natural (Options.Length) loop
-               declare
-                  O : constant Option := Options (K);
-                  P : Natural := K;
-               begin
-                  while P > 1 and then O.LP > Options (P - 1).LP loop
-                     Options.Replace_Element (P, Options (P - 1));
-                     P := P - 1;
-                  end loop;
-                  Options.Replace_Element (P, O);
-               end;
-            end loop;
-            for O of Options loop
-               exit when Natural (Kept.Length) >= Width;
-               if O.Tok = USER or else O.Tok = LEXI or else O.Tok = EOT then
-                  if not Beams (O.B).Tokens.Is_Empty then
-                     Done.Append
-                       (Candidate'(Text  => To_Unbounded_String (Decode (M.V, Beams (O.B).Tokens)),
-                         Score => O.LP / Float (Natural (Beams (O.B).Tokens.Length) + 1)));
-                  end if;
-               elsif O.Tok >= Specials then
-                  Kept.Append (O);
-               end if;
-            end loop;
-            exit when Kept.Is_Empty or else Natural (Done.Length) >= Width;
-            declare
-               New_Beams : Beam_Vectors.Vector;
-               Caches    : Cache_List (1 .. Natural (Kept.Length));
-               Toks      : Token_List (1 .. Natural (Kept.Length));
-               Nexts     : LP_List (1 .. Natural (Kept.Length));
-            begin
-               for K in 1 .. Natural (Kept.Length) loop
-                  declare
-                     Old : constant Beam := Beams (Kept (K).B);
-                     NB  : Beam := (C => new Cache'(Old.C.all), Tokens => Old.Tokens,
-                                    Logprob => Kept (K).LP, Next => null);
-                  begin
-                     NB.Tokens.Append (Kept (K).Tok);
-                     New_Beams.Append (NB);
-                     Caches (K) := NB.C;
-                     Toks (K) := Kept (K).Tok;
-                  end;
-               end loop;
-               Step (M, Caches, Toks, Nexts, Ok);
-               if not Ok then
-                  Free_All (New_Beams);
-                  exit;
-               end if;
-               for K in 1 .. Natural (Kept.Length) loop
-                  New_Beams (K).Next := Nexts (K);
-               end loop;
-               Free_All (Beams);
-               Beams := New_Beams;
-            end;
-         end;
-      end loop;
-      Free_All (Beams);
-      --  Best first (a stable sort), then repeated texts dropped where they
-      --  are neighbours, as Vec::sort_by and Vec::dedup_by.
-      declare
-         Result : Candidate_Vectors.Vector;
-      begin
-         for K in 2 .. Natural (Done.Length) loop
-            declare
-               C : constant Candidate := Done (K);
-               P : Natural := K;
-            begin
-               while P > 1 and then C.Score > Done (P - 1).Score loop
-                  Done.Replace_Element (P, Done (P - 1));
-                  P := P - 1;
-               end loop;
-               Done.Replace_Element (P, C);
-            end;
-         end loop;
-         for C of Done loop
-            if Result.Is_Empty or else Result.Last_Element.Text /= C.Text then
-               Result.Append (C);
-            end if;
-         end loop;
-         return Result;
-      end;
-   end Replies;
-
-end Sermo.Models;
+end Intellectus.Network;

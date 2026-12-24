@@ -1,8 +1,8 @@
 with Ada.Strings.Wide_Wide_Unbounded; use Ada.Strings.Wide_Wide_Unbounded;
 
-package body Intellectus is
+package body Intellectus.Reader is
 
-   use Sermo.Vocab;
+   use Intellectus.Vocab;
 
    Mark : constant Wide_Wide_Character := Wide_Wide_Character'Val (16#2581#);
 
@@ -116,15 +116,15 @@ package body Intellectus is
       return Result;
    end Prompt;
 
-   function Reading (M : Sermo.Models.Model; Context, Input : String) return String is
-      V : constant Vocabulary := Sermo.Models.Vocabulary (M);
+   function Reading (M : Intellectus.Network.Model; Context, Input : String) return String is
+      V : constant Vocabulary := Intellectus.Network.Vocabulary (M);
       P : constant Ids := Prompt (V, Context, Input);
-      N : constant Natural := Sermo.Models.Shape (M).Context;
+      N : constant Natural := Intellectus.Network.Shape (M).Context;
    begin
       if Natural (P.Length) >= N then
          return "";
       end if;
-      return Decode (V, Sermo.Models.Greedy (M, P, STOP, N));
+      return Decode (V, Intellectus.Network.Greedy (M, P, STOP, N));
    end Reading;
 
-end Intellectus;
+end Intellectus.Reader;

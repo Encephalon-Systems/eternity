@@ -32,7 +32,7 @@ package Aeterna_Saves is
    type Saved_Entry is record
       Date  : Unbounded_String;   --  "2026-12-23"
       Stamp : Unbounded_String;   --  "15:33"
-      Tag   : Unbounded_String;   --  "USER", "AETERNA", "SERMO", or "" for a note
+      Tag   : Unbounded_String;   --  "USER", "AETERNA", or "" for a note
       Text  : Unbounded_String;
    end record;
    package Entry_Vectors is new Ada.Containers.Vectors (Positive, Saved_Entry);

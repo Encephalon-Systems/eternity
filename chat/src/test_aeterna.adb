@@ -1,0 +1,67 @@
+--  Aeterna's rules (eternity/prolog/aeterna.pl): who she is, a few plans,
+--  and a few whole turns. Run from eternity/chat, or give the Prolog
+--  directory.
+with Ada.Command_Line;
+with Ada.Text_IO; use Ada.Text_IO;
+with Ada.Strings.Fixed;
+with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
+with Aeterna;     use Aeterna;
+
+procedure Test_Aeterna is
+   Failures : Natural := 0;
+
+   procedure Expect (Ok : Boolean; What : String) is
+   begin
+      Put_Line ((if Ok then "ok   " else "FAIL ") & What);
+      if not Ok then
+         Failures := Failures + 1;
+      end if;
+   end Expect;
+
+   procedure Asks (Input, Want : String) is
+   begin
+      Expect (Identity_Reply (Input) = Want, "identity: """ & Input & """ -> """ & Want & """");
+   end Asks;
+begin
+   Start (if Ada.Command_Line.Argument_Count > 0 then Ada.Command_Line.Argument (1) else "../prolog");
+   Asks ("What's your name?", "I'm Aeterna.");
+   Asks ("who are you", "I'm Aeterna.");
+   Asks ("Hi, I'm Bo. What should I call you?", "I'm Aeterna. Nice to meet you.");
+   Asks ("What are you called?", "I'm Aeterna.");
+   Asks ("What can I call you?", "I'm Aeterna.");
+   Asks ("WHAT IS YOUR NAME", "I'm Aeterna.");
+   --  Not about her.
+   Asks ("Do you know my name?", "");
+   Asks ("What's the name of your dog?", "");
+   Asks ("I'll call you later.", "");
+   Asks ("I went hiking with my sister yesterday.", "");
+
+   --  Plans: built from the turn, and only where they fit it.
+   declare
+      function First_Plan (Input : String) return String is
+         P : constant Plan_Vectors.Vector := Chosen (Input);
+      begin
+         return (if P.Is_Empty then "" else To_String (P.First_Element.Text));
+      end First_Plan;
+      function Says (Input, Part : String) return Boolean is
+        (Ada.Strings.Fixed.Index (First_Plan (Input), Part) > 0);
+   begin
+      Expect (Says ("I love rowing.", "rowing"), "a plan about what the user loves: " & First_Plan ("I love rowing."));
+      Expect (not Says ("I love rowing.", "skating"), "no plan about an activity the user never named");
+   end;
+   --  Whole turns, by rule.
+   declare
+      Misses : Natural := 0;
+      function Reply (Input : String) return Response is (Converse (Input, "", Misses));
+   begin
+      Expect (Reply ("What is 2 + 2?").Kind = By_Calculation, "arithmetic by calculation");
+      Expect (Reply ("What is a whale?").Kind = By_Knowledge, "a whale from what she knows");
+      Expect (Reply ("Blah blah blah.").Kind = Silent, "no reply to nonsense");
+   end;
+   Expect (not Candidates ("Kwame and I went birdwatching this morning.").Is_Empty,
+           "candidates from the turn's words");
+
+   New_Line;
+   Put_Line (if Failures = 0 then "all passed" else Natural'Image (Failures) & " failed");
+   Ada.Command_Line.Set_Exit_Status (if Failures = 0 then 0 else 1);
+end Test_Aeterna;

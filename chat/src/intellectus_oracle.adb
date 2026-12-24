@@ -6,11 +6,12 @@ with Ada.Strings.Fixed;
 with Ada.Strings.Unbounded;
 with Ada.Text_IO; use Ada.Text_IO;
 with Intellectus;
-with Sermo.Models;
-with Sermo.Vocab; use Sermo.Vocab;
+with Intellectus.Network;
+with Intellectus.Reader;
+with Intellectus.Vocab; use Intellectus.Vocab;
 
 procedure Intellectus_Oracle is
-   M : Sermo.Models.Model;
+   M : Intellectus.Network.Model;
    F : File_Type;
 
    function Image (T : Ids) return String is
@@ -31,7 +32,7 @@ begin
       Ada.Command_Line.Set_Exit_Status (2);
       return;
    end if;
-   Sermo.Models.Load (M, Ada.Command_Line.Argument (1));
+   Intellectus.Network.Load (M, Ada.Command_Line.Argument (1));
    Open (F, In_File, Ada.Command_Line.Argument (2));
    while not End_Of_File (F) loop
       declare
@@ -39,19 +40,19 @@ begin
          Tab  : constant Natural := Ada.Strings.Fixed.Index (Line, [1 => ASCII.HT]);
          Ctx  : constant String := (if Tab = 0 then "" else Line (Line'First .. Tab - 1));
          Inp  : constant String := (if Tab = 0 then Line else Line (Tab + 1 .. Line'Last));
-         V    : constant Vocabulary := Sermo.Models.Vocabulary (M);
-         P    : constant Ids := Intellectus.Prompt (V, Ctx, Inp);
-         N    : constant Natural := Sermo.Models.Shape (M).Context;
+         V    : constant Vocabulary := Intellectus.Network.Vocabulary (M);
+         P    : constant Ids := Intellectus.Reader.Prompt (V, Ctx, Inp);
+         N    : constant Natural := Intellectus.Network.Shape (M).Context;
       begin
          Put_Line ("prompt " & Image (P));
          if Natural (P.Length) >= N then
             Put_Line ("read too long");
          else
             declare
-               T : constant Ids := Sermo.Models.Greedy (M, P, Intellectus.STOP, N);
+               T : constant Ids := Intellectus.Network.Greedy (M, P, Intellectus.STOP, N);
             begin
                Put_Line ("ids " & Image (T));
-               Put_Line ("read " & Intellectus.Decode (V, T));
+               Put_Line ("read " & Intellectus.Reader.Decode (V, T));
             end;
          end if;
       end;

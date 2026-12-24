@@ -2,16 +2,17 @@
 
 Aeterna's plan machinery (`prolog/aeterna.pl`) is a port of Lexi's
 (Encephalon `crates/lexi/src/answer/sermo_reply.rs` and `speech.rs`). This
-directory checks the port against the Rust, turn by turn, on the same Sermo
-weights.
+directory checks the port against the Rust, turn by turn. No language model
+is involved: Lexi uses Sermo to choose among the plans that fit, Aeterna
+says the first of the fullest tier, so what is compared is which plans fit.
 
 ```sh
-tests/aeterna/run.sh [sermo.bin]    # needs the Encephalon checkout and cargo
+tests/aeterna/run.sh    # needs the Encephalon checkout and cargo
 ```
 
 `turns.tsv` holds 477 turns (`previous<TAB>turn`, or just the turn):
 
-- Sermo's held-out set (31 turns);
+- Sermo's held-out set in Encephalon (31 turns);
 - the old Lingua evaluation prompts;
 - 55 hand-written turns, one or more for every cue a plan answers;
 - the opening turns of 300 SODA validation dialogues.
@@ -24,12 +25,8 @@ run fails on any difference.
 | part | what is compared |
 |---|---|
 | `fit` | every template filled with every word of the turn, and whether that plan fits the turn (`plan_fits` and `names_the_feeling`) |
-| `beam_plan` | for every reply Sermo proposes: whether it reads back as a plan, which one, and whether it fits |
-| `guard` | for every free-text reply: Lexi's guards on the words (`free_text_guard`) |
 
-On the step-52k checkpoint all three are identical: 367,043 `fit` lines,
-2,320 `beam_plan` lines and 2,230 `guard` verdicts. The same rules give
-identical output on Scryer Prolog and ada-prolog.
+All 367,043 `fit` lines are identical.
 
 ## Measured
 
@@ -40,17 +37,8 @@ required.
 | part | Lexi | Aeterna |
 |---|---|---|
 | `cand`: the people and things a plan is filled with | the engine's tags | the engine's word classes (`aeterna_data.pl`) plus a little context: a verb after its subject, a modifier before a noun, an -ing word is not a name |
-| `free`: free text, in full | the guards, then the engine validates each sentence and refuses an unknown word, number or name the user did not say | the guards, then the same refusal from word classes; **grammar is not judged** |
-| `chosen`, `said` | follow from the above | |
 
-On the step-52k checkpoint:
-
-| part | turns or replies that agree |
-|---|---|
-| `cand` | 455 / 469 turns (97.0%) |
-| `chosen` | 460 / 469 turns (98.1%) |
-| `said` | 436 / 469 turns (93.0%) |
-| `free` | 1,955 / 2,230 replies (87.7%) |
+`cand` agrees on 459 of 469 turns (97.9%).
 
 Many of the disagreements are the engine's errors rather than the port's.
 Lexi refuses, or mis-reads, ordinary English that Aeterna accepts:
@@ -58,28 +46,18 @@ Lexi refuses, or mis-reads, ordinary English that Aeterna accepts:
 - "Nice to meet you, Imogen." is refused: the lexicon files *imogen* as a
   common noun. The same sentence with "Tobias" passes.
 - "How often do you practice yoga?" is refused: *yoga* is tagged as a verb.
-- These are all refused: "What do you like to cook?", "What was it like?",
-  "What's up?", "What do you mean?" and "Oh, cool.". "Oh, how was it?" is
-  refused while "How was it?" passes.
 - "I really love rowing": *love* is tagged as a noun ("I love rowing" is fine).
 - "my favourite hobby": *favourite* is tagged as a noun.
 
 These are bugs in Encephalon's engine, still to be fixed there; the port does not copy
 them.
 
-## The guard
+## What was removed
 
-The two ports share their guard exactly. The guard gained two rules,
-identically in both on 2026-12-22:
-
-- a short question that only asks the user to go on ("What happened?",
-  "What's up?", "What did you see?") engages any turn. It may follow a bare
-  reaction ("Oh, cool."). Only a closed list of words counts, so "How are
-  you?" and "What do you like?" are still guesses;
-- a greeting answers a greeting ("Hey! How was your day?" to "Hey, I'm home.").
-
-In the chat, Tab lists each of Sermo's proposals with the first guard that
-refused it.
+Until 23 December 2026 this test also compared Sermo's proposals: whether
+each reply read back as a plan, and Lexi's free-text guards on the rest
+(exact on the step-52k checkpoint: 2,320 plan readings, 2,230 guard
+verdicts). Aeterna no longer has a language model, so neither exists here.
 
 ## Files
 

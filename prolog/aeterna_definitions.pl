@@ -109,7 +109,7 @@ aeterna_definition('analysis', ['Analysis is detailed examination of something.'
 aeterna_definition('ancestry', ['Ancestry is one\'s family or ethnic descent.']).
 aeterna_definition('anchor', ['An anchor is a heavy device dropped to hold a ship in place.']).
 aeterna_definition('anesthesiologist', ['An anesthesiologist is a doctor who administers anesthesia during surgery.']).
-aeterna_definition('anger', ['An anger is a strong feeling of annoyance or hostility. It is a kind of emotion, and like all emotions it is abstract and felt.', 'An anger is a strong feeling of annoyance or hostility. It is a kind of emotion. Like all emotions, it is abstract and felt.']).
+aeterna_definition('anger', ['An anger is a strong feeling of annoyance or hostility. It is a kind of emotion. Like all emotions, it is abstract and felt.', 'An anger is a strong feeling of annoyance or hostility. It is a kind of emotion, and like all emotions it is abstract and felt.']).
 aeterna_definition('anguish', ['Anguish is severe mental or physical suffering.']).
 aeterna_definition('anise', ['An anise is an aromatic plant whose seeds are used as a spice.']).
 aeterna_definition('anklet', ['An anklet is an ornament worn around the ankle.']).
@@ -267,7 +267,7 @@ aeterna_definition('band', ['A band is a group of musicians or people.']).
 aeterna_definition('bandage', ['A bandage is a strip of material used to bind a wound.']).
 aeterna_definition('banister', ['Banister is the railing along the side of a staircase.']).
 aeterna_definition('banjo', ['A banjo is a stringed instrument with a circular body and a long neck.']).
-aeterna_definition('bank', ['A bank is an establishment for keeping and lending money. It is a kind of building, and like all buildings it is man-made and immobile.', 'A bank is an establishment for keeping and lending money. It is a kind of building. Like all buildings, it is man-made and immobile.']).
+aeterna_definition('bank', ['A bank is an establishment for keeping and lending money. It is a kind of building. Like all buildings, it is man-made and immobile.', 'A bank is an establishment for keeping and lending money. It is a kind of building, and like all buildings it is man-made and immobile.']).
 aeterna_definition('banker', ['A banker is a person who manages or owns a bank.']).
 aeterna_definition('banner', ['A banner is a long strip of cloth bearing a slogan or design.']).
 aeterna_definition('banquet', ['A banquet is an elaborate ceremonial meal for many people.']).
@@ -305,7 +305,7 @@ aeterna_definition('beacon', ['A beacon is a fire or light set up as a signal or
 aeterna_definition('beady', ['Beady is small, round, and glittering, like beads.']).
 aeterna_definition('beagle', ['A beagle is a small short-legged hound used for hunting.']).
 aeterna_definition('beam', ['A beam is a long sturdy piece of timber or metal supporting a structure.']).
-aeterna_definition('bean', ['A bean is an edible seed of various leguminous plants. It is a kind of vegetable, and like all foods it is edible.', 'A bean is an edible seed of various leguminous plants. It is a kind of vegetable. Like all foods, it is edible.']).
+aeterna_definition('bean', ['A bean is an edible seed of various leguminous plants. It is a kind of vegetable. Like all foods, it is edible.', 'A bean is an edible seed of various leguminous plants. It is a kind of vegetable, and like all foods it is edible.']).
 aeterna_definition('beanie', ['A beanie is a small, close-fitting knitted hat.']).
 aeterna_definition('beast', ['A beast is an animal, especially a large or dangerous one; a brutal person.']).
 aeterna_definition('beaver', ['A beaver is a large semiaquatic rodent that builds dams.']).
@@ -316,7 +316,7 @@ aeterna_definition('beech', ['A beech is a large tree with smooth grey bark and 
 aeterna_definition('beechnut', ['Beechnut is the small edible nut of the beech tree.']).
 aeterna_definition('beef', ['Beef is the flesh of cattle used as food.']).
 aeterna_definition('beefy', ['Beefy is muscular and solidly built.']).
-aeterna_definition('beer', ['A beer is an alcoholic drink brewed from malt and hops. It is a kind of beverage, and like all beverages it is liquid and drinkable.', 'A beer is an alcoholic drink brewed from malt and hops. It is a kind of beverage. Like all beverages, it is liquid and drinkable.']).
+aeterna_definition('beer', ['A beer is an alcoholic drink brewed from malt and hops. It is a kind of beverage. Like all beverages, it is liquid and drinkable.', 'A beer is an alcoholic drink brewed from malt and hops. It is a kind of beverage, and like all beverages it is liquid and drinkable.']).
 aeterna_definition('beet', ['A beet is a plant with an edible swollen root.']).
 aeterna_definition('beetle', ['A beetle is an insect with hard wing cases covering its wings. Like all insects, it is cold-blooded and six-legged.']).
 aeterna_definition('beetroot', ['Beetroot is the edible dark-red root of the beet.']).
@@ -328,7 +328,7 @@ aeterna_definition('belief', ['A belief is an acceptance that something is true.
 aeterna_definition('belligerent', ['Belligerent is hostile and aggressive.']).
 aeterna_definition('belonging', ['A belonging is an affinity for a place or situation.']).
 aeterna_definition('beluga', ['A beluga is a small white Arctic whale.']).
-aeterna_definition('bench', ['A bench is a long seat for several people, with or without a back. It is a kind of furniture, and like all artifacts it is man-made and inanimate.', 'A bench is a long seat for several people, with or without a back. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('bench', ['A bench is a long seat for several people, with or without a back. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.', 'A bench is a long seat for several people, with or without a back. It is a kind of furniture, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('beret', ['A beret is a round, flat cap of soft material.']).
 aeterna_definition('berry', ['A berry is a small round juicy fruit without a stone.']).
 aeterna_definition('berth', ['A berth is a fixed bunk on a ship or train.']).
@@ -413,9 +413,9 @@ aeterna_definition('bottlenose', ['A bottlenose is a dolphin with a short rounde
 aeterna_definition('bottom', ['Bottom is situated at the lowest point.']).
 aeterna_definition('boulder', ['A boulder is a large rock, especially one rounded by erosion.']).
 aeterna_definition('boulevard', ['A boulevard is a wide city street, typically tree-lined.']).
-aeterna_definition('bovine', ['A bovine is an animal of the cattle family, such as a cow, ox or bison. It is a kind of ungulate, and like all mammals it is warm-blooded and live-bearing.', 'A bovine is an animal of the cattle family, such as a cow, ox or bison. It is a kind of ungulate. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('bovine', ['A bovine is an animal of the cattle family, such as a cow, ox or bison. It is a kind of ungulate. Like all mammals, it is warm-blooded and live-bearing.', 'A bovine is an animal of the cattle family, such as a cow, ox or bison. It is a kind of ungulate, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('bow', ['A bow is a knot tied with two loops; a weapon for shooting arrows.']).
-aeterna_definition('bowl', ['A bowl is a round, deep dish for food or liquid. It is a kind of container, and like all artifacts it is man-made and inanimate.', 'A bowl is a round, deep dish for food or liquid. It is a kind of container. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('bowl', ['A bowl is a round, deep dish for food or liquid. It is a kind of container. Like all artifacts, it is man-made and inanimate.', 'A bowl is a round, deep dish for food or liquid. It is a kind of container, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('bowtie', ['A bowtie is a necktie tied in the shape of a bow.']).
 aeterna_definition('box', ['A box is a container with flat sides and a lid. Like all artifacts, it is man-made and inanimate.']).
 aeterna_definition('boxing', ['Boxing is the sport of fighting with the fists, wearing padded gloves.']).
@@ -481,7 +481,7 @@ aeterna_definition('buffet', ['A buffet is a meal where guests serve themselves 
 aeterna_definition('builder', ['A builder is a person who constructs buildings.']).
 aeterna_definition('building', ['A building is a structure with a roof and walls. Like all artifacts, it is inanimate and lifeless.']).
 aeterna_definition('bulky', ['Bulky is large and unwieldy.']).
-aeterna_definition('bull', ['A bull is an uncastrated adult male of cattle and some other animals. It is a kind of bovine, and like all mammals it is warm-blooded and live-bearing.', 'A bull is an uncastrated adult male of cattle and some other animals. It is a kind of bovine. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('bull', ['A bull is an uncastrated adult male of cattle and some other animals. It is a kind of bovine. Like all mammals, it is warm-blooded and live-bearing.', 'A bull is an uncastrated adult male of cattle and some other animals. It is a kind of bovine, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('bulldozer', ['A bulldozer is a tracked vehicle with a broad blade for moving earth.']).
 aeterna_definition('bulletproof', ['Bulletproof is able to withstand bullets; impervious to attack.']).
 aeterna_definition('bullfrog', ['A bullfrog is a large frog with a deep croaking call.']).
@@ -517,8 +517,8 @@ aeterna_definition('buzzard', ['A buzzard is a large bird of prey of the hawk fa
 aeterna_definition('buzzing', ['Buzzing is making a low continuous humming sound.']).
 aeterna_definition('bygone', ['Bygone is belonging to an earlier time; past.']).
 aeterna_definition('cabbage', ['A cabbage is a leafy green or purple vegetable with a dense head. Like all foods, it is edible.']).
-aeterna_definition('cabin', ['A cabin is a small simple dwelling, typically of wood. It is a kind of building, and like all buildings it is man-made and immobile.', 'A cabin is a small simple dwelling, typically of wood. It is a kind of building. Like all buildings, it is man-made and immobile.']).
-aeterna_definition('cabinet', ['A cabinet is a group of senior ministers advising the head of government. It is a kind of furniture, and like all artifacts it is man-made and inanimate.', 'A cabinet is a group of senior ministers advising the head of government. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('cabin', ['A cabin is a small simple dwelling, typically of wood. It is a kind of building. Like all buildings, it is man-made and immobile.', 'A cabin is a small simple dwelling, typically of wood. It is a kind of building, and like all buildings it is man-made and immobile.']).
+aeterna_definition('cabinet', ['A cabinet is a group of senior ministers advising the head of government. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.', 'A cabinet is a group of senior ministers advising the head of government. It is a kind of furniture, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('cable', ['A cable is an insulated wire for carrying electricity or signals.']).
 aeterna_definition('cactus', ['A cactus is a succulent desert plant with spines.']).
 aeterna_definition('cafe', ['A cafe is a small restaurant serving light meals and drinks.']).
@@ -528,12 +528,12 @@ aeterna_definition('calamari', ['Calamari is squid prepared as food.']).
 aeterna_definition('calamity', ['A calamity is an event causing great distress.']).
 aeterna_definition('calculating', ['Calculating is acting in a scheming, self-serving way.']).
 aeterna_definition('calculus', ['Calculus is the mathematics of continuous change.']).
-aeterna_definition('calf', ['The calf is the fleshy back part of the leg below the knee. It is a kind of cow, and like all mammals it is warm-blooded and live-bearing.', 'The calf is the fleshy back part of the leg below the knee. It is a kind of cow. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('calf', ['The calf is the fleshy back part of the leg below the knee. It is a kind of cow. Like all mammals, it is warm-blooded and live-bearing.', 'The calf is the fleshy back part of the leg below the knee. It is a kind of cow, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('calico', ['A calico is a domestic cat with a multicolored white, black, and orange coat.']).
 aeterna_definition('caller', ['A caller is a person who makes a visit or phone call.']).
 aeterna_definition('calm', ['A calm is a peaceful, tranquil state.']).
 aeterna_definition('camaraderie', ['Camaraderie is mutual trust and friendship.']).
-aeterna_definition('camel', ['A camel is a large desert mammal with one or two humps on its back. It is a kind of ungulate, and like all mammals it is warm-blooded and live-bearing.', 'A camel is a large desert mammal with one or two humps on its back. It is a kind of ungulate. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('camel', ['A camel is a large desert mammal with one or two humps on its back. It is a kind of ungulate. Like all mammals, it is warm-blooded and live-bearing.', 'A camel is a large desert mammal with one or two humps on its back. It is a kind of ungulate, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('camellia', ['A camellia is an evergreen shrub with glossy leaves and showy blooms.']).
 aeterna_definition('camera', ['A camera is a device for recording photographs or video. Like all artifacts, it is man-made and inanimate.']).
 aeterna_definition('camp', ['A camp is a place with temporary accommodations, or one used to confine people.']).
@@ -546,11 +546,11 @@ aeterna_definition('cancer', ['A cancer is a disease caused by uncontrolled divi
 aeterna_definition('candle', ['A candle is a stick of wax with a wick, burned for light.']).
 aeterna_definition('candy', ['A candy is a sweet confection made with sugar.']).
 aeterna_definition('cane', ['Cane is the hollow jointed stem of certain tall plants.']).
-aeterna_definition('canine', ['A canine is a member of the dog family. It is a kind of mammal, and like all mammals it is warm-blooded and live-bearing.', 'A canine is a member of the dog family. It is a kind of mammal. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('canine', ['A canine is a member of the dog family. It is a kind of mammal. Like all mammals, it is warm-blooded and live-bearing.', 'A canine is a member of the dog family. It is a kind of mammal, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('canister', ['A canister is a small container for storing dry goods.']).
 aeterna_definition('cannon', ['A cannon is a kind of weapon. Like all weapons, it is man-made and dangerous.']).
 aeterna_definition('canny', ['Canny is having shrewdness and good judgment.']).
-aeterna_definition('canoe', ['A canoe is a narrow boat propelled with a paddle. It is a kind of vessel, and like all vehicles it is mobile and man-made.', 'A canoe is a narrow boat propelled with a paddle. It is a kind of vessel. Like all vehicles, it is mobile and man-made.']).
+aeterna_definition('canoe', ['A canoe is a narrow boat propelled with a paddle. It is a kind of vessel. Like all vehicles, it is mobile and man-made.', 'A canoe is a narrow boat propelled with a paddle. It is a kind of vessel, and like all vehicles it is mobile and man-made.']).
 aeterna_definition('canoodle', ['Canoodle is kiss and cuddle amorously.']).
 aeterna_definition('cantaloupe', ['A cantaloupe is a melon with sweet orange flesh and netted rind.']).
 aeterna_definition('canteen', ['A canteen is a flask for carrying drinking water.']).
@@ -601,7 +601,7 @@ aeterna_definition('casino', ['A casino is a place for gambling.']).
 aeterna_definition('cassava', ['A cassava is a starchy tropical root used as food.']).
 aeterna_definition('casserole', ['A casserole is a dish of food baked slowly in a deep container.']).
 aeterna_definition('cast', ['A cast is a rigid casing to support a broken bone.']).
-aeterna_definition('cat', ['A cat is a small domesticated carnivorous mammal. It is a kind of feline, and like all mammals it is warm-blooded and live-bearing.', 'A cat is a small domesticated carnivorous mammal. It is a kind of feline. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('cat', ['A cat is a small domesticated carnivorous mammal. It is a kind of feline. Like all mammals, it is warm-blooded and live-bearing.', 'A cat is a small domesticated carnivorous mammal. It is a kind of feline, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('catalog', ['A catalog is a complete list of items.']).
 aeterna_definition('catalyst', ['A catalyst is a substance that speeds a reaction without being consumed.']).
 aeterna_definition('cataract', ['A cataract is a large, powerful waterfall.']).
@@ -636,14 +636,14 @@ aeterna_definition('cereal', ['A cereal is a breakfast food made from processed 
 aeterna_definition('ceremony', ['A ceremony is a formal religious or public occasion.']).
 aeterna_definition('chai', ['A chai is a spiced tea brewed with milk.']).
 aeterna_definition('chain', ['A chain is a connected series of metal links.']).
-aeterna_definition('chair', ['A chair is a seat for one person, typically with a back and legs. It is a kind of furniture, and like all artifacts it is man-made and inanimate.', 'A chair is a seat for one person, typically with a back and legs. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('chair', ['A chair is a seat for one person, typically with a back and legs. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.', 'A chair is a seat for one person, typically with a back and legs. It is a kind of furniture, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('chairman', ['Chairman is the person who presides over a meeting or organization.']).
 aeterna_definition('chaise', ['A chaise is a long reclining chair for supporting the legs.']).
 aeterna_definition('chalk', ['A chalk is a soft white stick used for writing on a board.']).
 aeterna_definition('chalky', ['Chalky is resembling chalk; dry, pale, and powdery.']).
 aeterna_definition('chalupa', ['A chalupa is a fried tortilla boat with savory toppings.']).
 aeterna_definition('chamber', ['A chamber is a large room used for a formal or official purpose.']).
-aeterna_definition('chameleon', ['A chameleon is a lizard able to change color and with a long tongue. It is a kind of reptile, and like all reptiles it is cold-blooded and scaly.', 'A chameleon is a lizard able to change color and with a long tongue. It is a kind of reptile. Like all reptiles, it is cold-blooded and scaly.']).
+aeterna_definition('chameleon', ['A chameleon is a lizard able to change color and with a long tongue. It is a kind of reptile. Like all reptiles, it is cold-blooded and scaly.', 'A chameleon is a lizard able to change color and with a long tongue. It is a kind of reptile, and like all reptiles it is cold-blooded and scaly.']).
 aeterna_definition('champagne', ['A champagne is a sparkling white wine from the Champagne region.']).
 aeterna_definition('champion', ['A champion is a person who has defeated all rivals; a defender of a cause.']).
 aeterna_definition('chance', ['A chance is a possibility of something happening; an opportunity.']).
@@ -666,8 +666,8 @@ aeterna_definition('checkpoint', ['Checkpoint is save the current state so it ca
 aeterna_definition('cheddar', ['A cheddar is a firm yellow or white cow\'s-milk cheese.']).
 aeterna_definition('cheek', ['Cheek is either side of the face below the eye.']).
 aeterna_definition('cheese', ['A cheese is a food made from pressed milk curds. Like all foods, it is edible.']).
-aeterna_definition('cheetah', ['A cheetah is a large spotted wild cat, the fastest land animal. It is a kind of feline, and like all mammals it is warm-blooded and live-bearing.', 'A cheetah is a large spotted wild cat, the fastest land animal. It is a kind of feline. Like all mammals, it is warm-blooded and live-bearing.']).
-aeterna_definition('chef', ['A chef is a professional cook, especially the head of a kitchen. It is a kind of person, and like all humans it is intelligent and bipedal.', 'A chef is a professional cook, especially the head of a kitchen. It is a kind of person. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('cheetah', ['A cheetah is a large spotted wild cat, the fastest land animal. It is a kind of feline. Like all mammals, it is warm-blooded and live-bearing.', 'A cheetah is a large spotted wild cat, the fastest land animal. It is a kind of feline, and like all mammals it is warm-blooded and live-bearing.']).
+aeterna_definition('chef', ['A chef is a professional cook, especially the head of a kitchen. It is a kind of person. Like all humans, it is intelligent and bipedal.', 'A chef is a professional cook, especially the head of a kitchen. It is a kind of person, and like all humans it is intelligent and bipedal.']).
 aeterna_definition('chemist', ['A chemist is a scientist who studies chemistry.']).
 aeterna_definition('chemistry', ['Chemistry is the science of matter and its reactions.']).
 aeterna_definition('cherry', ['A cherry is a small round stone fruit, usually red. Like all foods, it is edible.']).
@@ -675,10 +675,10 @@ aeterna_definition('chervil', ['A chervil is a delicate aromatic herb.']).
 aeterna_definition('chess', ['A chess is a strategy board game for two played with sixteen pieces each.']).
 aeterna_definition('chest', ['Chest is the front of the body between the neck and the abdomen.']).
 aeterna_definition('chick', ['A chick is a young bird, especially a young chicken.']).
-aeterna_definition('chicken', ['A chicken is a domestic fowl kept for its eggs and meat. It is a kind of bird, and like all birds it is warm-blooded and feathered.', 'A chicken is a domestic fowl kept for its eggs and meat. It is a kind of bird. Like all birds, it is warm-blooded and feathered.']).
+aeterna_definition('chicken', ['A chicken is a domestic fowl kept for its eggs and meat. It is a kind of bird. Like all birds, it is warm-blooded and feathered.', 'A chicken is a domestic fowl kept for its eggs and meat. It is a kind of bird, and like all birds it is warm-blooded and feathered.']).
 aeterna_definition('chickweed', ['A chickweed is a small low-growing weed with tiny white flowers.']).
 aeterna_definition('chief', ['A chief is a leader or ruler.']).
-aeterna_definition('child', ['A child is a young human being below the age of puberty. It is a kind of person, and like all humans it is intelligent and bipedal.', 'A child is a young human being below the age of puberty. It is a kind of person. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('child', ['A child is a young human being below the age of puberty. It is a kind of person. Like all humans, it is intelligent and bipedal.', 'A child is a young human being below the age of puberty. It is a kind of person, and like all humans it is intelligent and bipedal.']).
 aeterna_definition('childlike', ['Childlike is having the innocent qualities of a child.']).
 aeterna_definition('childproof', ['Childproof is designed to prevent harm to or by children.']).
 aeterna_definition('chill', ['A chill is a feverish sense of cold; a sudden coldness.']).
@@ -712,7 +712,7 @@ aeterna_definition('cilantro', ['Cilantro is the leaves of the coriander plant u
 aeterna_definition('cinema', ['A cinema is a theater where films are shown.']).
 aeterna_definition('cinnamon', ['A cinnamon is an aromatic spice from tree bark.']).
 aeterna_definition('circadian', ['Circadian is recurring on a roughly 24-hour cycle.']).
-aeterna_definition('circle', ['A circle is a roughly circular road or area. It is a kind of shape, and like all shapes it is abstract.', 'A circle is a roughly circular road or area. It is a kind of shape. Like all shapes, it is abstract.']).
+aeterna_definition('circle', ['A circle is a roughly circular road or area. It is a kind of shape. Like all shapes, it is abstract.', 'A circle is a roughly circular road or area. It is a kind of shape, and like all shapes it is abstract.']).
 aeterna_definition('circumspect', ['Circumspect is wary and unwilling to take risks.']).
 aeterna_definition('citadel', ['A citadel is a fortress protecting a city.']).
 aeterna_definition('citizen', ['A citizen is a legally recognized member of a state or nation.']).
@@ -766,7 +766,7 @@ aeterna_definition('cocky', ['Cocky is conceited or arrogant, especially in a bo
 aeterna_definition('coconut', ['Coconut is the large hard-shelled fruit of the coconut palm. Like all foods, it is edible.']).
 aeterna_definition('cod', ['A cod is a large cold-water food fish. Like all fishes, it is cold-blooded and aquatic.']).
 aeterna_definition('code', ['A code is a system of rules or symbols.']).
-aeterna_definition('coffee', ['A coffee is a hot drink made from roasted ground coffee beans. It is a kind of beverage, and like all beverages it is liquid and drinkable.', 'A coffee is a hot drink made from roasted ground coffee beans. It is a kind of beverage. Like all beverages, it is liquid and drinkable.']).
+aeterna_definition('coffee', ['A coffee is a hot drink made from roasted ground coffee beans. It is a kind of beverage. Like all beverages, it is liquid and drinkable.', 'A coffee is a hot drink made from roasted ground coffee beans. It is a kind of beverage, and like all beverages it is liquid and drinkable.']).
 aeterna_definition('coffeemaker', ['A coffeemaker is an appliance for brewing coffee.']).
 aeterna_definition('cogent', ['Cogent is clear, logical, and convincing.']).
 aeterna_definition('cognition', ['Cognition is the mental process of acquiring knowledge.']).
@@ -818,7 +818,7 @@ aeterna_definition('comport', ['Comport is conduct oneself in a particular way.'
 aeterna_definition('composer', ['A composer is a person who writes music.']).
 aeterna_definition('compound', ['A compound is a substance formed from two or more elements chemically bonded.']).
 aeterna_definition('comprehension', ['Comprehension is the ability to understand.']).
-aeterna_definition('computer', ['A computer is an electronic device for storing and processing data. It is a kind of machine, and like all machines it is man-made and powered.', 'A computer is an electronic device for storing and processing data. It is a kind of machine. Like all machines, it is man-made and powered.']).
+aeterna_definition('computer', ['A computer is an electronic device for storing and processing data. It is a kind of machine. Like all machines, it is man-made and powered.', 'A computer is an electronic device for storing and processing data. It is a kind of machine, and like all machines it is man-made and powered.']).
 aeterna_definition('comrade', ['A comrade is a companion who shares one\'s activities.']).
 aeterna_definition('concept', ['A concept is an abstract idea.']).
 aeterna_definition('concert', ['A concert is a musical performance.']).
@@ -831,7 +831,7 @@ aeterna_definition('condo', ['A condo is an individually owned apartment.']).
 aeterna_definition('condor', ['A condor is a very large vulture of the Americas.']).
 aeterna_definition('conductor', ['A conductor is a person who directs the performance of an orchestra.']).
 aeterna_definition('conduit', ['A conduit is a channel or pipe for conveying liquid or wires.']).
-aeterna_definition('cone', ['A cone is a solid figure that tapers from a circular base to a point. It is a kind of shape, and like all shapes it is abstract.', 'A cone is a solid figure that tapers from a circular base to a point. It is a kind of shape. Like all shapes, it is abstract.']).
+aeterna_definition('cone', ['A cone is a solid figure that tapers from a circular base to a point. It is a kind of shape. Like all shapes, it is abstract.', 'A cone is a solid figure that tapers from a circular base to a point. It is a kind of shape, and like all shapes it is abstract.']).
 aeterna_definition('conference', ['A conference is a formal meeting for discussion.']).
 aeterna_definition('confidence', ['Confidence is self-assurance; trust.']).
 aeterna_definition('conflagration', ['A conflagration is a large and destructive fire.']).
@@ -852,7 +852,7 @@ aeterna_definition('constructor', ['A constructor is a person or thing that cons
 aeterna_definition('consulate', ['Consulate is the offices of a consul.']).
 aeterna_definition('consumer', ['A consumer is a person who buys goods or services.']).
 aeterna_definition('consummate', ['Consummate is complete or make perfect.']).
-aeterna_definition('container', ['A container is an object for holding or transporting goods. It is a kind of artifact, and like all artifacts it is man-made and inanimate.', 'A container is an object for holding or transporting goods. It is a kind of artifact. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('container', ['A container is an object for holding or transporting goods. It is a kind of artifact. Like all artifacts, it is man-made and inanimate.', 'A container is an object for holding or transporting goods. It is a kind of artifact, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('contemporary', ['A contemporary is a person living or existing at the same time as another.']).
 aeterna_definition('content', ['Content is the things contained; a state of satisfaction.']).
 aeterna_definition('contest', ['A contest is a competition.']).
@@ -868,11 +868,11 @@ aeterna_definition('convent', ['A convent is a community or building of nuns.'])
 aeterna_definition('conversation', ['A conversation is an informal exchange of talk.']).
 aeterna_definition('convincing', ['Convincing is capable of persuading; believable.']).
 aeterna_definition('cook', ['A cook is a person who prepares food.']).
-aeterna_definition('cookie', ['A cookie is a small flat sweet baked treat. It is a kind of dessert, and like all foods it is edible.', 'A cookie is a small flat sweet baked treat. It is a kind of dessert. Like all foods, it is edible.']).
+aeterna_definition('cookie', ['A cookie is a small flat sweet baked treat. It is a kind of dessert. Like all foods, it is edible.', 'A cookie is a small flat sweet baked treat. It is a kind of dessert, and like all foods it is edible.']).
 aeterna_definition('cookout', ['A cookout is an informal outdoor meal cooked on a grill.']).
 aeterna_definition('coolness', ['A coolness is a moderately low temperature.']).
 aeterna_definition('copier', ['A copier is a machine for making copies of documents.']).
-aeterna_definition('copper', ['A copper is a reddish-brown metallic element. It is a kind of metal, and like all metals it is solid and conductive.', 'A copper is a reddish-brown metallic element. It is a kind of metal. Like all metals, it is solid and conductive.']).
+aeterna_definition('copper', ['A copper is a reddish-brown metallic element. It is a kind of metal. Like all metals, it is solid and conductive.', 'A copper is a reddish-brown metallic element. It is a kind of metal, and like all metals it is solid and conductive.']).
 aeterna_definition('coral', ['A coral is a marine invertebrate that forms hard reefs in colonies.']).
 aeterna_definition('cord', ['A cord is a length of thin flexible rope or wire.']).
 aeterna_definition('coriander', ['A coriander is an aromatic plant whose seeds and leaves are used in cooking.']).
@@ -891,7 +891,7 @@ aeterna_definition('cost', ['Cost is the price paid for something.']).
 aeterna_definition('costume', ['A costume is a set of clothes worn for a particular occasion or role.']).
 aeterna_definition('cosy', ['Cosy is giving a feeling of comfort and warmth.']).
 aeterna_definition('cot', ['A cot is a small bed for a baby or young child.']).
-aeterna_definition('cottage', ['A cottage is a small, simple house, typically in the country. It is a kind of building, and like all buildings it is man-made and immobile.', 'A cottage is a small, simple house, typically in the country. It is a kind of building. Like all buildings, it is man-made and immobile.']).
+aeterna_definition('cottage', ['A cottage is a small, simple house, typically in the country. It is a kind of building. Like all buildings, it is man-made and immobile.', 'A cottage is a small, simple house, typically in the country. It is a kind of building, and like all buildings it is man-made and immobile.']).
 aeterna_definition('cottontail', ['A cottontail is an American rabbit with a fluffy white tail.']).
 aeterna_definition('cougar', ['A cougar is a large tawny American wild cat.']).
 aeterna_definition('cough', ['A cough is a sudden forceful expulsion of air from the lungs.']).
@@ -912,7 +912,7 @@ aeterna_definition('couscous', ['Couscous is tiny steamed granules of semolina.'
 aeterna_definition('cousin', ['A cousin is a child of one\'s uncle or aunt.']).
 aeterna_definition('cover', ['Cover is something laid over an object for protection.']).
 aeterna_definition('coverlet', ['A coverlet is a decorative bedspread.']).
-aeterna_definition('cow', ['A cow is a fully grown female of domestic cattle. It is a kind of bovine, and like all mammals it is warm-blooded and live-bearing.', 'A cow is a fully grown female of domestic cattle. It is a kind of bovine. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('cow', ['A cow is a fully grown female of domestic cattle. It is a kind of bovine. Like all mammals, it is warm-blooded and live-bearing.', 'A cow is a fully grown female of domestic cattle. It is a kind of bovine, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('coward', ['A coward is a person who lacks courage.']).
 aeterna_definition('cowardice', ['Cowardice is lack of courage.']).
 aeterna_definition('coyote', ['A coyote is a wild dog of North America, smaller than a wolf.']).
@@ -943,7 +943,7 @@ aeterna_definition('crepe', ['A crepe is a thin light pancake.']).
 aeterna_definition('crepuscule', ['Crepuscule is twilight.']).
 aeterna_definition('crew', ['A crew is a group working together.']).
 aeterna_definition('crib', ['A crib is a baby\'s bed with high barred sides.']).
-aeterna_definition('cricket', ['A cricket is a bat-and-ball game played between two teams of eleven. It is a kind of insect, and like all insects it is cold-blooded and six-legged.', 'A cricket is a bat-and-ball game played between two teams of eleven. It is a kind of insect. Like all insects, it is cold-blooded and six-legged.']).
+aeterna_definition('cricket', ['A cricket is a bat-and-ball game played between two teams of eleven. It is a kind of insect. Like all insects, it is cold-blooded and six-legged.', 'A cricket is a bat-and-ball game played between two teams of eleven. It is a kind of insect, and like all insects it is cold-blooded and six-legged.']).
 aeterna_definition('crime', ['A crime is an act punishable by law.']).
 aeterna_definition('criminal', ['Criminal is relating to crime.']).
 aeterna_definition('crimson', ['A crimson is a deep rich red color.']).
@@ -966,7 +966,7 @@ aeterna_definition('crust', ['Crust is the hard outer layer of bread or pastry.'
 aeterna_definition('crutch', ['A crutch is a support for a person with a leg injury.']).
 aeterna_definition('crystalline', ['Crystalline is having the structure of crystals; clear.']).
 aeterna_definition('cub', ['The cub is the young of a bear, lion, fox, or other carnivore. Like all mammals, it is warm-blooded and live-bearing.']).
-aeterna_definition('cube', ['A cube is a solid figure with six equal square faces. It is a kind of shape, and like all shapes it is abstract.', 'A cube is a solid figure with six equal square faces. It is a kind of shape. Like all shapes, it is abstract.']).
+aeterna_definition('cube', ['A cube is a solid figure with six equal square faces. It is a kind of shape. Like all shapes, it is abstract.', 'A cube is a solid figure with six equal square faces. It is a kind of shape, and like all shapes it is abstract.']).
 aeterna_definition('cuckoo', ['A cuckoo is a bird known for laying eggs in other birds\' nests.']).
 aeterna_definition('cucumber', ['A cucumber is a long green-skinned vegetable eaten raw. Like all foods, it is edible.']).
 aeterna_definition('cuddly', ['Cuddly is pleasant to hold close for warmth or affection.']).
@@ -1002,7 +1002,7 @@ aeterna_definition('cutter', ['A cutter is a tool or machine for cutting.']).
 aeterna_definition('cuttlefish', ['A cuttlefish is a marine mollusk related to the squid.']).
 aeterna_definition('cycling', ['Cycling is the sport or activity of riding a bicycle.']).
 aeterna_definition('cyclone', ['A cyclone is a violent rotating windstorm.']).
-aeterna_definition('cylinder', ['A cylinder is a solid or hollow tube-shaped object. It is a kind of shape, and like all shapes it is abstract.', 'A cylinder is a solid or hollow tube-shaped object. It is a kind of shape. Like all shapes, it is abstract.']).
+aeterna_definition('cylinder', ['A cylinder is a solid or hollow tube-shaped object. It is a kind of shape. Like all shapes, it is abstract.', 'A cylinder is a solid or hollow tube-shaped object. It is a kind of shape, and like all shapes it is abstract.']).
 aeterna_definition('cymbal', ['A cymbal is a round brass plate struck to make a ringing or clashing sound.']).
 aeterna_definition('cypress', ['A cypress is a coniferous evergreen tree with dark foliage.']).
 aeterna_definition('czech', ['A czech is a native or inhabitant of the Czech lands; the Czech language.']).
@@ -1091,7 +1091,7 @@ aeterna_definition('design', ['A design is a plan or drawing; the arrangement of
 aeterna_definition('designer', ['A designer is a person who designs things.']).
 aeterna_definition('desk', ['A desk is a piece of furniture with a flat top for writing. Like all artifacts, it is man-made and inanimate.']).
 aeterna_definition('despair', ['Despair is complete loss of hope.']).
-aeterna_definition('dessert', ['Dessert is the sweet course served at the end of a meal. It is a kind of food, and like all foods it is edible.', 'Dessert is the sweet course served at the end of a meal. It is a kind of food. Like all foods, it is edible.']).
+aeterna_definition('dessert', ['Dessert is the sweet course served at the end of a meal. It is a kind of food. Like all foods, it is edible.', 'Dessert is the sweet course served at the end of a meal. It is a kind of food, and like all foods it is edible.']).
 aeterna_definition('destress', ['Destress is relieve or reduce stress.']).
 aeterna_definition('detail', ['A detail is an individual fact or item considered separately.']).
 aeterna_definition('detainee', ['A detainee is a person held in custody, especially for political reasons.']).
@@ -1101,7 +1101,7 @@ aeterna_definition('determination', ['Determination is firmness of purpose.']).
 aeterna_definition('devastating', ['Devastating is highly destructive or damaging.']).
 aeterna_definition('developer', ['A developer is a person who develops property or software.']).
 aeterna_definition('deviant', ['Deviant is departing from accepted standards.']).
-aeterna_definition('device', ['A device is a thing made for a particular purpose. It is a kind of artifact, and like all artifacts it is man-made and inanimate.', 'A device is a thing made for a particular purpose. It is a kind of artifact. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('device', ['A device is a thing made for a particular purpose. It is a kind of artifact. Like all artifacts, it is man-made and inanimate.', 'A device is a thing made for a particular purpose. It is a kind of artifact, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('devotion', ['Devotion is great love, loyalty, or dedication.']).
 aeterna_definition('diabetes', ['A diabetes is a disorder marked by high blood sugar levels.']).
 aeterna_definition('diagnosis', ['Diagnosis is the identification of a disease from its symptoms.']).
@@ -1114,7 +1114,7 @@ aeterna_definition('diamond', ['A diamond is a precious gemstone of pure crystal
 aeterna_definition('diaphragm', ['Diaphragm is the muscle separating the chest from the abdomen, used in breathing.']).
 aeterna_definition('dice', ['Dice is small cubes marked with spots, thrown in games of chance.']).
 aeterna_definition('dictatorship', ['Dictatorship is government by a single ruler with absolute power.']).
-aeterna_definition('dictionary', ['A dictionary is a book listing words with their meanings. It is a kind of publication, and like all artifacts it is man-made and inanimate.', 'A dictionary is a book listing words with their meanings. It is a kind of publication. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('dictionary', ['A dictionary is a book listing words with their meanings. It is a kind of publication. Like all artifacts, it is man-made and inanimate.', 'A dictionary is a book listing words with their meanings. It is a kind of publication, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('diet', ['Diet is the food and drink habitually consumed.']).
 aeterna_definition('difficulty', ['Difficulty is the state of being hard to do or deal with.']).
 aeterna_definition('diffident', ['Diffident is modest or shy from lack of self-confidence.']).
@@ -1187,7 +1187,7 @@ aeterna_definition('doctor', ['A doctor is a person qualified to practice medici
 aeterna_definition('doctrine', ['A doctrine is a belief or set of beliefs held and taught by a group.']).
 aeterna_definition('dodo', ['A dodo is a large extinct flightless bird of Mauritius.']).
 aeterna_definition('doe', ['A doe is a female deer, rabbit, or hare.']).
-aeterna_definition('dog', ['A dog is a domesticated carnivorous mammal kept as a pet. It is a kind of canine, and like all mammals it is warm-blooded and live-bearing.', 'A dog is a domesticated carnivorous mammal kept as a pet. It is a kind of canine. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('dog', ['A dog is a domesticated carnivorous mammal kept as a pet. It is a kind of canine. Like all mammals, it is warm-blooded and live-bearing.', 'A dog is a domesticated carnivorous mammal kept as a pet. It is a kind of canine, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('dogfight', ['A dogfight is a close combat between aircraft.']).
 aeterna_definition('dogma', ['A dogma is a principle laid down as incontrovertibly true.']).
 aeterna_definition('doll', ['A doll is a small model of a person, used as a toy. Like all artifacts, it is man-made and inanimate.']).
@@ -1229,11 +1229,11 @@ aeterna_definition('drapery', ['Drapery is cloth hung in loose folds; curtains.'
 aeterna_definition('drawer', ['A drawer is a sliding storage compartment in a piece of furniture.']).
 aeterna_definition('drawing', ['A drawing is a picture made with pen or pencil.']).
 aeterna_definition('dress', ['A dress is a one-piece garment worn by women and girls. Like all artifacts, it is man-made and inanimate.']).
-aeterna_definition('dresser', ['A dresser is a chest of drawers, often with a mirror. It is a kind of furniture, and like all artifacts it is man-made and inanimate.', 'A dresser is a chest of drawers, often with a mirror. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('dresser', ['A dresser is a chest of drawers, often with a mirror. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.', 'A dresser is a chest of drawers, often with a mirror. It is a kind of furniture, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('dressing', ['A dressing is a sauce for salads or other dishes.']).
 aeterna_definition('drill', ['A drill is a tool for boring holes in hard materials.']).
 aeterna_definition('drive', ['A drive is a trip in a vehicle; a paved approach to a house.']).
-aeterna_definition('driver', ['A driver is a club used in golf; a software component. It is a kind of person, and like all humans it is intelligent and bipedal.', 'A driver is a club used in golf; a software component. It is a kind of person. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('driver', ['A driver is a club used in golf; a software component. It is a kind of person. Like all humans, it is intelligent and bipedal.', 'A driver is a club used in golf; a software component. It is a kind of person, and like all humans it is intelligent and bipedal.']).
 aeterna_definition('driveway', ['A driveway is a private road leading to a house.']).
 aeterna_definition('drizzle', ['Drizzle is light, fine rain.']).
 aeterna_definition('dromedary', ['A dromedary is a one-humped Arabian camel.']).
@@ -1361,7 +1361,7 @@ aeterna_definition('epic', ['Epic is impressively great in scale or scope.']).
 aeterna_definition('episode', ['An episode is an event or incident in a series.']).
 aeterna_definition('epoch', ['An epoch is a particular period of time marked by distinctive features.']).
 aeterna_definition('equestrian', ['Equestrian is relating to horse riding.']).
-aeterna_definition('equine', ['Equine is relating to or resembling a horse. It is a kind of ungulate, and like all mammals it is warm-blooded and live-bearing.', 'Equine is relating to or resembling a horse. It is a kind of ungulate. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('equine', ['Equine is relating to or resembling a horse. It is a kind of ungulate. Like all mammals, it is warm-blooded and live-bearing.', 'Equine is relating to or resembling a horse. It is a kind of ungulate, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('equipment', ['Equipment is the items needed for a particular purpose.']).
 aeterna_definition('equity', ['Equity is fairness and impartiality; the value of shares.']).
 aeterna_definition('era', ['An era is a long and distinct period of history.']).
@@ -1473,7 +1473,7 @@ aeterna_definition('feed', ['A feed is a stream of online content updates.']).
 aeterna_definition('feedback', ['Feedback is information about reactions used as a basis for improvement.']).
 aeterna_definition('feel', ['Feel is the sense of touch; an impression.']).
 aeterna_definition('feisty', ['Feisty is lively, determined, and spirited.']).
-aeterna_definition('feline', ['A feline is a member of the cat family. It is a kind of mammal, and like all mammals it is warm-blooded and live-bearing.', 'A feline is a member of the cat family. It is a kind of mammal. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('feline', ['A feline is a member of the cat family. It is a kind of mammal. Like all mammals, it is warm-blooded and live-bearing.', 'A feline is a member of the cat family. It is a kind of mammal, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('fellow', ['A fellow is a man or boy; a member of a group.']).
 aeterna_definition('fellowship', ['Fellowship is friendly association; a group with shared interests.']).
 aeterna_definition('felony', ['A felony is a serious crime, more grave than a misdemeanor.']).
@@ -1485,7 +1485,7 @@ aeterna_definition('fennel', ['A fennel is an aromatic plant with a bulbous base
 aeterna_definition('fermion', ['A fermion is a subatomic particle such as an electron or quark.']).
 aeterna_definition('fern', ['A fern is a flowerless green plant with feathery fronds.']).
 aeterna_definition('ferret', ['A ferret is a domesticated polecat used for hunting rabbits.']).
-aeterna_definition('ferry', ['A ferry is a boat that carries passengers and vehicles across water. It is a kind of vessel, and like all vehicles it is mobile and man-made.', 'A ferry is a boat that carries passengers and vehicles across water. It is a kind of vessel. Like all vehicles, it is mobile and man-made.']).
+aeterna_definition('ferry', ['A ferry is a boat that carries passengers and vehicles across water. It is a kind of vessel. Like all vehicles, it is mobile and man-made.', 'A ferry is a boat that carries passengers and vehicles across water. It is a kind of vessel, and like all vehicles it is mobile and man-made.']).
 aeterna_definition('fertile', ['Fertile is capable of producing abundant growth.']).
 aeterna_definition('fervent', ['Fervent is showing intense and passionate feeling.']).
 aeterna_definition('fervid', ['Fervid is intensely enthusiastic or passionate.']).
@@ -1639,7 +1639,7 @@ aeterna_definition('frog', ['A frog is a tailless amphibian with long hind legs 
 aeterna_definition('frost', ['A frost is a thin layer of ice formed on cold surfaces.']).
 aeterna_definition('frostbite', ['Frostbite is injury to body tissue caused by extreme cold.']).
 aeterna_definition('frozen', ['Frozen is turned into or covered with ice; immobilized.']).
-aeterna_definition('fruit', ['Fruit is the sweet seed-bearing product of a plant. It is a kind of food, and like all foods it is edible.', 'Fruit is the sweet seed-bearing product of a plant. It is a kind of food. Like all foods, it is edible.']).
+aeterna_definition('fruit', ['Fruit is the sweet seed-bearing product of a plant. It is a kind of food. Like all foods, it is edible.', 'Fruit is the sweet seed-bearing product of a plant. It is a kind of food, and like all foods it is edible.']).
 aeterna_definition('frumpy', ['Frumpy is dowdy and unfashionable.']).
 aeterna_definition('frustrating', ['Frustrating is causing annoyance through inability to achieve.']).
 aeterna_definition('fudge', ['A fudge is a soft rich sweet made from sugar, butter, and milk.']).
@@ -1651,7 +1651,7 @@ aeterna_definition('fun', ['Fun is enjoyable; providing amusement or pleasure.']
 aeterna_definition('funds', ['A funds is a sum of money available for a purpose.']).
 aeterna_definition('funeral', ['A funeral is a ceremony for burying or cremating the dead.']).
 aeterna_definition('funky', ['Funky is stylish and unconventional; having a strong smell.']).
-aeterna_definition('furniture', ['Furniture is the movable objects that make a room fit for living. It is a kind of artifact, and like all artifacts it is man-made and inanimate.', 'Furniture is the movable objects that make a room fit for living. It is a kind of artifact. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('furniture', ['Furniture is the movable objects that make a room fit for living. It is a kind of artifact. Like all artifacts, it is man-made and inanimate.', 'Furniture is the movable objects that make a room fit for living. It is a kind of artifact, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('fuse', ['Fuse is join or blend by melting together.']).
 aeterna_definition('fussy', ['Fussy is hard to please; overly concerned with detail.']).
 aeterna_definition('futon', ['A futon is a padded mattress that can serve as a bed or seat.']).
@@ -1677,7 +1677,7 @@ aeterna_definition('garden', ['A garden is a piece of ground for growing plants.
 aeterna_definition('gardener', ['A gardener is a person who tends a garden.']).
 aeterna_definition('gardenia', ['A gardenia is a shrub with fragrant waxy white flowers.']).
 aeterna_definition('gargantuan', ['Gargantuan is enormous; gigantic.']).
-aeterna_definition('garlic', ['A garlic is a pungent bulb used as a seasoning. It is a kind of vegetable, and like all foods it is edible.', 'A garlic is a pungent bulb used as a seasoning. It is a kind of vegetable. Like all foods, it is edible.']).
+aeterna_definition('garlic', ['A garlic is a pungent bulb used as a seasoning. It is a kind of vegetable. Like all foods, it is edible.', 'A garlic is a pungent bulb used as a seasoning. It is a kind of vegetable, and like all foods it is edible.']).
 aeterna_definition('garment', ['A garment is an item of clothing. Like all artifacts, it is man-made and inanimate.']).
 aeterna_definition('garret', ['A garret is a small attic room.']).
 aeterna_definition('garrison', ['A garrison is a body of troops stationed in a fortress or town to defend it.']).
@@ -1689,7 +1689,7 @@ aeterna_definition('gaur', ['A gaur is a large wild ox of South and Southeast As
 aeterna_definition('gawky', ['Gawky is awkward and ungainly.']).
 aeterna_definition('gazebo', ['A gazebo is a freestanding roofed structure in a garden.']).
 aeterna_definition('gazelle', ['A gazelle is a small, slender, swift antelope.']).
-aeterna_definition('gecko', ['A gecko is a small insect-eating lizard with adhesive toe pads. It is a kind of reptile, and like all reptiles it is cold-blooded and scaly.', 'A gecko is a small insect-eating lizard with adhesive toe pads. It is a kind of reptile. Like all reptiles, it is cold-blooded and scaly.']).
+aeterna_definition('gecko', ['A gecko is a small insect-eating lizard with adhesive toe pads. It is a kind of reptile. Like all reptiles, it is cold-blooded and scaly.', 'A gecko is a small insect-eating lizard with adhesive toe pads. It is a kind of reptile, and like all reptiles it is cold-blooded and scaly.']).
 aeterna_definition('gelato', ['A gelato is a dense Italian-style ice cream.']).
 aeterna_definition('gelding', ['A gelding is a castrated male horse.']).
 aeterna_definition('gem', ['A gem is a precious or semiprecious stone, especially when cut and polished.']).
@@ -1719,7 +1719,7 @@ aeterna_definition('gibbon', ['A gibbon is a small, slender tree-dwelling ape wi
 aeterna_definition('giddy', ['Giddy is having a sensation of whirling; frivolously excited.']).
 aeterna_definition('gift', ['A gift is a thing given willingly to someone without payment.']).
 aeterna_definition('gimmicky', ['Gimmicky is using clever tricks to attract attention.']).
-aeterna_definition('giraffe', ['A giraffe is a tall African mammal with a very long neck and legs. It is a kind of ungulate, and like all mammals it is warm-blooded and live-bearing.', 'A giraffe is a tall African mammal with a very long neck and legs. It is a kind of ungulate. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('giraffe', ['A giraffe is a tall African mammal with a very long neck and legs. It is a kind of ungulate. Like all mammals, it is warm-blooded and live-bearing.', 'A giraffe is a tall African mammal with a very long neck and legs. It is a kind of ungulate, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('girl', ['A girl is a female child. Like all humans, it is intelligent and bipedal.']).
 aeterna_definition('gist', ['Gist is the essence or main point of something.']).
 aeterna_definition('gizzard', ['A gizzard is a muscular part of a bird\'s stomach that grinds food.']).
@@ -1738,7 +1738,7 @@ aeterna_definition('gloating', ['Gloating is dwelling on one\'s own success with
 aeterna_definition('globalization', ['Globalization is the process of worldwide integration.']).
 aeterna_definition('gloom', ['Gloom is partial or total darkness.']).
 aeterna_definition('glory', ['Glory is high renown won by notable achievement; magnificence.']).
-aeterna_definition('glove', ['A glove is a covering for the hand worn for protection or in sport. It is a kind of garment, and like all artifacts it is man-made and inanimate.', 'A glove is a covering for the hand worn for protection or in sport. It is a kind of garment. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('glove', ['A glove is a covering for the hand worn for protection or in sport. It is a kind of garment. Like all artifacts, it is man-made and inanimate.', 'A glove is a covering for the hand worn for protection or in sport. It is a kind of garment, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('glow', ['A glow is a steady radiance of light or heat.']).
 aeterna_definition('glowing', ['Glowing is giving off light and warmth; full of praise.']).
 aeterna_definition('glowworm', ['A glowworm is a beetle larva or female that emits a greenish light.']).
@@ -1746,14 +1746,14 @@ aeterna_definition('gluon', ['A gluon is a particle that binds quarks together.'
 aeterna_definition('gnome', ['A gnome is a small humanlike creature of folklore living underground.']).
 aeterna_definition('gnu', ['A gnu is a large African antelope with a horse-like mane; the wildebeest.']).
 aeterna_definition('goal', ['Goal is the object of a person\'s ambition or effort.']).
-aeterna_definition('goat', ['A goat is a hardy domesticated mammal with horns and a beard. It is a kind of ungulate, and like all mammals it is warm-blooded and live-bearing.', 'A goat is a hardy domesticated mammal with horns and a beard. It is a kind of ungulate. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('goat', ['A goat is a hardy domesticated mammal with horns and a beard. It is a kind of ungulate. Like all mammals, it is warm-blooded and live-bearing.', 'A goat is a hardy domesticated mammal with horns and a beard. It is a kind of ungulate, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('gobbler', ['A gobbler is a male turkey.']).
 aeterna_definition('god', ['A god is a being worshipped as having power over nature and human fortunes.']).
 aeterna_definition('godfather', ['A godfather is a male godparent.']).
 aeterna_definition('godforsaken', ['Godforsaken is remote, desolate, and dismal.']).
 aeterna_definition('godmother', ['A godmother is a female godparent.']).
 aeterna_definition('godparent', ['A godparent is a person who sponsors a child at baptism.']).
-aeterna_definition('gold', ['A gold is a yellow precious metallic element. It is a kind of metal, and like all metals it is solid and conductive.', 'A gold is a yellow precious metallic element. It is a kind of metal. Like all metals, it is solid and conductive.']).
+aeterna_definition('gold', ['A gold is a yellow precious metallic element. It is a kind of metal. Like all metals, it is solid and conductive.', 'A gold is a yellow precious metallic element. It is a kind of metal, and like all metals it is solid and conductive.']).
 aeterna_definition('goldfish', ['A goldfish is a small orange freshwater fish kept in ponds and tanks. Like all fishes, it is cold-blooded and aquatic.']).
 aeterna_definition('goldsmith', ['A goldsmith is a person who makes articles of gold.']).
 aeterna_definition('gondola', ['A gondola is a flat-bottomed boat used on Venetian canals.']).
@@ -1767,7 +1767,7 @@ aeterna_definition('government', ['Government is the group of people with author
 aeterna_definition('gown', ['A gown is a long flowing garment worn on formal occasions.']).
 aeterna_definition('grade', ['A grade is a mark indicating the standard of a student\'s work.']).
 aeterna_definition('graduate', ['A graduate is a person who has completed a degree.']).
-aeterna_definition('grain', ['Grain is the small hard seed of a cereal plant. It is a kind of food, and like all foods it is edible.', 'Grain is the small hard seed of a cereal plant. It is a kind of food. Like all foods, it is edible.']).
+aeterna_definition('grain', ['Grain is the small hard seed of a cereal plant. It is a kind of food. Like all foods, it is edible.', 'Grain is the small hard seed of a cereal plant. It is a kind of food, and like all foods it is edible.']).
 aeterna_definition('grandchild', ['A grandchild is a child of one\'s son or daughter.']).
 aeterna_definition('granddaughter', ['A granddaughter is a daughter of one\'s child.']).
 aeterna_definition('grandfather', ['Grandfather is the father of one\'s parent.']).
@@ -1775,7 +1775,7 @@ aeterna_definition('grandmother', ['Grandmother is the mother of one\'s parent.'
 aeterna_definition('grandparent', ['A grandparent is a parent of one\'s parent.']).
 aeterna_definition('grandson', ['A grandson is a son of one\'s child.']).
 aeterna_definition('granite', ['A granite is a hard igneous rock with visible grains of quartz and feldspar.']).
-aeterna_definition('grape', ['A grape is a small juicy berry growing in clusters on a vine. It is a kind of fruit, and like all foods it is edible.', 'A grape is a small juicy berry growing in clusters on a vine. It is a kind of fruit. Like all foods, it is edible.']).
+aeterna_definition('grape', ['A grape is a small juicy berry growing in clusters on a vine. It is a kind of fruit. Like all foods, it is edible.', 'A grape is a small juicy berry growing in clusters on a vine. It is a kind of fruit, and like all foods it is edible.']).
 aeterna_definition('grapefruit', ['A grapefruit is a large tart citrus fruit.']).
 aeterna_definition('grasping', ['Grasping is greedy and acquisitive.']).
 aeterna_definition('grass', ['A grass is a plant with narrow green leaves covering lawns and fields.']).
@@ -1826,7 +1826,7 @@ aeterna_definition('guideline', ['A guideline is a general rule or principle tha
 aeterna_definition('guild', ['A guild is an association of people with a common trade.']).
 aeterna_definition('guitar', ['A guitar is a stringed instrument played by plucking or strumming. Like all artifacts, it is man-made and inanimate.']).
 aeterna_definition('guitarist', ['A guitarist is a person who plays the guitar.']).
-aeterna_definition('gull', ['A gull is a long-winged seabird, typically grey and white. It is a kind of bird, and like all birds it is warm-blooded and feathered.', 'A gull is a long-winged seabird, typically grey and white. It is a kind of bird. Like all birds, it is warm-blooded and feathered.']).
+aeterna_definition('gull', ['A gull is a long-winged seabird, typically grey and white. It is a kind of bird. Like all birds, it is warm-blooded and feathered.', 'A gull is a long-winged seabird, typically grey and white. It is a kind of bird, and like all birds it is warm-blooded and feathered.']).
 aeterna_definition('gully', ['A gully is a deep channel cut by running water.']).
 aeterna_definition('gum', ['A gum is a sweetened preparation for chewing.']).
 aeterna_definition('gumbo', ['A gumbo is a thick Creole stew of meat or seafood and okra.']).
@@ -1882,7 +1882,7 @@ aeterna_definition('harmony', ['Harmony is the combination of simultaneous notes
 aeterna_definition('harp', ['A harp is a large instrument with strings stretched on a triangular frame. Like all artifacts, it is man-made and inanimate.']).
 aeterna_definition('harpy', ['A harpy is a mythical monster with a woman\'s head and a bird\'s body.']).
 aeterna_definition('hasty', ['Hasty is done with excessive speed; hurried.']).
-aeterna_definition('hat', ['A hat is a covering for the head. It is a kind of garment, and like all artifacts it is man-made and inanimate.', 'A hat is a covering for the head. It is a kind of garment. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('hat', ['A hat is a covering for the head. It is a kind of garment. Like all artifacts, it is man-made and inanimate.', 'A hat is a covering for the head. It is a kind of garment, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('hatchback', ['A hatchback is a car with a rear door that opens upward.']).
 aeterna_definition('hatchet', ['A hatchet is a small axe with a short handle for use in one hand.']).
 aeterna_definition('haunting', ['Haunting is poignant and lingering in the mind.']).
@@ -1972,20 +1972,20 @@ aeterna_definition('hoodie', ['A hoodie is a hooded sweatshirt.']).
 aeterna_definition('hook', ['A hook is a curved device for catching or hanging things.']).
 aeterna_definition('hooligan', ['A hooligan is a violent young troublemaker.']).
 aeterna_definition('hoop', ['A hoop is a circular band of metal or wood.']).
-aeterna_definition('hope', ['A hope is a feeling of expectation and desire. It is a kind of emotion, and like all emotions it is abstract and felt.', 'A hope is a feeling of expectation and desire. It is a kind of emotion. Like all emotions, it is abstract and felt.']).
+aeterna_definition('hope', ['A hope is a feeling of expectation and desire. It is a kind of emotion. Like all emotions, it is abstract and felt.', 'A hope is a feeling of expectation and desire. It is a kind of emotion, and like all emotions it is abstract and felt.']).
 aeterna_definition('hornet', ['A hornet is a large stinging wasp.']).
 aeterna_definition('horrid', ['Horrid is causing horror; very unpleasant.']).
-aeterna_definition('horse', ['A horse is a large four-legged mammal used for riding and pulling loads. It is a kind of equine, and like all mammals it is warm-blooded and live-bearing.', 'A horse is a large four-legged mammal used for riding and pulling loads. It is a kind of equine. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('horse', ['A horse is a large four-legged mammal used for riding and pulling loads. It is a kind of equine. Like all mammals, it is warm-blooded and live-bearing.', 'A horse is a large four-legged mammal used for riding and pulling loads. It is a kind of equine, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('horsefly', ['A horsefly is a large biting fly that troubles horses and livestock.']).
 aeterna_definition('horseradish', ['A horseradish is a pungent root used as a condiment.']).
 aeterna_definition('hose', ['A hose is a flexible tube for conveying water.']).
 aeterna_definition('hospice', ['A hospice is a home providing care for the terminally ill.']).
-aeterna_definition('hospital', ['A hospital is an institution providing medical and surgical treatment. It is a kind of building, and like all buildings it is man-made and immobile.', 'A hospital is an institution providing medical and surgical treatment. It is a kind of building. Like all buildings, it is man-made and immobile.']).
+aeterna_definition('hospital', ['A hospital is an institution providing medical and surgical treatment. It is a kind of building. Like all buildings, it is man-made and immobile.', 'A hospital is an institution providing medical and surgical treatment. It is a kind of building, and like all buildings it is man-made and immobile.']).
 aeterna_definition('host', ['A host is a person who receives or entertains guests.']).
 aeterna_definition('hostel', ['A hostel is an inexpensive lodging for travelers.']).
 aeterna_definition('hot', ['Hot is having a high degree of heat.']).
 aeterna_definition('hotdish', ['A hotdish is a baked casserole of meat, vegetables, and starch.']).
-aeterna_definition('hotel', ['A hotel is an establishment providing lodging and meals. It is a kind of building, and like all buildings it is man-made and immobile.', 'A hotel is an establishment providing lodging and meals. It is a kind of building. Like all buildings, it is man-made and immobile.']).
+aeterna_definition('hotel', ['A hotel is an establishment providing lodging and meals. It is a kind of building. Like all buildings, it is man-made and immobile.', 'A hotel is an establishment providing lodging and meals. It is a kind of building, and like all buildings it is man-made and immobile.']).
 aeterna_definition('hound', ['A hound is a dog of a breed used for hunting by scent.']).
 aeterna_definition('hour', ['An hour is a period of sixty minutes.']).
 aeterna_definition('house', ['A house is a building for human habitation. Like all buildings, it is man-made and immobile.']).
@@ -2126,7 +2126,7 @@ aeterna_definition('institute', ['An institute is an organization for study, or 
 aeterna_definition('institution', ['An institution is an established organization or custom.']).
 aeterna_definition('instruction', ['Instruction is teaching; an order or direction.']).
 aeterna_definition('instructor', ['An instructor is a person who teaches a skill.']).
-aeterna_definition('instrument', ['An instrument is a tool used for precise or scientific work. It is a kind of artifact, and like all artifacts it is man-made and inanimate.', 'An instrument is a tool used for precise or scientific work. It is a kind of artifact. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('instrument', ['An instrument is a tool used for precise or scientific work. It is a kind of artifact. Like all artifacts, it is man-made and inanimate.', 'An instrument is a tool used for precise or scientific work. It is a kind of artifact, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('insult', ['An insult is a disrespectful or scornful remark.']).
 aeterna_definition('insulting', ['Insulting is disrespectful or scornful.']).
 aeterna_definition('intact', ['Intact is not damaged or impaired; whole.']).
@@ -2165,7 +2165,7 @@ aeterna_definition('ion', ['An ion is an atom or molecule with a net electric ch
 aeterna_definition('iridescent', ['Iridescent is showing luminous, shifting colors.']).
 aeterna_definition('iris', ['An iris is a plant with showy flowers and sword-shaped leaves.']).
 aeterna_definition('irksome', ['Irksome is irritating and tiresome.']).
-aeterna_definition('iron', ['An iron is a strong, hard magnetic metallic element. It is a kind of metal, and like all metals it is solid and conductive.', 'An iron is a strong, hard magnetic metallic element. It is a kind of metal. Like all metals, it is solid and conductive.']).
+aeterna_definition('iron', ['An iron is a strong, hard magnetic metallic element. It is a kind of metal. Like all metals, it is solid and conductive.', 'An iron is a strong, hard magnetic metallic element. It is a kind of metal, and like all metals it is solid and conductive.']).
 aeterna_definition('ironclad', ['Ironclad is impossible to break, change, or escape from.']).
 aeterna_definition('irresolute', ['Irresolute is showing uncertainty; hesitant.']).
 aeterna_definition('irreverent', ['Irreverent is showing a lack of respect.']).
@@ -2184,7 +2184,7 @@ aeterna_definition('ivy', ['An ivy is a woody evergreen climbing plant that clin
 aeterna_definition('jack', ['A jack is a male donkey.']).
 aeterna_definition('jackal', ['A jackal is a wild dog of Africa and Asia that scavenges and hunts.']).
 aeterna_definition('jackdaw', ['A jackdaw is a small grey-necked crow that nests in tall structures.']).
-aeterna_definition('jacket', ['A jacket is a short coat. It is a kind of garment, and like all artifacts it is man-made and inanimate.', 'A jacket is a short coat. It is a kind of garment. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('jacket', ['A jacket is a short coat. It is a kind of garment. Like all artifacts, it is man-made and inanimate.', 'A jacket is a short coat. It is a kind of garment, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('jackrabbit', ['A jackrabbit is a large North American hare with long ears and legs.']).
 aeterna_definition('jade', ['Jade is of a bluish-green color.']).
 aeterna_definition('jaguar', ['A jaguar is a large spotted cat native to the Americas.']).
@@ -2206,13 +2206,13 @@ aeterna_definition('jawbone', ['Jawbone is pressure or persuade through forceful
 aeterna_definition('jay', ['A jay is a noisy, colorful bird of the crow family.']).
 aeterna_definition('jazz', ['Jazz is music of African-American origin marked by improvisation and syncopated rhythms.']).
 aeterna_definition('jazzy', ['Jazzy is bright, colorful, and showy.']).
-aeterna_definition('jealousy', ['Jealousy is resentment of another\'s advantages. It is a kind of emotion, and like all emotions it is abstract and felt.', 'Jealousy is resentment of another\'s advantages. It is a kind of emotion. Like all emotions, it is abstract and felt.']).
+aeterna_definition('jealousy', ['Jealousy is resentment of another\'s advantages. It is a kind of emotion. Like all emotions, it is abstract and felt.', 'Jealousy is resentment of another\'s advantages. It is a kind of emotion, and like all emotions it is abstract and felt.']).
 aeterna_definition('jeep', ['A jeep is a small sturdy vehicle suited to rough terrain. Like all vehicles, it is mobile and man-made.']).
 aeterna_definition('jellyfish', ['A jellyfish is a free-swimming sea creature with a gelatinous body and tentacles. It is a kind of animal, and like all animals it is animate and mobile.']).
 aeterna_definition('jenny', ['A jenny is a female donkey.']).
 aeterna_definition('jerky', ['Jerky is moving with sudden, irregular stops and starts.']).
 aeterna_definition('jersey', ['A jersey is a knitted upper garment; a shirt worn by a sports team.']).
-aeterna_definition('jet', ['Jet is of a glossy deep-black color. It is a kind of aircraft, and like all vehicles it is mobile and man-made.', 'Jet is of a glossy deep-black color. It is a kind of aircraft. Like all vehicles, it is mobile and man-made.']).
+aeterna_definition('jet', ['Jet is of a glossy deep-black color. It is a kind of aircraft. Like all vehicles, it is mobile and man-made.', 'Jet is of a glossy deep-black color. It is a kind of aircraft, and like all vehicles it is mobile and man-made.']).
 aeterna_definition('jew', ['A jew is a member of the Jewish people or follower of Judaism.']).
 aeterna_definition('jeweler', ['A jeweler is a person who makes or sells jewelry and watches.']).
 aeterna_definition('jigsaw', ['A jigsaw is a puzzle of interlocking pieces forming a picture.']).
@@ -2221,7 +2221,7 @@ aeterna_definition('job', ['A job is a paid position of regular employment.']).
 aeterna_definition('joint', ['Joint is shared or held in common.']).
 aeterna_definition('journalism', ['Journalism is the activity of reporting news.']).
 aeterna_definition('journalist', ['A journalist is a person who writes for newspapers or broadcasts news.']).
-aeterna_definition('joy', ['A joy is a feeling of great pleasure and happiness. It is a kind of emotion, and like all emotions it is abstract and felt.', 'A joy is a feeling of great pleasure and happiness. It is a kind of emotion. Like all emotions, it is abstract and felt.']).
+aeterna_definition('joy', ['A joy is a feeling of great pleasure and happiness. It is a kind of emotion. Like all emotions, it is abstract and felt.', 'A joy is a feeling of great pleasure and happiness. It is a kind of emotion, and like all emotions it is abstract and felt.']).
 aeterna_definition('joystick', ['A joystick is a lever for controlling a machine or game.']).
 aeterna_definition('jubilant', ['Jubilant is feeling or expressing great happiness.']).
 aeterna_definition('judo', ['A judo is a combat sport of unarmed throwing and grappling.']).
@@ -2241,7 +2241,7 @@ aeterna_definition('jutting', ['Jutting is extending out beyond a surface.']).
 aeterna_definition('juvenile', ['Juvenile is relating to young people; childish.']).
 aeterna_definition('kale', ['A kale is a hardy leafy green vegetable.']).
 aeterna_definition('kangaroo', ['A kangaroo is a large leaping marsupial of Australia. Like all mammals, it is warm-blooded and live-bearing.']).
-aeterna_definition('kayak', ['A kayak is a narrow canoe propelled with a double-bladed paddle. It is a kind of vessel, and like all vehicles it is mobile and man-made.', 'A kayak is a narrow canoe propelled with a double-bladed paddle. It is a kind of vessel. Like all vehicles, it is mobile and man-made.']).
+aeterna_definition('kayak', ['A kayak is a narrow canoe propelled with a double-bladed paddle. It is a kind of vessel. Like all vehicles, it is mobile and man-made.', 'A kayak is a narrow canoe propelled with a double-bladed paddle. It is a kind of vessel, and like all vehicles it is mobile and man-made.']).
 aeterna_definition('keeper', ['A keeper is a person who manages or looks after something.']).
 aeterna_definition('keg', ['A keg is a small barrel.']).
 aeterna_definition('kernel', ['Kernel is the softer, edible part within the shell of a seed or nut.']).
@@ -2260,7 +2260,7 @@ aeterna_definition('kin', ['Kin is one\'s family and relations.']).
 aeterna_definition('kind', ['Kind is having a friendly, generous nature.']).
 aeterna_definition('kindergarten', ['A kindergarten is a school for young children.']).
 aeterna_definition('kindly', ['Kindly is kind, warm-hearted, and gentle.']).
-aeterna_definition('king', ['A king is a large penguin second in size only to the emperor. It is a kind of ruler, and like all humans it is intelligent and bipedal.', 'A king is a large penguin second in size only to the emperor. It is a kind of ruler. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('king', ['A king is a large penguin second in size only to the emperor. It is a kind of ruler. Like all humans, it is intelligent and bipedal.', 'A king is a large penguin second in size only to the emperor. It is a kind of ruler, and like all humans it is intelligent and bipedal.']).
 aeterna_definition('kingdom', ['A kingdom is a country or territory ruled by a king or queen.']).
 aeterna_definition('kingfisher', ['A kingfisher is a brightly colored bird that dives for fish.']).
 aeterna_definition('kiosk', ['A kiosk is a small stand for selling goods or providing information.']).
@@ -2299,7 +2299,7 @@ aeterna_definition('laborer', ['A laborer is a person doing unskilled manual wor
 aeterna_definition('laboring', ['Laboring is working hard; struggling.']).
 aeterna_definition('labrador', ['A labrador is a popular retriever breed of dog.']).
 aeterna_definition('lacking', ['Lacking is missing or deficient in something.']).
-aeterna_definition('ladybug', ['A ladybug is a small round beetle, usually red with black spots. It is a kind of insect, and like all insects it is cold-blooded and six-legged.', 'A ladybug is a small round beetle, usually red with black spots. It is a kind of insect. Like all insects, it is cold-blooded and six-legged.']).
+aeterna_definition('ladybug', ['A ladybug is a small round beetle, usually red with black spots. It is a kind of insect. Like all insects, it is cold-blooded and six-legged.', 'A ladybug is a small round beetle, usually red with black spots. It is a kind of insect, and like all insects it is cold-blooded and six-legged.']).
 aeterna_definition('lager', ['A lager is a light effervescent beer brewed by cold fermentation.']).
 aeterna_definition('lagoon', ['A lagoon is a shallow body of water separated from the sea by a reef or sandbar.']).
 aeterna_definition('lake', ['A lake is a large body of water surrounded by land. It is a kind of body of water.']).
@@ -2336,7 +2336,7 @@ aeterna_definition('latitude', ['Latitude is scope for freedom of action or thou
 aeterna_definition('latterly', ['Latterly is recently; in the later part of a period.']).
 aeterna_definition('lava', ['Lava is molten rock that flows from a volcano, or the rock it forms when it cools.']).
 aeterna_definition('lavatory', ['A lavatory is a room with a toilet and washbasin.']).
-aeterna_definition('lavender', ['A lavender is an aromatic shrub with spikes of small purple flowers. It is a kind of flower, and like all plants it is rooted and immobile.', 'A lavender is an aromatic shrub with spikes of small purple flowers. It is a kind of flower. Like all plants, it is rooted and immobile.']).
+aeterna_definition('lavender', ['A lavender is an aromatic shrub with spikes of small purple flowers. It is a kind of flower. Like all plants, it is rooted and immobile.', 'A lavender is an aromatic shrub with spikes of small purple flowers. It is a kind of flower, and like all plants it is rooted and immobile.']).
 aeterna_definition('law', ['A law is a rule established by authority and recognized by a community.']).
 aeterna_definition('lawsuit', ['A lawsuit is a claim or dispute brought before a court.']).
 aeterna_definition('lawyer', ['A lawyer is a person who practices or advises on the law. Like all humans, it is intelligent and bipedal.']).
@@ -2365,12 +2365,12 @@ aeterna_definition('legging', ['A legging is a tight stretchy garment for the le
 aeterna_definition('legislature', ['Legislature is the lawmaking body of a state.']).
 aeterna_definition('lego', ['A lego is a plastic interlocking building brick.']).
 aeterna_definition('lemon', ['A lemon is a yellow citrus fruit with a sour taste. Like all foods, it is edible.']).
-aeterna_definition('lemonade', ['A lemonade is a drink made from lemon juice, water, and sugar. It is a kind of beverage, and like all beverages it is liquid and drinkable.', 'A lemonade is a drink made from lemon juice, water, and sugar. It is a kind of beverage. Like all beverages, it is liquid and drinkable.']).
+aeterna_definition('lemonade', ['A lemonade is a drink made from lemon juice, water, and sugar. It is a kind of beverage. Like all beverages, it is liquid and drinkable.', 'A lemonade is a drink made from lemon juice, water, and sugar. It is a kind of beverage, and like all beverages it is liquid and drinkable.']).
 aeterna_definition('leonine', ['Leonine is relating to or resembling a lion.']).
-aeterna_definition('leopard', ['A leopard is a large spotted wild cat of Africa and Asia. It is a kind of feline, and like all mammals it is warm-blooded and live-bearing.', 'A leopard is a large spotted wild cat of Africa and Asia. It is a kind of feline. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('leopard', ['A leopard is a large spotted wild cat of Africa and Asia. It is a kind of feline. Like all mammals, it is warm-blooded and live-bearing.', 'A leopard is a large spotted wild cat of Africa and Asia. It is a kind of feline, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('lesson', ['A lesson is a period of instruction; something learned from experience.']).
 aeterna_definition('letter', ['A letter is a written message sent by mail.']).
-aeterna_definition('lettuce', ['A lettuce is a leafy salad plant. It is a kind of vegetable, and like all foods it is edible.', 'A lettuce is a leafy salad plant. It is a kind of vegetable. Like all foods, it is edible.']).
+aeterna_definition('lettuce', ['A lettuce is a leafy salad plant. It is a kind of vegetable. Like all foods, it is edible.', 'A lettuce is a leafy salad plant. It is a kind of vegetable, and like all foods it is edible.']).
 aeterna_definition('levee', ['A levee is an embankment to prevent a river overflowing.']).
 aeterna_definition('lever', ['A lever is a bar used to prise or move something.']).
 aeterna_definition('leviathan', ['A leviathan is a huge mythical sea monster.']).
@@ -2379,7 +2379,7 @@ aeterna_definition('liberation', ['Liberation is the act of setting someone free
 aeterna_definition('libertine', ['Libertine is morally unrestrained; dissolute.']).
 aeterna_definition('liberty', ['Liberty is freedom from oppression or restriction.']).
 aeterna_definition('librarian', ['A librarian is a person who manages or assists in a library.']).
-aeterna_definition('library', ['A library is a place where books are kept for reading. It is a kind of building, and like all buildings it is man-made and immobile.', 'A library is a place where books are kept for reading. It is a kind of building. Like all buildings, it is man-made and immobile.']).
+aeterna_definition('library', ['A library is a place where books are kept for reading. It is a kind of building. Like all buildings, it is man-made and immobile.', 'A library is a place where books are kept for reading. It is a kind of building, and like all buildings it is man-made and immobile.']).
 aeterna_definition('lichen', ['A lichen is a crusty plantlike growth on rocks and trees.']).
 aeterna_definition('licorice', ['A licorice is a chewy candy flavored with a sweet plant root.']).
 aeterna_definition('lid', ['A lid is a removable cover for a container.']).
@@ -2409,7 +2409,7 @@ aeterna_definition('lineage', ['Lineage is direct descent from an ancestor.']).
 aeterna_definition('lingering', ['Lingering is lasting a long time; slow to end.']).
 aeterna_definition('linguistics', ['Linguistics is the scientific study of language.']).
 aeterna_definition('link', ['A link is a connection between things.']).
-aeterna_definition('lion', ['A lion is a large wild cat of Africa, the male having a mane. It is a kind of feline, and like all mammals it is warm-blooded and live-bearing.', 'A lion is a large wild cat of Africa, the male having a mane. It is a kind of feline. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('lion', ['A lion is a large wild cat of Africa, the male having a mane. It is a kind of feline. Like all mammals, it is warm-blooded and live-bearing.', 'A lion is a large wild cat of Africa, the male having a mane. It is a kind of feline, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('lioness', ['A lioness is a female lion.']).
 aeterna_definition('lip', ['Lip is either of the two fleshy edges of the mouth.']).
 aeterna_definition('listener', ['A listener is a person who listens.']).
@@ -2446,7 +2446,7 @@ aeterna_definition('loquat', ['A loquat is a small yellow plum-like fruit.']).
 aeterna_definition('lord', ['A lord is a man of noble rank or high office; a master or ruler.']).
 aeterna_definition('loss', ['Loss is the fact of losing something.']).
 aeterna_definition('lotus', ['A lotus is an aquatic plant with large floating flowers.']).
-aeterna_definition('love', ['A love is an intense feeling of deep affection. It is a kind of emotion, and like all emotions it is abstract and felt.', 'A love is an intense feeling of deep affection. It is a kind of emotion. Like all emotions, it is abstract and felt.']).
+aeterna_definition('love', ['A love is an intense feeling of deep affection. It is a kind of emotion. Like all emotions, it is abstract and felt.', 'A love is an intense feeling of deep affection. It is a kind of emotion, and like all emotions it is abstract and felt.']).
 aeterna_definition('lovebird', ['A lovebird is a small affectionate African parrot.']).
 aeterna_definition('loving', ['Loving is feeling or showing deep affection.']).
 aeterna_definition('loyalty', ['Loyalty is faithfulness to a person or cause.']).
@@ -2469,7 +2469,7 @@ aeterna_definition('macaron', ['A macaron is a light almond meringue sandwich co
 aeterna_definition('macaroni', ['Macaroni is short tube-shaped pasta.']).
 aeterna_definition('machete', ['A machete is a broad heavy knife used as a tool or weapon.']).
 aeterna_definition('machiavellian', ['Machiavellian is cunning and unscrupulous in scheming.']).
-aeterna_definition('machine', ['A machine is an apparatus using power to perform a task. It is a kind of device, and like all artifacts it is inanimate and lifeless.', 'A machine is an apparatus using power to perform a task. It is a kind of device. Like all artifacts, it is inanimate and lifeless.']).
+aeterna_definition('machine', ['A machine is an apparatus using power to perform a task. It is a kind of device. Like all artifacts, it is inanimate and lifeless.', 'A machine is an apparatus using power to perform a task. It is a kind of device, and like all artifacts it is inanimate and lifeless.']).
 aeterna_definition('machinist', ['A machinist is a person who operates machinery.']).
 aeterna_definition('mackerel', ['A mackerel is an oily saltwater food fish.']).
 aeterna_definition('maddening', ['Maddening is extremely annoying or frustrating.']).
@@ -2500,7 +2500,7 @@ aeterna_definition('malignant', ['Malignant is harmful and likely to spread; spi
 aeterna_definition('mallard', ['A mallard is a common wild duck, ancestor of domestic ducks.']).
 aeterna_definition('mammal', ['A mammal is a warm-blooded vertebrate that nourishes young with milk.']).
 aeterna_definition('mammoth', ['A mammoth is a large extinct elephant with long curved tusks.']).
-aeterna_definition('man', ['A man is an adult human male. It is a kind of person, and like all humans it is intelligent and bipedal.', 'A man is an adult human male. It is a kind of person. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('man', ['A man is an adult human male. It is a kind of person. Like all humans, it is intelligent and bipedal.', 'A man is an adult human male. It is a kind of person, and like all humans it is intelligent and bipedal.']).
 aeterna_definition('manager', ['A manager is a person who controls an organization or team.']).
 aeterna_definition('mandrill', ['A mandrill is a large monkey with a brightly colored face and rump.']).
 aeterna_definition('mango', ['A mango is a sweet juicy tropical stone fruit. Like all foods, it is edible.']).
@@ -2510,7 +2510,7 @@ aeterna_definition('manhunt', ['A manhunt is an organized search for a person, e
 aeterna_definition('manifesto', ['A manifesto is a public declaration of policy and aims.']).
 aeterna_definition('mankind', ['Mankind is human beings considered collectively.']).
 aeterna_definition('manor', ['A manor is a large country house with lands.']).
-aeterna_definition('mansion', ['A mansion is a large, impressive house. It is a kind of building, and like all buildings it is man-made and immobile.', 'A mansion is a large, impressive house. It is a kind of building. Like all buildings, it is man-made and immobile.']).
+aeterna_definition('mansion', ['A mansion is a large, impressive house. It is a kind of building. Like all buildings, it is man-made and immobile.', 'A mansion is a large, impressive house. It is a kind of building, and like all buildings it is man-made and immobile.']).
 aeterna_definition('mantelpiece', ['A mantelpiece is a structure of wood or stone framing a fireplace.']).
 aeterna_definition('mantle', ['Mantle is cover or envelop as with a cloak.']).
 aeterna_definition('manual', ['A manual is a book of instructions.']).
@@ -2610,7 +2610,7 @@ aeterna_definition('mic', ['A mic is a device for converting sound into a signal
 aeterna_definition('microchip', ['A microchip is a tiny wafer of semiconductor holding electronic circuits.']).
 aeterna_definition('microphone', ['A microphone is an instrument for converting sound into electrical signals.']).
 aeterna_definition('microscope', ['A microscope is an instrument for viewing very small objects.']).
-aeterna_definition('microwave', ['A microwave is an oven that heats food using microwaves. It is a kind of appliance, and like all machines it is man-made and powered.', 'A microwave is an oven that heats food using microwaves. It is a kind of appliance. Like all machines, it is man-made and powered.']).
+aeterna_definition('microwave', ['A microwave is an oven that heats food using microwaves. It is a kind of appliance. Like all machines, it is man-made and powered.', 'A microwave is an oven that heats food using microwaves. It is a kind of appliance, and like all machines it is man-made and powered.']).
 aeterna_definition('midge', ['A midge is a tiny two-winged fly that often swarms.']).
 aeterna_definition('midtown', ['Midtown is the central area of a city between downtown and uptown.']).
 aeterna_definition('midwife', ['A midwife is a person trained to assist women in childbirth.']).
@@ -2730,7 +2730,7 @@ aeterna_definition('murky', ['Murky is dark and gloomy; obscure.']).
 aeterna_definition('murmuring', ['Murmuring is making a low, continuous, indistinct sound.']).
 aeterna_definition('muscle', ['Muscle is body tissue that contracts to produce movement.']).
 aeterna_definition('museum', ['A museum is a building where objects of interest are displayed. Like all buildings, it is man-made and immobile.']).
-aeterna_definition('mushroom', ['A mushroom is a fungus with a stalk and cap, some kinds eaten as food. It is a kind of vegetable, and like all foods it is edible.', 'A mushroom is a fungus with a stalk and cap, some kinds eaten as food. It is a kind of vegetable. Like all foods, it is edible.']).
+aeterna_definition('mushroom', ['A mushroom is a fungus with a stalk and cap, some kinds eaten as food. It is a kind of vegetable. Like all foods, it is edible.', 'A mushroom is a fungus with a stalk and cap, some kinds eaten as food. It is a kind of vegetable, and like all foods it is edible.']).
 aeterna_definition('music', ['Music is vocal or instrumental sounds combined for beauty of form.']).
 aeterna_definition('musician', ['A musician is a person who plays or composes music. Like all humans, it is intelligent and bipedal.']).
 aeterna_definition('muskmelon', ['A muskmelon is a sweet netted melon such as the cantaloupe.']).
@@ -2783,7 +2783,7 @@ aeterna_definition('nickel', ['A nickel is a silvery-white metallic element.']).
 aeterna_definition('nickname', ['A nickname is a familiar or humorous name for a person or thing.']).
 aeterna_definition('niece', ['A niece is a daughter of one\'s brother or sister.']).
 aeterna_definition('night', ['Night is the period of darkness between sunset and sunrise.']).
-aeterna_definition('nightgown', ['A nightgown is a loose garment worn in bed by women or children. It is a kind of nightclothes, and like all artifacts it is man-made and inanimate.', 'A nightgown is a loose garment worn in bed by women or children. It is a kind of nightclothes. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('nightgown', ['A nightgown is a loose garment worn in bed by women or children. It is a kind of nightclothes. Like all artifacts, it is man-made and inanimate.', 'A nightgown is a loose garment worn in bed by women or children. It is a kind of nightclothes, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('nightingale', ['A nightingale is a small thrush celebrated for its melodious song.']).
 aeterna_definition('nightshirt', ['A nightshirt is a long shirt worn in bed.']).
 aeterna_definition('nightstand', ['A nightstand is a small bedside table.']).
@@ -2878,7 +2878,7 @@ aeterna_definition('omen', ['An omen is a sign of a future event.']).
 aeterna_definition('omnipotent', ['Omnipotent is having unlimited power.']).
 aeterna_definition('omniscient', ['Omniscient is knowing everything.']).
 aeterna_definition('one', ['One is being or amounting to 1 in number.']).
-aeterna_definition('onion', ['An onion is a pungent edible bulb used in cooking. It is a kind of vegetable, and like all foods it is edible.', 'An onion is a pungent edible bulb used in cooking. It is a kind of vegetable. Like all foods, it is edible.']).
+aeterna_definition('onion', ['An onion is a pungent edible bulb used in cooking. It is a kind of vegetable. Like all foods, it is edible.', 'An onion is a pungent edible bulb used in cooking. It is a kind of vegetable, and like all foods it is edible.']).
 aeterna_definition('onset', ['Onset is the beginning of something.']).
 aeterna_definition('onslaught', ['An onslaught is a fierce or destructive attack.']).
 aeterna_definition('opal', ['An opal is a gemstone with iridescent colors.']).
@@ -2916,7 +2916,7 @@ aeterna_definition('outlook', ['An outlook is a person\'s point of view; the pro
 aeterna_definition('outpost', ['An outpost is a small remote settlement or station.']).
 aeterna_definition('outset', ['Outset is the start of something.']).
 aeterna_definition('outsider', ['An outsider is a person who does not belong to a group.']).
-aeterna_definition('oven', ['An oven is an enclosed compartment for baking or heating. It is a kind of appliance, and like all machines it is man-made and powered.', 'An oven is an enclosed compartment for baking or heating. It is a kind of appliance. Like all machines, it is man-made and powered.']).
+aeterna_definition('oven', ['An oven is an enclosed compartment for baking or heating. It is a kind of appliance. Like all machines, it is man-made and powered.', 'An oven is an enclosed compartment for baking or heating. It is a kind of appliance, and like all machines it is man-made and powered.']).
 aeterna_definition('overcoat', ['An overcoat is a long warm coat worn over other clothes.']).
 aeterna_definition('overconfident', ['Overconfident is excessively sure of oneself.']).
 aeterna_definition('overdose', ['An overdose is a dangerously excessive dose of a drug.']).
@@ -2945,7 +2945,7 @@ aeterna_definition('pain', ['Pain is highly unpleasant physical or emotional sen
 aeterna_definition('painter', ['A painter is a person who paints buildings or creates pictures. Like all humans, it is intelligent and bipedal.']).
 aeterna_definition('painting', ['A painting is a picture made with paint.']).
 aeterna_definition('pair', ['Pair is join or arrange in twos.']).
-aeterna_definition('pajamas', ['A pajamas is a loose jacket and trousers worn for sleeping. It is a kind of nightclothes, and like all artifacts it is man-made and inanimate.', 'A pajamas is a loose jacket and trousers worn for sleeping. It is a kind of nightclothes. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('pajamas', ['A pajamas is a loose jacket and trousers worn for sleeping. It is a kind of nightclothes. Like all artifacts, it is man-made and inanimate.', 'A pajamas is a loose jacket and trousers worn for sleeping. It is a kind of nightclothes, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('palace', ['Palace is the official residence of a ruler or grand house.']).
 aeterna_definition('pale', ['Pale is light in color; lacking intensity.']).
 aeterna_definition('pallid', ['Pallid is pale, especially from illness; lacking vitality.']).
@@ -2971,7 +2971,7 @@ aeterna_definition('paramedic', ['A paramedic is a person trained to give emerge
 aeterna_definition('paramount', ['Paramount is more important than anything else; supreme.']).
 aeterna_definition('parasol', ['A parasol is a light umbrella used for shade from the sun.']).
 aeterna_definition('parcel', ['A parcel is a wrapped package.']).
-aeterna_definition('parent', ['A parent is a father or mother. It is a kind of adult, and like all humans it is intelligent and bipedal.', 'A parent is a father or mother. It is a kind of adult. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('parent', ['A parent is a father or mother. It is a kind of adult. Like all humans, it is intelligent and bipedal.', 'A parent is a father or mother. It is a kind of adult, and like all humans it is intelligent and bipedal.']).
 aeterna_definition('parfait', ['A parfait is a layered dessert served in a tall glass.']).
 aeterna_definition('parish', ['A parish is a small administrative district with its own church and clergy.']).
 aeterna_definition('park', ['A park is a public area of land for recreation.']).
@@ -2991,7 +2991,7 @@ aeterna_definition('passage', ['A passage is a corridor or way through.']).
 aeterna_definition('passport', ['A passport is an official document permitting a citizen to travel abroad.']).
 aeterna_definition('password', ['A password is a secret string used to gain access to a system.']).
 aeterna_definition('past', ['Past is the time that has gone by.']).
-aeterna_definition('pasta', ['A pasta is a dough of flour and water formed into shapes. It is a kind of food, and like all foods it is edible.', 'A pasta is a dough of flour and water formed into shapes. It is a kind of food. Like all foods, it is edible.']).
+aeterna_definition('pasta', ['A pasta is a dough of flour and water formed into shapes. It is a kind of food. Like all foods, it is edible.', 'A pasta is a dough of flour and water formed into shapes. It is a kind of food, and like all foods it is edible.']).
 aeterna_definition('pastry', ['A pastry is a baked dough of flour, fat, and water.']).
 aeterna_definition('patchy', ['Patchy is existing or happening in small, irregular areas.']).
 aeterna_definition('patently', ['Patently is clearly; obviously.']).
@@ -3009,7 +3009,7 @@ aeterna_definition('paw', ['Paw is touch or scrape with a paw or hand clumsily.'
 aeterna_definition('pea', ['A pea is a small round green seed eaten as a vegetable. Like all foods, it is edible.']).
 aeterna_definition('peace', ['Peace is freedom from disturbance; tranquility.']).
 aeterna_definition('peach', ['A peach is a soft juicy stone fruit with downy skin. Like all foods, it is edible.']).
-aeterna_definition('peacock', ['A peacock is a male peafowl with a spectacular fan of tail feathers. It is a kind of bird, and like all birds it is warm-blooded and feathered.', 'A peacock is a male peafowl with a spectacular fan of tail feathers. It is a kind of bird. Like all birds, it is warm-blooded and feathered.']).
+aeterna_definition('peacock', ['A peacock is a male peafowl with a spectacular fan of tail feathers. It is a kind of bird. Like all birds, it is warm-blooded and feathered.', 'A peacock is a male peafowl with a spectacular fan of tail feathers. It is a kind of bird, and like all birds it is warm-blooded and feathered.']).
 aeterna_definition('peak', ['Peak is the pointed top of a mountain.']).
 aeterna_definition('pealing', ['Pealing is ringing loudly, as bells.']).
 aeterna_definition('pear', ['A pear is a sweet fruit that is narrow at the top and rounded at the base. Like all foods, it is edible.']).
@@ -3028,10 +3028,10 @@ aeterna_definition('pelvis', ['Pelvis is the large bony structure at the base of
 aeterna_definition('pen', ['A pen is an instrument for writing with ink.']).
 aeterna_definition('penalty', ['A penalty is a punishment imposed for breaking a law or rule.']).
 aeterna_definition('penetrating', ['Penetrating is having or showing keen insight; piercing.']).
-aeterna_definition('penguin', ['A penguin is a flightless seabird of the southern hemisphere that swims. It is a kind of bird, and like all birds it is warm-blooded and feathered.', 'A penguin is a flightless seabird of the southern hemisphere that swims. It is a kind of bird. Like all birds, it is warm-blooded and feathered.']).
+aeterna_definition('penguin', ['A penguin is a flightless seabird of the southern hemisphere that swims. It is a kind of bird. Like all birds, it is warm-blooded and feathered.', 'A penguin is a flightless seabird of the southern hemisphere that swims. It is a kind of bird, and like all birds it is warm-blooded and feathered.']).
 aeterna_definition('penitent', ['Penitent is feeling sorrow for wrongdoing.']).
 aeterna_definition('peony', ['A peony is a garden plant with large showy globe-shaped flowers.']).
-aeterna_definition('pepper', ['A pepper is a pungent spice or a fleshy edible capsicum. It is a kind of vegetable, and like all foods it is edible.', 'A pepper is a pungent spice or a fleshy edible capsicum. It is a kind of vegetable. Like all foods, it is edible.']).
+aeterna_definition('pepper', ['A pepper is a pungent spice or a fleshy edible capsicum. It is a kind of vegetable. Like all foods, it is edible.', 'A pepper is a pungent spice or a fleshy edible capsicum. It is a kind of vegetable, and like all foods it is edible.']).
 aeterna_definition('peppermint', ['A peppermint is an aromatic mint used for flavoring.']).
 aeterna_definition('perception', ['Perception is the ability to perceive; an interpretation.']).
 aeterna_definition('perfection', ['Perfection is the state of being flawless.']).
@@ -3111,7 +3111,7 @@ aeterna_definition('planetarium', ['A planetarium is a building for showing the 
 aeterna_definition('plankton', ['Plankton is tiny organisms drifting in the sea, eaten by many animals.']).
 aeterna_definition('plant', ['A plant is a living organism such as a tree, flower, or grass. Like all organisms, it is alive and mortal.']).
 aeterna_definition('plantain', ['A plantain is a starchy banana-like fruit cooked as food.']).
-aeterna_definition('plate', ['A plate is a flat dish for food. It is a kind of container, and like all artifacts it is man-made and inanimate.', 'A plate is a flat dish for food. It is a kind of container. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('plate', ['A plate is a flat dish for food. It is a kind of container. Like all artifacts, it is man-made and inanimate.', 'A plate is a flat dish for food. It is a kind of container, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('plateau', ['A plateau is an area of relatively level high ground.']).
 aeterna_definition('platform', ['A platform is a raised level surface where passengers board trains.']).
 aeterna_definition('platinum', ['A platinum is a precious silvery-white metallic element.']).
@@ -3178,7 +3178,7 @@ aeterna_definition('postponement', ['Postponement is the action of delaying an e
 aeterna_definition('postulate', ['A postulate is a thing assumed as true as a basis for reasoning.']).
 aeterna_definition('postwoman', ['A postwoman is a woman who delivers the mail.']).
 aeterna_definition('pot', ['A pot is a deep round container for cooking or storage.']).
-aeterna_definition('potato', ['A potato is a starchy edible tuber. It is a kind of vegetable, and like all foods it is edible.', 'A potato is a starchy edible tuber. It is a kind of vegetable. Like all foods, it is edible.']).
+aeterna_definition('potato', ['A potato is a starchy edible tuber. It is a kind of vegetable. Like all foods, it is edible.', 'A potato is a starchy edible tuber. It is a kind of vegetable, and like all foods it is edible.']).
 aeterna_definition('potent', ['Potent is having great power or influence.']).
 aeterna_definition('pouch', ['A pouch is a small flexible bag.']).
 aeterna_definition('poult', ['A poult is a young turkey or other domestic fowl.']).
@@ -3208,7 +3208,7 @@ aeterna_definition('prescient', ['Prescient is having knowledge of events before
 aeterna_definition('prescription', ['A prescription is a doctor\'s written authorization for medicine.']).
 aeterna_definition('present', ['A present is a thing given to someone as a gift.']).
 aeterna_definition('preserve', ['A preserve is a fruit conserved with sugar; jam.']).
-aeterna_definition('president', ['The president is the elected head of a republic. It is a kind of leader, and like all humans it is intelligent and bipedal.', 'The president is the elected head of a republic. It is a kind of leader. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('president', ['The president is the elected head of a republic. It is a kind of leader. Like all humans, it is intelligent and bipedal.', 'The president is the elected head of a republic. It is a kind of leader, and like all humans it is intelligent and bipedal.']).
 aeterna_definition('press', ['Press is the news media collectively.']).
 aeterna_definition('pressing', ['Pressing is requiring quick or immediate action.']).
 aeterna_definition('pressure', ['Pressure is the continuous force exerted on or against something.']).
@@ -3219,14 +3219,14 @@ aeterna_definition('prevailing', ['Prevailing is existing or most common at a pa
 aeterna_definition('prevalent', ['Prevalent is widespread in a particular area or time.']).
 aeterna_definition('prevention', ['Prevention is the action of stopping something from happening.']).
 aeterna_definition('prey', ['A prey is an animal that is hunted and killed by another for food.']).
-aeterna_definition('pride', ['A pride is a feeling of deep satisfaction in one\'s achievements or qualities. It is a kind of emotion, and like all emotions it is abstract and felt.', 'A pride is a feeling of deep satisfaction in one\'s achievements or qualities. It is a kind of emotion. Like all emotions, it is abstract and felt.']).
-aeterna_definition('priest', ['A priest is an ordained minister of religion. It is a kind of person, and like all humans it is intelligent and bipedal.', 'A priest is an ordained minister of religion. It is a kind of person. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('pride', ['A pride is a feeling of deep satisfaction in one\'s achievements or qualities. It is a kind of emotion. Like all emotions, it is abstract and felt.', 'A pride is a feeling of deep satisfaction in one\'s achievements or qualities. It is a kind of emotion, and like all emotions it is abstract and felt.']).
+aeterna_definition('priest', ['A priest is an ordained minister of religion. It is a kind of person. Like all humans, it is intelligent and bipedal.', 'A priest is an ordained minister of religion. It is a kind of person, and like all humans it is intelligent and bipedal.']).
 aeterna_definition('primate', ['A primate is a mammal of the order including apes, monkeys, and humans. Like all mammals, it is warm-blooded and live-bearing.']).
 aeterna_definition('primrose', ['A primrose is a pale yellow woodland flower of early spring.']).
 aeterna_definition('principal', ['Principal is the head of a school.']).
 aeterna_definition('principle', ['A principle is a fundamental truth or rule of conduct.']).
 aeterna_definition('print', ['A print is a printed picture or design.']).
-aeterna_definition('printer', ['A printer is a machine that produces printed copies from a computer. It is a kind of device, and like all machines it is man-made and powered.', 'A printer is a machine that produces printed copies from a computer. It is a kind of device. Like all machines, it is man-made and powered.']).
+aeterna_definition('printer', ['A printer is a machine that produces printed copies from a computer. It is a kind of device. Like all machines, it is man-made and powered.', 'A printer is a machine that produces printed copies from a computer. It is a kind of device, and like all machines it is man-made and powered.']).
 aeterna_definition('prison', ['A prison is a building where people are confined as punishment. Like all buildings, it is man-made and immobile.']).
 aeterna_definition('prisoner', ['A prisoner is a person confined in prison or held captive.']).
 aeterna_definition('privacy', ['Privacy is the state of being free from observation.']).
@@ -3242,7 +3242,7 @@ aeterna_definition('produce', ['Produce is fresh fruits and vegetables.']).
 aeterna_definition('product', ['A product is a thing made for sale; a result.']).
 aeterna_definition('production', ['Production is the action of making or manufacturing goods.']).
 aeterna_definition('professional', ['A professional is a person engaged in a skilled occupation requiring training.']).
-aeterna_definition('professor', ['A professor is a senior academic teacher in a university. It is a kind of person, and like all humans it is intelligent and bipedal.', 'A professor is a senior academic teacher in a university. It is a kind of person. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('professor', ['A professor is a senior academic teacher in a university. It is a kind of person. Like all humans, it is intelligent and bipedal.', 'A professor is a senior academic teacher in a university. It is a kind of person, and like all humans it is intelligent and bipedal.']).
 aeterna_definition('proficient', ['Proficient is competent and skilled in an activity.']).
 aeterna_definition('profit', ['A profit is a financial gain after costs are deducted.']).
 aeterna_definition('programmer', ['A programmer is a person who writes computer programs.']).
@@ -3269,7 +3269,7 @@ aeterna_definition('psychologist', ['A psychologist is an expert in the study of
 aeterna_definition('psychology', ['Psychology is the scientific study of the mind and behavior.']).
 aeterna_definition('pub', ['A pub is an establishment serving alcoholic drinks.']).
 aeterna_definition('public', ['Public is ordinary people in general.']).
-aeterna_definition('publication', ['A publication is a printed work issued for sale. It is a kind of document, and like all artifacts it is man-made and inanimate.', 'A publication is a printed work issued for sale. It is a kind of document. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('publication', ['A publication is a printed work issued for sale. It is a kind of document. Like all artifacts, it is man-made and inanimate.', 'A publication is a printed work issued for sale. It is a kind of document, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('puck', ['A puck is a man-made object.']).
 aeterna_definition('pudding', ['A pudding is a sweet creamy or baked dessert.']).
 aeterna_definition('puddle', ['A puddle is a small pool of liquid, especially rainwater.']).
@@ -3293,7 +3293,7 @@ aeterna_definition('pushy', ['Pushy is excessively assertive or aggressive.']).
 aeterna_definition('putsch', ['A putsch is a violent attempt to overthrow a government.']).
 aeterna_definition('puzzle', ['A puzzle is a game or problem designed to test ingenuity.']).
 aeterna_definition('puzzling', ['Puzzling is causing confusion or difficulty understanding.']).
-aeterna_definition('pyramid', ['A pyramid is a solid figure with a polygon base and triangular sides meeting at a point. It is a kind of shape, and like all shapes it is abstract.', 'A pyramid is a solid figure with a polygon base and triangular sides meeting at a point. It is a kind of shape. Like all shapes, it is abstract.']).
+aeterna_definition('pyramid', ['A pyramid is a solid figure with a polygon base and triangular sides meeting at a point. It is a kind of shape. Like all shapes, it is abstract.', 'A pyramid is a solid figure with a polygon base and triangular sides meeting at a point. It is a kind of shape, and like all shapes it is abstract.']).
 aeterna_definition('pyre', ['A pyre is a heap of wood for burning a body.']).
 aeterna_definition('python', ['A python is a large nonvenomous snake that kills by constriction. Like all reptiles, it is cold-blooded and scaly.']).
 aeterna_definition('quaggy', ['Quaggy is marshy, soft, and yielding underfoot.']).
@@ -3400,11 +3400,11 @@ aeterna_definition('record', ['A record is a documented account, as of a patient
 aeterna_definition('recovering', ['Recovering is returning to health or a normal state.']).
 aeterna_definition('recovery', ['A recovery is a return to health after illness or injury.']).
 aeterna_definition('recruit', ['A recruit is a newly enlisted member.']).
-aeterna_definition('rectangle', ['A rectangle is a plane figure with four right angles and opposite sides equal. It is a kind of shape, and like all shapes it is abstract.', 'A rectangle is a plane figure with four right angles and opposite sides equal. It is a kind of shape. Like all shapes, it is abstract.']).
+aeterna_definition('rectangle', ['A rectangle is a plane figure with four right angles and opposite sides equal. It is a kind of shape. Like all shapes, it is abstract.', 'A rectangle is a plane figure with four right angles and opposite sides equal. It is a kind of shape, and like all shapes it is abstract.']).
 aeterna_definition('recurrent', ['Recurrent is occurring repeatedly.']).
 aeterna_definition('recurrently', ['Recurrently is repeatedly; periodically.']).
 aeterna_definition('redirect', ['Redirect is direct to a different place or purpose.']).
-aeterna_definition('redwood', ['A redwood is a towering evergreen conifer of California. It is a kind of tree, and like all plants it is rooted and immobile.', 'A redwood is a towering evergreen conifer of California. It is a kind of tree. Like all plants, it is rooted and immobile.']).
+aeterna_definition('redwood', ['A redwood is a towering evergreen conifer of California. It is a kind of tree. Like all plants, it is rooted and immobile.', 'A redwood is a towering evergreen conifer of California. It is a kind of tree, and like all plants it is rooted and immobile.']).
 aeterna_definition('reed', ['A reed is a tall water-loving grass with a hollow stem.']).
 aeterna_definition('reedy', ['Reedy is thin and high in tone; full of reeds.']).
 aeterna_definition('reentry', ['Reentry is the act of entering again.']).
@@ -3463,7 +3463,7 @@ aeterna_definition('resort', ['A resort is a place for holidays and recreation.'
 aeterna_definition('respite', ['A respite is a short period of rest or relief.']).
 aeterna_definition('resplendent', ['Resplendent is attractive and impressive through splendor.']).
 aeterna_definition('response', ['A response is a reaction or answer.']).
-aeterna_definition('restaurant', ['A restaurant is a place where meals are served to customers. It is a kind of building, and like all buildings it is man-made and immobile.', 'A restaurant is a place where meals are served to customers. It is a kind of building. Like all buildings, it is man-made and immobile.']).
+aeterna_definition('restaurant', ['A restaurant is a place where meals are served to customers. It is a kind of building. Like all buildings, it is man-made and immobile.', 'A restaurant is a place where meals are served to customers. It is a kind of building, and like all buildings it is man-made and immobile.']).
 aeterna_definition('restroom', ['A restroom is a public toilet.']).
 aeterna_definition('result', ['A result is a consequence or outcome of an action.']).
 aeterna_definition('resurgent', ['Resurgent is increasing or reviving after a period of decline.']).
@@ -3501,7 +3501,7 @@ aeterna_definition('riddle', ['A riddle is a puzzling question posed as a puzzle
 aeterna_definition('ride', ['A ride is a journey in a vehicle or on an animal.']).
 aeterna_definition('ridge', ['A ridge is a long, narrow elevated strip of land.']).
 aeterna_definition('rife', ['Rife is widespread, especially of something bad.']).
-aeterna_definition('rifle', ['Rifle is search through hurriedly while stealing. It is a kind of gun, and like all weapons it is man-made and dangerous.', 'Rifle is search through hurriedly while stealing. It is a kind of gun. Like all weapons, it is man-made and dangerous.']).
+aeterna_definition('rifle', ['Rifle is search through hurriedly while stealing. It is a kind of gun. Like all weapons, it is man-made and dangerous.', 'Rifle is search through hurriedly while stealing. It is a kind of gun, and like all weapons it is man-made and dangerous.']).
 aeterna_definition('right', ['A right is a moral or legal entitlement.']).
 aeterna_definition('ring', ['A ring is a circular band worn on the finger.']).
 aeterna_definition('rink', ['A rink is a surface for skating.']).
@@ -3516,18 +3516,18 @@ aeterna_definition('rivet', ['A rivet is a metal pin for fastening plates togeth
 aeterna_definition('riveting', ['Riveting is completely engrossing; compelling.']).
 aeterna_definition('roaring', ['Roaring is making a loud, deep sound; flourishing.']).
 aeterna_definition('robe', ['A robe is a long loose outer garment.']).
-aeterna_definition('robin', ['A robin is a small songbird with a red breast. It is a kind of bird, and like all birds it is warm-blooded and feathered.', 'A robin is a small songbird with a red breast. It is a kind of bird. Like all birds, it is warm-blooded and feathered.']).
+aeterna_definition('robin', ['A robin is a small songbird with a red breast. It is a kind of bird. Like all birds, it is warm-blooded and feathered.', 'A robin is a small songbird with a red breast. It is a kind of bird, and like all birds it is warm-blooded and feathered.']).
 aeterna_definition('robot', ['A robot is a machine capable of carrying out tasks automatically. Like all machines, it is man-made and powered.']).
 aeterna_definition('rock', ['Rock is the hard mineral material of the earth\'s crust.']).
 aeterna_definition('rocker', ['A rocker is a chair mounted on curved bands so that it rocks.']).
-aeterna_definition('rocket', ['A rocket is a vehicle propelled by the ejection of burning gases. It is a kind of spacecraft, and like all vehicles it is mobile and man-made.', 'A rocket is a vehicle propelled by the ejection of burning gases. It is a kind of spacecraft. Like all vehicles, it is mobile and man-made.']).
+aeterna_definition('rocket', ['A rocket is a vehicle propelled by the ejection of burning gases. It is a kind of spacecraft. Like all vehicles, it is mobile and man-made.', 'A rocket is a vehicle propelled by the ejection of burning gases. It is a kind of spacecraft, and like all vehicles it is mobile and man-made.']).
 aeterna_definition('roe', ['Roe is the eggs of a fish eaten as food.']).
 aeterna_definition('role', ['Role is the function or part played by a person in a situation.']).
 aeterna_definition('roof', ['Roof is the top covering of a building.']).
 aeterna_definition('roofer', ['A roofer is a person who builds or repairs roofs.']).
 aeterna_definition('rook', ['A rook is a gregarious black crow with a bare grey face.']).
 aeterna_definition('room', ['A room is a part of a building enclosed by walls.']).
-aeterna_definition('rooster', ['A rooster is an adult male chicken. It is a kind of bird, and like all birds it is warm-blooded and feathered.', 'A rooster is an adult male chicken. It is a kind of bird. Like all birds, it is warm-blooded and feathered.']).
+aeterna_definition('rooster', ['A rooster is an adult male chicken. It is a kind of bird. Like all birds, it is warm-blooded and feathered.', 'A rooster is an adult male chicken. It is a kind of bird, and like all birds it is warm-blooded and feathered.']).
 aeterna_definition('root', ['Root is the underground part of a plant.']).
 aeterna_definition('rose', ['A rose is a fragrant flower borne on a thorny shrub. Like all plants, it is rooted and immobile.']).
 aeterna_definition('rosemary', ['A rosemary is a fragrant evergreen herb.']).
@@ -3560,7 +3560,7 @@ aeterna_definition('rutabaga', ['A rutabaga is a large yellow root vegetable; sw
 aeterna_definition('rye', ['A rye is a hardy cereal grass used for flour and fodder.']).
 aeterna_definition('sack', ['A sack is a large bag of strong material.']).
 aeterna_definition('saddle', ['Saddle is burden with a responsibility.']).
-aeterna_definition('sadness', ['Sadness is the condition or quality of being sad. It is a kind of emotion, and like all emotions it is abstract and felt.', 'Sadness is the condition or quality of being sad. It is a kind of emotion. Like all emotions, it is abstract and felt.']).
+aeterna_definition('sadness', ['Sadness is the condition or quality of being sad. It is a kind of emotion. Like all emotions, it is abstract and felt.', 'Sadness is the condition or quality of being sad. It is a kind of emotion, and like all emotions it is abstract and felt.']).
 aeterna_definition('safe', ['Safe is protected from danger or harm.']).
 aeterna_definition('safety', ['Safety is the condition of being protected from harm.']).
 aeterna_definition('saffron', ['A saffron is an orange-yellow spice from crocus stigmas.']).
@@ -3579,7 +3579,7 @@ aeterna_definition('saloon', ['A saloon is a place where alcoholic drinks are so
 aeterna_definition('salsa', ['A salsa is a spicy sauce of tomatoes, onion, and peppers.']).
 aeterna_definition('salt', ['A salt is a white crystalline seasoning of sodium chloride.']).
 aeterna_definition('salutation', ['A salutation is a gesture or word of greeting.']).
-aeterna_definition('sandal', ['A sandal is a light shoe with straps holding the sole to the foot. It is a kind of footwear, and like all artifacts it is man-made and inanimate.', 'A sandal is a light shoe with straps holding the sole to the foot. It is a kind of footwear. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('sandal', ['A sandal is a light shoe with straps holding the sole to the foot. It is a kind of footwear. Like all artifacts, it is man-made and inanimate.', 'A sandal is a light shoe with straps holding the sole to the foot. It is a kind of footwear, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('sandstone', ['A sandstone is a sedimentary rock formed of compacted sand.']).
 aeterna_definition('sandstorm', ['A sandstorm is a strong wind carrying clouds of sand.']).
 aeterna_definition('sandwich', ['Sandwich is two slices of bread with a filling between them.']).
@@ -3617,7 +3617,7 @@ aeterna_definition('scanner', ['A scanner is a device that converts documents in
 aeterna_definition('scanty', ['Scanty is small or insufficient in amount.']).
 aeterna_definition('scar', ['A scar is a mark left on the skin after a wound has healed.']).
 aeterna_definition('scarcely', ['Scarcely is only just; almost not.']).
-aeterna_definition('scarf', ['A scarf is a length of fabric worn around the neck. It is a kind of garment, and like all artifacts it is man-made and inanimate.', 'A scarf is a length of fabric worn around the neck. It is a kind of garment. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('scarf', ['A scarf is a length of fabric worn around the neck. It is a kind of garment. Like all artifacts, it is man-made and inanimate.', 'A scarf is a length of fabric worn around the neck. It is a kind of garment, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('scarlet', ['A scarlet is a bright red color.']).
 aeterna_definition('scarp', ['A scarp is a steep slope or cliff.']).
 aeterna_definition('scent', ['A scent is a distinctive, often pleasant smell.']).
@@ -3625,7 +3625,7 @@ aeterna_definition('schedule', ['Schedule is plan for a particular time.']).
 aeterna_definition('scheming', ['Scheming is given to making secret, devious plans.']).
 aeterna_definition('scholar', ['A scholar is a learned person, especially a specialist in a subject.']).
 aeterna_definition('scholarship', ['A scholarship is a grant of financial support awarded to a student.']).
-aeterna_definition('school', ['A school is an institution for educating children. It is a kind of building, and like all buildings it is man-made and immobile.', 'A school is an institution for educating children. It is a kind of building. Like all buildings, it is man-made and immobile.']).
+aeterna_definition('school', ['A school is an institution for educating children. It is a kind of building. Like all buildings, it is man-made and immobile.', 'A school is an institution for educating children. It is a kind of building, and like all buildings it is man-made and immobile.']).
 aeterna_definition('schoolhouse', ['A schoolhouse is a building used as a school, especially a small one.']).
 aeterna_definition('schooling', ['Schooling is education received at school.']).
 aeterna_definition('schooner', ['A schooner is a sailing ship with two or more masts.']).
@@ -3727,10 +3727,10 @@ aeterna_definition('shaver', ['A shaver is an electric razor.']).
 aeterna_definition('shawl', ['A shawl is a piece of fabric worn over the shoulders or head.']).
 aeterna_definition('shear', ['A shear is a large cutting tool.']).
 aeterna_definition('shed', ['A shed is a simple roofed structure for storage or shelter.']).
-aeterna_definition('sheep', ['A sheep is a domesticated mammal kept for its wool and meat. It is a kind of ungulate, and like all mammals it is warm-blooded and live-bearing.', 'A sheep is a domesticated mammal kept for its wool and meat. It is a kind of ungulate. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('sheep', ['A sheep is a domesticated mammal kept for its wool and meat. It is a kind of ungulate. Like all mammals, it is warm-blooded and live-bearing.', 'A sheep is a domesticated mammal kept for its wool and meat. It is a kind of ungulate, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('sheer', ['A sheer is a very thin, translucent fabric.']).
 aeterna_definition('sheet', ['A sheet is a large rectangular piece of fabric or paper.']).
-aeterna_definition('shelf', ['A shelf is a flat horizontal surface for holding objects. It is a kind of furniture, and like all artifacts it is man-made and inanimate.', 'A shelf is a flat horizontal surface for holding objects. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('shelf', ['A shelf is a flat horizontal surface for holding objects. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.', 'A shelf is a flat horizontal surface for holding objects. It is a kind of furniture, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('shelving', ['A shelving is a set of shelves.']).
 aeterna_definition('shepherd', ['A shepherd is a herding dog breed, such as the German shepherd.']).
 aeterna_definition('sherbet', ['A sherbet is a frozen dessert of fruit and sugar.']).
@@ -3744,7 +3744,7 @@ aeterna_definition('shirt', ['A shirt is a garment for the upper body. Like all 
 aeterna_definition('shivering', ['Shivering is trembling, especially from cold or fear.']).
 aeterna_definition('shock', ['Shock is cause to feel surprised and upset.']).
 aeterna_definition('shocking', ['Shocking is causing indignation or disgust.']).
-aeterna_definition('shoe', ['A shoe is an outer covering for the foot. It is a kind of footwear, and like all artifacts it is man-made and inanimate.', 'A shoe is an outer covering for the foot. It is a kind of footwear. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('shoe', ['A shoe is an outer covering for the foot. It is a kind of footwear. Like all artifacts, it is man-made and inanimate.', 'A shoe is an outer covering for the foot. It is a kind of footwear, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('shop', ['A shop is a building where goods are sold.']).
 aeterna_definition('shore', ['Shore is the land along the edge of a sea or lake.']).
 aeterna_definition('short', ['A short is a garment covering the hips and thighs.']).
@@ -3765,7 +3765,7 @@ aeterna_definition('shrunken', ['Shrunken is having become smaller through contr
 aeterna_definition('shutter', ['A shutter is a hinged cover for a window.']).
 aeterna_definition('siamang', ['A siamang is a large black gibbon of Southeast Asia.']).
 aeterna_definition('sibilant', ['Sibilant is making or characterized by a hissing sound.']).
-aeterna_definition('sibling', ['A sibling is a brother or sister. It is a kind of person, and like all humans it is intelligent and bipedal.', 'A sibling is a brother or sister. It is a kind of person. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('sibling', ['A sibling is a brother or sister. It is a kind of person. Like all humans, it is intelligent and bipedal.', 'A sibling is a brother or sister. It is a kind of person, and like all humans it is intelligent and bipedal.']).
 aeterna_definition('sickening', ['Sickening is causing disgust or revulsion.']).
 aeterna_definition('sickle', ['A sickle is a curved blade with a short handle for cutting grain or grass.']).
 aeterna_definition('side', ['Side is one of the surfaces or halves of a thing; a secondary aspect.']).
@@ -3867,10 +3867,10 @@ aeterna_definition('socialism', ['A socialism is a system of social ownership of
 aeterna_definition('socialist', ['A socialist is a supporter of socialism.']).
 aeterna_definition('society', ['Society is people living together in an ordered community.']).
 aeterna_definition('sociology', ['Sociology is the study of society and social behavior.']).
-aeterna_definition('sock', ['A sock is a soft covering for the foot worn inside a shoe. It is a kind of garment, and like all artifacts it is man-made and inanimate.', 'A sock is a soft covering for the foot worn inside a shoe. It is a kind of garment. Like all artifacts, it is man-made and inanimate.']).
-aeterna_definition('soda', ['A soda is a sweet carbonated soft drink. It is a kind of beverage, and like all beverages it is liquid and drinkable.', 'A soda is a sweet carbonated soft drink. It is a kind of beverage. Like all beverages, it is liquid and drinkable.']).
+aeterna_definition('sock', ['A sock is a soft covering for the foot worn inside a shoe. It is a kind of garment. Like all artifacts, it is man-made and inanimate.', 'A sock is a soft covering for the foot worn inside a shoe. It is a kind of garment, and like all artifacts it is man-made and inanimate.']).
+aeterna_definition('soda', ['A soda is a sweet carbonated soft drink. It is a kind of beverage. Like all beverages, it is liquid and drinkable.', 'A soda is a sweet carbonated soft drink. It is a kind of beverage, and like all beverages it is liquid and drinkable.']).
 aeterna_definition('sodium', ['Sodium is the salty mineral element found in table salt.']).
-aeterna_definition('sofa', ['A sofa is a long padded seat with a back and arms. It is a kind of furniture, and like all artifacts it is man-made and inanimate.', 'A sofa is a long padded seat with a back and arms. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('sofa', ['A sofa is a long padded seat with a back and arms. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.', 'A sofa is a long padded seat with a back and arms. It is a kind of furniture, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('software', ['Software is the programs and instructions used by a computer.']).
 aeterna_definition('soldier', ['A soldier is a person who serves in an army. Like all humans, it is intelligent and bipedal.']).
 aeterna_definition('solely', ['Solely is only; exclusively.']).
@@ -3905,7 +3905,7 @@ aeterna_definition('spanish', ['Spanish is the people or language of Spain.']).
 aeterna_definition('spark', ['A spark is a small fiery particle thrown off by a fire.']).
 aeterna_definition('sparkle', ['A sparkle is a glittering flash of light.']).
 aeterna_definition('sparkling', ['Sparkling is shining brightly with flashes of light.']).
-aeterna_definition('sparrow', ['A sparrow is a small brownish songbird common in towns. It is a kind of bird, and like all birds it is warm-blooded and feathered.', 'A sparrow is a small brownish songbird common in towns. It is a kind of bird. Like all birds, it is warm-blooded and feathered.']).
+aeterna_definition('sparrow', ['A sparrow is a small brownish songbird common in towns. It is a kind of bird. Like all birds, it is warm-blooded and feathered.', 'A sparrow is a small brownish songbird common in towns. It is a kind of bird, and like all birds it is warm-blooded and feathered.']).
 aeterna_definition('spatula', ['A spatula is a flat flexible utensil for lifting or spreading food.']).
 aeterna_definition('speaker', ['A speaker is a device that converts electrical signals into sound.']).
 aeterna_definition('spear', ['A spear is a kind of weapon. Like all weapons, it is man-made and dangerous.']).
@@ -3953,7 +3953,7 @@ aeterna_definition('spur', ['Spur is urge or encourage to action.']).
 aeterna_definition('spy', ['A spy is a person who secretly gathers information about an enemy or rival.']).
 aeterna_definition('squad', ['A squad is a small group working as a team.']).
 aeterna_definition('squalid', ['Squalid is extremely dirty and wretched.']).
-aeterna_definition('square', ['A square is an open public area in a town. It is a kind of shape, and like all shapes it is abstract.', 'A square is an open public area in a town. It is a kind of shape. Like all shapes, it is abstract.']).
+aeterna_definition('square', ['A square is an open public area in a town. It is a kind of shape. Like all shapes, it is abstract.', 'A square is an open public area in a town. It is a kind of shape, and like all shapes it is abstract.']).
 aeterna_definition('squid', ['A squid is a fast-swimming sea creature with ten tentacles.']).
 aeterna_definition('squirrel', ['A squirrel is a tree-dwelling rodent with a bushy tail. Like all mammals, it is warm-blooded and live-bearing.']).
 aeterna_definition('squishy', ['Squishy is soft and easily squashed.']).
@@ -3995,7 +3995,7 @@ aeterna_definition('stealthy', ['Stealthy is acting or done quietly and secretly
 aeterna_definition('steam', ['Steam is cook or treat with vapor; move under steam power.']).
 aeterna_definition('steamroll', ['Steamroll is force through by crushing opposition.']).
 aeterna_definition('steamy', ['Steamy is producing or full of steam; hot and humid.']).
-aeterna_definition('steel', ['A steel is a hard, strong alloy of iron and carbon. It is a kind of metal, and like all metals it is solid and conductive.', 'A steel is a hard, strong alloy of iron and carbon. It is a kind of metal. Like all metals, it is solid and conductive.']).
+aeterna_definition('steel', ['A steel is a hard, strong alloy of iron and carbon. It is a kind of metal. Like all metals, it is solid and conductive.', 'A steel is a hard, strong alloy of iron and carbon. It is a kind of metal, and like all metals it is solid and conductive.']).
 aeterna_definition('steer', ['A steer is a castrated male of cattle raised for beef.']).
 aeterna_definition('stein', ['A stein is a large beer mug, often with a lid.']).
 aeterna_definition('stem', ['Stem is the main upward-growing part of a plant.']).
@@ -4029,7 +4029,7 @@ aeterna_definition('stomach', ['Stomach is the organ where food is digested afte
 aeterna_definition('stone', ['A stone is a hard solid piece of mineral matter.']).
 aeterna_definition('stonewall', ['Stonewall is delay or block by refusing to cooperate.']).
 aeterna_definition('stony', ['Stony is showing no emotion; covered with stones.']).
-aeterna_definition('stool', ['A stool is a seat without a back or arms. It is a kind of furniture, and like all artifacts it is man-made and inanimate.', 'A stool is a seat without a back or arms. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('stool', ['A stool is a seat without a back or arms. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.', 'A stool is a seat without a back or arms. It is a kind of furniture, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('stopwatch', ['A stopwatch is a watch for timing intervals precisely.']).
 aeterna_definition('storage', ['A storage is a space for keeping things.']).
 aeterna_definition('store', ['A store is a place where goods are sold.']).
@@ -4055,7 +4055,7 @@ aeterna_definition('stringent', ['Stringent is strict, precise, and demanding.']
 aeterna_definition('stripe', ['Stripe is mark with bands of color.']).
 aeterna_definition('stripy', ['Stripy is marked with stripes.']).
 aeterna_definition('stronghold', ['A stronghold is a place that is well fortified.']).
-aeterna_definition('structure', ['A structure is a building or other constructed object. It is a kind of artifact, and like all artifacts it is man-made and inanimate.', 'A structure is a building or other constructed object. It is a kind of artifact. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('structure', ['A structure is a building or other constructed object. It is a kind of artifact. Like all artifacts, it is man-made and inanimate.', 'A structure is a building or other constructed object. It is a kind of artifact, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('strudel', ['A strudel is a pastry of thin dough rolled around a filling.']).
 aeterna_definition('struggle', ['A struggle is a prolonged effort or conflict to achieve something.']).
 aeterna_definition('stubbornness', ['Stubbornness is dogged determination not to change one\'s mind.']).
@@ -4082,7 +4082,7 @@ aeterna_definition('sudoku', ['A sudoku is a number-placement puzzle.']).
 aeterna_definition('suffocating', ['Suffocating is oppressive and stifling.']).
 aeterna_definition('sugar', ['A sugar is a sweet crystalline carbohydrate used to sweeten food. Like all foods, it is edible.']).
 aeterna_definition('sugarcane', ['A sugarcane is a tall tropical grass cultivated for its sugar.']).
-aeterna_definition('suit', ['A suit is a set of matching jacket and trousers. It is a kind of garment, and like all artifacts it is man-made and inanimate.', 'A suit is a set of matching jacket and trousers. It is a kind of garment. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('suit', ['A suit is a set of matching jacket and trousers. It is a kind of garment. Like all artifacts, it is man-made and inanimate.', 'A suit is a set of matching jacket and trousers. It is a kind of garment, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('suitcase', ['A suitcase is a rectangular case with a handle for carrying clothes.']).
 aeterna_definition('sultana', ['A sultana is a pale seedless dried grape.']).
 aeterna_definition('sum', ['A sum is a particular total amount.']).
@@ -4181,8 +4181,8 @@ aeterna_definition('taste', ['Taste is the sensation of flavor; discernment. It 
 aeterna_definition('tavern', ['A tavern is an inn or public house.']).
 aeterna_definition('tax', ['A tax is a compulsory contribution to government revenue.']).
 aeterna_definition('taxation', ['Taxation is the levying of taxes.']).
-aeterna_definition('taxi', ['A taxi is a car licensed to carry passengers for a fare. It is a kind of vehicle, and like all vehicles it is mobile and man-made.', 'A taxi is a car licensed to carry passengers for a fare. It is a kind of vehicle. Like all vehicles, it is mobile and man-made.']).
-aeterna_definition('tea', ['A tea is a hot drink made by infusing dried leaves. It is a kind of beverage, and like all beverages it is liquid and drinkable.', 'A tea is a hot drink made by infusing dried leaves. It is a kind of beverage. Like all beverages, it is liquid and drinkable.']).
+aeterna_definition('taxi', ['A taxi is a car licensed to carry passengers for a fare. It is a kind of vehicle. Like all vehicles, it is mobile and man-made.', 'A taxi is a car licensed to carry passengers for a fare. It is a kind of vehicle, and like all vehicles it is mobile and man-made.']).
+aeterna_definition('tea', ['A tea is a hot drink made by infusing dried leaves. It is a kind of beverage. Like all beverages, it is liquid and drinkable.', 'A tea is a hot drink made by infusing dried leaves. It is a kind of beverage, and like all beverages it is liquid and drinkable.']).
 aeterna_definition('teacher', ['A teacher is a person who teaches, especially in a school. Like all humans, it is intelligent and bipedal.']).
 aeterna_definition('teacup', ['A teacup is a cup for drinking tea.']).
 aeterna_definition('teak', ['A teak is a tropical tree yielding hard durable timber.']).
@@ -4262,7 +4262,7 @@ aeterna_definition('tibia', ['Tibia is the shinbone, the inner of the two bones 
 aeterna_definition('ticket', ['A ticket is a printed slip giving the right to travel or admission.']).
 aeterna_definition('tide', ['Tide is the rise and fall of the sea caused by the moon.']).
 aeterna_definition('tie', ['A tie is a strip of fabric worn around the neck.']).
-aeterna_definition('tiger', ['A tiger is a very large striped wild cat of Asia. It is a kind of feline, and like all mammals it is warm-blooded and live-bearing.', 'A tiger is a very large striped wild cat of Asia. It is a kind of feline. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('tiger', ['A tiger is a very large striped wild cat of Asia. It is a kind of feline. Like all mammals, it is warm-blooded and live-bearing.', 'A tiger is a very large striped wild cat of Asia. It is a kind of feline, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('tights', ['A tights is a close-fitting garment covering the legs.']).
 aeterna_definition('tigress', ['A tigress is a female tiger.']).
 aeterna_definition('tilapia', ['A tilapia is a freshwater food fish.']).
@@ -4270,7 +4270,7 @@ aeterna_definition('time', ['Time is the indefinite continued progress of existe
 aeterna_definition('timer', ['A timer is a device that measures time intervals.']).
 aeterna_definition('timestamp', ['Timestamp is mark with the date and time of an event.']).
 aeterna_definition('timetable', ['A timetable is a schedule of times of events or activities.']).
-aeterna_definition('tin', ['A tin is a soft, silvery-white metallic element. It is a kind of metal, and like all metals it is solid and conductive.', 'A tin is a soft, silvery-white metallic element. It is a kind of metal. Like all metals, it is solid and conductive.']).
+aeterna_definition('tin', ['A tin is a soft, silvery-white metallic element. It is a kind of metal. Like all metals, it is solid and conductive.', 'A tin is a soft, silvery-white metallic element. It is a kind of metal, and like all metals it is solid and conductive.']).
 aeterna_definition('tinkling', ['Tinkling is making light, clear ringing sounds.']).
 aeterna_definition('tint', ['A tint is a shade or variety of a color.']).
 aeterna_definition('tip', ['Tip is cause to lean; give a gratuity; provide a hint.']).
@@ -4302,7 +4302,7 @@ aeterna_definition('tongs', ['A tongs is a tool with two arms joined for grippin
 aeterna_definition('tongue', ['Tongue is the muscular organ in the mouth used for tasting and speaking.']).
 aeterna_definition('tonight', ['Tonight is the night of the present day.']).
 aeterna_definition('tonsil', ['Tonsil is either of two masses of tissue at the back of the throat.']).
-aeterna_definition('tool', ['A tool is a device used to carry out a particular function. It is a kind of artifact, and like all artifacts it is inanimate and lifeless.', 'A tool is a device used to carry out a particular function. It is a kind of artifact. Like all artifacts, it is inanimate and lifeless.']).
+aeterna_definition('tool', ['A tool is a device used to carry out a particular function. It is a kind of artifact. Like all artifacts, it is inanimate and lifeless.', 'A tool is a device used to carry out a particular function. It is a kind of artifact, and like all artifacts it is inanimate and lifeless.']).
 aeterna_definition('tooth', ['Tooth is any of the hard structures in the jaws used for biting.']).
 aeterna_definition('toothsome', ['Toothsome is pleasant to taste; delicious.']).
 aeterna_definition('topper', ['A topper is a decorative ornament placed on top of something.']).
@@ -4320,7 +4320,7 @@ aeterna_definition('tour', ['Tour is travel through visiting places of interest.
 aeterna_definition('tournament', ['A tournament is a series of contests for a championship.']).
 aeterna_definition('tow', ['Tow is pull along behind with a rope or chain.']).
 aeterna_definition('towel', ['A towel is an absorbent cloth for drying.']).
-aeterna_definition('tower', ['A tower is a tall narrow structure. It is a kind of building, and like all buildings it is man-made and immobile.', 'A tower is a tall narrow structure. It is a kind of building. Like all buildings, it is man-made and immobile.']).
+aeterna_definition('tower', ['A tower is a tall narrow structure. It is a kind of building. Like all buildings, it is man-made and immobile.', 'A tower is a tall narrow structure. It is a kind of building, and like all buildings it is man-made and immobile.']).
 aeterna_definition('towering', ['Towering is extremely tall or high.']).
 aeterna_definition('town', ['A town is a built-up area larger than a village.']).
 aeterna_definition('trachea', ['Trachea is the tube carrying air to the lungs; the windpipe.']).
@@ -4331,7 +4331,7 @@ aeterna_definition('tractor', ['A tractor is a powerful vehicle used to pull far
 aeterna_definition('trade', ['Trade is the buying and selling of goods and services.']).
 aeterna_definition('traffic', ['Traffic is the movement of vehicles or people; illicit trade.']).
 aeterna_definition('trail', ['A trail is a path through rough country.']).
-aeterna_definition('train', ['A train is a connected series of railway carriages. It is a kind of vehicle, and like all vehicles it is mobile and man-made.', 'A train is a connected series of railway carriages. It is a kind of vehicle. Like all vehicles, it is mobile and man-made.']).
+aeterna_definition('train', ['A train is a connected series of railway carriages. It is a kind of vehicle. Like all vehicles, it is mobile and man-made.', 'A train is a connected series of railway carriages. It is a kind of vehicle, and like all vehicles it is mobile and man-made.']).
 aeterna_definition('trainer', ['A trainer is a person who trains people or animals.']).
 aeterna_definition('training', ['Training is the process of teaching a skill or behavior.']).
 aeterna_definition('trait', ['A trait is a distinguishing quality or characteristic.']).
@@ -4353,7 +4353,7 @@ aeterna_definition('trembling', ['Trembling is shaking involuntarily, as from fe
 aeterna_definition('trenchant', ['Trenchant is vigorous and incisive in expression.']).
 aeterna_definition('trendy', ['Trendy is very fashionable or up to date.']).
 aeterna_definition('trial', ['A trial is a formal examination of evidence before a court.']).
-aeterna_definition('triangle', ['A triangle is a plane figure with three straight sides and three angles. It is a kind of shape, and like all shapes it is abstract.', 'A triangle is a plane figure with three straight sides and three angles. It is a kind of shape. Like all shapes, it is abstract.']).
+aeterna_definition('triangle', ['A triangle is a plane figure with three straight sides and three angles. It is a kind of shape. Like all shapes, it is abstract.', 'A triangle is a plane figure with three straight sides and three angles. It is a kind of shape, and like all shapes it is abstract.']).
 aeterna_definition('triceratops', ['A triceratops is a large horned plant-eating dinosaur with a bony frill.']).
 aeterna_definition('tricky', ['Tricky is requiring care and skill; deceptive.']).
 aeterna_definition('tricycle', ['A tricycle is a three-wheeled pedal vehicle.']).
@@ -4513,7 +4513,7 @@ aeterna_definition('vanity', ['A vanity is a dressing table with a mirror and dr
 aeterna_definition('vapor', ['A vapor is a substance suspended in the air as mist or steam.']).
 aeterna_definition('vase', ['A vase is a decorative container for holding cut flowers.']).
 aeterna_definition('veal', ['Veal is the meat of a calf.']).
-aeterna_definition('vegetable', ['A vegetable is an edible plant or part of a plant. It is a kind of food, and like all foods it is edible.', 'A vegetable is an edible plant or part of a plant. It is a kind of food. Like all foods, it is edible.']).
+aeterna_definition('vegetable', ['A vegetable is an edible plant or part of a plant. It is a kind of food. Like all foods, it is edible.', 'A vegetable is an edible plant or part of a plant. It is a kind of food, and like all foods it is edible.']).
 aeterna_definition('vegetarian', ['Vegetarian is consisting of or relating to a diet without meat.']).
 aeterna_definition('vegetate', ['Vegetate is live in a dull, inactive way.']).
 aeterna_definition('veggie', ['A veggie is an informal word for a vegetable.']).
@@ -4533,7 +4533,7 @@ aeterna_definition('versatile', ['Versatile is able to adapt to many functions o
 aeterna_definition('verse', ['Verse is writing arranged with a rhythm; a stanza.']).
 aeterna_definition('version', ['A version is a particular form of something differing from other forms; an account from one viewpoint.']).
 aeterna_definition('vertebra', ['Vertebra is any of the small bones forming the spine.']).
-aeterna_definition('vessel', ['A vessel is a container for holding liquid; a ship. It is a kind of vehicle, and like all vehicles it is mobile and man-made.', 'A vessel is a container for holding liquid; a ship. It is a kind of vehicle. Like all vehicles, it is mobile and man-made.']).
+aeterna_definition('vessel', ['A vessel is a container for holding liquid; a ship. It is a kind of vehicle. Like all vehicles, it is mobile and man-made.', 'A vessel is a container for holding liquid; a ship. It is a kind of vehicle, and like all vehicles it is mobile and man-made.']).
 aeterna_definition('vest', ['A vest is an undergarment for the upper body; a waistcoat.']).
 aeterna_definition('veteran', ['A veteran is a person with long experience; a former soldier.']).
 aeterna_definition('veterinarian', ['A veterinarian is a person qualified to treat sick or injured animals.']).
@@ -4550,7 +4550,7 @@ aeterna_definition('village', ['A village is a small community in a rural area, 
 aeterna_definition('villain', ['A villain is a wicked person, especially in a story.']).
 aeterna_definition('vine', ['A vine is a climbing or trailing plant with a long flexible stem.']).
 aeterna_definition('violent', ['Violent is using or involving great physical force.']).
-aeterna_definition('violet', ['A violet is a small wild plant with bluish-purple five-petaled flowers. It is a kind of flower, and like all plants it is rooted and immobile.', 'A violet is a small wild plant with bluish-purple five-petaled flowers. It is a kind of flower. Like all plants, it is rooted and immobile.']).
+aeterna_definition('violet', ['A violet is a small wild plant with bluish-purple five-petaled flowers. It is a kind of flower. Like all plants, it is rooted and immobile.', 'A violet is a small wild plant with bluish-purple five-petaled flowers. It is a kind of flower, and like all plants it is rooted and immobile.']).
 aeterna_definition('violinist', ['A violinist is a person who plays the violin.']).
 aeterna_definition('viper', ['A viper is a venomous snake with long hinged fangs. Like all reptiles, it is cold-blooded and scaly.']).
 aeterna_definition('virtually', ['Virtually is almost entirely; nearly.']).
@@ -4603,7 +4603,7 @@ aeterna_definition('walnut', ['A walnut is an edible wrinkled nut in a hard roun
 aeterna_definition('walrus', ['A walrus is a large marine mammal with long tusks and whiskers.']).
 aeterna_definition('wander', ['Wander is move about without a fixed course.']).
 aeterna_definition('wandering', ['Wandering is traveling aimlessly; meandering.']).
-aeterna_definition('wardrobe', ['A wardrobe is a tall cupboard for storing clothes. It is a kind of furniture, and like all artifacts it is man-made and inanimate.', 'A wardrobe is a tall cupboard for storing clothes. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.']).
+aeterna_definition('wardrobe', ['A wardrobe is a tall cupboard for storing clothes. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.', 'A wardrobe is a tall cupboard for storing clothes. It is a kind of furniture, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('warehouse', ['A warehouse is a large building for storing goods.']).
 aeterna_definition('warlike', ['Warlike is hostile and ready for conflict.']).
 aeterna_definition('warmth', ['Warmth is the quality of being moderately hot.']).
@@ -4616,7 +4616,7 @@ aeterna_definition('washroom', ['A washroom is a room with washing and toilet fa
 aeterna_definition('wasp', ['A wasp is a stinging winged insect with a narrow waist. Like all insects, it is cold-blooded and six-legged.']).
 aeterna_definition('waste', ['Waste is use carelessly or to no purpose.']).
 aeterna_definition('watch', ['A watch is a small timepiece worn on the wrist. It is a kind of look.']).
-aeterna_definition('water', ['A water is a clear tasteless liquid essential for life. It is a kind of beverage, and like all beverages it is liquid and drinkable.', 'A water is a clear tasteless liquid essential for life. It is a kind of beverage. Like all beverages, it is liquid and drinkable.']).
+aeterna_definition('water', ['A water is a clear tasteless liquid essential for life. It is a kind of beverage. Like all beverages, it is liquid and drinkable.', 'A water is a clear tasteless liquid essential for life. It is a kind of beverage, and like all beverages it is liquid and drinkable.']).
 aeterna_definition('watercress', ['A watercress is a peppery aquatic salad leaf.']).
 aeterna_definition('waterfall', ['A waterfall is a stream of water falling from a height. It is a kind of waterway.']).
 aeterna_definition('waterfowl', ['A waterfowl is a bird that lives on or near water, such as a duck or goose.']).
@@ -4631,7 +4631,7 @@ aeterna_definition('way', ['A way is a method, manner, or means; a road or route
 aeterna_definition('weakness', ['Weakness is the state of lacking strength.']).
 aeterna_definition('wealth', ['A wealth is an abundance of valuable possessions or money.']).
 aeterna_definition('wealthy', ['Wealthy is people who have a great deal of money, considered collectively.']).
-aeterna_definition('weapon', ['A weapon is an instrument used to inflict harm or to defend. It is a kind of artifact, and like all artifacts it is inanimate and lifeless.', 'A weapon is an instrument used to inflict harm or to defend. It is a kind of artifact. Like all artifacts, it is inanimate and lifeless.']).
+aeterna_definition('weapon', ['A weapon is an instrument used to inflict harm or to defend. It is a kind of artifact. Like all artifacts, it is inanimate and lifeless.', 'A weapon is an instrument used to inflict harm or to defend. It is a kind of artifact, and like all artifacts it is inanimate and lifeless.']).
 aeterna_definition('weasel', ['A weasel is a small slender carnivorous mammal.']).
 aeterna_definition('weather', ['Weather is the state of the atmosphere at a place and time.']).
 aeterna_definition('weave', ['Weave is form by interlacing threads; move in a winding course.']).
@@ -4654,7 +4654,7 @@ aeterna_definition('werewolf', ['A werewolf is a person who transforms into a wo
 aeterna_definition('west', ['West is the direction or region toward the sunset.']).
 aeterna_definition('wether', ['A wether is a castrated ram.']).
 aeterna_definition('wetland', ['Wetland is land consisting of marshes or swamps.']).
-aeterna_definition('whale', ['A whale is a very large marine mammal that breathes through a blowhole. It is a kind of cetacean, and like all mammals it is warm-blooded and live-bearing.', 'A whale is a very large marine mammal that breathes through a blowhole. It is a kind of cetacean. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('whale', ['A whale is a very large marine mammal that breathes through a blowhole. It is a kind of cetacean. Like all mammals, it is warm-blooded and live-bearing.', 'A whale is a very large marine mammal that breathes through a blowhole. It is a kind of cetacean, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('wharf', ['A wharf is a level structure at the water\'s edge for loading ships.']).
 aeterna_definition('wheat', ['A wheat is a cereal grass grown for its grain.']).
 aeterna_definition('wheedling', ['Wheedling is using flattery or coaxing to persuade.']).
@@ -4692,7 +4692,7 @@ aeterna_definition('windstorm', ['A windstorm is a storm with very strong winds 
 aeterna_definition('windsurf', ['Windsurf is ride on water on a board with an attached sail.']).
 aeterna_definition('windswept', ['Windswept is exposed to or swept by strong winds.']).
 aeterna_definition('windy', ['Windy is marked by strong wind.']).
-aeterna_definition('wine', ['A wine is an alcoholic drink made from fermented grapes. It is a kind of beverage, and like all beverages it is liquid and drinkable.', 'A wine is an alcoholic drink made from fermented grapes. It is a kind of beverage. Like all beverages, it is liquid and drinkable.']).
+aeterna_definition('wine', ['A wine is an alcoholic drink made from fermented grapes. It is a kind of beverage. Like all beverages, it is liquid and drinkable.', 'A wine is an alcoholic drink made from fermented grapes. It is a kind of beverage, and like all beverages it is liquid and drinkable.']).
 aeterna_definition('wink', ['Wink is close and open one eye quickly as a signal.']).
 aeterna_definition('winner', ['A winner is a person who wins.']).
 aeterna_definition('winning', ['Winning is attractive and charming; victorious.']).
@@ -4706,9 +4706,9 @@ aeterna_definition('witness', ['A witness is a person who sees an event or gives
 aeterna_definition('wizard', ['A wizard is a man with magical powers; an expert.']).
 aeterna_definition('wobbly', ['Wobbly is tending to move unsteadily; unstable.']).
 aeterna_definition('woebegone', ['Woebegone is looking sad, miserable, or dejected.']).
-aeterna_definition('wolf', ['A wolf is a wild carnivorous mammal of the dog family that hunts in packs. It is a kind of canine, and like all mammals it is warm-blooded and live-bearing.', 'A wolf is a wild carnivorous mammal of the dog family that hunts in packs. It is a kind of canine. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('wolf', ['A wolf is a wild carnivorous mammal of the dog family that hunts in packs. It is a kind of canine. Like all mammals, it is warm-blooded and live-bearing.', 'A wolf is a wild carnivorous mammal of the dog family that hunts in packs. It is a kind of canine, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('wolverine', ['A wolverine is a powerful stocky carnivore of the weasel family.']).
-aeterna_definition('woman', ['A woman is an adult human female. It is a kind of person, and like all humans it is intelligent and bipedal.', 'A woman is an adult human female. It is a kind of person. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('woman', ['A woman is an adult human female. It is a kind of person. Like all humans, it is intelligent and bipedal.', 'A woman is an adult human female. It is a kind of person, and like all humans it is intelligent and bipedal.']).
 aeterna_definition('wombat', ['A wombat is a stocky burrowing Australian marsupial.']).
 aeterna_definition('wonder', ['A wonder is a feeling of amazement and admiration.']).
 aeterna_definition('wonky', ['Wonky is crooked, unsteady, or not working properly.']).
@@ -4763,7 +4763,7 @@ aeterna_definition('yucky', ['Yucky is disgusting or unpleasant.']).
 aeterna_definition('zany', ['Zany is amusingly unconventional and idiosyncratic.']).
 aeterna_definition('zeal', ['Zeal is great energy or enthusiasm for a cause.']).
 aeterna_definition('zealot', ['A zealot is a person who is fanatical about a cause.']).
-aeterna_definition('zebra', ['A zebra is an African wild horse with black-and-white stripes. It is a kind of equine, and like all mammals it is warm-blooded and live-bearing.', 'A zebra is an African wild horse with black-and-white stripes. It is a kind of equine. Like all mammals, it is warm-blooded and live-bearing.']).
+aeterna_definition('zebra', ['A zebra is an African wild horse with black-and-white stripes. It is a kind of equine. Like all mammals, it is warm-blooded and live-bearing.', 'A zebra is an African wild horse with black-and-white stripes. It is a kind of equine, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('zeppelin', ['A zeppelin is a large rigid airship.']).
 aeterna_definition('zinc', ['A zinc is a bluish-white metallic element.']).
 aeterna_definition('zingy', ['Zingy is pleasantly stimulating, lively, or zesty.']).

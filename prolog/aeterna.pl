@@ -1,29 +1,22 @@
 % Aeterna, Eternity Edition: the rules she speaks by.
 %
-% A port of Lexi's Sermo plan machinery (Encephalon crates/lexi/src/answer/
-% sermo_reply.rs and speech.rs). Sermo proposes; these rules decide what
-% may be said:
+% A port of Lexi's plan machinery (Encephalon crates/lexi/src/answer/
+% sermo_reply.rs and speech.rs), without a language model:
 %
 %   * PLANS: a fixed set of reply kinds ("What do you like about rowing,
 %     Ada?"), filled from the turn's own words. A plan is said only if it
 %     FITS the turn (aeterna_plan_fits/2: its slots come from what the user
 %     said, its polarity matches, greetings answer greetings...). The host
-%     (Ada) has Sermo score the candidates and picks the likeliest.
-%   * FREE TEXT: Sermo's own words, said only past every guard
-%     (aeterna_free_fits/2): no claim, no life of her own, no name, number
-%     or feeling the user did not bring, no challenge.
-%   * WHO SHE IS: answered by rule (aeterna_identity/2); Sermo invents a
-%     name, so a reply that names its speaker is never said.
+%     (Ada) says the first candidate of the tier that fills the most slots.
+%   * WHO SHE IS: answered by rule (aeterna_identity/2).
 %
 % EXACT and MEASURED. Lexi reads the turn with the grammar engine; there is
 % no engine here. Everything that works on words alone is ported exactly
-% and checked against Lexi's own verdicts (tests/aeterna). Two parts lean on
-% the engine and are approximations, measured against it:
-%   * which words fill the slots (aeterna_people/2, aeterna_things/2) use
-%     the engine's word classes (aeterna_data.pl) and a little context,
-%     where Lexi uses the engine's tagger;
-%   * free text is not judged for grammar; the engine's word classes stand
-%     in for its tags (unknown words, numbers, names).
+% and checked against Lexi's own verdicts (tests/aeterna). One part leans on
+% the engine and is an approximation, measured against it: which words fill
+% the slots (aeterna_people/2, aeterna_things/2) use the engine's word
+% classes (aeterna_data.pl) and a little context, where Lexi uses the
+% engine's tagger.
 %
 % ISO Prolog: runs on Scryer Prolog and ada-prolog. Needs unicode.pl and
 % aeterna_data.pl. Text is passed as atoms.
@@ -37,12 +30,6 @@ aeterna_member(X, [X|_]).
 aeterna_member(X, [_|Xs]) :- aeterna_member(X, Xs).
 
 aeterna_memberchk(X, L) :- aeterna_member(X, L), !.
-
-aeterna_len([], 0).
-aeterna_len([_|Xs], N) :- aeterna_len(Xs, M), N is M + 1.
-
-aeterna_nth0(0, [X|_], X) :- !.
-aeterna_nth0(N, [_|Xs], X) :- N > 0, M is N - 1, aeterna_nth0(M, Xs, X).
 
 aeterna_reverse(L, R) :- aeterna_reverse(L, [], R).
 aeterna_reverse([], A, A).
@@ -189,9 +176,6 @@ aeterna_list(greeting, [hi, hello, hey, hiya, howdy, morning, evening, afternoon
 aeterna_list(thanks, [thanks, thank, cheers, appreciate, grateful]).
 aeterna_list(farewell, [bye, goodbye, later, night, farewell, off, leaving, care, heading]).
 aeterna_list(introduction, ['i\'m', am, name, 'name\'s', call, called]).
-aeterna_list(feeling_words, [happy, sad, excited, worried, tired, upset, angry, nervous, anxious, scared,
-    proud, glad, thrilled, afraid, lonely, bored, stressed, frustrated, depressed,
-    disappointed, jealous, hurt, sick, exhausted, miserable]).
 aeterna_list(trouble, [sad, worried, tired, upset, angry, nervous, anxious, scared, afraid, lonely,
     bored, stressed, frustrated, depressed, disappointed, jealous, hurt, sick,
     exhausted, miserable, shattered, awful, terrible, bad, worse, worst, lost,
@@ -199,12 +183,6 @@ aeterna_list(trouble, [sad, worried, tired, upset, angry, nervous, anxious, scar
     keeps, busy, late, hard, difficult, pain, cold, flu, fired]).
 aeterna_list(reactions, [that, 'that\'s', sounds, oh, wow, nice, great, congratulations, good, what, how, aw,
     ouch, lovely, cool, awesome, alright, ok, okay, well, ah]).
-% Questions that only ask the user to go on engage any turn (a closed list:
-% "How are you?" and "What do you like?" still do not; none presumes trouble).
-aeterna_list(go_on_openers, [what, 'what\'s', how]).
-aeterna_list(go_on_words, [happened, happen, did, do, does, you, see, mean, is, was, it, that, going, on, up,
-    so, then, next, the]).
-aeterna_list(cheer, [great, glad, awesome, cool, fun, wonderful, amazing, congratulations, nice, exciting]).
 aeterna_list(ing_nouns, [wedding, meeting, morning, evening, building, ceiling, ring, king, thing, string,
     spring, wing, sibling, pudding, earring, clothing, lightning, feeling, evening,
     painting, booking, filling, icing, stuffing, dumpling, railing, awning, sling]).
@@ -225,10 +203,6 @@ aeterna_list(saw, [saw, visited, watched, museum, zoo, trip, gallery, went]).
 aeterna_list(about_user, [i, 'i\'m', 'i\'ve', 'i\'d', 'i\'ll', me, my, we, 'we\'re', our, us]).
 aeterna_list(future, [next, tomorrow, will, going, soon, upcoming, planning]).
 aeterna_list(dislike, [dislike, hate, bores, boring, bored]).
-aeterna_list(i_may, [hope, think, see, understand, agree, wonder, imagine, bet, guess, am]).
-aeterna_list(i_am_may, [sorry, glad, happy, not, sure, afraid]).
-aeterna_list(persona, [my, mine, our, ours, we, 'we\'re', 'we\'ve', 'we\'ll', us, myself, ourselves, 'i\'ve', 'i\'ll', 'i\'d']).
-aeterna_list(anaphors, [it, that, this, those, these, they, them, he, she, him, her, there, 'it\'s', 'that\'s']).
 aeterna_list(stop, [the, a, an, and, or, but, to, of, in, on, at, for, with, is, are, was,
     were, be, do, does, did, you, your, i, 'i\'m', me, my, what, how, why, so,
     very, really, just, today, have, has, had, not, about, like, get, got]).
@@ -350,30 +324,6 @@ aeterna_plan_of(I, N, T, Plan) :-
     ;   J is I + 1, aeterna_plan_of(J, N, T, Plan)
     ).
 
-% The text the engine writes for a plan (speech::write; speech.rs's test
-% pins every template to this text).
-aeterna_write(ask_about(V, A, none), T) :- !, atomic_list_concat_(['What do you ', V, ' about ', A, '?'], T).
-aeterna_write(ask_about(V, A, some(N)), T) :- atomic_list_concat_(['What do you ', V, ' about ', A, ', ', N, '?'], T).
-aeterna_write(meet_practice(N, A), T) :- atomic_list_concat_(['Nice to meet you, ', N, '. How often do you practice ', A, '?'], T).
-aeterna_write(state_likes(N, A), T) :- atomic_list_concat_([N, ' likes ', A, '.'], T).
-aeterna_write(ask_shared(V, N, A), T) :- atomic_list_concat_(['Did you and ', N, ' ', V, ' ', A, '?'], T).
-aeterna_write(how_it_went(A), T) :- atomic_list_concat_(['How did ', A, ' go?'], T).
-aeterna_write(what_made_try(A), T) :- atomic_list_concat_(['What made you want to try ', A, '?'], T).
-aeterna_write(meet_how(N), T) :- atomic_list_concat_(['Nice to meet you, ', N, '. How are you?'], T).
-aeterna_write(what_happened, 'What happened?').
-aeterna_write(feeling_about(F), T) :- atomic_list_concat_(['What are you ', F, ' about?'], T).
-aeterna_write(offer_break, 'Would you like to take a break?').
-aeterna_write(greet_how, 'Hello! How are you?').
-aeterna_write(welcome, 'You\'re welcome!').
-aeterna_write(farewell, 'Goodbye! See you soon.').
-aeterna_write(rather, 'What would you rather do?').
-aeterna_write(both_about(N, A), T) :- atomic_list_concat_(['What do you and ', N, ' like about ', A, '?'], T).
-aeterna_write(what_you_did(V), T) :- atomic_list_concat_(['What did you ', V, '?'], T).
-aeterna_write(glad, 'I\'m glad to hear that!').
-aeterna_write(good_news, 'That\'s great news!').
-aeterna_write(what_kind(K), T) :- atomic_list_concat_(['What kind of ', K, ' do you like?'], T).
-aeterna_write(how_was(E), T) :- atomic_list_concat_(['How was the ', E, '?'], T).
-
 atomic_list_concat_(Parts, Atom) :- aeterna_concat_codes(Parts, Cs), atom_codes(Atom, Cs).
 aeterna_concat_codes([], []).
 aeterna_concat_codes([P|Ps], Cs) :- atom_codes(P, A), aeterna_concat_codes(Ps, B), aeterna_append(A, B, Cs).
@@ -466,15 +416,6 @@ aeterna_names_the_feeling(Input, feeling_about(F)) :- !,
     aeterna_runs(L, aeterna_alpha, Runs), aeterna_atoms(Runs, Ws),
     (   aeterna_memberchk(F, Ws) -> true ; aeterna_synonym(F, S), aeterna_memberchk(S, Ws) ), !.
 aeterna_names_the_feeling(_, _).
-
-% The text of the plan a reply reads back as.
-aeterna_plan_text(Reply, Written) :- aeterna_plan_of(Reply, Plan), aeterna_write(Plan, Written).
-
-% A reply that is a plan, and fits the turn: the text to say.
-aeterna_plan_said(Input, Reply, Written) :-
-    aeterna_plan_of(Reply, Plan),
-    aeterna_plan_fits(Input, Plan), aeterna_names_the_feeling(Input, Plan),
-    aeterna_write(Plan, Written).
 
 % -------------------------------------- slots: MEASURED, not exact (see top)
 
@@ -624,148 +565,11 @@ aeterna_fill_parts([S|Ss], P, H, [X|Xs]) :-
 
 % ------------------------------------------- free text (free_text_fits)
 
-aeterna_stem(W, S) :- atom_codes(W, Cs), aeterna_take(4, Cs, S).
-aeterna_take(0, _, []) :- !.
-aeterna_take(_, [], []) :- !.
-aeterna_take(N, [C|Cs], [C|T]) :- M is N - 1, aeterna_take(M, Cs, T).
-
 aeterna_byte_len(W, N) :- atom_codes(W, Cs), aeterna_utf8_len(Cs, 0, N).
 aeterna_utf8_len([], N, N).
 aeterna_utf8_len([C|Cs], A, N) :-
     ( C < 0x80 -> B = 1 ; C < 0x800 -> B = 2 ; C < 0x10000 -> B = 3 ; B = 4 ),
     A1 is A + B, aeterna_utf8_len(Cs, A1, N).
-
-aeterna_content_b(W) :- aeterna_byte_len(W, L), L > 2, \+ aeterna_in(stop, W).
-
-% The reply engages with the turn: a shared content word (or its stem), or
-% a word that refers back to a turn with something in it.
-aeterna_engages(InputWords, Ws) :-
-    aeterna_has_any(Ws, anaphors), aeterna_len(InputWords, N), N >= 4, !.
-aeterna_engages(InputWords, Ws) :-
-    aeterna_member(W, Ws), aeterna_content_b(W),
-    aeterna_member(I, InputWords), aeterna_content_b(I),
-    (   I == W
-    ->  true
-    ;   aeterna_byte_len(W, LW), LW >= 4, aeterna_byte_len(I, LI), LI >= 4,
-        aeterna_stem(I, S), aeterna_stem(W, S)
-    ), !.
-
-% Free text may be said if no guard refuses it.
-aeterna_free_fits(Input, Text) :- \+ aeterna_free_refusal(Input, Text, _).
-
-% Lexi's guards on the words alone pass (only the stand-in for the engine's
-% reading, the last guard, may refuse).
-aeterna_free_guard_ok(Input, Text) :-
-    (   aeterna_free_refusal(Input, Text, R) -> R == 'invents a name, number or word' ; true   ).
-
-% The first guard that refuses Sermo's own words Text after Input, in Lexi's
-% order (sermo_reply::free_text_fits), as a short reason.
-aeterna_free_refusal(Input, Text, Reason) :-
-    aeterna_words(Text, Ws), aeterna_words(Input, IWs), atom_codes(Text, Tc),
-    aeterna_sentences(Text, Ss),
-    aeterna_free_guard(Reason, Input, Text, Ws, IWs, Tc, Ss), !.
-
-aeterna_free_guard('no words, too long, or unfinished', _, _, Ws, _, Tc, _) :-
-    (   Ws == [] -> true
-    ;   aeterna_len(Ws, NW), NW > 30 -> true
-    ;   aeterna_reverse(Tc, [Last|_]), \+ aeterna_memberchk(Last, [0'., 0'!, 0'?])
-    ).
-aeterna_free_guard('repeats the turn', Input, Text, _, _, _, _) :- aeterna_parrot(Input, Text).
-aeterna_free_guard('does not engage with the turn', _, Text, Ws, IWs, _, _) :-
-    \+ aeterna_engages(IWs, Ws), \+ aeterna_asks_to_go_on(Text).
-aeterna_free_guard('makes a claim (neither asks nor reacts)', _, _, _, IWs, _, Ss) :- \+ aeterna_all_react(Ss, IWs).
-aeterna_free_guard('claims to see or hear the user', _, _, Ws, _, _, _) :-
-    aeterna_append(_, [you, X|_], Ws), aeterna_memberchk(X, [look, looked, seem, sound, sounded]).
-aeterna_free_guard('challenges the user', _, _, Ws, _, _, _) :- Ws = [why, _, you|_].
-aeterna_free_guard('gives itself a life', _, _, Ws, _, _, _) :- aeterna_has_any(Ws, persona).
-aeterna_free_guard('says what it does or is', _, _, Ws, _, _, _) :- \+ aeterna_i_ok(Ws).
-aeterna_free_guard('names a feeling the user did not', _, _, Ws, IWs, _, _) :-
-    aeterna_member(F, Ws), aeterna_in(feeling_words, F), \+ aeterna_named(IWs, F).
-aeterna_free_guard('sympathy without trouble, or cheer at trouble', _, _, Ws, IWs, _, _) :-
-    ( ( aeterna_has_any(IWs, trouble) ; aeterna_has_any(IWs, negative) ) -> Trouble = true ; Trouble = false ),
-    ( aeterna_memberchk(sorry, Ws) -> Sorry = true ; Sorry = false ),
-    Sorry \== Trouble, ( Sorry == true ; aeterna_has_any(Ws, cheer) ).
-aeterna_free_guard('greets or says goodbye unprompted', _, _, Ws, IWs, _, _) :-
-    aeterna_member(G, Ws), aeterna_memberchk(G, [hi, hello, hey, goodbye, bye]),
-    \+ aeterna_has_any(IWs, greeting), \+ aeterna_has_any(IWs, farewell).
-aeterna_free_guard('more than two sentences or one question', _, _, _, _, Tc, Ss) :-
-    (   Ss == [] -> true
-    ;   aeterna_len(Ss, NS), NS > 2 -> true
-    ;   aeterna_count(0'?, Tc, NQ), NQ > 1
-    ).
-aeterna_free_guard('invents a name, number or word', _, _, _, IWs, _, Ss) :- \+ aeterna_all_known(Ss, IWs).
-
-aeterna_parrot(Input, Text) :-
-    atom_codes(Text, T), aeterna_lower_codes(T, Tl), aeterna_trim_marks(Tl, A),
-    atom_codes(Input, I), aeterna_lower_codes(I, Il), aeterna_trim(Il, It), aeterna_trim_marks(It, B),
-    A == B.
-
-aeterna_count(_, [], 0).
-aeterna_count(X, [C|Cs], N) :- aeterna_count(X, Cs, M), ( C == X -> N is M + 1 ; N = M ).
-
-% One short question asking the user to go on, perhaps after a bare
-% reaction ("Oh, cool. What did you see?").
-aeterna_asks_to_go_on(Text) :-
-    atom_codes(Text, Tc), aeterna_count(0'?, Tc, 1),
-    aeterna_sentences(Text, Ss), aeterna_reverse(Ss, [Q|BeforeRev]),
-    atom_codes(Q, Qc), aeterna_reverse(Qc, Qr), aeterna_trim_start(Qr, [0'?|_]),
-    \+ ( aeterna_member(B, BeforeRev), aeterna_words(B, Bw), aeterna_member(W, Bw),
-         \+ aeterna_in(reactions, W), \+ aeterna_in(cheer, W) ),
-    aeterna_words(Q, [Open|Rest]), aeterna_len([Open|Rest], N), N =< 5,
-    aeterna_in(go_on_openers, Open),
-    \+ ( aeterna_member(W2, Rest), \+ aeterna_in(go_on_words, W2) ).
-
-% No claims: each sentence asks, or reacts.
-aeterna_all_react([], _).
-aeterna_all_react([S|Ss], IWs) :-
-    atom_codes(S, Cs), aeterna_reverse(Cs, R), aeterna_trim_start(R, Rt),
-    aeterna_words(S, Sw),
-    (   Rt = [0'?|_] -> true
-    ;   Sw = [W0|_], aeterna_in(reactions, W0) -> true
-    ;   Sw = [W0|_], aeterna_memberchk(W0, [hi, hello, hey]), aeterna_has_any(IWs, greeting) -> true
-    ;   Sw = [W0, W1|_], aeterna_memberchk(W0, [i, 'i\'m']),
-        ( aeterna_in(i_am_may, W1) ; aeterna_in(i_may, W1) ) -> true
-    ),
-    aeterna_all_react(Ss, IWs).
-
-% "I" may only think, hope, see...; "I'm" only be sorry, glad or sure.
-aeterna_i_ok([]).
-aeterna_i_ok([W|Ws]) :-
-    ( Ws = [Next|_] -> true ; Next = '' ),
-    (   W == i -> aeterna_in(i_may, Next),
-        ( Next == am -> ( Ws = [_, N2|_] -> true ; N2 = '' ), aeterna_in(i_am_may, N2) ; true )
-    ;   W == 'i\'m' -> aeterna_in(i_am_may, Next)
-    ;   true
-    ),
-    aeterna_i_ok(Ws).
-
-% For the engine's verdict on each sentence: a name, a number or a word it
-% does not know is said only if the user said it; a capitalised word
-% mid-sentence is a name. (Grammar itself is not judged here.)
-aeterna_all_known([], _).
-aeterna_all_known([S|Ss], IWs) :-
-    aeterna_words(S, Ws),
-    \+ ( aeterna_member(W, Ws), W \== i, \+ aeterna_memberchk(W, IWs), aeterna_invented(W) ),
-    atom_codes(S, Cs), aeterna_runs(Cs, aeterna_nonspace, Toks),
-    \+ ( Toks = [_|Later], aeterna_member(T, Later), aeterna_bare(T, B), B = [U|_], aeterna_upper(U),
-         B \== [0'I], atom_codes(BA, B), aeterna_lower_atom(BA, BL), \+ aeterna_memberchk(BL, IWs) ),
-    aeterna_all_known(Ss, IWs).
-
-aeterna_nonspace(C) :- \+ aeterna_space(C).
-aeterna_bare([], []).
-aeterna_bare([C|Cs], B) :- ( aeterna_alnum(C) -> B = [C|R] ; B = R ), aeterna_bare(Cs, R).
-
-aeterna_invented(W) :- atom_codes(W, [C|_]), C >= 0'0, C =< 0'9, !.
-aeterna_invented(W) :- aeterna_contraction(W, Stem), !, aeterna_invented_word(Stem).
-aeterna_invented(W) :- aeterna_invented_word(W).
-
-aeterna_invented_word(W) :- \+ aeterna_word(W, _, _), !.
-aeterna_invented_word(W) :- aeterna_word(W, P, _), aeterna_memberchk(P, [num, ord, pn, unk]).
-
-aeterna_contraction(W, Stem) :-
-    atom_codes(W, Cs), aeterna_append(S, [0'\'|_], Cs), S \== [], !,
-    ( aeterna_append(S0, [0'n], S), aeterna_ends_with(Cs, [0'n, 0'\', 0't]) -> Sx = S0 ; Sx = S ),
-    atom_codes(Stem, Sx).
 
 % ------------------------------------------------ the oracle's fit lines
 
@@ -833,16 +637,3 @@ aeterna_identity(Input, Reply) :-
     ->  atomic_list_concat_(['I\'m ', N, '. Nice to meet you.'], Reply)
     ;   atomic_list_concat_(['I\'m ', N, '.'], Reply)
     ), !.
-
-% A reply that gives its speaker a name other than hers.
-aeterna_names_itself(Reply) :-
-    aeterna_words(Reply, Ws), aeterna_name(N), aeterna_lower_atom(N, Nl),
-    (   aeterna_append(_, [my, name, is|_], Ws) ; aeterna_memberchk('name\'s', Ws)
-    ;   aeterna_append(_, [call, me|_], Ws)
-    ),
-    \+ aeterna_memberchk(Nl, Ws), !.
-aeterna_names_itself(Reply) :-
-    atom_codes(Reply, Cs), aeterna_name(N), atom_codes(N, Nc),
-    aeterna_member(Lead, [[0'I, 0'\', 0'm, 0' ], [0'I, 0' , 0'a, 0'm, 0' ]]),
-    aeterna_append(_, After, Cs), aeterna_append(Lead, [U|More], After),
-    aeterna_upper(U), \+ aeterna_append(Nc, _, [U|More]), !.

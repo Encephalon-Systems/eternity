@@ -11,13 +11,16 @@ It READS questions about what Aeterna knows ("The question asks what a
 koala eats."), and the rules fetch and say the answer. Intellectus v2 also
 worded those answers from the fetched facts; by the owner's decision
 (23 December 2026) v3 drops that: Intellectus understands, deterministic
-engines answer, and Sermo communicates. v3 also takes reading tests
+engines answer, and her rules word the reply (Encephalon's Lexi uses
+its language model, Sermo, for that; Eternity has none). v3 also takes reading tests
 (SQuAD 2.0): given a passage, it answers a question with the passage's own
 words and quotes them as its evidence.
 
-This directory holds its training corpus. The model itself, its
-configuration and its training are still to come. It is independent of
-Sermo, so nothing here comes from Sermo's data (SODA, Topical-Chat, OASST1).
+This directory holds its training corpus. The model (46.3M parameters, 12
+layers, a 256-token context) is trained by Encephalon's `lexi_test`; its
+weights are Encephalon's `experiments/intellectus/intellectus.bin`, run in
+Ada by `chat/` (bit-exact with the Rust). It is independent of Lexi's Sermo, so nothing here comes from Sermo's data (SODA, Topical-Chat,
+OASST1).
 
 ## Format
 
@@ -65,6 +68,10 @@ Nothing Intellectus is trained on lives only on one computer:
 | `data/` | The corpus: every example, train and held-out | 73 MB |
 | `sources/raw/` | The licensed sets exactly as downloaded, so the corpus can be rebuilt even if a host removes them (`cd sources/raw && sha256sum -c ../SHA256SUMS`) | 34 MB |
 | `tokenized/` | What the trainer actually reads, made from `data/` by Encephalon's `lexi_test` example `intellectus_data`: the tokenizer (`vocab.txt`, which the weights depend on), the training and validation rows, and the held-out set, compressed with xz | 12 MB |
+
+`tokenized/` holds v2's data. v3's tokenized data includes BoolQ, which is
+kept off this repository (its licence), so it is rebuilt locally from
+`data/` plus a local BoolQ download.
 
 `tokenized/SHA256SUMS` holds the checksums of the uncompressed files.
 `tokenized/restore.sh` puts them back in Encephalon's
@@ -140,6 +147,35 @@ The corpus (`data/`) comes to under 80 MB, and every file is under 48 MB.
 With the raw sources and the tokenized data, the folder is about 120 MB.
 SNLI is subsampled to 180,000 training pairs; the sample is chosen by a
 hash of each pair, so it is stable across runs.
+
+## Results (v3, 23 December 2026)
+
+v3 continued from v2 for 20,000 steps at a learning rate of 1e-4; its
+held-out reading loss fell from 0.1470 (step 4,000) to 0.1131 (the last).
+On the same held-out lines (100 per family; reading 1,000 per
+source), exact readings:
+
+| | v2 | v3 |
+|---|---|---|
+| all families | 29.9% | 56.0% |
+| question reading (what Aeterna asks of it) | 76% | 81% |
+| reading tests on the original passages: answers | 0% | 94.0% |
+| reading tests on SQuAD 2.0: answers | 0% | 0% |
+| BoolQ yes/no (always "yes": 59.5%) | 0% | 61.6% |
+| original technical instructions | 100% | 75% |
+
+What it cannot do yet:
+
+- **SQuAD: it abstains.** "The passage does not say" to 99% of SQuAD
+  questions, answerable or not. About half of SQuAD is unanswerable, so
+  abstaining is the cheapest way to lower its loss, and it took it.
+- **It does not copy rare words.** Evidence quotes swap a name ("Amara,
+  who worked as a baker" became "understand, who worked as a baker"), and
+  every miss in the technical family turns "back up the database" into a
+  more familiar verb. Only 68% of its quotes are in the passage word for
+  word. Aeterna is protected: she acts on a reading only if its subject is
+  in the user's own words.
+- BoolQ is barely above always saying yes.
 
 ## Known limitations
 

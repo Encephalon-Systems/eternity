@@ -14,23 +14,19 @@
 % are you up to?" gets its identity; here it counts only at the end of the
 % question. Requires aeterna.pl. Tests: tests/aeterna_ext_cases.pl.
 
-aeterna_says(about_her,
-    'My rules are written in Prolog and Ada, and a language model, Sermo, helps me word my replies. So far I can talk about what you tell me, and about some animals.').
 aeterna_says(about_her_reading,
-    'My rules are written in Prolog and Ada. A language model, Intellectus, reads your questions and words answers from what I know, and another, Sermo, helps me talk. So far I can talk about what you tell me, and about some animals.').
-aeterna_says(about_her_reading_only,
-    'My rules are written in Prolog and Ada, and a language model, Intellectus, reads your questions and words answers from what I know. So far I can talk about what you tell me, and about some animals.').
+    'My rules are written in Prolog and Ada, and they answer you; a language model, Intellectus, reads your questions. So far I can talk about what you tell me, about animals, and about words.').
 aeterna_says(about_her_rules_only,
-    'My rules are written in Prolog and Ada. So far I can talk about what you tell me, and about some animals.').
+    'My rules are written in Prolog and Ada, and they answer you. So far I can talk about what you tell me, about animals, and about words.').
 aeterna_says(how_she_is, 'I\'m doing well, thanks. How are you?').
 aeterna_says(what_is_new, 'Not much. I\'m here to talk. What\'s new with you?').
 aeterna_says(ready_to_talk, 'Of course. What would you like to talk about?').
 aeterna_says(where_she_is,
     'I\'m a program running on this computer, so I can\'t see where I am.').
 aeterna_says(abilities,
-    'So far I can talk with you about yourself: your name, how you are, what you like doing and your news. I can also tell you about some animals: ask me what a gorilla is.').
+    'So far I can talk with you about yourself: your name, how you are, what you like doing and your news. I can also work out arithmetic, say what words mean, and tell you about animals: ask me what a gorilla is.').
 aeterna_says(dont_know_first,
-    'I don\'t know that one. So far I can talk about what you tell me, and about some animals.').
+    'I don\'t know that one. So far I can talk about what you tell me, arithmetic, words and animals.').
 aeterna_says(dont_know(0), 'I\'m afraid I don\'t know.').
 aeterna_says(dont_know(1), 'I don\'t know that one.').
 aeterna_says(dont_know(2), 'That one is beyond me, I\'m afraid.').
@@ -86,21 +82,14 @@ aeterna_asks_where_she_is(Ws) :-
 aeterna_set_intellectus(on) :- retractall(aeterna_intellectus_on), assertz(aeterna_intellectus_on).
 aeterna_set_intellectus(off) :- retractall(aeterna_intellectus_on).
 
-% Whether Sermo is loaded; on unless the host says otherwise.
-:- dynamic(aeterna_sermo_off/0).
-aeterna_set_sermo(off) :- retractall(aeterna_sermo_off), assertz(aeterna_sermo_off).
-aeterna_set_sermo(on) :- retractall(aeterna_sermo_off).
-
-% Who she says she is names the models that are loaded.
+% Who she says she is names Intellectus when it is loaded.
 aeterna_about_her(Which) :-
-    (   aeterna_intellectus_on, \+ aeterna_sermo_off -> Which = about_her_reading
-    ;   aeterna_intellectus_on -> Which = about_her_reading_only
-    ;   aeterna_sermo_off -> Which = about_her_rules_only
-    ;   Which = about_her
+    (   aeterna_intellectus_on -> Which = about_her_reading
+    ;   Which = about_her_rules_only
     ).
 
-% aeterna_social_stock(+Input, -Reply): a plain reply to a social question,
-% for when no language model is there to word one. Fails for the rest.
+% aeterna_social_stock(+Input, -Reply): a plain reply to a social question.
+% Fails for the rest.
 aeterna_social_stock(Input, Reply) :-
     aeterna_social_question(Input),
     aeterna_words(Input, Ws),
@@ -150,7 +139,7 @@ aeterna_dont_know(N, Reply) :- integer(N), N > 1, K is N mod 3, aeterna_says(don
 %      out, never guessed.
 %
 % aeterna_knowledge_replies(+Input, -Replies): the same facts in each
-% wording, for Sermo to choose between. Fails when the turn asks about
+% wording (the host says the first). Fails when the turn asks about
 % nothing she knows.
 
 aeterna_knowledge_replies(Input, Replies) :-
@@ -409,12 +398,12 @@ aeterna_nth_word(8, eight). aeterna_nth_word(9, nine). aeterna_nth_word(10, ten)
 aeterna_length([], 0).
 aeterna_length([_|T], N) :- aeterna_length(T, M), N is M + 1.
 
-% ------------------------------------------------- which questions Sermo answers
+% ------------------------------------------------- which questions are which
 %
-% With the targeted guards (the chat's default), Sermo may answer a SOCIAL
-% question addressed to her, if the reply passes aeterna_social_fits/2; an
-% INFORMATION question nothing answered is admitted (aeterna_dont_know/2);
-% any other question (a request, an offer) gets no reply.
+% A SOCIAL question addressed to her ("How are you?") gets a stock reply
+% (aeterna_social_stock/2) or none; an INFORMATION question nothing answered
+% is admitted (aeterna_dont_know/2); any other question (a request, an
+% offer) gets no reply.
 
 aeterna_social_question(Input) :-
     aeterna_words(Input, Ws),
@@ -443,36 +432,3 @@ aeterna_info_question(Input) :-
         \+ ( aeterna_member(P, Ws), aeterna_memberchk(P, [you, i, we, me, us, your, my, our]) )
     ), !.
 
-% A reply to a social question: it gives her no other name, states no number,
-% and brings in no name the user did not use (a capitalised word that does
-% not open a sentence and is not I or her own name).
-aeterna_social_fits(Input, Reply) :-
-    \+ aeterna_names_itself(Reply),
-    atom_codes(Reply, Cs),
-    \+ ( aeterna_member(D, Cs), D >= 0'0, D =< 0'9 ),
-    aeterna_words(Input, Iw),
-    \+ aeterna_new_name(Cs, Iw).
-
-aeterna_new_name(Cs, Iw) :-
-    aeterna_mid_capital(Cs, Word),
-    atom_codes(W, Word), aeterna_lower_atom(W, L),
-    \+ aeterna_memberchk(L, Iw),
-    \+ aeterna_memberchk(L, [i, 'i\'m', 'i\'ve', 'i\'ll', 'i\'d', aeterna]), !.
-
-% A capitalised word that does not open a sentence.
-aeterna_mid_capital(Cs, Word) :- aeterna_mid_capital(Cs, start, Word).
-aeterna_mid_capital([C|Cs], State, Word) :-
-    (   aeterna_word_char(C)
-    ->  aeterna_take_word([C|Cs], W, Rest),
-        (   State == mid, W = [U|_], U >= 0'A, U =< 0'Z -> Word = W
-        ;   aeterna_mid_capital(Rest, mid, Word)
-        )
-    ;   aeterna_memberchk(C, [0'., 0'!, 0'?])
-    ->  aeterna_mid_capital(Cs, start, Word)
-    ;   aeterna_mid_capital(Cs, State, Word)
-    ).
-
-aeterna_take_word([C|Cs], [C|W], Rest) :- aeterna_word_char(C), !, aeterna_take_word(Cs, W, Rest).
-aeterna_take_word(Cs, [], Cs).
-
-aeterna_word_char(C) :- ( C >= 0'a, C =< 0'z ; C >= 0'A, C =< 0'Z ; C =:= 0'\' ), !.
