@@ -1,11 +1,9 @@
 with Ada.Real_Time;
 with Ada.Strings.Fixed;
-with Ada.Strings.Maps;
 with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
-with Fenestra.UTF8;
-with Fenestra.Width_Table;  use Fenestra.Width_Table;
 with Interfaces.C;          use Interfaces.C;
 with System;
+with Terminal_Text;
 
 package body Fenestra.Terminals.Keys is
 
@@ -22,40 +20,12 @@ package body Fenestra.Terminals.Keys is
 
    ------------------------------------------------------------ decoding
 
-   function Clean (S : String) return String is
-      R    : Unbounded_String;
-      I    : Positive := S'First;
-      Next : Positive;
-      C    : Code_Point;
-   begin
-      while I <= S'Last loop
-         UTF8.Decode (S, I, C, Next);
-         case C is
-            when 13 =>
-               Append (R, ASCII.LF);
-               if Next <= S'Last and then S (Next) = ASCII.LF then
-                  Next := Next + 1;
-               end if;
-            when 10                            => Append (R, ASCII.LF);
-            when 9                             => Append (R, "    ");
-            when 0 .. 8 | 11 | 12 | 14 .. 31 | 127 .. 159 => null;
-            when 16#2028# | 16#2029#           => Append (R, ASCII.LF);
-            when others                        => Append (R, UTF8.Encode (C));
-         end case;
-         I := Next;
-      end loop;
-      declare
-         Breaks : constant Ada.Strings.Maps.Character_Set := Ada.Strings.Maps.To_Set (ASCII.LF);
-      begin
-         return Ada.Strings.Fixed.Trim (To_String (R), Breaks, Breaks);
-      end;
-   end Clean;
+   --  A paste past this is cut here: it is far too long for a message
+   --  anyway, and is refused as that.
+   Max_Paste : constant := 100_000;
 
-   --  +1 when an unmodified Up starts at S (At_Byte), -1 for Down, else 0.
-   function Arrow (S : String; At_Byte : Positive) return Integer is
-     (if At_Byte + 2 <= S'Last and then S (At_Byte) = ESC_Char and then S (At_Byte + 1) in '[' | 'O'
-      then (case S (At_Byte + 2) is when 'A' => 1, when 'B' => -1, when others => 0)
-      else 0);
+   function Clean (S : String) return String is
+     (Terminal_Text.Clean (S (S'First .. Integer'Min (S'Last, S'First + Max_Paste - 1))));
 
    procedure Decode (D : in out Decoder; Quiet : Duration; I : out Input) is
       procedure Drop (N : Natural) is
@@ -70,7 +40,7 @@ package body Fenestra.Terminals.Keys is
       while Length (D.Pending) > 0 loop
          declare
             P      : constant String := To_String (D.Pending);
-            Way    : constant Integer := Arrow (P, P'First);
+            Way    : constant Integer := Terminal_Text.Arrow (P, P'First);
             Used   : Natural;
             Result : Parse_Result;
          begin
@@ -92,11 +62,8 @@ package body Fenestra.Terminals.Keys is
                end;
             elsif Way /= 0 then
                declare
-                  Steps : Positive := 1;
+                  Steps : constant Positive := Terminal_Text.Arrows (P, P'First);
                begin
-                  while Arrow (P, P'First + 3 * Steps) = Way loop
-                     Steps := Steps + 1;
-                  end loop;
                   if Steps > 1 or else D.Wheeling then
                      I := (Kind => Wheel, Lines => Way * Steps, others => <>);
                      D.Wheeling := True;

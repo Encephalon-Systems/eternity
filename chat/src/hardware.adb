@@ -302,7 +302,7 @@ package body Hardware is
    function Current return Snapshot is
       Now : constant Time := Clock;
    begin
-      if Sampled and then Now - Last_At < 1.0 then
+      if Sampled and then Now - Last_At in 0.0 .. 1.0 then   --  below 0: the clock was set back
          return Last;
       end if;
       declare

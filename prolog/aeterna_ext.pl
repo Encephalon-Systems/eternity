@@ -220,11 +220,26 @@ aeterna_followup_replies(Previous, Input, Replies) :-
     aeterna_words(Input, Ws0),
     %  "Golden eagle.", or the kind at the end of "Let's start with the
     %  golden eagle." (the longest ending that names one kind).
-    aeterna_append(_, Ws1, Ws0), Ws1 \= [],
+    aeterna_append(Front, Ws1, Ws0), Ws1 \= [], aeterna_choosing(Front),
     aeterna_drop_tail_words(Ws1, Ws),
     aeterna_strip_det(Ws, Thing), Thing \= [],
     aeterna_resolve(Thing, [K], exact),
     aeterna_describe([K], exact, Thing, Replies), !.
+
+% What may stand before the kind chosen: "Let's start with", "I'd like to
+% hear about". "My neighbour has a polar bear" and "I like the polar bear"
+% end in a kind too, but tell her something and choose nothing.
+aeterna_choosing(Front) :-
+    \+ ( aeterna_member(W, Front), \+ aeterna_choosing_word(W, Front) ).
+
+aeterna_choosing_word(W, _) :-
+    aeterna_memberchk(W, ['let\'s', lets, let, us, start, begin, go, with, tell, me, about, how, what, the, and, now,
+                          then, so, ok, okay, yes, yeah, sure, alright, please, no, maybe, perhaps, first, next, i,
+                          'i\'d', 'i\'ll', would, will, want, to, hear, learn, read, take, pick, choose, try, say,
+                          more, something, on, of, can, could, you, describe, explain, for]), !.
+aeterna_choosing_word(W, Front) :-      % "I want to know about", "I'd like"
+    aeterna_memberchk(W, [like, know]),
+    aeterna_member(V, ['i\'d', would, want, to]), aeterna_memberchk(V, Front), !.
 
 aeterna_drop_tail_words(Ws, Out) :-
     (   aeterna_append(Front, [W], Ws), aeterna_memberchk(W, [first, please, then, one, next]), Front \= []

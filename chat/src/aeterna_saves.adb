@@ -5,46 +5,22 @@ with Ada.Unchecked_Deallocation;
 with GNAT.SHA256;
 with Safe_Files;
 with Save_Locks;
+with Save_Text;
 
 package body Aeterna_Saves is
 
    TAB : constant Character := ASCII.HT;
 
-   function Escape (S : String) return String is
-      R : Unbounded_String;
+   --  Save_Text counts from 1.
+   function From_1 (S : String) return String is
+      R : constant String (1 .. S'Length) := S;
    begin
-      for C of S loop
-         case C is
-            when '\'      => Append (R, "\\");
-            when ASCII.HT => Append (R, "\t");
-            when ASCII.LF => Append (R, "\n");
-            when ASCII.CR => Append (R, "\r");
-            when others   => Append (R, C);
-         end case;
-      end loop;
-      return To_String (R);
-   end Escape;
+      return R;
+   end From_1;
 
-   function Unescape (S : String) return String is
-      R : Unbounded_String;
-      I : Natural := S'First;
-   begin
-      while I <= S'Last loop
-         if S (I) = '\' and then I < S'Last then
-            case S (I + 1) is
-               when 't'    => Append (R, ASCII.HT);
-               when 'n'    => Append (R, ASCII.LF);
-               when 'r'    => Append (R, ASCII.CR);
-               when others => Append (R, S (I + 1));
-            end case;
-            I := I + 2;
-         else
-            Append (R, S (I));
-            I := I + 1;
-         end if;
-      end loop;
-      return To_String (R);
-   end Unescape;
+   function Escape (S : String) return String is (Save_Text.Escape (From_1 (S)));
+
+   function Unescape (S : String) return String is (Save_Text.Unescape (From_1 (S)));
 
    --  The fields of a line, split at TABs (escaped TABs are not TABs).
    package String_Vectors is new Ada.Containers.Vectors (Positive, Unbounded_String);
@@ -318,16 +294,6 @@ package body Aeterna_Saves is
    end List;
 
    function Clean_Name (S : String) return String is
-      R : Unbounded_String;
-   begin
-      for C of Ada.Strings.Fixed.Trim (S, Ada.Strings.Both) loop
-         if C in 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '-' | '_' then
-            Append (R, C);
-         elsif C = ' ' then
-            Append (R, '-');
-         end if;
-      end loop;
-      return To_String (R);
-   end Clean_Name;
+     (Save_Text.Clean_Name (From_1 (Ada.Strings.Fixed.Trim (S, Ada.Strings.Both))));
 
 end Aeterna_Saves;

@@ -4,7 +4,8 @@ that breaks; and typing: pastes, the wheel, Esc, messages in line. Every convers
 
     python3 tests/windows.py [intellectus.bin]     (from chat/, after gprbuild; ~30 s)
 
-With the weights, also: a note made while a conversation is loaded.
+With the weights, also: a note made while a conversation is loaded, one
+learner at a time, and :forget.
 """
 import fcntl, glob, multiprocessing, os, pty, re, select, shutil, signal, struct, sys, tempfile, termios, time
 
@@ -81,7 +82,12 @@ class Chat:
             os.write(self.fd, b'\x03')
             self.wait(lambda: self.dead, 10)
         try:
-            done, status = os.waitpid(self.pid, os.WNOHANG)
+            # The terminal closes a moment before the process has ended.
+            for _ in range(100):
+                done, status = os.waitpid(self.pid, os.WNOHANG)
+                if done:
+                    break
+                time.sleep(.05)
             if not done:
                 os.kill(self.pid, signal.SIGKILL)
                 os.waitpid(self.pid, 0)
@@ -304,6 +310,40 @@ def loading_another():
         time.sleep(.2)
 
 
+def learners(home):
+    """The learners at work on this home's lessons."""
+    found = []
+    for n in filter(str.isdigit, os.listdir('/proc')):
+        try:
+            line = open(f'/proc/{n}/cmdline', 'rb').read()
+        except OSError:
+            continue
+        if b'aeterna_learn' in line and home.encode() in line:
+            found.append(int(n))
+    return found
+
+
+def forgetting():
+    """One learner at a time, however fast :learn comes again; and :forget
+    unlearns: nothing she was told stays on the disk."""
+    home = new('forgetting')
+    a = Chat(home, '../prolog', sys.argv[1])
+    try:
+        a.send(':learn My dog is called Zebulon.\r:learn My cat is called Quillon.\r', 1.5)
+        a.wait(lambda: 'as soon as it is done' in saved(home), 10)
+        yield 'a second :learn at once starts no second learner', len(learners(home)) == 1
+        a.say(':forget', 'cannot be undone')
+        a.send('y', 2)
+        left = [f for f in glob.glob(home + '/learned/*')]
+        yield ':forget ends the learner and deletes its lessons', not learners(home) and left == []
+        yield 'and she goes on', a.say('What is 6 times 7?', '42')
+        a.quit()
+        yield 'nothing is learned on leaving', not learners(home)
+    finally:
+        for n in learners(home):
+            os.kill(n, signal.SIGKILL)
+
+
 def run(part):
     try:
         return list(part())
@@ -313,7 +353,7 @@ def run(part):
 
 if __name__ == '__main__':
     parts = [two_windows, newest_first, no_folder, long_file, broken_rule, typing, erasing, in_line]
-    parts += [loading_another] if len(sys.argv) > 1 else []
+    parts += [loading_another, forgetting] if len(sys.argv) > 1 else []
     failed = 0
     try:
         # Each part has its own folder and its own chats.

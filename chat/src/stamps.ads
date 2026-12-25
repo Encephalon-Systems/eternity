@@ -2,12 +2,12 @@
 --  and each made from one reading of the clock, so no time is "24:00" and
 --  none has the date of the day before or after.
 with Ada.Calendar; use Ada.Calendar;
+with Day_Clock;
 
 package Stamps is
 
    --  Seconds since midnight, 0 .. 86_399.
-   function Whole_Seconds (S : Day_Duration) return Natural
-     with Post => Whole_Seconds'Result <= 86_399;
+   function Whole_Seconds (S : Day_Duration) return Natural is (Day_Clock.Whole_Seconds (S));
 
    function Iso_Date (T : Time) return String;     --  "2026-12-25"
    function Long_Date (T : Time) return String;    --  "25 December 2026"

@@ -8,6 +8,8 @@ with System;
 
 package body Voice is
 
+   use type Interfaces.C.int;
+
    ------------------------------------------------------------- the voice
 
    function Env (Name : String) return String is
@@ -109,6 +111,7 @@ package body Voice is
    Stem : constant String := "aeterna-voice-";
    Wav  : constant String := "/reply.wav";
    Next : constant String := "/next.wav";   --  being made by Piper
+   Said : constant String := "/next.txt";   --  from this
 
    function C_Mkdtemp (Template : System.Address) return System.Address
      with Import, Convention => C, External_Name => "mkdtemp";
@@ -117,15 +120,24 @@ package body Voice is
    function C_Waitpid (Pid : Interfaces.C.int; Status : System.Address; Options : Interfaces.C.int)
                        return Interfaces.C.int
      with Import, Convention => C, External_Name => "waitpid";
+   function C_Waitid (Kind, Pid : Interfaces.C.int; Info : System.Address; Options : Interfaces.C.int)
+                      return Interfaces.C.int
+     with Import, Convention => C, External_Name => "waitid";
+
+   procedure Remove_File (File : String) is
+      Ok : Boolean;   --  what is not there need not go
+   begin
+      GNAT.OS_Lib.Delete_File (File, Ok);
+   end Remove_File;
 
    --  Only these files, and the folder if it is then empty: never whatever
    --  else a folder of that name might hold.
    procedure Remove_Folder (Path : String) is
-      Ok      : Boolean;
       Ignored : Interfaces.C.int;
    begin
-      GNAT.OS_Lib.Delete_File (Path & Wav, Ok);
-      GNAT.OS_Lib.Delete_File (Path & Next, Ok);
+      Remove_File (Path & Wav);
+      Remove_File (Path & Next);
+      Remove_File (Path & Said);
       Ignored := C_Rmdir (Interfaces.C.To_C (Path));
    end Remove_Folder;
 
@@ -189,8 +201,75 @@ package body Voice is
       end Release;
    end Turn;
 
+   ------------------------------------------------------------ the speaker
+
+   --  The newest text waits here; a newer one replaces it. Busy is the
+   --  speaker's: while it is set, the speaker will look here again, so Speak
+   --  need not wake it. Each text has a number; Stop and a newer text make
+   --  the numbers before out of date.
+   protected Mailbox is
+      procedure Put (Text : String; Wake : out Boolean);
+      procedure Take (Text : out Unbounded_String; Number : out Natural; Got : out Boolean);
+      procedure Cancel (For_Good : Boolean);
+      function Wanted (Number : Natural) return Boolean;
+      function Is_Closed return Boolean;
+   private
+      Latest  : Unbounded_String;
+      Newest  : Natural := 0;
+      Pending : Boolean := False;
+      Busy    : Boolean := False;
+      Closed  : Boolean := False;
+   end Mailbox;
+
+   protected body Mailbox is
+      procedure Put (Text : String; Wake : out Boolean) is
+      begin
+         Wake := False;
+         if not Closed then
+            Latest := To_Unbounded_String (Text);
+            Newest := Newest + 1;
+            Pending := True;
+            Wake := not Busy;
+            Busy := True;
+         end if;
+      end Put;
+
+      procedure Take (Text : out Unbounded_String; Number : out Natural; Got : out Boolean) is
+      begin
+         Got := Pending;
+         Text := Latest;
+         Number := Newest;
+         Pending := False;
+         if not Got then
+            Busy := False;
+         end if;
+      end Take;
+
+      procedure Cancel (For_Good : Boolean) is
+      begin
+         Newest := Newest + 1;
+         Pending := False;
+         Closed := Closed or else For_Good;
+      end Cancel;
+
+      function Wanted (Number : Natural) return Boolean is (Number = Newest);
+      function Is_Closed return Boolean is (Closed);
+   end Mailbox;
+
    Folder  : Unbounded_String;                                     --  "" until it is made
    Playing : GNAT.OS_Lib.Process_Id := GNAT.OS_Lib.Invalid_Pid;   --  the player started last
+   Making  : GNAT.OS_Lib.Process_Id := GNAT.OS_Lib.Invalid_Pid;   --  Piper, at work
+   Made_Of : Natural := 0;                                         --  on the text of this number
+
+   --  End Piper, if its sound is no longer wanted. The speaker is waiting
+   --  for it, and gives its number back (Make_Sound). While holding Turn.
+   procedure End_Piper is
+      use type GNAT.OS_Lib.Process_Id;
+   begin
+      if Making /= GNAT.OS_Lib.Invalid_Pid and then not Mailbox.Wanted (Made_Of) then
+         GNAT.OS_Lib.Kill (Making, Hard_Kill => True);
+      end if;
+   end End_Piper;
 
    --  End the player and remove its file. While holding Turn.
    --
@@ -249,84 +328,70 @@ package body Voice is
       end loop;
    end Play;
 
-   --  Piper makes Text into Path, and is waited for; the text goes in on
-   --  its input, never read as code. Not while holding Turn: Stop need not
-   --  wait for it.
-   function Make_Sound (Text, Path : String) return Boolean is
+   --  Piper makes Text into Where & Next, and is waited for, not while
+   --  holding Turn: Stop ends it and need not wait. The text reaches it in a
+   --  file of that private folder: a program's arguments can be read by
+   --  every user of the computer.
+   function Make_Sound (Text, Where : String; Number : Natural) return Boolean is
       use GNAT.OS_Lib;
-      Args : Argument_List :=
-        [new String'("-c"),
-         new String'("printf '%s\n' ""$1"" | ""$2"" -m ""$3"" -f ""$4"" >/dev/null 2>&1"),
-         new String'("sh"), new String'(Text), new String'(To_String (Piper_Path)),
-         new String'(To_String (Voice_Path)), new String'(Path)];
-      Ok : Boolean;
+      P_PID   : constant := 1;
+      WEXITED : constant := 4;
+      WNOWAIT : constant := 16#0100_0000#;
+      Info    : array (1 .. 16) of Long_Long_Integer := [others => 0];   --  siginfo_t, 128 bytes
+      Status  : aliased Interfaces.C.int := -1;
+      Pid     : Process_Id := Invalid_Pid;
+      Ignored : Interfaces.C.int;
    begin
-      Spawn ("/bin/sh", Args, Ok);
-      for A of Args loop
-         Free (A);
-      end loop;
-      return Ok and then Ada.Directories.Exists (Path);
+      declare
+         F  : constant File_Descriptor := Create_File (Where & Said, Binary);
+         Ok : Boolean;
+      begin
+         if F = Invalid_FD then
+            return False;
+         end if;
+         Ok := Write (F, Text'Address, Text'Length) = Text'Length;
+         Close (F);
+         if not Ok then
+            return False;
+         end if;
+      end;
+      Turn.Seize;
+      if Mailbox.Wanted (Number) then
+         declare
+            --  The shell becomes Piper: one process, ended by its number.
+            Args : Argument_List :=
+              [new String'("-c"),
+               new String'("exec ""$0"" -m ""$1"" -f ""$2"" <""$3"" >/dev/null 2>&1"),
+               new String'(To_String (Piper_Path)), new String'(To_String (Voice_Path)),
+               new String'(Where & Next), new String'(Where & Said)];
+         begin
+            Made_Of := Number;
+            Making := Non_Blocking_Spawn ("/bin/sh", Args);
+            for A of Args loop
+               Free (A);
+            end loop;
+         end;
+         Pid := Making;
+      end if;
+      Turn.Release;
+      if Pid = Invalid_Pid then
+         return False;
+      end if;
+      --  Until it has ended, but its number is kept: End_Piper may still
+      --  use it, up to the moment it is given back here.
+      Ignored := C_Waitid (P_PID, Interfaces.C.int (Pid_To_Integer (Pid)), Info'Address, WEXITED + WNOWAIT);
+      Turn.Seize;
+      Ignored := C_Waitpid (Interfaces.C.int (Pid_To_Integer (Pid)), Status'Address, 0);
+      Making := Invalid_Pid;
+      Turn.Release;
+      return Status = 0 and then Ada.Directories.Exists (Where & Next);
    end Make_Sound;
-
-   ------------------------------------------------------------ the speaker
-
-   --  The newest text waits here; a newer one replaces it. Busy is the
-   --  speaker's: while it is set, the speaker will look here again, so Speak
-   --  need not wake it. Each text has a number; Stop and a newer text make
-   --  the numbers before out of date.
-   protected Mailbox is
-      procedure Put (Text : String; Wake : out Boolean);
-      procedure Take (Text : out Unbounded_String; Number : out Natural; Got : out Boolean);
-      procedure Cancel (For_Good : Boolean);
-      function Wanted (Number : Natural) return Boolean;
-      function Is_Closed return Boolean;
-   private
-      Latest  : Unbounded_String;
-      Newest  : Natural := 0;
-      Pending : Boolean := False;
-      Busy    : Boolean := False;
-      Closed  : Boolean := False;
-   end Mailbox;
-
-   protected body Mailbox is
-      procedure Put (Text : String; Wake : out Boolean) is
-      begin
-         Wake := False;
-         if not Closed then
-            Latest := To_Unbounded_String (Text);
-            Newest := Newest + 1;
-            Pending := True;
-            Wake := not Busy;
-            Busy := True;
-         end if;
-      end Put;
-
-      procedure Take (Text : out Unbounded_String; Number : out Natural; Got : out Boolean) is
-      begin
-         Got := Pending;
-         Text := Latest;
-         Number := Newest;
-         Pending := False;
-         if not Got then
-            Busy := False;
-         end if;
-      end Take;
-
-      procedure Cancel (For_Good : Boolean) is
-      begin
-         Newest := Newest + 1;
-         Pending := False;
-         Closed := Closed or else For_Good;
-      end Cancel;
-
-      function Wanted (Number : Natural) return Boolean is (Number = Newest);
-      function Is_Closed return Boolean is (Closed);
-   end Mailbox;
 
    procedure Stop is
    begin
       Mailbox.Cancel (For_Good => False);
       Turn.Seize;
+      End_Piper;
       End_Player;
       Turn.Release;
    end Stop;
@@ -335,6 +400,7 @@ package body Voice is
    begin
       Mailbox.Cancel (For_Good => True);
       Turn.Seize;
+      End_Piper;
       End_Player;
       if Length (Folder) > 0 then
          Remove_Folder (To_String (Folder));
@@ -364,27 +430,37 @@ package body Voice is
                Mailbox.Take (Text, Number, Got);
                exit when not Got;
                Turn.Seize;
-               Make_Folder;
+               begin
+                  Make_Folder;
+               exception
+                  when others => null;   --  Turn must be released: Stop waits for it
+               end;
                declare
                   Where : constant String := To_String (Folder);
                begin
                   Turn.Release;
-                  if Where'Length > 0 and then Make_Sound (Spoken (To_String (Text)), Where & Next) then
-                     Turn.Seize;
+                  if Where'Length > 0 then
+                     declare
+                        Made : constant Boolean := Make_Sound (Spoken (To_String (Text)), Where, Number);
                      begin
-                        if Mailbox.Wanted (Number) and then To_String (Folder) = Where then
-                           End_Player;
-                           Ada.Directories.Rename (Where & Next, Where & Wav);
-                           Play;
-                        elsif Mailbox.Is_Closed then
-                           Remove_Folder (Where);   --  she left while it was being made
-                        else
-                           Ada.Directories.Delete_File (Where & Next);
-                        end if;
-                     exception
-                        when others => null;   --  as below
+                        Turn.Seize;
+                        begin
+                           if Made and then Mailbox.Wanted (Number) then
+                              End_Player;
+                              Ada.Directories.Rename (Where & Next, Where & Wav);
+                              Play;
+                           end if;
+                           if Mailbox.Is_Closed then
+                              Remove_Folder (Where);   --  she left while it was being made
+                           else
+                              Remove_File (Where & Next);
+                              Remove_File (Where & Said);
+                           end if;
+                        exception
+                           when others => null;   --  as below
+                        end;
+                        Turn.Release;
                      end;
-                     Turn.Release;
                   end if;
                end;
             exception
@@ -404,6 +480,10 @@ package body Voice is
       Mailbox.Put (Text, Wake);
       if Wake then
          Speaker.Wake;
+      else
+         Turn.Seize;
+         End_Piper;   --  at work on an older reply
+         Turn.Release;
       end if;
    end Speak;
 

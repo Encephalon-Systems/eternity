@@ -9,6 +9,7 @@ with Interfaces; use Interfaces;
 with Interfaces.C;
 with System.Multiprocessors;
 with Ada.Environment_Variables;
+with Weight_Format;
 
 package body Intellectus.Network is
 
@@ -30,32 +31,7 @@ package body Intellectus.Network is
    ------------------------------------------------------------- the weights
 
    --  IEEE half to single precision, as Encephalon's f16_to_f32.
-   function F16_To_F32 (H : Unsigned_16) return Float is
-      Sign : constant Unsigned_32 := Shift_Left (Unsigned_32 (Shift_Right (H, 15)), 31);
-      Exp  : constant Unsigned_32 := Unsigned_32 (Shift_Right (H, 10) and 16#1F#);
-      Frac : constant Unsigned_32 := Unsigned_32 (H and 16#3FF#);
-      Bits : Unsigned_32;
-   begin
-      if Exp = 0 and then Frac = 0 then
-         Bits := Sign;
-      elsif Exp = 0 then
-         declare
-            E : Unsigned_32 := 127 - 15 + 1;
-            F : Unsigned_32 := Frac;
-         begin
-            while (F and 16#400#) = 0 loop
-               F := Shift_Left (F, 1);
-               E := E - 1;
-            end loop;
-            Bits := Sign or Shift_Left (E, 23) or Shift_Left (F and 16#3FF#, 13);
-         end;
-      elsif Exp = 16#1F# then
-         Bits := Sign or (if Frac = 0 then 16#7F80_0000# else 16#7FC0_0000#);
-      else
-         Bits := Sign or Shift_Left (Exp + 127 - 15, 23) or Shift_Left (Frac, 13);
-      end if;
-      return To_Float (Bits);
-   end F16_To_F32;
+   function F16_To_F32 (H : Unsigned_16) return Float is (To_Float (Weight_Format.Single_Bits (H)));
 
    function Bytes_Of (S : String) return Stream_Element_Array is
       Result : Stream_Element_Array (1 .. Stream_Element_Offset (S'Length));
@@ -67,12 +43,6 @@ package body Intellectus.Network is
    end Bytes_Of;
    Intellectus_Magic : constant Stream_Element_Array := Bytes_Of ("INTELLECTUS1");
 
-   --  Largest shapes believed. Far above any Intellectus trained (vocabulary
-   --  16_384, width 512, 12 layers, context 256), and small enough that no
-   --  product of them below leaves 64 bits.
-   Max_Vocab  : constant := 4_000_000;
-   Max_Width  : constant := 65_536;
-   Max_Layers : constant := 1_024;
    Max_Token  : constant := 1_024;   --  bytes of one token
 
    --  Two passes. The first looks at every byte of the file and reserves
@@ -187,23 +157,19 @@ package body Intellectus.Network is
       end if;
       Check_Sum;
       At_B := 13;
-      C.Vocab := Field ("vocabulary size", Specials, Max_Vocab);
-      C.D_Model := Field ("model width", 1, Max_Width);
-      C.Layers := Field ("number of layers", 1, Max_Layers);
-      C.Heads := Field ("number of heads", 1, Max_Width);
-      C.D_FF := Field ("feed-forward width", 1, 4 * Max_Width);
-      C.Context := Field ("context length", 1, Max_Vocab);
+      C.Vocab := Field ("vocabulary size", Specials, Weight_Format.Max_Vocab);
+      C.D_Model := Field ("model width", 1, Weight_Format.Max_Width);
+      C.Layers := Field ("number of layers", 1, Weight_Format.Max_Layers);
+      C.Heads := Field ("number of heads", 1, Weight_Format.Max_Width);
+      C.D_FF := Field ("feed-forward width", 1, 4 * Weight_Format.Max_Width);
+      C.Context := Field ("context length", 1, Weight_Format.Max_Vocab);
       if C.D_Model mod C.Heads /= 0 then
          Refuse ("heads do not divide the model width");
       end if;
       --  The weights need this many bytes, whatever the vocabulary's text.
       declare
-         D : constant Wide := Wide (C.D_Model);
-         F : constant Wide := Wide (C.D_FF);
          Weights : constant Wide :=
-           2 * ((Wide (C.Vocab) + Wide (C.Context)) * D
-                + Wide (C.Layers) * (4 * D * D + 2 * D * F + 9 * D + F)
-                + 2 * D);
+           Weight_Format.Weight_Bytes (C.Vocab, C.D_Model, C.Layers, C.D_FF, C.Context);
       begin
          Need (Weights + 4 * Wide (C.Vocab));
          for K in 1 .. C.Vocab loop

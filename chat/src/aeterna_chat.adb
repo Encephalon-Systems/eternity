@@ -571,7 +571,7 @@ procedure Aeterna_Chat is
    function Inference_Share return Float is
       Now : constant Time := Clock;
    begin
-      if Now - Read_At >= 1.0 then
+      if Now - Read_At not in 0.0 .. 1.0 then   --  below 0: the clock was set back
          declare
             Total : constant Duration := Aeterna.Inference_Seconds;
          begin
@@ -727,7 +727,7 @@ procedure Aeterna_Chat is
       Typed   : constant String := To_String (Field.Value);
       Written : constant Entry_Layout.Layout :=
         Entry_Layout.Lay_Out (Typed, Field.Cursor, Positive'Max (1, Width (T) - 2));
-      Lines_In : constant Positive := Positive (Written.Rows.Length);
+      Lines_In : constant Positive := Written.Count;
       Room_In  : constant Positive := Positive'Max (1, Integer'Min (Max_Rows, Height (T) - 14));
       Shown_In : constant Positive := Positive'Min (Lines_In, Room_In);
       Rows   : constant Rect_Array :=
@@ -1266,6 +1266,9 @@ procedure Aeterna_Chat is
          New_Save (Greet => True);
       elsif Word = ":forget" then
          Aeterna.Forget_User (Everything => True);
+         Aeterna.Forget_Learned (Home);
+         Watching := False;
+         Learn_Again := False;
          Note ("She has forgotten what you told her about yourself.");
       elsif Word = ":voice" then
          if Rest = "off" or else (Rest'Length = 0 and then Voice_On) then
@@ -1441,7 +1444,7 @@ procedure Aeterna_Chat is
         Entry_Layout.Lay_Out (S, Field.Cursor, Positive'Max (1, Width (T) - 2));
       Target : constant Integer := L.Cursor_Row + (if Up then -1 else 1);
    begin
-      if Target in 1 .. Natural (L.Rows.Length) then
+      if Target in 1 .. L.Count then
          Field.Cursor := Entry_Layout.Cursor_At (S, L, Target, L.Cursor_Col);
       elsif Up and then Recalled < Natural (History.Length) then
          if Recalled = 0 then
@@ -1773,6 +1776,7 @@ begin
                   end if;
                when Aeterna.Stopped =>
                   Watching := False;
+                  Learn_Again := False;   --  :learn takes all she was told
                   Note ("Intellectus stopped learning before it finished; see " & Home
                         & "/learned/learning.log. :learn tries again.");
                when Aeterna.Not_Learning =>

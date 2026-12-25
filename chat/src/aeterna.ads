@@ -2,7 +2,7 @@
 --
 --  Her rules are Prolog (eternity/prolog/*.pl, run in-process by
 --  ada-prolog), and they decide and word every reply. Intellectus, her
---  comprehension model, reads questions; it never words an answer. In
+--  comprehension model, reads questions, and words some answers anew. In
 --  order:
 --
 --  1. arithmetic, what she remembers of the user, her tastes, who she is
@@ -76,6 +76,12 @@ package Aeterna is
 
    type Learning_Start is (Learning_Started, Still_Learning, Nothing_To_Learn, Already_Learned, No_Model, Cannot_Start);
    function Learn_In_Background (Home : String; Force : Boolean) return Learning_Start;
+
+   --  Unlearn it at once: end the learner, delete what it was given and
+   --  what it made, and take what it added out of the model in memory. Not
+   --  while a reply is worked out.
+   procedure Forget_Learned (Home : String);
+
    --  What Intellectus made of the last question it read, or "".
    function Last_Reading return String;
 

@@ -10,11 +10,14 @@ with Intellectus.Network.Learning;
 with Ada.Command_Line;
 with Ada.Directories;
 with Ada.IO_Exceptions;
+with Ada.Streams.Stream_IO;
 with Ada.Text_IO;
 with Ada.Calendar;
 with Ada.Real_Time;
 with Ada.Strings.Fixed;
 with GNAT.OS_Lib;
+with Interfaces.C;
+with Safe_Files;
 
 package body Aeterna is
 
@@ -371,6 +374,26 @@ package body Aeterna is
          return False;
    end Learner_Running;
 
+   --  Text as the whole of the file Path. Raises Use_Error when it cannot.
+   procedure Write_Whole (Path, Text : String) is
+      F : Ada.Streams.Stream_IO.File_Type;
+   begin
+      Ada.Streams.Stream_IO.Create (F, Ada.Streams.Stream_IO.Out_File, Path & ".tmp");
+      String'Write (Ada.Streams.Stream_IO.Stream (F), Text);
+      Ada.Streams.Stream_IO.Close (F);
+      Safe_Files.Replace (Path & ".tmp", Path, Durable => False);
+   exception
+      when others =>
+         Safe_Files.Drop (F, Path & ".tmp");
+         raise Ada.IO_Exceptions.Use_Error with "cannot write " & Path;
+   end Write_Whole;
+
+   procedure Remove (Path : String) is
+      Ok : Boolean;   --  what is not there need not go
+   begin
+      GNAT.OS_Lib.Delete_File (Path, Ok);
+   end Remove;
+
    function Learning_Status (Home : String) return Learning_State is
       use Ada.Directories;
       Dir    : constant String := Home & "/learned";
@@ -389,8 +412,10 @@ package body Aeterna is
                Result.Phase := (if Line (Line'First .. S1 - 1) = "done" then Finished
                                 elsif Line (Line'First .. S1 - 1) = "learning" then Training
                                 else Preparing);
-               Result.Fraction := Float'Value (Line (S1 + 1 .. S2 - 1));
-               Result.Seconds := Float'Value (Line (S2 + 1 .. Line'Last));
+               --  Within bounds, whatever the file says: the clock may
+               --  have been set back since the learner started.
+               Result.Fraction := Float'Min (1.0, Float'Max (0.0, Float'Value (Line (S1 + 1 .. S2 - 1))));
+               Result.Seconds := Float'Min (1.0E6, Float'Max (0.0, Float'Value (Line (S2 + 1 .. Line'Last))));
             end if;
          end;
       end if;
@@ -433,13 +458,6 @@ package body Aeterna is
       procedure Run is new Query (Keep);
       Found : Boolean;
 
-      procedure Remove (P : String) is
-      begin
-         if Exists (P) then
-            Delete_File (P);
-         end if;
-      end Remove;
-
       function Old_Lessons return String is
          F      : Ada.Text_IO.File_Type;
          Result : Unbounded_String;
@@ -470,30 +488,18 @@ package body Aeterna is
       end if;
       --  Unchanged lessons are learned again only for another model: an
       --  adapter fits the model it was trained on and no other.
-      if not Force and then Learned_Fits (Home) and then Old_Lessons = To_String (Told) then
+      --  Nor is a run that was cut short taken for one that finished.
+      if not Force and then Learned_Fits (Home) and then Old_Lessons = To_String (Told)
+        and then Learning_Status (Home).Phase = Finished
+      then
          return Already_Learned;
       end if;
       Create_Path (Dir);
       --  A fresh start for the bar: the last run's "done" must not show,
-      --  and the last run's process id is not this one's (the learner
-      --  writes its own when it starts).
-      if Exists (Dir & "/learning.pid") then
-         Delete_File (Dir & "/learning.pid");
-      end if;
-      declare
-         F : Ada.Text_IO.File_Type;
-      begin
-         Ada.Text_IO.Create (F, Ada.Text_IO.Out_File, Dir & "/learning.progress");
-         Ada.Text_IO.Put_Line (F, "preparing 0.0 0.0");
-         Ada.Text_IO.Close (F);
-      end;
-      declare
-         F : Ada.Text_IO.File_Type;
-      begin
-         Ada.Text_IO.Create (F, Ada.Text_IO.Out_File, Lessons);
-         Ada.Text_IO.Put (F, To_String (Told));
-         Ada.Text_IO.Close (F);
-      end;
+      --  and the last run's process id is not this one's.
+      Remove (Dir & "/learning.pid");
+      Write_Whole (Dir & "/learning.progress", "preparing 0.0 0.0" & ASCII.LF);
+      Write_Whole (Lessons, To_String (Told));
       declare
          use GNAT.OS_Lib;
          Learner : constant String :=
@@ -524,12 +530,57 @@ package body Aeterna is
          if Pid = Invalid_Pid then
             return Cannot_Start;
          end if;
+         --  Its number now, not when it has loaded the model: until then a
+         --  second learner could be started beside it.
+         Write_Whole (Dir & "/learning.pid",
+                      Ada.Strings.Fixed.Trim (Integer'Image (Pid_To_Integer (Pid)), Ada.Strings.Left) & ASCII.LF);
          return Learning_Started;
       end;
    exception
       when Ada.IO_Exceptions.Name_Error | Ada.IO_Exceptions.Use_Error =>
          return Cannot_Start;
    end Learn_In_Background;
+
+   --  All that holds what she was told, or was made from it.
+   Learned_Files : constant array (1 .. 6) of Unbounded_String :=
+     [To_Unbounded_String ("intellectus.dsc"), To_Unbounded_String ("intellectus.dsc.model"),
+      To_Unbounded_String ("lessons.tsv"), To_Unbounded_String ("learning.progress"),
+      To_Unbounded_String ("learning.pid"), To_Unbounded_String ("learning.log")];
+
+   procedure Forget_Learned (Home : String) is
+      function C_Kill (Pid, Signal : Interfaces.C.int) return Interfaces.C.int
+        with Import, Convention => C, External_Name => "kill";
+      SIGKILL : constant := 9;
+      Dir     : constant String := Home & "/learned";
+      Ignored : Interfaces.C.int;
+   begin
+      if Learner_Running (Dir) then
+         declare
+            F : Ada.Text_IO.File_Type;
+         begin
+            Ada.Text_IO.Open (F, Ada.Text_IO.In_File, Dir & "/learning.pid");
+            Ignored := C_Kill (Interfaces.C.int'Value (Ada.Text_IO.Get_Line (F)), SIGKILL);
+            Ada.Text_IO.Close (F);
+         exception
+            when others =>
+               if Ada.Text_IO.Is_Open (F) then
+                  Ada.Text_IO.Close (F);
+               end if;
+         end;
+         for Wait in 1 .. 100 loop
+            exit when not Learner_Running (Dir);
+            delay 0.01;
+         end loop;
+      end if;
+      if I_Learned then
+         Intellectus.Network.Learning.Merge (I_Model, I_Adapter, Sign => -1.0);
+         I_Learned := False;
+      end if;
+      for Name of Learned_Files loop
+         Remove (Dir & "/" & To_String (Name));
+         Remove (Dir & "/" & To_String (Name) & ".tmp");
+      end loop;
+   end Forget_Learned;
 
    --------------------------------------------------- what a reply rests on
 

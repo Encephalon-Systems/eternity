@@ -53,7 +53,7 @@ procedure Test_Typing is
       L : constant Layout := Lay_Out (S, 0, Width);
       R : Unbounded_String;
    begin
-      for Row of L.Rows loop
+      for Row of L.Rows (1 .. L.Count) loop
          Append (R, S (Row.First .. Row.Last) & "|");
       end loop;
       return To_String (R);
@@ -117,7 +117,7 @@ begin
                  (Cursor_At (S, L, L.Cursor_Row, L.Cursor_Col) = Cursor
                   or else (L.Cursor_Col = Width - 1
                            and then Cursor_At (S, L, L.Cursor_Row, L.Cursor_Col) = Cursor - 1));
-               for R of L.Rows loop
+               for R of L.Rows (1 .. L.Count) loop
                   Covered := Covered and then (R.First = Next or else (R.First = Next + 1 and then S (Next) = LF))
                     and then Fenestra.UTF8.Width (S (R.First .. R.Last)) <= Width;
                   Next := R.Last + 1;

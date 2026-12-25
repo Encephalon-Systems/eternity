@@ -13,6 +13,7 @@ with Ada.Strings.Maps;
 with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
 with Ada.Text_IO;           use Ada.Text_IO;
 with GNAT.OS_Lib;           use GNAT.OS_Lib;
+with Aeterna;
 with Prose_Files;
 with Save_Locks;            use Save_Locks;
 with Stamps;
@@ -144,6 +145,31 @@ procedure Test_Files is
          Voice.Stop;
          Expect (State_Of (Done) = '-', "and is given up then");
       end;
+      --  Piper at work on a long one: a newer reply, Stop and leaving end it.
+      Put_File (Here & "/slow", "");
+      Voice.Speak ("A secret.");
+      delay 0.5;
+      declare
+         Piper : constant String := Trim (File_Text (Here & "/piper.pid"), Ada.Strings.Maps.To_Set (" " & ASCII.LF),
+                                          Ada.Strings.Maps.To_Set (" " & ASCII.LF));
+         Seen  : constant Boolean := Index (File_Text ("/proc/" & Piper & "/cmdline"), "secret") > 0;
+      begin
+         Expect (State_Of (Piper) in 'S' | 'R' and then not Seen, "what she says is in no list of programs");
+         Delete_File (Here & "/slow");
+         Expect (Player_For ("Newer.") /= "none" and then State_Of (Piper) = '-', "a newer reply ends Piper on an older one");
+         Put_File (Here & "/slow", "");
+         Voice.Speak ("Another.");
+         delay 0.5;
+      end;
+      declare
+         Before : constant Time := Clock;
+         Piper  : constant String := Trim (File_Text (Here & "/piper.pid"), Ada.Strings.Maps.To_Set (" " & ASCII.LF),
+                                           Ada.Strings.Maps.To_Set (" " & ASCII.LF));
+      begin
+         Voice.Stop;
+         delay 0.2;
+         Expect (Clock - Before < 1.0 and then State_Of (Piper) = '-', "Stop ends Piper too");
+      end;
       Voice.Speak ("Three. This one is cut off before it is made into sound.");
       Voice.Shut_Down;
       delay 1.0;
@@ -236,6 +262,24 @@ begin
               and then Index (File_Text (Path), "three") > 0, "the next one writes everything");
    end;
 
+   --  How the learner is doing, whatever its file says.
+   Create_Directory (Dir & "/learned");
+   declare
+      use type Aeterna.Learning_Phase;
+      function Read (Line : String) return Aeterna.Learning_State is
+      begin
+         Put_File (Dir & "/learned/learning.progress", Line);
+         return Aeterna.Learning_Status (Dir);
+      end Read;
+      Back : constant Aeterna.Learning_State := Read ("done 1.0 -3600.0" & ASCII.LF);
+      Huge : constant Aeterna.Learning_State := Read ("learning 7.0E+30 9.0E+30" & ASCII.LF);
+   begin
+      Expect (Back.Phase = Aeterna.Finished and then Back.Seconds = 0.0 and then Huge.Fraction = 1.0
+              and then Huge.Seconds <= 1.0E6, "a learner's progress is shown within bounds");
+      Expect (Read ("").Phase = Aeterna.Not_Learning and then Read ("learning x y").Phase = Aeterna.Not_Learning,
+              "and a damaged file shows none");
+   end;
+
    --  Her voice, in a process that finds a stand-in for the player first.
    --  (Piper and Sam are stand-ins too: no voice folder is needed.)
    if Argument_Count = 0 then
@@ -252,6 +296,8 @@ begin
          Put_File (Dir & "/voice/en_US-sam-medium.onnx", "");
          Put_File (Dir & "/voice/en_US-sam-medium.onnx.json", "{}");
          Put_File (Bin & "/piper", "#!/bin/sh" & ASCII.LF & "said=$(cat)" & ASCII.LF
+                   & "echo $$ > """ & Dir & "/piper.pid""" & ASCII.LF
+                   & "test -e """ & Dir & "/slow"" && exec sleep 30" & ASCII.LF
                    & "while [ $# -gt 0 ]; do [ ""$1"" = -f ] && [ -n ""$said"" ] && echo RIFF > ""$2""; shift; done"
                    & ASCII.LF);   --  only when it was given the text
          Set_Executable (Bin & "/piper");
