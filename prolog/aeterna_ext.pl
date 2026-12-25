@@ -783,6 +783,7 @@ aeterna_retelling_ok(Entry, Retold) :-
     aeterna_names_its_subject(Entry, Retold),
     aeterna_retold_runs(Entry, Retold),
     aeterna_retold_covers(Entry, Retold),
+    \+ aeterna_run_together(Retold),
     \+ ( aeterna_entry_list(Entry, Items), aeterna_partial_list(Items, Retold) ), !.
 
 % Each sentence of a retold sentence-entry is the entry's words in its order: every pair of
@@ -803,6 +804,19 @@ aeterna_lower_start([T|_]) :- aeterna_lower_word(T), !.
 aeterna_lower_start(Ts) :-
     aeterna_append(_, [S, T|_], Ts), aeterna_memberchk(S, ['.', '!', '?']), aeterna_lower_word(T), !.
 aeterna_lower_word(T) :- atom_codes(T, [C|_]), C >= 0'a, C =< 0'z.
+
+% Two clauses run together: "It is a bird in the bald eagle is a bird."
+% has a second "is" with nothing to join it to the first (a comma, "and",
+% "which", a full stop ...).
+aeterna_run_together(Retold) :-
+    aeterna_punct_tokens(Retold, Ts0), ag_lowers(Ts0, Ts1), aeterna_unglue(Ts1, Ts),
+    aeterna_append(_, [V|Rest], Ts), aeterna_copula(V),
+    aeterna_append(Between, [V2|_], Rest), aeterna_copula(V2),
+    \+ ( aeterna_member(J, Between), aeterna_joiner(J) ), !.
+aeterna_copula(W) :- aeterna_memberchk(W, [is, are, was, were]).
+aeterna_joiner(W) :-
+    aeterna_memberchk(W, ['.', ',', ';', ':', '!', '?', and, but, or, which, that, who, where, while,
+                          because, so, if, when, than, as, also]).
 
 % Words split at spaces, with the marks after a word as tokens of their
 % own: "beak. is" -> [beak, '.', is].

@@ -74,6 +74,9 @@ expect(aeterna_topic_reply('I saw a bear yesterday.'), none).
 % Intellectus's retelling as Aeterna checks it: the entry's words only, the
 % subject named, and a list never named in part.
 expect(t_retelling_ok('Known about the polar bear: class Mammalia (mammal), order Carnivora, family Ursidae; continents: Arctic; habitats: arctic sea ice, coastal areas; diet: carnivore.', 'The polar bear lives in Arctic, in arctic sea ices and coastal areas.'), some(yes)).
+% Two clauses run together are refused: "... in the bald eagle is a bird".
+expect(t_retelling_ok('Known about the bald eagle: class Aves (bird), order Accipitriformes, family Accipitridae; continents: North America; habitats: coastal areas, lakes, rivers, forests; diet: carnivore.', 'It is a bird in the bald eagle is a bird.'), none).
+expect(t_retelling_ok('Known about the bald eagle: class Aves (bird), order Accipitriformes, family Accipitridae; continents: North America; habitats: coastal areas, lakes, rivers, forests; diet: carnivore.', 'It is a bird that is found in North America.'), some(yes)).
 % A retelling keeps the entry's words in its order, and says what the thing is.
 expect(t_retelling_ok('A dolphin is a small intelligent whale with a long beak. Like all mammals, it is warm-blooded and live-bearing.', 'It\'s a small intelligent whale with a long beak. is a small intelligent is warm-blooded and live-bearing.'), none).
 expect(t_retelling_ok('A dolphin is a small intelligent whale with a long beak. Like all mammals, it is warm-blooded and live-bearing.', 'It\'s a small intelligent whale with a long beak. Like all mammals, it is warm-blooded.'), some(yes)).
