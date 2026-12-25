@@ -105,7 +105,13 @@ fastest measured; 1 turns the workers off).
 
 ## How Aeterna answers
 
-In order (`Aeterna.Converse`; rules in `../prolog`):
+Slips of the keyboard are read past first (`aeterna_typos.pl`): "What is a
+whlae?" is answered as "whale", and the transcript says so. Only a word in no
+dictionary is touched, never a name or anything you have told her, and only
+when one known word is the best within one slip; in a statement, only when it
+is an everyday word. If that draws no answer, the turn is answered as typed.
+
+Then, in order (`Aeterna.Converse`; rules in `../prolog`):
 
 1. a greeting before more ("Hello. Who am I?") is answered "Hello!", then
    the rest (`aeterna_turns.pl`);

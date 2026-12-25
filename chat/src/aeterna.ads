@@ -87,6 +87,11 @@ package Aeterna is
    --  what it was). "" when there was no reply.
    function Last_Evidence return String;
 
+   --  The slips of the keyboard the last turn was read past, to be shown:
+   --  """whlae"" as ""whale""" (aeterna_typos.pl). "" when it was answered
+   --  as typed.
+   function Last_Typos return String;
+
    --  Seconds Intellectus has spent reading since the start, any reading
    --  still going on included; and the length of the last whole reading.
    --  May be called from any task.

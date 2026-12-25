@@ -1390,6 +1390,9 @@ procedure Aeterna_Chat is
                  "Source: " & Source_Name (R.Kind)
                  & (if Aeterna.Last_Retold then "  |  worded by Intellectus, checked" else "");
             begin
+               if Aeterna.Last_Typos'Length > 0 then
+                  Note ("Read " & Aeterna.Last_Typos & ".");
+               end if;
                Say ((if By_Model then "Intellectus" else Aeterna.Name), Them, To_String (R.Text),
                     What_Style => Speech, Evidence => Source & ASCII.LF & Aeterna.Last_Evidence);
                if Voice_On then

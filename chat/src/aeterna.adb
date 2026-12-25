@@ -93,6 +93,7 @@ package body Aeterna is
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_math_ext.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_user.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_memory.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_typos.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_turns.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/chronos.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/chronos_ext.pl");
@@ -766,18 +767,16 @@ package body Aeterna is
       end;
    end Model_Alone;
 
-   function Converse (Input, Previous : String; Misses : in out Natural) return Response is
+   --  A turn as it stands, its slips put right or not.
+   function Converse_As_Read (Input, Previous : String; Misses : in out Natural) return Response is
       R : Response;
       --  "By the way, what is 8 times 7?": the opener says nothing.
       Plain : constant String := Answer ("aeterna_opener_split", [1 => Atom (Input)]);
    begin
       I_Retold := False;
       Clear_Evidence;
-      if not Rules_Enabled then
-         return Model_Alone (Input);
-      end if;
       if Plain'Length > 0 then
-         return Converse (Plain, Previous, Misses);
+         return Converse_As_Read (Plain, Previous, Misses);
       end if;
       Set_Stage (Rules);
       --  "Hello. Do you remember my name?": the greeting is a move of its
@@ -804,6 +803,39 @@ package body Aeterna is
       when others =>
          Set_Stage (Done);
          raise;
+   end Converse_As_Read;
+
+   I_Typos : Unbounded_String;
+   function Last_Typos return String is (To_String (I_Typos));
+
+   function Converse (Input, Previous : String; Misses : in out Natural) return Response is
+   begin
+      I_Typos := Null_Unbounded_String;
+      if not Rules_Enabled then
+         return Model_Alone (Input);
+      end if;
+      Set_Stage (Rules);
+      --  Slips of the keyboard first: a fact would otherwise be kept with
+      --  its slip in it. When that reading draws no answer, the turn is
+      --  answered as it was typed.
+      declare
+         Fixed : constant String := Answer ("aeterna_typos_fix", [1 => Atom (Input)]);
+         --  Listed before the turn is answered: answering can teach her words.
+         Slips : constant String :=
+           (if Fixed'Length > 0 then Answer ("aeterna_typos_list", [1 => Atom (Input)]) else "");
+         Tried : Natural := Misses;
+         R     : Response;
+      begin
+         if Fixed'Length > 0 then
+            R := Converse_As_Read (Fixed, Previous, Tried);
+            if R.Kind /= Silent and then Tried = Misses then
+               I_Typos := To_Unbounded_String (Slips);
+               Cite ("Read past a typo", Slips);
+               return R;
+            end if;
+         end if;
+      end;
+      return Converse_As_Read (Input, Previous, Misses);
    end Converse;
 
    --  A question about a date or the time, answered by Chronos from this
