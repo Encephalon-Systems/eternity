@@ -25,6 +25,7 @@ Sermo, which used to rank her plans and offer small talk, was removed on
 | `intellectus_oracle` | the Ada side of `tests/intellectus_parity.sh` |
 | `test_aeterna` | who she is, a few plans and whole turns |
 | `test_saves` | save files: kept whole, never missing while rewritten, kept when a write fails |
+| `test_damage` | thousands of damaged weight and save files: each refused cleanly |
 
 Needs [Discere](https://github.com/Encephalon-Systems/discere),
 [Fenestra](https://github.com/Encephalon-Systems/fenestra) and
@@ -37,12 +38,23 @@ tools/chat.sh                    # talk to Aeterna
 tests/intellectus_parity.sh      # needs the Encephalon checkout and cargo
 bin/test_aeterna ../prolog
 bin/test_saves
+bin/test_damage
 ```
 
 `tools/chat.sh` passes Encephalon's `experiments/intellectus/intellectus.bin`
 (or `INTELLECTUS`); without it she runs on her rules alone.
 `AETERNA_HOME` moves `saves/`, `transcripts/` and `learned/` (the tests use
 it, so they never touch your conversations).
+
+Damaged files are refused, never half read. A save carries the SHA-256 of
+itself; the chat names one that does not match and leaves it alone. A weight
+file has no sum of its own: every size and value in it is checked, but a
+weight changed to another plausible number shows only if you make its sum
+once, beside it, and again whenever you replace the weights:
+
+```sh
+sha256sum intellectus.bin > intellectus.bin.sha256
+```
 
 ## Commands
 

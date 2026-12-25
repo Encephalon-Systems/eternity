@@ -1,6 +1,8 @@
 with Ada.Directories;
+with Ada.Streams.Stream_IO;
 with Ada.Strings.Fixed;
-with Ada.Text_IO;
+with Ada.Unchecked_Deallocation;
+with GNAT.SHA256;
 with Safe_Files;
 
 package body Aeterna_Saves is
@@ -62,12 +64,18 @@ package body Aeterna_Saves is
    function Trimmed (N : Natural) return String is
      (Ada.Strings.Fixed.Trim (N'Image, Ada.Strings.Left));
 
+   Seal : constant String := "sealed";
+   Sum  : constant String := "sum" & TAB;
+
+   type Text_Access is access String;
+   procedure Free is new Ada.Unchecked_Deallocation (String, Text_Access);
+
    --  Close and remove what was being written, whatever state it is in.
-   procedure Drop (F : in out Ada.Text_IO.File_Type; Tmp : String) is
+   procedure Drop (F : in out Ada.Streams.Stream_IO.File_Type; Tmp : String) is
    begin
       begin
-         if Ada.Text_IO.Is_Open (F) then
-            Ada.Text_IO.Close (F);
+         if Ada.Streams.Stream_IO.Is_Open (F) then
+            Ada.Streams.Stream_IO.Close (F);
          end if;
       exception
          when others => null;   --  a full disk fails the close too
@@ -81,17 +89,18 @@ package body Aeterna_Saves is
 
    procedure Write (Path : String; Data : Save_Data) is
       Tmp   : constant String := Path & ".tmp";
-      F     : Ada.Text_IO.File_Type;
+      F     : Ada.Streams.Stream_IO.File_Type;
+      Hash  : GNAT.SHA256.Context;
       First : constant Positive :=
         Natural'Max (Data.Entries.First_Index, Data.Entries.Last_Index - Max_Entries + 1);
       procedure Line (Parts : String) is
       begin
-         Ada.Text_IO.Put (F, Parts);
-         Ada.Text_IO.New_Line (F);
+         String'Write (Ada.Streams.Stream_IO.Stream (F), Parts & ASCII.LF);
+         GNAT.SHA256.Update (Hash, Parts & ASCII.LF);
       end Line;
    begin
-      Ada.Text_IO.Create (F, Ada.Text_IO.Out_File, Tmp);
-      Line (Magic & TAB & Trimmed (Version));
+      Ada.Streams.Stream_IO.Create (F, Ada.Streams.Stream_IO.Out_File, Tmp);
+      Line (Magic & TAB & Trimmed (Version) & TAB & Seal);
       Line ("created" & TAB & Escape (To_String (Data.Created)));
       Line ("updated" & TAB & Escape (To_String (Data.Updated)));
       if Length (Data.Memory_Name) > 0 then
@@ -112,7 +121,8 @@ package body Aeterna_Saves is
                   & TAB & Escape (To_String (E.Tag)) & TAB & Escape (To_String (E.Text)));
          end;
       end loop;
-      Ada.Text_IO.Close (F);
+      Line (Sum & GNAT.SHA256.Digest (Hash));
+      Ada.Streams.Stream_IO.Close (F);
       Safe_Files.Replace (Tmp, Path);
    exception
       when others =>
@@ -150,28 +160,87 @@ package body Aeterna_Saves is
       end loop;
    end Recover;
 
-   function Read (Path : String) return Save_Data is
-      F    : Ada.Text_IO.File_Type;
-      Data : Save_Data;
+   --  The whole file, as its bytes.
+   function Contents (Path : String) return Text_Access is
+      use Ada.Streams, Ada.Streams.Stream_IO;
+      F : File_Type;
+      T : Text_Access;
    begin
-      Ada.Text_IO.Open (F, Ada.Text_IO.In_File, Path);
-      if Ada.Text_IO.End_Of_File (F) then
-         Ada.Text_IO.Close (F);
+      Open (F, In_File, Path);
+      T := new String (1 .. Natural (Size (F)));
+      if T'Length > 0 then
+         declare
+            Bytes : Stream_Element_Array (1 .. T'Length) with Import, Address => T.all'Address;
+            Last  : Stream_Element_Offset;
+         begin
+            Read (F, Bytes, Last);
+            if Last /= Bytes'Last then
+               raise Bad_Save;
+            end if;
+         end;
+      end if;
+      Close (F);
+      return T;
+   exception
+      when others =>
+         if Is_Open (F) then
+            Close (F);
+         end if;
+         Free (T);
+         raise;
+   end Contents;
+
+   function Read (Path : String) return Save_Data is
+      T    : Text_Access;
+      Data : Save_Data;
+      Last : Natural;            --  of the records
+      I    : Positive;           --  where the next line starts
+      Sealed : Boolean := False;
+
+      --  The next line, without its newline.
+      function Next return String_Vectors.Vector is
+         Start : constant Positive := I;
+      begin
+         while I <= Last and then T (I) /= ASCII.LF loop
+            I := I + 1;
+         end loop;
+         I := I + 1;
+         return Fields (T (Start .. I - 2));
+      end Next;
+   begin
+      T := Contents (Path);
+      Last := T'Last;
+      I := 1;
+      if Last = 0 then
          raise Bad_Save;
       end if;
       declare
-         Head : constant String_Vectors.Vector := Fields (Ada.Text_IO.Get_Line (F));
+         Head : constant String_Vectors.Vector := Next;
       begin
-         if Natural (Head.Length) < 2 or else To_String (Head (1)) /= Magic
+         if Natural (Head.Length) not in 2 .. 3 or else To_String (Head (1)) /= Magic
            or else To_String (Head (2)) /= Trimmed (Version)
          then
-            Ada.Text_IO.Close (F);
             raise Bad_Save;
          end if;
+         if Natural (Head.Length) = 3 then
+            if To_String (Head (3)) /= Seal then
+               raise Bad_Save;
+            end if;
+            Sealed := True;
+         end if;
       end;
-      while not Ada.Text_IO.End_Of_File (F) loop
+      if Sealed then
+         --  The last line is the sum of every byte before it.
+         Last := Last - (Sum'Length + 64 + 1);
+         if Last < I - 1 or else T (Last) /= ASCII.LF
+           or else T (Last + 1 .. T'Last) /= Sum & GNAT.SHA256.Digest (T (1 .. Last)) & ASCII.LF
+         then
+            raise Bad_Save;
+         end if;
+      end if;
+      while I <= Last loop
          declare
-            V    : constant String_Vectors.Vector := Fields (Ada.Text_IO.Get_Line (F));
+            V    : constant String_Vectors.Vector := Next;
             N    : constant Natural := Natural (V.Length);
             Kind : constant String := To_String (V (1));
          begin
@@ -187,29 +256,39 @@ package body Aeterna_Saves is
                Data.Intro_Name := V (3);
             elsif Kind = "entry" and then N >= 5 then
                Data.Entries.Append (Saved_Entry'(V (2), V (3), V (4), V (5)));
+            elsif Kind = "sum" then
+               raise Bad_Save;   --  a sum, but the first line lost its seal
             end if;   --  anything else: a later version's record
          end;
       end loop;
-      Ada.Text_IO.Close (F);
+      if Length (Data.Updated) = 0 then
+         raise Bad_Save;   --  every save has one: this is a first line and no more
+      end if;
+      Free (T);
       return Data;
    exception
-      when Bad_Save =>
-         raise;
       when others =>
-         if Ada.Text_IO.Is_Open (F) then
-            Ada.Text_IO.Close (F);
-         end if;
+         Free (T);
          raise Bad_Save;
    end Read;
 
    function List (Dir : String) return Info_Vectors.Vector is
+      Result     : Info_Vectors.Vector;
+      Unreadable : Name_Vectors.Vector;
+   begin
+      List (Dir, Result, Unreadable);
+      return Result;
+   end List;
+
+   procedure List (Dir : String; Result : out Info_Vectors.Vector; Unreadable : out Name_Vectors.Vector) is
       use Ada.Directories;
-      Result : Info_Vectors.Vector;
       Search : Search_Type;
       Item   : Directory_Entry_Type;
    begin
+      Result.Clear;
+      Unreadable.Clear;
       if not Exists (Dir) then
-         return Result;
+         return;
       end if;
       Recover (Dir);
       Start_Search (Search, Dir, "*" & Extension, [Ordinary_File => True, others => False]);
@@ -246,11 +325,10 @@ package body Aeterna_Saves is
                end;
             end;
          exception
-            when Bad_Save => null;   --  not one of ours
+            when Bad_Save => Unreadable.Append (To_Unbounded_String (File));
          end;
       end loop;
       End_Search (Search);
-      return Result;
    end List;
 
    function Clean_Name (S : String) return String is

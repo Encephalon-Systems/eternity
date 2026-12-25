@@ -29,6 +29,8 @@ with Aeterna;
 with Hardware;
 with Transcript_Markdown;
 with Aeterna_Saves;
+with Intellectus.Network;
+with Ada.Exceptions;
 with Voice;
 
 procedure Aeterna_Chat is
@@ -99,6 +101,8 @@ procedure Aeterna_Chat is
    --  The picker :load opens: the save files, newest first.
    Picking : Boolean := False;
    Choices : Aeterna_Saves.Info_Vectors.Vector;
+   Weights_Problem : Unbounded_String;   --  why Intellectus was not loaded, or ""
+   Bad_Files : Aeterna_Saves.Name_Vectors.Vector;   --  saves that could not be read, not yet told
    Chosen  : Positive := 1;
    Asked_At : Time;               --  when it was asked
 
@@ -911,7 +915,12 @@ procedure Aeterna_Chat is
          Aeterna.Set_User_Name (Aeterna.Intro, To_String (D.Intro_Name));
       end if;
       for F of D.Facts loop
-         Aeterna.Restore_Fact (Aeterna.Fact'(F.Subject, F.Relation, F.Value, F.Said));
+         begin
+            Aeterna.Restore_Fact (Aeterna.Fact'(F.Subject, F.Relation, F.Value, F.Said));
+         exception
+            --  Only an old save, without a sum, can hold a damaged one.
+            when others => Note ("One thing she remembered could not be read, and is lost: " & To_String (F.Said));
+         end;
       end loop;
       Known_Facts := Aeterna.Facts;
       --  What Intellectus learned must fit the model now loaded: if it was
@@ -936,6 +945,30 @@ procedure Aeterna_Chat is
                   else ""));
       end;
    end Load_Save;
+
+   --  The saved conversations; the files that could not be read are named in
+   --  the record, never passed over in silence. They are left as they are.
+   function Listed return Aeterna_Saves.Info_Vectors.Vector is
+      Found      : Aeterna_Saves.Info_Vectors.Vector;
+      Unreadable : Aeterna_Saves.Name_Vectors.Vector;
+   begin
+      if Length (Saves_Dir) > 0 then
+         Aeterna_Saves.List (To_String (Saves_Dir), Found, Unreadable);
+      end if;
+      for N of Unreadable loop
+         Bad_Files.Append (N);
+      end loop;
+      return Found;
+   end Listed;
+
+   procedure Tell_Bad_Files is
+   begin
+      for N of Bad_Files loop
+         Note ("The saved conversation " & To_String (N) & " is damaged or not a save file, "
+               & "so it was not opened. The file has not been changed.");
+      end loop;
+      Bad_Files.Clear;
+   end Tell_Bad_Files;
 
    --  A new conversation in its own save file. She keeps what she remembers
    --  ("My name is …"), and forgets this conversation's introduction.
@@ -986,7 +1019,8 @@ procedure Aeterna_Chat is
       Capturing := True;
       Note ("> " & Line);
       if Word = ":load" and then Rest'Length = 0 then
-         Choices := Aeterna_Saves.List (To_String (Saves_Dir));
+         Choices := Listed;
+         Tell_Bad_Files;
          if Choices.Is_Empty then
             Note ("There are no saved conversations yet.");
          else
@@ -1159,7 +1193,7 @@ procedure Aeterna_Chat is
       Flush_Command;
    exception
       when Aeterna_Saves.Bad_Save =>
-         Note ("That file is not a conversation this version can read.");
+         Note ("That file is damaged, or not a conversation this version can read. It has not been changed.");
          Flush_Command;
    end Command;
 
@@ -1225,7 +1259,13 @@ begin
    end if;
    Aeterna.Start (Argument (1));
    if Argument_Count = 2 and then Ada.Directories.Exists (Argument (2)) then
-      Aeterna.Load_Intellectus (Argument (2));
+      begin
+         Aeterna.Load_Intellectus (Argument (2));
+      exception
+         --  Damaged weights: she runs on her rules alone, and says why.
+         when E : Intellectus.Network.Format_Error =>
+            Weights_Problem := To_Unbounded_String (Ada.Exceptions.Exception_Message (E));
+      end;
       declare
          Applied : Boolean;
       begin
@@ -1270,9 +1310,7 @@ begin
       when others => null;   --  no saves; the conversation still works
    end;
    declare
-      Saved : constant Aeterna_Saves.Info_Vectors.Vector :=
-        (if Length (Saves_Dir) > 0 then Aeterna_Saves.List (To_String (Saves_Dir))
-         else Aeterna_Saves.Info_Vectors.Empty_Vector);
+      Saved : constant Aeterna_Saves.Info_Vectors.Vector := Listed;
    begin
       if Saved.Is_Empty then
          New_Save (Greet => False);
@@ -1281,6 +1319,12 @@ begin
          Load_Save (To_String (Saved.First_Element.Path));
          --  The session was announced above; this is only the hint.
          Note (":load picks another conversation, :new starts one; type a colon for the rest.");
+      end if;
+      --  Told here: opening a conversation clears the record above.
+      Tell_Bad_Files;
+      if Length (Weights_Problem) > 0 then
+         Note ("Intellectus is off, because its weights cannot be used: " & To_String (Weights_Problem)
+               & ". She answers by her rules alone.");
       end if;
    end;
    Status := To_Unbounded_String ("Ready");
@@ -1343,7 +1387,7 @@ begin
                      Load_Save (To_String (Choices (Chosen).Path));
                   exception
                      when Aeterna_Saves.Bad_Save =>
-                        Note ("That file is not a conversation this version can read.");
+                        Note ("That file is damaged, or not a conversation this version can read. It has not been changed.");
                   end;
                when others => null;
             end case;

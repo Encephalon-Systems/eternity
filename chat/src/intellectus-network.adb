@@ -1,7 +1,10 @@
+with Ada.Characters.Handling;
 with Ada.Directories;
+with Ada.Exceptions;
 with Ada.Streams.Stream_IO;
 with Ada.Unchecked_Conversion;
 with Ada.Unchecked_Deallocation;
+with GNAT.SHA256;
 with Interfaces; use Interfaces;
 with Interfaces.C;
 with System.Multiprocessors;
@@ -10,6 +13,7 @@ with Ada.Environment_Variables;
 package body Intellectus.Network is
 
    use Ada.Streams;
+   use type Ada.Exceptions.Exception_Id;
    subtype Real_Array is Discere.Real_Array;
 
    ----------------------------------------------------- the C library's maths
@@ -63,24 +67,44 @@ package body Intellectus.Network is
    end Bytes_Of;
    Intellectus_Magic : constant Stream_Element_Array := Bytes_Of ("INTELLECTUS1");
 
+   --  Largest shapes believed. Far above any Intellectus trained (vocabulary
+   --  16_384, width 512, 12 layers, context 256), and small enough that no
+   --  product of them below leaves 64 bits.
+   Max_Vocab  : constant := 4_000_000;
+   Max_Width  : constant := 65_536;
+   Max_Layers : constant := 1_024;
+   Max_Token  : constant := 1_024;   --  bytes of one token
+
+   --  Two passes. The first looks at every byte of the file and reserves
+   --  nothing a number in it asks for; the second, which copies the weights,
+   --  runs only on a file whose every size and value has been checked, so M
+   --  is either replaced whole or left as it was.
    procedure Load (M : in out Model; Path : String) is
       use Ada.Streams.Stream_IO;
       type Bytes_Access is access Stream_Element_Array;
       procedure Free is new Ada.Unchecked_Deallocation (Stream_Element_Array, Bytes_Access);
-      Size  : constant Stream_Element_Offset := Stream_Element_Offset (Ada.Directories.Size (Path));
-      Bytes : Bytes_Access := new Stream_Element_Array (1 .. Size);
+      subtype Wide is Long_Long_Integer;
+      Bytes : Bytes_Access;
       File  : File_Type;
-      Last  : Stream_Element_Offset;
+      Size  : Stream_Element_Offset := 0;
       At_B  : Stream_Element_Offset := 1;
+      C     : Config;
+      V     : Vocab.Vocabulary;
 
-      procedure Need (N : Stream_Element_Offset) is
+      procedure Refuse (Why : String) with No_Return is
       begin
-         if At_B + N - 1 > Size then
-            raise Format_Error with Path & ": truncated";
+         raise Format_Error with Path & ": " & Why;
+      end Refuse;
+
+      --  Written so that no N can overflow it.
+      procedure Need (N : Wide) is
+      begin
+         if N > Wide (Size - At_B + 1) then
+            Refuse ("truncated");
          end if;
       end Need;
 
-      function U32 return Natural is
+      function U32 return Unsigned_32 is
          V : Unsigned_32 := 0;
       begin
          Need (4);
@@ -88,13 +112,53 @@ package body Intellectus.Network is
             V := Shift_Left (V, 8) or Unsigned_32 (Bytes (At_B + Stream_Element_Offset (K)));
          end loop;
          At_B := At_B + 4;
-         return Natural (V);
+         return V;
       end U32;
+
+      function Field (Name : String; Low, High : Natural) return Natural is
+         V : constant Unsigned_32 := U32;
+      begin
+         if V < Unsigned_32 (Low) or else V > Unsigned_32 (High) then
+            Refuse (Name & V'Image & " is out of range");
+         end if;
+         return Natural (V);
+      end Field;
+
+      --  <Path>.sha256, as sha256sum writes it, when there is one: the only
+      --  way to see a changed weight that is still a plausible number.
+      procedure Check_Sum is
+         Sum_Path : constant String := Path & ".sha256";
+         F        : File_Type;
+         Text     : Stream_Element_Array (1 .. 64);
+         Last     : Stream_Element_Offset;
+         Want     : String (1 .. 64);
+      begin
+         if not Ada.Directories.Exists (Sum_Path) then
+            return;
+         end if;
+         Open (F, In_File, Sum_Path);
+         Ada.Streams.Stream_IO.Read (F, Text, Last);
+         Close (F);
+         if Last < 64 then
+            Refuse ("its checksum file, " & Sum_Path & ", is not one");
+         end if;
+         for K in Want'Range loop
+            Want (K) := Ada.Characters.Handling.To_Lower (Character'Val (Text (Stream_Element_Offset (K))));
+         end loop;
+         if Want /= GNAT.SHA256.Digest (Bytes.all) then
+            Refuse ("does not match its checksum in " & Sum_Path);
+         end if;
+      exception
+         when others =>
+            if Is_Open (F) then
+               Close (F);
+            end if;
+            raise;
+      end Check_Sum;
 
       function Halves (N : Natural) return Real_Access is
          R : constant Real_Access := new Real_Array (0 .. N - 1);
       begin
-         Need (Stream_Element_Offset (2 * N));
          for K in 0 .. N - 1 loop
             R (K) := F16_To_F32
               (Unsigned_16 (Bytes (At_B)) or Shift_Left (Unsigned_16 (Bytes (At_B + 1)), 8));
@@ -104,43 +168,87 @@ package body Intellectus.Network is
       end Halves;
    begin
       Open (File, In_File, Path);
-      Ada.Streams.Stream_IO.Read (File, Bytes.all, Last);   --  not Intellectus.READ
-      Close (File);
-      if Last = Size and then Size >= 12 and then Bytes (1 .. 12) = Intellectus_Magic then
-         At_B := 13;
-      else
-         Free (Bytes);
-         raise Format_Error with Path & ": not an Intellectus weight file";
+      Size := Stream_Element_Offset (Ada.Streams.Stream_IO.Size (File));
+      if Size < 12 then
+         Refuse ("not an Intellectus weight file");
       end if;
-      M.C.Vocab := U32;
-      M.C.D_Model := U32;
-      M.C.Layers := U32;
-      M.C.Heads := U32;
-      M.C.D_FF := U32;
-      M.C.Context := U32;
-      if M.C.Heads = 0 or else M.C.D_Model mod M.C.Heads /= 0 then
-         raise Format_Error with Path & ": heads do not divide the model width";
-      end if;
-      for K in 1 .. M.C.Vocab loop
-         declare
-            N : constant Stream_Element_Offset := Stream_Element_Offset (U32);
-            S : String (1 .. Natural (N));
-         begin
-            Need (N);
-            for J in S'Range loop
-               S (J) := Character'Val (Bytes (At_B + Stream_Element_Offset (J) - 1));
-            end loop;
-            At_B := At_B + N;
-            Add (M.V, To_Wide (S));
-         end;
-      end loop;
+      Bytes := new Stream_Element_Array (1 .. Size);
       declare
-         D : constant Natural := M.C.D_Model;
-         F : constant Natural := M.C.D_FF;
+         Last : Stream_Element_Offset;
       begin
-         M.Tok_Emb := Halves (M.C.Vocab * D);
-         M.Pos_Emb := Halves (M.C.Context * D);
-         M.Layers := new Layer_Array (0 .. M.C.Layers - 1);
+         Ada.Streams.Stream_IO.Read (File, Bytes.all, Last);   --  not Intellectus.READ
+         Close (File);
+         if Last /= Size then
+            Refuse ("could not be read whole");
+         end if;
+      end;
+      if Bytes (1 .. 12) /= Intellectus_Magic then
+         Refuse ("not an Intellectus weight file");
+      end if;
+      Check_Sum;
+      At_B := 13;
+      C.Vocab := Field ("vocabulary size", Specials, Max_Vocab);
+      C.D_Model := Field ("model width", 1, Max_Width);
+      C.Layers := Field ("number of layers", 1, Max_Layers);
+      C.Heads := Field ("number of heads", 1, Max_Width);
+      C.D_FF := Field ("feed-forward width", 1, 4 * Max_Width);
+      C.Context := Field ("context length", 1, Max_Vocab);
+      if C.D_Model mod C.Heads /= 0 then
+         Refuse ("heads do not divide the model width");
+      end if;
+      --  The weights need this many bytes, whatever the vocabulary's text.
+      declare
+         D : constant Wide := Wide (C.D_Model);
+         F : constant Wide := Wide (C.D_FF);
+         Weights : constant Wide :=
+           2 * ((Wide (C.Vocab) + Wide (C.Context)) * D
+                + Wide (C.Layers) * (4 * D * D + 2 * D * F + 9 * D + F)
+                + 2 * D);
+      begin
+         Need (Weights + 4 * Wide (C.Vocab));
+         for K in 1 .. C.Vocab loop
+            declare
+               N : constant Natural := Field ("token length", 0, Max_Token);
+               S : String (1 .. N);
+            begin
+               Need (Wide (N));
+               for J in S'Range loop
+                  S (J) := Character'Val (Bytes (At_B + Stream_Element_Offset (J) - 1));
+               end loop;
+               At_B := At_B + Stream_Element_Offset (N);
+               --  To_Wide replaces a malformed byte; the Rust refuses it.
+               if To_UTF8 (To_Wide (S)) /= S then
+                  Refuse ("token" & Natural'Image (K - 1) & " is not UTF-8");
+               end if;
+               Add (V, To_Wide (S));
+            end;
+         end loop;
+         Need (Weights);
+         if Weights < Wide (Size - At_B + 1) then
+            Refuse ("trailing bytes");
+         end if;
+      end;
+      --  No infinity or not-a-number: one would spread to every answer.
+      declare
+         B : Stream_Element_Offset := At_B + 1;
+      begin
+         while B <= Size loop
+            if (Bytes (B) and 16#7C#) = 16#7C# then
+               Refuse ("a weight is not a number");
+            end if;
+            B := B + 2;
+         end loop;
+      end;
+
+      M.C := C;
+      M.V := V;
+      declare
+         D : constant Natural := C.D_Model;
+         F : constant Natural := C.D_FF;
+      begin
+         M.Tok_Emb := Halves (C.Vocab * D);
+         M.Pos_Emb := Halves (C.Context * D);
+         M.Layers := new Layer_Array (0 .. C.Layers - 1);
          for L of M.Layers.all loop
             L.Ln1_G := Halves (D);
             L.Ln1_B := Halves (D);
@@ -158,10 +266,18 @@ package body Intellectus.Network is
          M.Lnf_G := Halves (D);
          M.Lnf_B := Halves (D);
       end;
-      if At_B /= Size + 1 then
-         raise Format_Error with Path & ": trailing bytes";
-      end if;
+      pragma Assert (At_B = Size + 1);
       Free (Bytes);
+   exception
+      when E : others =>
+         if Is_Open (File) then
+            Close (File);
+         end if;
+         Free (Bytes);
+         if Ada.Exceptions.Exception_Identity (E) = Format_Error'Identity then
+            raise;
+         end if;
+         raise Format_Error with Path & ": could not be read (" & Ada.Exceptions.Exception_Name (E) & ")";
    end Load;
 
    function Shape (M : Model) return Config is (M.C);

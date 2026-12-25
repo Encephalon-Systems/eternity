@@ -6,7 +6,7 @@
 --  return are written \\ \t \n \r. The first line names the format; a file
 --  whose first line is anything else is not read.
 --
---     aeterna-save<TAB>1
+--     aeterna-save<TAB>1<TAB>sealed
 --     created<TAB>2026-12-23 15:33
 --     updated<TAB>2026-12-23 16:02
 --     memory<TAB>user-name<TAB>Joey          a name given as "My name is …"
@@ -17,6 +17,12 @@
 --     entry<TAB>2026-12-23<TAB>15:33<TAB>USER<TAB>What is my name?
 --     entry<TAB>2026-12-23<TAB>15:33<TAB>AETERNA<TAB>You're Joey.
 --     entry<TAB>2026-12-23<TAB>15:34<TAB><TAB>a note of the session
+--     sum<TAB>9f86d081...                    the SHA-256 of every byte above
+--
+--  A sealed file whose sum does not match is damaged, and is not read. Saves
+--  made before 26 December 2026 have neither the word "sealed" nor a sum:
+--  they are read as they are, and sealed when next written. (To change a save
+--  by hand, take both out.)
 --
 --  Records of a kind this version does not know are skipped, so a later
 --  version can add some. A file is written whole to <name>.aeterna.tmp,
@@ -62,7 +68,8 @@ package Aeterna_Saves is
    --  When it cannot, it raises, and the file at Path is as it was.
    procedure Write (Path : String; Data : Save_Data);
 
-   --  Read Path. Bad_Save when it is not a save file of this format.
+   --  Read Path. Bad_Save, and nothing else, when it is not a save file of
+   --  this format, is damaged, or cannot be read.
    function Read (Path : String) return Save_Data;
 
    --  A save file, for choosing one.
@@ -79,6 +86,10 @@ package Aeterna_Saves is
    --  not save files are left out. A save an older version's crash left
    --  under its temporary name is given its own name back first.
    function List (Dir : String) return Info_Vectors.Vector;
+
+   --  The same, and the names of the *.aeterna files that could not be read.
+   package Name_Vectors is new Ada.Containers.Vectors (Positive, Unbounded_String);
+   procedure List (Dir : String; Result : out Info_Vectors.Vector; Unreadable : out Name_Vectors.Vector);
 
    --  A file name from what the user typed: letters, digits, '-' and '_'
    --  kept, spaces made '-', anything else dropped; "" when nothing is left.

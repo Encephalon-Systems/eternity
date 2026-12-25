@@ -16,7 +16,10 @@ package Intellectus.Network is
    type Model is limited private;
 
    --  Read an Intellectus weight file (magic "INTELLECTUS1"). Raises
-   --  Format_Error if it is not one.
+   --  Format_Error, and nothing else, if it is not one, is damaged or cannot
+   --  be read; M is then as it was. A changed weight that is still a number
+   --  shows only when <Path>.sha256 (from sha256sum) is beside the file: it
+   --  is checked when it is there.
    procedure Load (M : in out Model; Path : String);
    Format_Error : exception;
 
