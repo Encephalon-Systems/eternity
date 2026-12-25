@@ -92,6 +92,7 @@ package body Aeterna is
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_user.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_memory.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_turns.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_care.pl");
       Started := True;
    end Start;
 
@@ -677,6 +678,22 @@ package body Aeterna is
       Plain : constant String := Answer ("aeterna_opener_split", [1 => Atom (Input)]);
    begin
       I_Retold := False;
+      --  Someone in danger, or a loss, before anything else, and with the
+      --  rules off too: no plan or model answers these (aeterna_care.pl).
+      --  "passage || question" is a text to read, not something said.
+      if Rules_Enabled or else Ada.Strings.Fixed.Index (Input, "||") = 0 then
+         declare
+            First : constant String := Answer ("aeterna_care_reply", [1 => Atom (Input)]);
+            Care  : constant String :=
+              (if First'Length > 0 then First
+               else Answer ("aeterna_care_followup", [Atom (Previous), Atom (Input)]));
+         begin
+            if Care'Length > 0 then
+               Set_Stage (Done);
+               return (By_Rule, To_Unbounded_String (Care));
+            end if;
+         end;
+      end if;
       if not Rules_Enabled then
          return Model_Alone (Input);
       end if;
