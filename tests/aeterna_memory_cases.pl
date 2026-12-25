@@ -92,6 +92,48 @@ expect(t_forget(['My favourite colour is blue.'], 'Forget my favourite colour.',
 % The entry a reply is retold from, and the save file's lines.
 expect(t_entry(['My dog is called Rex.'], 'Your dog is called Rex.'), some('Your dog is called Rex.')).
 expect(t_lines(['I live in Accra.']), some(['user\tlives_in\tAccra\tYou live in Accra.'])).
+% ------------------------------------------------------------ from a review
+% (25 December 2026): sentences kept wrongly, and answers that were not true.
+% A passing state is not what the user is, has or does.
+expect(t_hear('I am a bit tired today.'), none).
+expect(t_hear('I\'m a mess.'), none).
+expect(t_hear('I have a headache.'), none).
+expect(t_hear('My dog is sick.'), none).
+expect(t_hear('My birthday is today.'), none).
+expect(t_after(['I am a bit tired today.'], 'What do I do?'), some('You haven\'t told me what you do.')).
+% A clause is not a value.
+expect(t_hear('I love my wife but I hate mornings.'), none).
+expect(t_hear('I hate it when you do that.'), none).
+expect(t_hear('My dog is called Rex and he is old.'), none).
+expect(t_hear('My favourite film is The Man Who Knew Too Much.'), some('I\'ll remember that your favourite film is The Man Who Knew Too Much.')).
+expect(t_hear('My favourite film is Lost.'), some('I\'ll remember that your favourite film is Lost.')).
+% The user's words, said back as hers.
+expect(t_hear('I live in Paris with my wife.'), some('I\'ll remember that you live in Paris with your wife.')).
+expect(t_after(['I love my wife.'], 'What do I like?'), some('You told me you like your wife.')).
+expect(t_after(['I love my wife.'], 'Do I like my wife?'), some('Yes, you told me you like your wife.')).
+% Moving, and taking back.
+expect(t_after(['I live in Paris.', 'I moved to Rome.'], 'Where do I live?'), some('You live in Rome.')).
+expect(t_after(['I live in Paris.', 'I\'ve just moved to New York last week.'], 'Where do I live?'), some('You live in New York.')).
+expect(t_after(['I live in Rome now.'], 'Where do I live?'), some('You live in Rome.')).
+expect(t_hear('I moved to Rome and then to Oslo.'), none).
+expect(t_hear('I moved to a new house.'), none).
+expect(t_after(['I live in Oslo.', 'I don\'t live in Oslo any more.'], 'Where do I live?'), some('You haven\'t told me where you live.')).
+expect(t_hear('I don\'t live in Oslo.'), none).
+expect(t_after(['I\'m a teacher.', 'I\'m not a teacher any more.'], 'What do I do?'), some('You haven\'t told me what you do.')).
+expect(t_after(['I have a dog.', 'I no longer have a dog.'], 'Do I have a dog?'), some('You haven\'t told me whether you have a dog.')).
+% Several things.
+expect(t_hear('I have a cat and a dog.'), some('I\'ll remember that you have a cat and a dog.')).
+expect(t_after(['I have a cat, a dog and a small parrot.'], 'Do I have a dog?'), some('Yes, you told me you have a dog.')).
+expect(t_after(['I\'m a teacher.', 'I\'m a vegetarian.'], 'What do I do?'), some('You are a teacher and a vegetarian.')).
+expect(t_after(['I\'m a vegetarian.', 'My job is nursing.'], 'What do I do?'), some('Your job is nursing.')).
+expect(t_forget(['I\'m a teacher.', 'My job is nursing.'], 'Forget my job.', 'What is my job?'),
+       some(['Done. I\'ve forgotten your job, and that you are a teacher.', 'You haven\'t told me your job yet.'])).
+expect(t_hear('I have a dog called Milo and a cat.'), none).
+% What someone is called, and what they are.
+expect(t_after(['My dog is a poodle.'], 'What is my dog called?'), some('You haven\'t told me what your dog is called.')).
+expect(t_after(['My brother is Kwame.'], 'What is my brother called?'), some('Your brother is Kwame.')).
+expect(t_hear('My sister Ana is a doctor in Oslo.'), some('I\'ll remember that your sister is a doctor in Oslo.')).
+expect(t_after(['My sister Ana is a doctor in Oslo.'], 'Who is my sister?'), some('Your sister is called Ana.')).
 
 t_hear(I, A) :- aeterna_memory_forget, aeterna_user_forget, aeterna_memory_hear(I, A).
 t_after(Told, Q, R) :- aeterna_memory_forget, aeterna_user_forget, t_tell(Told), aeterna_memory_reply(Q, R).
