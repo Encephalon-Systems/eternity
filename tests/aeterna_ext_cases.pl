@@ -26,6 +26,12 @@ expect(aeterna_knowledge_replies('Tell me about your day.'), none).
 expect(aeterna_knowledge_replies('Do you know what an orca is?'), some(['An orca is a mammal of the order Cetacea and the family Delphinidae. It is found in all oceans and is a carnivore.', 'An orca is a carnivorous mammal found in all oceans. It belongs to the order Cetacea and the family Delphinidae.', 'An orca is a mammal found in all oceans. It is a carnivore, of the order Cetacea and the family Delphinidae.'])).
 expect(aeterna_followup_replies('I know of two kinds: the Brown Bear and the Polar Bear. Ask me about one of them.', 'Brown bear.'), some(['A brown bear is a mammal of the order Carnivora and the family Ursidae. It is found in North America, Europe and Asia and is an omnivore.', 'A brown bear is an omnivorous mammal found in North America, Europe and Asia. It belongs to the order Carnivora and the family Ursidae.', 'A brown bear is a mammal found in North America, Europe and Asia. It is an omnivore, of the order Carnivora and the family Ursidae.'])).
 expect(aeterna_followup_replies('Nice to meet you.', 'Brown bear.'), none).
+% The kind named at the end of a sentence: "Let's start with the golden eagle."
+expect(t_first(aeterna_followup_replies('I know of two kinds: the Bald Eagle and the Golden Eagle. Ask me about one of them.', 'Let\'s start with the golden eagle.')),
+       some('A golden eagle is a bird of the order Accipitriformes and the family Accipitridae. It is found in North America, Europe and Asia and is a carnivore.')).
+expect(t_first(aeterna_followup_replies('I know of two kinds: the Bald Eagle and the Golden Eagle. Ask me about one of them.', 'The bald eagle first, please.')),
+       some('A bald eagle is a bird of the order Accipitriformes and the family Accipitridae. It is found in North America and is a carnivore.')).
+expect(aeterna_followup_replies('I know of two kinds: the Bald Eagle and the Golden Eagle. Ask me about one of them.', 'I like eagles.'), none).
 % After one kind was described, another may be named (transcript, 2026-12-23).
 expect(t_first(aeterna_followup_replies('A polar bear is a mammal of the order Carnivora and the family Ursidae. It is found in the Arctic and is a carnivore.', 'Brown bear.')), some('A brown bear is a mammal of the order Carnivora and the family Ursidae. It is found in North America, Europe and Asia and is an omnivore.')).
 expect(aeterna_followup_replies('I\'m doing well, thanks. How are you?', 'Brown bear.'), none).
@@ -68,6 +74,11 @@ expect(aeterna_topic_reply('I saw a bear yesterday.'), none).
 % Intellectus's retelling as Aeterna checks it: the entry's words only, the
 % subject named, and a list never named in part.
 expect(t_retelling_ok('Known about the polar bear: class Mammalia (mammal), order Carnivora, family Ursidae; continents: Arctic; habitats: arctic sea ice, coastal areas; diet: carnivore.', 'The polar bear lives in Arctic, in arctic sea ices and coastal areas.'), some(yes)).
+% A retelling keeps the entry's words in its order, and says what the thing is.
+expect(t_retelling_ok('A dolphin is a small intelligent whale with a long beak. Like all mammals, it is warm-blooded and live-bearing.', 'It\'s a small intelligent whale with a long beak. is a small intelligent is warm-blooded and live-bearing.'), none).
+expect(t_retelling_ok('A dolphin is a small intelligent whale with a long beak. Like all mammals, it is warm-blooded and live-bearing.', 'It\'s a small intelligent whale with a long beak. Like all mammals, it is warm-blooded.'), some(yes)).
+expect(t_retelling_ok('A whale is a marine mammal that breathes through a blowhole, often very large. It is a kind of cetacean. Like all mammals, it is warm-blooded and live-bearing.', 'It is a kind of cetacean.'), none).
+expect(t_retelling_ok('A whale is a marine mammal that breathes through a blowhole, often very large. It is a kind of cetacean. Like all mammals, it is warm-blooded and live-bearing.', 'A whale is a marine mammal that breathes through a blowhole. It is a kind of cetacean.'), some(yes)).
 expect(t_retelling_ok('Known about the polar bear: class Mammalia (mammal), order Carnivora, family Ursidae; continents: Arctic; habitats: arctic sea ice, coastal areas; diet: carnivore.', 'You find in arctic sea ices and coastal areas.'), none).
 expect(t_retelling_ok('Known about the brown bear (also called the grizzly bear): class Mammalia (mammal), order Carnivora, family Ursidae; continents: North America, Europe, Asia; habitats: forests, mountains, tundra; diet: omnivore.', 'The brown bear is a mammal in North America and Europe, in forests, mountains and tundras.'), none).
 expect(t_retelling_ok('Known about the brown bear (also called the grizzly bear): class Mammalia (mammal), order Carnivora, family Ursidae; continents: North America, Europe, Asia; habitats: forests, mountains, tundra; diet: omnivore.', 'It is a mammal of the family Ursidae.'), some(yes)).

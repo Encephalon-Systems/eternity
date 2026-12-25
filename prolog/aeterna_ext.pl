@@ -217,10 +217,20 @@ aeterna_followup_replies(Previous, Input, Replies) :-
     (   aeterna_append([0'I, 0' , 0'k, 0'n, 0'o, 0'w, 0' , 0'o, 0'f, 0' ], _, Pc) -> true
     ;   atom_codes(' of the order ', Oc), aeterna_append(P1, _, Pc), aeterna_append(_, Oc, P1) -> true
     ),
-    aeterna_words(Input, Ws),
+    aeterna_words(Input, Ws0),
+    %  "Golden eagle.", or the kind at the end of "Let's start with the
+    %  golden eagle." (the longest ending that names one kind).
+    aeterna_append(_, Ws1, Ws0), Ws1 \= [],
+    aeterna_drop_tail_words(Ws1, Ws),
     aeterna_strip_det(Ws, Thing), Thing \= [],
     aeterna_resolve(Thing, [K], exact),
     aeterna_describe([K], exact, Thing, Replies), !.
+
+aeterna_drop_tail_words(Ws, Out) :-
+    (   aeterna_append(Front, [W], Ws), aeterna_memberchk(W, [first, please, then, one, next]), Front \= []
+    ->  aeterna_drop_tail_words(Front, Out)
+    ;   Out = Ws
+    ).
 
 aeterna_asked_thing(Ws, Thing) :-
     % Lexi's other frames (text::extract_topic): "what does X mean",
@@ -771,7 +781,75 @@ aeterna_retelling_entry(Input, Reply, Entry) :-
 aeterna_retelling_ok(Entry, Retold) :-
     aeterna_retelling_fits(Entry, '', Retold),
     aeterna_names_its_subject(Entry, Retold),
+    aeterna_retold_runs(Entry, Retold),
+    aeterna_retold_covers(Entry, Retold),
     \+ ( aeterna_entry_list(Entry, Items), aeterna_partial_list(Items, Retold) ), !.
+
+% Each sentence of a retold sentence-entry is the entry's words in its order: every pair of
+% neighbouring words is a pair in the entry, or one of them starts or
+% joins a phrase ("It is", "the bird"). "is a small intelligent is
+% warm-blooded" has "intelligent is", which the entry never says, and a
+% sentence may not start in lower case.
+aeterna_retold_runs(Entry, _) :-       % a list of fields is retold in new words
+    atom_codes(Entry, Cs), atom_codes('Known about ', K), aeterna_append(K, _, Cs), !.
+aeterna_retold_runs(Entry, Retold) :-
+    aeterna_punct_tokens(Entry, Et0), ag_lowers(Et0, Et1), aeterna_unglue(Et1, Et),
+    aeterna_punct_tokens(Retold, Rt0),
+    \+ aeterna_lower_start(Rt0),
+    ag_lowers(Rt0, Rt1), aeterna_unglue(Rt1, Rt),
+    \+ ( aeterna_append(_, [A, B|_], Rt), \+ aeterna_pair_ok(Et, A, B) ).
+
+aeterna_lower_start([T|_]) :- aeterna_lower_word(T), !.
+aeterna_lower_start(Ts) :-
+    aeterna_append(_, [S, T|_], Ts), aeterna_memberchk(S, ['.', '!', '?']), aeterna_lower_word(T), !.
+aeterna_lower_word(T) :- atom_codes(T, [C|_]), C >= 0'a, C =< 0'z.
+
+% Words split at spaces, with the marks after a word as tokens of their
+% own: "beak. is" -> [beak, '.', is].
+aeterna_punct_tokens(Atom, Ts) :-
+    atom_codes(Atom, Cs), aeterna_split_codes(Cs, 0' , Ws), aeterna_punct_words(Ws, Ts).
+aeterna_punct_words([], []).
+aeterna_punct_words([[]|Ws], Ts) :- !, aeterna_punct_words(Ws, Ts).
+aeterna_punct_words([W|Ws], Ts) :-
+    aeterna_peel_marks(W, Core, Marks),
+    ( Core = [] -> Ts = Ms ; atom_codes(A, Core), Ts = [A|Ms] ),
+    aeterna_mark_atoms(Marks, Ms, Rest), aeterna_punct_words(Ws, Rest).
+aeterna_peel_marks(W, Core, Marks) :-
+    (   aeterna_append(C0, [M], W), aeterna_memberchk(M, [0'., 0',, 0'!, 0'?, 0';, 0':])
+    ->  aeterna_peel_marks(C0, Core, M0), aeterna_append(M0, [M], Marks)
+    ;   Core = W, Marks = []
+    ).
+aeterna_mark_atoms([], R, R).
+aeterna_mark_atoms([M|Ms], [A|As], R) :- atom_codes(A, [M]), aeterna_mark_atoms(Ms, As, R).
+
+aeterna_unglue([], []).
+aeterna_unglue(['it\'s'|Ts], [it, is|Us]) :- !, aeterna_unglue(Ts, Us).
+aeterna_unglue([T|Ts], [T|Us]) :- aeterna_unglue(Ts, Us).
+
+aeterna_pair_ok(_, A, _) :- aeterna_memberchk(A, ['.', ',', '!', '?', ';', ':']), !.
+aeterna_pair_ok(_, _, B) :- aeterna_memberchk(B, ['.', ',', '!', '?', ';', ':']), !.
+aeterna_pair_ok(Et, A, B) :- aeterna_append(_, [A, B|_], Et), !.
+aeterna_pair_ok(_, A, _) :- aeterna_memberchk(A, [it, they, this, these, the, a, an, its, their, and, also]), !.
+aeterna_pair_ok(_, _, B) :- aeterna_memberchk(B, [it, they, this, these, the, a, an, its, their, and, also]), !.
+
+% A definition ("A whale is a marine mammal ...") is not retold without
+% what it says the thing is: at least half the content words of its first
+% sentence. "It is a kind of cetacean." leaves out the whale.
+aeterna_retold_covers(Entry, Retold) :-
+    (   aeterna_definition_first(Entry, Words)
+    ->  ag_tokens(Retold, Rt0), ag_lowers(Rt0, Rt1), ag_norms(Rt1, Rt),
+        findall(W, ( aeterna_member(W, Words), aeterna_memberchk(W, Rt) ), Got),
+        aeterna_length(Words, N), aeterna_length(Got, M), 2 * M >= N
+    ;   true
+    ), !.
+
+% The content words of a definition's first sentence, past "A whale is".
+aeterna_definition_first(Entry, Words) :-
+    aeterna_punct_tokens(Entry, Et0), ag_lowers(Et0, Et),
+    Et = [D, _, Is | Rest], aeterna_memberchk(D, [a, an]), aeterna_memberchk(Is, [is, are]),
+    ( aeterna_append(First, ['.'|_], Rest) -> true ; First = Rest ),
+    findall(N, ( aeterna_member(W, First), \+ ag_stop(W), \+ aeterna_memberchk(W, [',', ';', ':']), ag_norm(W, N) ), Words),
+    Words \= [].
 
 % It says what it is about: its first sentence holds the entry's subject
 % (the last word of "A polar bear is ..." or "Known about the polar bear"),
