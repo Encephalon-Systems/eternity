@@ -11,6 +11,9 @@ Sermo, which used to rank her plans and offer small talk, was removed on
 | Unit | What it is |
 |---|---|
 | `Aeterna` | her rules, hosted: the order she answers in (below) |
+| `Sessions` | the conversation, whatever shows it: what was said, commands, saving, learning, her voice |
+| `Turn_Taking` * | messages waiting in line, and asking before anything is erased |
+| `Small_Text` | numbers and names as the chat writes them |
 | `Aeterna_Saves` | save files (`../saves/<name>.aeterna`) |
 | `Safe_Files` | replacing a file in one step, so a crash leaves the old or the new, whole |
 | `Save_Text` * | the text inside a save file, and the names of save files |
@@ -25,7 +28,7 @@ Sermo, which used to rank her plans and offer small talk, was removed on
 | `Intellectus.Network` | weights (in Discere arrays), the transformer step, a key/value cache, greedy decoding |
 | `Intellectus.Reader` | the tokenizer, the prompt, a reading |
 | `Intellectus.Network.Learning` | the adapter: low-rank updates to the top layers, trained with Discere |
-| `aeterna_chat` | talk to Aeterna, on Fenestra |
+| `aeterna_chat` | talk to Aeterna, on Fenestra: how a session looks on a terminal, and the keys |
 | `aeterna_learn` | trains the adapter on your lessons, in the background |
 | `aeterna_oracle` | the Ada side of the plan test (`../tests/aeterna`) |
 | `intellectus_oracle` | the Ada side of `tests/intellectus_parity.sh` |
@@ -33,6 +36,7 @@ Sermo, which used to rank her plans and offer small talk, was removed on
 | `test_saves` | save files: kept whole, never missing while rewritten, kept when a write fails |
 | `test_files` | times at midnight, reading a file, one window to a conversation, the transcript, her voice's player and files |
 | `test_typing` | pastes, the mouse wheel and keys told apart; the entry box's rows |
+| `test_sessions` | whole conversations with the core, and no terminal |
 | `test_damage` | thousands of damaged weight and save files: each refused cleanly |
 
 ## Proved in SPARK
@@ -45,6 +49,9 @@ every check in them, with nothing assumed or left out:
 - **save files:** whatever was said is read back exactly as it was written; no
   text can break a file's lines or fields; a save's name has only letters,
   digits, `-` and `_`, so it cannot lead out of the saves folder;
+- **turns:** no waiting message is lost, changed or put out of order; none goes
+  to her while she answers another; and the answer to a question allows only
+  what was asked about, and only when it is yes;
 - **pastes:** no control character but a line break survives, so a paste cannot
   send commands to the terminal;
 - **the entry box:** every byte typed is in one row, in order, and the cursor is
@@ -73,6 +80,7 @@ bin/test_saves
 bin/test_damage
 bin/test_files
 bin/test_typing
+bin/test_sessions ../prolog
 tools/prove.sh                   # needs gnatprove
 python3 tests/windows.py [intellectus.bin]   # the real chat, driven in a terminal
 ```
@@ -94,6 +102,13 @@ once, beside it, and again whenever you replace the weights:
 ```sh
 sha256sum intellectus.bin > intellectus.bin.sha256
 ```
+
+## Another front end
+
+`Sessions` knows nothing of rows, colours or keys, so a window or a web page can
+use it as `aeterna_chat` does: `Start` once; `Submit` what the user enters; call
+`Step` often; show what `Item`, `Busy`, `Status`, `Asking` and the rest say; and
+`Finish` on leaving. `src/test_sessions.adb` is the shortest example.
 
 ## Keys
 
