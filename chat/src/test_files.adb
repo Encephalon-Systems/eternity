@@ -130,6 +130,13 @@ procedure Test_Files is
          Expect (not Exists (Here & "/aeterna-voice-999999999-0.wav"), "a file an earlier crash left is removed");
          Expect (Sound_Folder (Here)'Length > 0
                  and then Exists (Sound_Folder (Here) & "/reply.wav"), "from a file in a folder of its own");
+         declare
+            Wav : constant String := File_Text (Sound_Folder (Here) & "/reply.wav");
+            function At_Byte (I : Positive) return Natural is (Character'Pos (Wav (I)) + 256 * Character'Pos (Wav (I + 1)));
+         begin
+            --  22_050 samples a second from Piper, two bytes each.
+            Expect (At_Byte (25) = 20_727 and then At_Byte (29) = 41_454, "a semitone deeper than Sam");
+         end;
          Voice.Stop;
          Expect (State_Of (First) = '-', "Stop ends the player");
          Expect (not Exists (Sound_Folder (Here) & "/reply.wav"), "and removes the file");
@@ -298,9 +305,13 @@ begin
          Put_File (Bin & "/piper", "#!/bin/sh" & ASCII.LF & "said=$(cat)" & ASCII.LF
                    & "echo $$ > """ & Dir & "/piper.pid""" & ASCII.LF
                    & "test -e """ & Dir & "/slow"" && exec sleep 30" & ASCII.LF
-                   & "while [ $# -gt 0 ]; do [ ""$1"" = -f ] && [ -n ""$said"" ] && echo RIFF > ""$2""; shift; done"
+                   & "while [ $# -gt 0 ]; do [ ""$1"" = -f ] && [ -n ""$said"" ] && printf '%b' '"
+                   & "RIFF\0044\0000\0000\0000WAVEfmt \0020\0000\0000\0000\0001\0000\0001\0000"
+                   & "\0042\0126\0000\0000\0104\0254\0000\0000\0002\0000\0020\0000data\0000\0000\0000\0000"
+                   & "' > ""$2""; shift; done"
                    & ASCII.LF);   --  only when it was given the text
          Set_Executable (Bin & "/piper");
+         Ada.Environment_Variables.Clear ("AETERNA_VOICE_PITCH");
          Ada.Environment_Variables.Set ("AETERNA_PIPER", Bin & "/piper");
          Ada.Environment_Variables.Set ("PATH", Bin & ":" & Ada.Environment_Variables.Value ("PATH"));
          Ada.Environment_Variables.Set ("TMPDIR", Dir);

@@ -51,6 +51,22 @@ package body Voice is
       end if;
    end Piper_Program;
 
+   --  How high she speaks, in hundredths of Sam's own pitch: 94 is one
+   --  semitone deeper. AETERNA_VOICE_PITCH, 70 .. 130, sets another.
+   function Pitch_Wanted return Positive is
+      Set : constant String := Env ("AETERNA_VOICE_PITCH");
+   begin
+      return (if Set'Length in 2 .. 3 and then (for all C of Set => C in '0' .. '9')
+                and then Natural'Value (Set) in 70 .. 130
+              then Natural'Value (Set) else 94);
+   end Pitch_Wanted;
+
+   Pitch : constant Positive := Pitch_Wanted;
+
+   --  Pitch as Piper's length scale: "0.94", "1.05".
+   function Pace return String is
+     (Character'Val (48 + Pitch / 100) & "." & Character'Val (48 + Pitch / 10 mod 10) & Character'Val (48 + Pitch mod 10));
+
    --  What she says, as Piper should read it: her name as it sounds, and
    --  the signs of a sum as words.
    function Spoken (Text : String) return String is
@@ -361,9 +377,9 @@ package body Voice is
             --  The shell becomes Piper: one process, ended by its number.
             Args : Argument_List :=
               [new String'("-c"),
-               new String'("exec ""$0"" -m ""$1"" -f ""$2"" <""$3"" >/dev/null 2>&1"),
+               new String'("exec ""$0"" -m ""$1"" -f ""$2"" --length-scale ""$4"" <""$3"" >/dev/null 2>&1"),
                new String'(To_String (Piper_Path)), new String'(To_String (Voice_Path)),
-               new String'(Where & Next), new String'(Where & Said)];
+               new String'(Where & Next), new String'(Where & Said), new String'(Pace)];
          begin
             Made_Of := Number;
             Making := Non_Blocking_Spawn ("/bin/sh", Args);
@@ -386,6 +402,50 @@ package body Voice is
       Turn.Release;
       return Status = 0 and then Ada.Directories.Exists (Where & Next);
    end Make_Sound;
+
+   --  Deeper by Pitch: the same samples, played that much slower, which
+   --  lowers the whole voice; Piper was asked to speak that much faster, so
+   --  the pace is Sam's. Only the two rates in the sound file's header
+   --  change. A file that is not as Piper writes it is left as it is.
+   procedure Deepen (Path : String) is
+      use GNAT.OS_Lib;
+      subtype Header is String (1 .. 44);
+      H  : Header := [others => ' '];
+      F  : constant File_Descriptor := Open_Read_Write (Path, Binary);
+
+      function Number return Long_Long_Integer is   --  the rate: four bytes, lowest first
+         V : Long_Long_Integer := 0;
+      begin
+         for I in reverse 25 .. 28 loop
+            V := V * 256 + Character'Pos (H (I));
+         end loop;
+         return V;
+      end Number;
+
+      procedure Set (First : Positive; To : Long_Long_Integer) is
+         V : Long_Long_Integer := To;
+      begin
+         for I in First .. First + 3 loop
+            H (I) := Character'Val (V mod 256);
+            V := V / 256;
+         end loop;
+      end Set;
+   begin
+      if F = Invalid_FD then
+         return;
+      end if;
+      if Read (F, H'Address, H'Length) = H'Length
+        and then H (1 .. 4) = "RIFF" and then H (9 .. 16) = "WAVEfmt "
+      then
+         Set (25, Number * Long_Long_Integer (Pitch) / 100);
+         Set (29, Number * Character'Pos (H (33)));   --  bytes a second
+         Lseek (F, 24, Seek_Set);
+         if Write (F, H (25)'Address, 8) /= 8 then
+            null;   --  it is played as it is
+         end if;
+      end if;
+      Close (F);
+   end Deepen;
 
    procedure Stop is
    begin
@@ -447,6 +507,7 @@ package body Voice is
                         begin
                            if Made and then Mailbox.Wanted (Number) then
                               End_Player;
+                              Deepen (Where & Next);
                               Ada.Directories.Rename (Where & Next, Where & Wav);
                               Play;
                            end if;
