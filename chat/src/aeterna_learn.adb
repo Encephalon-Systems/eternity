@@ -19,6 +19,7 @@
 --  --check: an adapter that has learned nothing must read exactly as the
 --  model does; prints the largest difference in log-probability.
 --  --try: the reading of INPUT after CONTEXT, without and with ADAPTER.
+with Safe_Files;
 with Ada.Command_Line;     use Ada.Command_Line;
 with Ada.Text_IO;          use Ada.Text_IO;
 with Ada.Strings.Fixed;
@@ -114,10 +115,7 @@ procedure Aeterna_Learn is
          Create (G, Out_File, Tmp);
          Put_Line (G, Phase & Float'Image (Fr) & Duration'Image (Ada.Calendar.Clock - Started));
          Close (G);
-         if Ada.Directories.Exists (Progress) then
-            Ada.Directories.Delete_File (Progress);
-         end if;
-         Ada.Directories.Rename (Tmp, Progress);
+         Safe_Files.Replace (Tmp, Progress, Durable => False);
       exception
          when others => null;   --  progress is only shown
       end Report;
@@ -249,10 +247,7 @@ procedure Aeterna_Learn is
          Create (G, Out_File, Tmp);
          Put_Line (G, L.Fingerprint (Argument (1)));
          Close (G);
-         if Ada.Directories.Exists (Adapter_Path & ".model") then
-            Ada.Directories.Delete_File (Adapter_Path & ".model");
-         end if;
-         Ada.Directories.Rename (Tmp, Adapter_Path & ".model");
+         Safe_Files.Replace (Tmp, Adapter_Path & ".model");
       end;
       for P of Set loop
          L.Release (P);

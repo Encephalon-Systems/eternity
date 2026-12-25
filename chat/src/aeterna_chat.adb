@@ -1018,9 +1018,16 @@ procedure Aeterna_Chat is
                   Old : constant String := To_String (Save_Path);
                begin
                   Save_Path := To_Unbounded_String (Path);
-                  Note ("This conversation is now saved as " & Name & ".");
-                  if Old'Length > 0 and then Old /= Path and then Ada.Directories.Exists (Old) then
-                     Ada.Directories.Delete_File (Old);   --  moved, not copied
+                  Save_Now;
+                  if Save_Failed then
+                     --  The old file is the only copy: it stays.
+                     Save_Path := To_Unbounded_String (Old);
+                     Note ("It could not be saved as " & Name & ", so it keeps its old name.");
+                  else
+                     Note ("This conversation is now saved as " & Name & ".");
+                     if Old'Length > 0 and then Old /= Path and then Ada.Directories.Exists (Old) then
+                        Ada.Directories.Delete_File (Old);   --  moved, not copied
+                     end if;
                   end if;
                end;
             end if;

@@ -19,9 +19,10 @@
 --     entry<TAB>2026-12-23<TAB>15:34<TAB><TAB>a note of the session
 --
 --  Records of a kind this version does not know are skipped, so a later
---  version can add some. A file is written whole to <name>.aeterna.tmp and
---  then renamed over the old one, so a crash never leaves half a file. At
---  most Max_Entries entries are kept: the oldest go first.
+--  version can add some. A file is written whole to <name>.aeterna.tmp,
+--  which then takes the old one's place in one step (Safe_Files), so after
+--  a crash the old file or the new one is there, whole. At most Max_Entries
+--  entries are kept: the oldest go first.
 with Ada.Containers.Vectors;
 with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
 
@@ -58,6 +59,7 @@ package Aeterna_Saves is
    Bad_Save : exception;
 
    --  Write Data to Path atomically. Keeps the newest Max_Entries entries.
+   --  When it cannot, it raises, and the file at Path is as it was.
    procedure Write (Path : String; Data : Save_Data);
 
    --  Read Path. Bad_Save when it is not a save file of this format.
@@ -74,7 +76,8 @@ package Aeterna_Saves is
    package Info_Vectors is new Ada.Containers.Vectors (Positive, Save_Info);
 
    --  The save files in Dir, the most recently updated first. Files that are
-   --  not save files are left out.
+   --  not save files are left out. A save an older version's crash left
+   --  under its temporary name is given its own name back first.
    function List (Dir : String) return Info_Vectors.Vector;
 
    --  A file name from what the user typed: letters, digits, '-' and '_'

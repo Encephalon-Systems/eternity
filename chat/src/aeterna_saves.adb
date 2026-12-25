@@ -1,6 +1,7 @@
 with Ada.Directories;
 with Ada.Strings.Fixed;
 with Ada.Text_IO;
+with Safe_Files;
 
 package body Aeterna_Saves is
 
@@ -61,6 +62,23 @@ package body Aeterna_Saves is
    function Trimmed (N : Natural) return String is
      (Ada.Strings.Fixed.Trim (N'Image, Ada.Strings.Left));
 
+   --  Close and remove what was being written, whatever state it is in.
+   procedure Drop (F : in out Ada.Text_IO.File_Type; Tmp : String) is
+   begin
+      begin
+         if Ada.Text_IO.Is_Open (F) then
+            Ada.Text_IO.Close (F);
+         end if;
+      exception
+         when others => null;   --  a full disk fails the close too
+      end;
+      if Ada.Directories.Exists (Tmp) then
+         Ada.Directories.Delete_File (Tmp);
+      end if;
+   exception
+      when others => null;
+   end Drop;
+
    procedure Write (Path : String; Data : Save_Data) is
       Tmp   : constant String := Path & ".tmp";
       F     : Ada.Text_IO.File_Type;
@@ -95,11 +113,42 @@ package body Aeterna_Saves is
          end;
       end loop;
       Ada.Text_IO.Close (F);
-      if Ada.Directories.Exists (Path) then
-         Ada.Directories.Delete_File (Path);
-      end if;
-      Ada.Directories.Rename (Tmp, Path);
+      Safe_Files.Replace (Tmp, Path);
+   exception
+      when others =>
+         --  Path is as it was; half a file is no use to anyone.
+         Drop (F, Tmp);
+         raise;
    end Write;
+
+   --  Until 25 December 2026 the old file was deleted before the new one
+   --  took its name, so a crash could leave only <name>.aeterna.tmp, whole.
+   --  Give such a file its name back. One beside its save file is left alone.
+   procedure Recover (Dir : String) is
+      use Ada.Directories;
+      Found  : String_Vectors.Vector;
+      Search : Search_Type;
+      Item   : Directory_Entry_Type;
+   begin
+      Start_Search (Search, Dir, "*" & Extension & ".tmp", [Ordinary_File => True, others => False]);
+      while More_Entries (Search) loop
+         Get_Next_Entry (Search, Item);
+         Found.Append (To_Unbounded_String (Full_Name (Item)));
+      end loop;
+      End_Search (Search);
+      for T of Found loop
+         declare
+            Tmp  : constant String := To_String (T);
+            Path : constant String := Tmp (Tmp'First .. Tmp'Last - 4);
+         begin
+            if not Exists (Path) and then not Read (Tmp).Entries.Is_Empty then
+               Safe_Files.Replace (Tmp, Path);
+            end if;
+         exception
+            when others => null;   --  not a save file, or it cannot be moved
+         end;
+      end loop;
+   end Recover;
 
    function Read (Path : String) return Save_Data is
       F    : Ada.Text_IO.File_Type;
@@ -162,6 +211,7 @@ package body Aeterna_Saves is
       if not Exists (Dir) then
          return Result;
       end if;
+      Recover (Dir);
       Start_Search (Search, Dir, "*" & Extension, [Ordinary_File => True, others => False]);
       while More_Entries (Search) loop
          Get_Next_Entry (Search, Item);

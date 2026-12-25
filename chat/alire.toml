@@ -7,7 +7,7 @@ licenses = "GPL-3.0-only"
 website = "https://github.com/Encephalon-Systems/eternity"
 tags = ["chatbot", "prolog", "transformer"]
 project-files = ["aeterna_chat.gpr"]
-executables = ["aeterna_chat", "test_aeterna", "aeterna_oracle", "intellectus_oracle"]
+executables = ["aeterna_chat", "test_aeterna", "test_saves", "aeterna_oracle", "intellectus_oracle"]
 
 [[depends-on]]
 discere = "*"
