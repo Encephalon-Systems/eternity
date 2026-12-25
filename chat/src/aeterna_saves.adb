@@ -4,6 +4,7 @@ with Ada.Strings.Fixed;
 with Ada.Unchecked_Deallocation;
 with GNAT.SHA256;
 with Safe_Files;
+with Save_Locks;
 
 package body Aeterna_Saves is
 
@@ -70,23 +71,6 @@ package body Aeterna_Saves is
    type Text_Access is access String;
    procedure Free is new Ada.Unchecked_Deallocation (String, Text_Access);
 
-   --  Close and remove what was being written, whatever state it is in.
-   procedure Drop (F : in out Ada.Streams.Stream_IO.File_Type; Tmp : String) is
-   begin
-      begin
-         if Ada.Streams.Stream_IO.Is_Open (F) then
-            Ada.Streams.Stream_IO.Close (F);
-         end if;
-      exception
-         when others => null;   --  a full disk fails the close too
-      end;
-      if Ada.Directories.Exists (Tmp) then
-         Ada.Directories.Delete_File (Tmp);
-      end if;
-   exception
-      when others => null;
-   end Drop;
-
    procedure Write (Path : String; Data : Save_Data) is
       Tmp   : constant String := Path & ".tmp";
       F     : Ada.Streams.Stream_IO.File_Type;
@@ -128,7 +112,7 @@ package body Aeterna_Saves is
    exception
       when others =>
          --  Path is as it was; half a file is no use to anyone.
-         Drop (F, Tmp);
+         Safe_Files.Drop (F, Tmp);
          raise;
    end Write;
 
@@ -152,7 +136,7 @@ package body Aeterna_Saves is
             Tmp  : constant String := To_String (T);
             Path : constant String := Tmp (Tmp'First .. Tmp'Last - 4);
          begin
-            if not Exists (Path) and then not Read (Tmp).Entries.Is_Empty then
+            if not Exists (Path) and then not Save_Locks.In_Use (Path) and then not Read (Tmp).Entries.Is_Empty then
                Safe_Files.Replace (Tmp, Path);
             end if;
          exception

@@ -1,5 +1,6 @@
 with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
-with Ada.Text_IO;
+with Ada.Streams.Stream_IO;
+with Safe_Files;
 
 package body Transcript_Markdown is
 
@@ -56,22 +57,31 @@ package body Transcript_Markdown is
       return To_String (R);
    end Escape;
 
+   Failed : Boolean := False;
+
+   --  Whole, to a file beside it that then takes its place: a crash leaves
+   --  the old document or the new one. One that cannot be written is tried
+   --  again, with all there is to write, at the next entry.
    procedure Write is
-      F : Ada.Text_IO.File_Type;
+      use Ada.Streams.Stream_IO;
+      F   : File_Type;
+      Tmp : constant String := To_String (File_Path) & ".tmp";
    begin
       if Length (File_Path) = 0 then
          return;
       end if;
-      Ada.Text_IO.Create (F, Ada.Text_IO.Out_File, To_String (File_Path));
-      Ada.Text_IO.Put (F, To_String (Document));
-      Ada.Text_IO.Close (F);
+      Create (F, Out_File, Tmp);
+      String'Write (Stream (F), To_String (Document));
+      Close (F);
+      Safe_Files.Replace (Tmp, To_String (File_Path));
+      Failed := False;
    exception
       when others =>
-         if Ada.Text_IO.Is_Open (F) then
-            Ada.Text_IO.Close (F);
-         end if;
-         File_Path := Null_Unbounded_String;   --  stop trying; the chat goes on
+         Failed := True;
+         Safe_Files.Drop (F, Tmp);
    end Write;
+
+   function Failing return Boolean is (Failed);
 
    procedure Open (Path, Date, Time : String) is
    begin

@@ -19,8 +19,11 @@ package Voice is
    --  Say Text aloud in the background. A new Speak cuts the last one short.
    procedure Speak (Text : String);
 
-   --  Stop speaking.
+   --  Stop speaking, also a reply still being made into sound.
    procedure Stop;
+
+   --  Stop for good, and leave no sound file behind. Before leaving.
+   procedure Shut_Down;
 
    --  Text as a 16-bit mono WAV file (for tests and for Speak).
    procedure Write_Wav (Text : String; Path : String);

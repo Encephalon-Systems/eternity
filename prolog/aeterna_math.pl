@@ -24,7 +24,9 @@ aeterna_math_reply(Input, Reply) :-
     atom_codes(Input, Cs0),
     am_trim(Cs0, C1), am_trim_end(C1, [0'?, 0'., 0'!, 0' ], C2), am_trim(C2, C3),
     aeterna_lower_codes(C3, Cs),
-    am_reply(Cs, R),
+    %  A number past 64 bits is no answer from here, wherever it turns up
+    %  ("0 -9223372036854775808"): never an error.
+    catch(am_reply(Cs, R), am_too_large, fail),
     atom_codes(Reply, R).
 
 % "If 2 + 2 = 4, what is 3?": the condition is the claim, and nothing else

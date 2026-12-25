@@ -23,6 +23,10 @@ package Aeterna is
 
    Name : constant String := "Aeterna";
 
+   --  A rule broke off with a Prolog error: a fault in the rules, never the
+   --  user's. The message names the rule and the error.
+   Rule_Error : exception;
+
    --  Load her rules: unicode.pl, aeterna_data.pl and aeterna.pl from
    --  Prolog_Dir (eternity/prolog). Call once.
    procedure Start (Prolog_Dir : String);

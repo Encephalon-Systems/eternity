@@ -1,4 +1,7 @@
 with Prolog.Atoms;  use Prolog.Atoms;
+with Ada.Exceptions;
+with Prolog.Errors;
+with Stamps;
 with Prolog.Engine;
 with Prolog.Terms;  use Prolog.Terms;
 with Intellectus.Network;
@@ -25,6 +28,23 @@ package body Aeterna is
       return (if D.T = Atm then Prolog.Atoms.Name (D.Atom) else "");
    end Text;
 
+   --  After an error in Pred: the bindings and cells it made are undone, as
+   --  after an answer, so the next turn starts clean; and it is told on.
+   procedure Broke_Off (Pred : String; E : Ada.Exceptions.Exception_Occurrence;
+                        Heap : Prolog.Terms.Index; Trail : Natural) with No_Return;
+   procedure Broke_Off (Pred : String; E : Ada.Exceptions.Exception_Occurrence;
+                        Heap : Prolog.Terms.Index; Trail : Natural)
+   is
+      use type Ada.Exceptions.Exception_Id;
+      What : constant String :=
+        (if Ada.Exceptions.Exception_Identity (E) = Prolog.Errors.Thrown'Identity then Prolog.Errors.Ball_Image
+         else Ada.Exceptions.Exception_Name (E));
+   begin
+      Undo_To (Trail);
+      Reset_Heap (Heap);
+      raise Rule_Error with Pred & ": " & What (What'First .. Integer'Min (What'Last, What'First + 149));
+   end Broke_Off;
+
    --  Run Pred (Args..., Result) once. Found is False if it failed. Holds
    --  what Result was bound to only while Use_Result runs; then the
    --  bindings and the cells made are undone.
@@ -44,17 +64,22 @@ package body Aeterna is
       end if;
       Undo_To (Trail);
       Reset_Heap (Heap);
+   exception
+      when E : others => Broke_Off (Pred, E, Heap, Trail);
    end Query;
 
    --  Pred (Args...) holds; nothing is kept.
    function Holds (Pred : String; Args : Cell_Array) return Boolean is
       Heap  : constant Prolog.Terms.Index := Heap_Top;
       Trail : constant Natural := Trail_Top;
-      Ok    : constant Boolean := Prolog.Engine.Solve_Once (Mk_Struct (Intern (Pred), Args));
+      Ok    : Boolean;
    begin
+      Ok := Prolog.Engine.Solve_Once (Mk_Struct (Intern (Pred), Args));
       Undo_To (Trail);
       Reset_Heap (Heap);
       return Ok;
+   exception
+      when E : others => Broke_Off (Pred, E, Heap, Trail);
    end Holds;
 
    --  An atom answer, or "".
@@ -869,7 +894,7 @@ package body Aeterna is
       Ada.Calendar.Split (Ada.Calendar.Clock, Y, M, D, Secs);
       declare
          --  Rounded down: 21:05:59 is still 21:05.
-         Minutes : constant Natural := Natural (Float'Floor (Float (Secs) / 60.0)) mod 1440;
+         Minutes : constant Natural := Stamps.Whole_Seconds (Secs) / 60;
          Today   : constant Cell :=
            Mk_Struct (Intern ("date"), [Mk_Int (Long_Long_Integer (Y)), Mk_Int (Long_Long_Integer (M)),
                                         Mk_Int (Long_Long_Integer (D))]);

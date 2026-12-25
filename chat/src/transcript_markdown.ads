@@ -14,7 +14,7 @@ package Transcript_Markdown is
    --  Start a document at Path, titled with the session's date and time.
    procedure Open (Path, Date, Time : String);
 
-   --  Append an entry and rewrite the file. Who is "" for a note of the
+   --  Append an entry and rewrite the file, in one step (Safe_Files). Who is "" for a note of the
    --  session (written as a blockquote).
    procedure Add (Who, Stamp, What : String);
 
@@ -25,7 +25,11 @@ package Transcript_Markdown is
    --  Lines (at least three), so nothing in it can close the block early.
    procedure Add_Code (Stamp, Lines : String);
 
-   --  The path being written, or "" before Open or after a failed write.
+   --  The path being written, or "" before Open.
    function Path return String;
+
+   --  Whether the last write failed. The file is then as it was before; the
+   --  next entry writes everything again.
+   function Failing return Boolean;
 
 end Transcript_Markdown;

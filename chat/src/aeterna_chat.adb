@@ -32,6 +32,9 @@ with Aeterna_Saves;
 with Intellectus.Network;
 with Ada.Exceptions;
 with Voice;
+with Prose_Files;
+with Save_Locks;
+with Stamps;
 
 procedure Aeterna_Chat is
    --  An institutional palette: navy bands, slate rules, labels in small
@@ -112,6 +115,8 @@ procedure Aeterna_Chat is
    Choices : Aeterna_Saves.Info_Vectors.Vector;
    Weights_Problem : Unbounded_String;   --  why Intellectus was not loaded, or ""
    Bad_Files : Aeterna_Saves.Name_Vectors.Vector;   --  saves that could not be read, not yet told
+   No_Saves, No_Transcript : Unbounded_String;      --  why there are none, or ""
+   Saved   : Aeterna_Saves.Info_Vectors.Vector;     --  at the start, the newest first
    Chosen  : Positive := 1;
    Asked_At : Time;               --  when it was asked
 
@@ -119,7 +124,8 @@ procedure Aeterna_Chat is
    --  (the progress bar, scrolling, typing ahead). Only Replier touches the
    --  model and the Prolog engine while Busy; Enter waits for it.
    type Outcome_Data is record
-      R : Aeterna.Response;
+      R     : Aeterna.Response;
+      Error : Unbounded_String;   --  what went wrong inside, or ""
    end record;
 
    protected Outcome is
@@ -168,12 +174,19 @@ procedure Aeterna_Chat is
             D.R := Aeterna.Converse (To_String (Msg), To_String (Prev), Misses);
             Outcome.Put (D);
          exception
-            when others =>
+            when E : others =>
                D.R := (Aeterna.Silent, Null_Unbounded_String);
+               D.Error := To_Unbounded_String
+                 (if Ada.Exceptions.Exception_Message (E)'Length > 0 then Ada.Exceptions.Exception_Message (E)
+                  else Ada.Exceptions.Exception_Name (E));
                Outcome.Put (D);
          end;
       end loop;
    end Replier;
+
+   --  At most the first N characters: a save's time to the minute.
+   function Head (S : Unbounded_String; N : Positive) return String is
+     (Slice (S, 1, Natural'Min (N, Length (S))));
 
    function Trimmed (N : Natural) return String is
       S : constant String := Natural'Image (N);
@@ -190,44 +203,7 @@ procedure Aeterna_Chat is
         & "." & (if A mod 100 < 10 then "0" & F (2 .. F'Last) else F (2 .. F'Last));
    end Fixed;
 
-   function Two (N : Natural) return String is
-      S : constant String := Natural'Image (N);
-   begin
-      return (if N < 10 then "0" & S (2 .. S'Last) else S (2 .. S'Last));
-   end Two;
-
-   --  "23:05", local time.
-   function Clock_Time return String is
-      Y : Year_Number; Mo : Month_Number; D : Day_Number; Secs : Day_Duration;
-   begin
-      Split (Clock, Y, Mo, D, Secs);
-      return Two (Natural (Secs) / 3600) & ":" & Two (Natural (Secs) / 60 mod 60);
-   end Clock_Time;
-
-   --  "23:05:09", local time.
-   function Exact_Time return String is
-      Y : Year_Number; Mo : Month_Number; D : Day_Number; Secs : Day_Duration;
-      S : Natural;
-   begin
-      Split (Clock, Y, Mo, D, Secs);
-      S := Natural (Float'Floor (Float (Secs))) mod 86_400;
-      return Two (S / 3600) & ":" & Two (S / 60 mod 60) & ":" & Two (S mod 60);
-   end Exact_Time;
-
-   function Month_Name (M : Month_Number) return String is
-     (case M is
-        when 1 => "January", when 2 => "February", when 3 => "March", when 4 => "April",
-        when 5 => "May", when 6 => "June", when 7 => "July", when 8 => "August",
-        when 9 => "September", when 10 => "October", when 11 => "November", when 12 => "December");
-
-   --  "22 December 2026", local time.
-   function Long_Date return String is
-      Y : Year_Number; Mo : Month_Number; D : Day_Number; Secs : Day_Duration;
-      Ys : constant String := Year_Number'Image (Year (Clock));
-   begin
-      Split (Clock, Y, Mo, D, Secs);
-      return Natural'Image (D) (2 .. Natural'Image (D)'Last) & " " & Month_Name (Mo) & " " & Ys (2 .. Ys'Last);
-   end Long_Date;
+   function Clock_Time return String is (Stamps.Exact_Time (Clock) (1 .. 5));   --  "23:05"
 
    function Upper (S : String) return String is
       R : String := S;
@@ -239,14 +215,6 @@ procedure Aeterna_Chat is
       end loop;
       return R;
    end Upper;
-
-   --  "2026-12-23", local time.
-   function Iso_Date return String is
-      Y : Year_Number; Mo : Month_Number; D : Day_Number; Secs : Day_Duration;
-   begin
-      Split (Clock, Y, Mo, D, Secs);
-      return Trimmed (Y) & "-" & Two (Mo) & "-" & Two (D);
-   end Iso_Date;
 
    --  The save file this conversation goes to (eternity/saves/<name>.aeterna),
    --  written after every entry. "" when saving is off.
@@ -269,111 +237,6 @@ procedure Aeterna_Chat is
       end if;
    end Flush_Command;
 
-   --  A text file as prose for her notes. "~/" is the home folder. At most
-   --  Max_Read bytes are read; a NUL byte means it is not text. Each line's
-   --  Markdown marks (headings, quotes, list bullets, emphasis) go; a
-   --  paragraph, heading or list item that does not end a sentence gets a
-   --  full stop, so it is a sentence of its own. Problem is "" when the
-   --  text was read.
-   Max_Read : constant := 262_144;
-
-   function Path_Of (Name : String) return String is
-     (if Name'Length >= 2 and then Name (Name'First .. Name'First + 1) = "~/"
-      then Ada.Environment_Variables.Value ("HOME", "") & Name (Name'First + 1 .. Name'Last)
-      else Name);
-
-   function Is_Text_File (Name : String) return Boolean is
-     (Ada.Directories.Exists (Path_Of (Name))
-      and then Ada.Directories."=" (Ada.Directories.Kind (Path_Of (Name)), Ada.Directories.Ordinary_File));
-
-   procedure Read_Text (Name : String; Prose : out Unbounded_String; Problem : out Unbounded_String) is
-      use Ada.Text_IO;
-      F     : File_Type;
-      Bytes : Natural := 0;
-      Para  : Unbounded_String;
-
-      procedure Close_Para is
-         T : constant String := Ada.Strings.Fixed.Trim (To_String (Para), Ada.Strings.Both);
-      begin
-         if T'Length > 0 then
-            Append (Prose, T);
-            if T (T'Last) not in '.' | '!' | '?' | ':' | ';' then
-               Append (Prose, ".");
-            end if;
-            Append (Prose, " ");
-         end if;
-         Para := Null_Unbounded_String;
-      end Close_Para;
-   begin
-      Prose := Null_Unbounded_String;
-      Problem := Null_Unbounded_String;
-      Open (F, In_File, Path_Of (Name));
-      while not End_Of_File (F) and then Bytes < Max_Read loop
-         declare
-            Raw  : constant String := Get_Line (F);
-            Line : Unbounded_String;
-            First : Positive := Raw'First;
-         begin
-            Bytes := Bytes + Raw'Length + 1;
-            for C of Raw loop
-               if C = ASCII.NUL then
-                  Close (F);
-                  Problem := To_Unbounded_String ("is not a text file");
-                  return;
-               end if;
-            end loop;
-            --  Leading marks: spaces, #, >, a bullet.
-            while First <= Raw'Last and then Raw (First) in ' ' | '#' | '>' | ASCII.HT loop
-               First := First + 1;
-            end loop;
-            if First < Raw'Last and then Raw (First) in '-' | '*' | '+' and then Raw (First + 1) = ' ' then
-               Close_Para;
-               First := First + 2;
-            end if;
-            for I in First .. Raw'Last loop
-               case Raw (I) is
-                  when ASCII.HT | ASCII.CR => Append (Line, ' ');
-                  when '*' | '`' | '_' =>
-                     --  Emphasis and code marks; a snake_case word keeps its _.
-                     if Raw (I) = '_' and then I > Raw'First and then I < Raw'Last
-                       and then Raw (I - 1) /= ' ' and then Raw (I + 1) /= ' '
-                     then
-                        Append (Line, '_');
-                     end if;
-                  when others => Append (Line, Raw (I));
-               end case;
-            end loop;
-            declare
-               T : constant String := Ada.Strings.Fixed.Trim (To_String (Line), Ada.Strings.Both);
-            begin
-               if T'Length = 0 then
-                  Close_Para;
-               elsif Raw'Length > 0 and then Raw (Raw'First) = '#' then
-                  Close_Para;
-                  Para := To_Unbounded_String (T);
-                  Close_Para;
-               else
-                  if Length (Para) > 0 then
-                     Append (Para, " ");
-                  end if;
-                  Append (Para, T);
-               end if;
-            end;
-         end;
-      end loop;
-      Close_Para;
-      Close (F);
-      if Length (Prose) = 0 then
-         Problem := To_Unbounded_String ("has no text in it");
-      end if;
-   exception
-      when others =>
-         if Is_Open (F) then
-            Close (F);
-         end if;
-         Problem := To_Unbounded_String ("could not be read");
-   end Read_Text;
-
    --  Where saves/ and transcripts/ go: AETERNA_HOME, else the folder
    --  holding the Prolog (eternity/). Tests set AETERNA_HOME so they never
    --  touch the user's conversations.
@@ -393,7 +256,7 @@ procedure Aeterna_Chat is
          Known_Facts := Aeterna.Facts;
       end if;
       Data.Created := Save_Created;
-      Data.Updated := To_Unbounded_String (Iso_Date & " " & Clock_Time);
+      Data.Updated := To_Unbounded_String (Stamps.Precise (Clock));
       Data.Memory_Name := Known_Memory;
       Data.Intro_Name := Known_Intro;
       for F of Known_Facts loop
@@ -411,21 +274,40 @@ procedure Aeterna_Chat is
          Save_Failed := True;   --  shown in the status band; the chat goes on
    end Save_Now;
 
+   procedure Note (What : String);
+
+   --  Said once when the transcript cannot be written, and again if that
+   --  comes back after it could.
+   Transcript_Told : Boolean := False;
+   procedure Tell_Transcript is
+   begin
+      if not Transcript_Markdown.Failing then
+         Transcript_Told := False;
+      elsif not Transcript_Told then
+         Transcript_Told := True;
+         Note ("The Markdown transcript could not be written. What it held before is unharmed, "
+               & "and the whole of it is tried again at every entry.");
+      end if;
+   end Tell_Transcript;
+
    --  One entry of the record: "23:05  AETERNA  text".
    procedure Say (Who : String; Who_Style : Style; What : String; What_Style : Style := Plain;
                   Evidence : String := "") is
+      Now : constant Time := Clock;
    begin
-      Record_Log.Append (Entry_Line'(Exact_Time, Iso_Date, To_Unbounded_String (Upper (Who)), Who_Style,
+      Record_Log.Append (Entry_Line'(Stamps.Exact_Time (Now), Stamps.Iso_Date (Now), To_Unbounded_String (Upper (Who)), Who_Style,
                           To_Unbounded_String (What), What_Style, To_Unbounded_String (Evidence)));
       Flush_Command;
-      Transcript_Markdown.Add (Who, Clock_Time, What);
+      Transcript_Markdown.Add (Who, Stamps.Exact_Time (Now) (1 .. 5), What);
       Save_Now;
+      Tell_Transcript;
    end Say;
 
    --  A line of the record that no one said: the session's own notes.
    procedure Note (What : String) is
+      Now : constant Time := Clock;
    begin
-      Record_Log.Append (Entry_Line'(Exact_Time, Iso_Date, Null_Unbounded_String, Muted,
+      Record_Log.Append (Entry_Line'(Stamps.Exact_Time (Now), Stamps.Iso_Date (Now), Null_Unbounded_String, Muted,
                           To_Unbounded_String (What), Muted, Null_Unbounded_String));
       if Capturing then
          if Length (Captured) > 0 then
@@ -433,20 +315,11 @@ procedure Aeterna_Chat is
          end if;
          Append (Captured, What);
       else
-         Transcript_Markdown.Add ("", Clock_Time, What);
+         Transcript_Markdown.Add ("", Stamps.Exact_Time (Now) (1 .. 5), What);
       end if;
       Save_Now;
+      Tell_Transcript;
    end Note;
-
-   --  "2026-12-23-152530", local time: the transcript's file name.
-   function File_Stamp return String is
-      Y : Year_Number; Mo : Month_Number; D : Day_Number; Secs : Day_Duration;
-      S : Natural;
-   begin
-      Split (Clock, Y, Mo, D, Secs);
-      S := Natural (Float'Floor (Float (Secs)));
-      return Trimmed (Y) & "-" & Two (Mo) & "-" & Two (D) & "-" & Two (S / 3600) & Two (S / 60 mod 60) & Two (S mod 60);
-   end File_Stamp;
 
    --  The user's last entry, which begins the latest exchange; 0 when none.
    function Last_Asked return Natural is
@@ -844,7 +717,7 @@ procedure Aeterna_Chat is
       Set_String (Frame, Rows (1).X + 1, Rows (1).Y, "ETERNITY EDITION  |  " & Upper (Aeterna.Name),
                   Band_B, Rows (1).Width - 2);
       Right (Frame, Rows (1), "Intellectus: " & (if Aeterna.Has_Intellectus then "on" else "off")
-             & "  |  " & Long_Date, Band);
+             & "  |  " & Stamps.Long_Date (Clock), Band);
       Set_String (Frame, Rows (2).X + 1, Rows (2).Y,
                   "Conversational assistant. Rules in Prolog; Intellectus reads questions, the rules answer.",
                   Muted, Rows (2).Width - 2);
@@ -884,6 +757,7 @@ procedure Aeterna_Chat is
            (if Busy then Progress_Line (Natural'Max (0, Room))
             elsif Watching and then Learn_State.Phase in Aeterna.Preparing | Aeterna.Training
             then Learning_Line (Natural'Max (0, Room))
+            elsif Length (Saves_Dir) = 0 then "No saves folder; the conversation is not being kept"
             elsif Save_Failed then "Could not write the save file; the conversation is not being kept"
             else To_String (Status));
       begin
@@ -965,7 +839,7 @@ procedure Aeterna_Chat is
                     (if S'Length >= N then S (S'First .. S'First + N - 2) & " "
                      else S & [1 .. N - S'Length => ' ']);
                   Row  : constant String :=
-                    " " & Col (To_String (C.Name), 34) & Col (To_String (C.Updated), 19)
+                    " " & Col (To_String (C.Name), 34) & Col (Head (C.Updated, 16), 19)
                     & Col (Trimmed (C.Turns), 7) & To_String (C.User);
                begin
                   Lines.Append (To_Line (Row, (if I = Chosen then Band_B else Plain)));
@@ -988,11 +862,61 @@ procedure Aeterna_Chat is
      (if Tag = "USER" then You elsif Tag = Upper (Aeterna.Name) or else Tag = "INTELLECTUS" then Them
       else Muted);
 
+   --  Path is this window's to use. True as well where the file system
+   --  cannot tell.
+   function Claimed (Path : String) return Boolean is
+      use type Save_Locks.Claim_Result;
+   begin
+      return Save_Locks.Claim (Path) /= Save_Locks.In_Use_Elsewhere;
+   end Claimed;
+
+   --  What she knew of the user in D, in place of what she knows now.
+   procedure Remember (D : Aeterna_Saves.Save_Data; Introduction : Boolean) is
+   begin
+      Aeterna.Forget_User (Everything => True);
+      if Length (D.Memory_Name) > 0 then
+         Aeterna.Set_User_Name (Aeterna.Memory, To_String (D.Memory_Name));
+      end if;
+      if Introduction and then Length (D.Intro_Name) > 0 then
+         Aeterna.Set_User_Name (Aeterna.Intro, To_String (D.Intro_Name));
+      end if;
+      for F of D.Facts loop
+         begin
+            Aeterna.Restore_Fact (Aeterna.Fact'(F.Subject, F.Relation, F.Value, F.Said));
+         exception
+            --  Only an old save, without a sum, can hold a damaged one.
+            when others => Note ("One thing she remembered could not be read, and is lost: " & To_String (F.Said));
+         end;
+      end loop;
+      Known_Facts := Aeterna.Facts;
+   end Remember;
+
    --  Continue the conversation in Path: its record on screen, and what she
    --  remembered of the user then.
    procedure Load_Save (Path : String) is
-      D : constant Aeterna_Saves.Save_Data := Aeterna_Saves.Read (Path);
+      D   : Aeterna_Saves.Save_Data;
+      Old : constant String := To_String (Save_Path);
    begin
+      if not Claimed (Path) then
+         Note ("The conversation " & Ada.Directories.Base_Name (Path)
+               & " is open in another window, so it was not opened here.");
+         return;
+      end if;
+      begin
+         D := Aeterna_Saves.Read (Path);
+      exception
+         when Aeterna_Saves.Bad_Save =>
+            if Path /= Old then
+               Save_Locks.Release (Path);
+            end if;
+            raise;
+      end;
+      if Old'Length > 0 and then Old /= Path then
+         Save_Locks.Release (Old);
+      end if;
+      --  From here until all of it is loaded nothing is saved: a note would
+      --  be written with the new record to the old conversation's file.
+      Save_Path := Null_Unbounded_String;
       Record_Log.Clear;
       Previous := Null_Unbounded_String;
       for E of D.Entries loop
@@ -1015,22 +939,9 @@ procedure Aeterna_Chat is
             end if;
          end;
       end loop;
-      Aeterna.Forget_User (Everything => True);
-      if Length (D.Memory_Name) > 0 then
-         Aeterna.Set_User_Name (Aeterna.Memory, To_String (D.Memory_Name));
-      end if;
-      if Length (D.Intro_Name) > 0 then
-         Aeterna.Set_User_Name (Aeterna.Intro, To_String (D.Intro_Name));
-      end if;
-      for F of D.Facts loop
-         begin
-            Aeterna.Restore_Fact (Aeterna.Fact'(F.Subject, F.Relation, F.Value, F.Said));
-         exception
-            --  Only an old save, without a sum, can hold a damaged one.
-            when others => Note ("One thing she remembered could not be read, and is lost: " & To_String (F.Said));
-         end;
-      end loop;
-      Known_Facts := Aeterna.Facts;
+      Remember (D, Introduction => True);
+      Save_Path := To_Unbounded_String (Path);
+      Save_Created := D.Created;
       --  What Intellectus learned must fit the model now loaded: if it was
       --  learned on another (or is missing), learn it again for this one.
       if Aeterna.Has_Intellectus and then not Aeterna.Learned_Fits (Home) and then not Watching then
@@ -1040,14 +951,12 @@ procedure Aeterna_Chat is
                   & "it is learning it again for this one, in the background.");
          end if;
       end if;
-      Save_Path := To_Unbounded_String (Path);
-      Save_Created := D.Created;
       Misses := 0;
       Back := 0;
       declare
          Name : constant String := Ada.Directories.Base_Name (Path);
       begin
-         Note ("Conversation " & Name & " loaded (last used " & To_String (D.Updated) & ")."
+         Note ("Conversation " & Name & " loaded (last used " & Head (D.Updated, 16) & ")."
                & (if Length (D.Intro_Name) > 0 then " She knows you as " & To_String (D.Intro_Name) & "."
                   elsif Length (D.Memory_Name) > 0 then " She knows you as " & To_String (D.Memory_Name) & "."
                   else ""));
@@ -1081,16 +990,37 @@ procedure Aeterna_Chat is
    --  A new conversation in its own save file. She keeps what she remembers
    --  ("My name is …"), and forgets this conversation's introduction.
    procedure New_Save (Greet : Boolean) is
+      Now : constant Time := Clock;
+
+      --  A file of its own, also when two begin in the same second.
+      function Fresh_Path return String is
+         Base : constant String := To_String (Saves_Dir) & "/conversation-" & Stamps.File_Stamp (Now);
+      begin
+         for N in 1 .. 99 loop
+            declare
+               Path : constant String :=
+                 Base & (if N = 1 then "" else "-" & Trimmed (N)) & Aeterna_Saves.Extension;
+            begin
+               if Path /= To_String (Save_Path) and then not Ada.Directories.Exists (Path) and then Claimed (Path) then
+                  return Path;
+               end if;
+            end;
+         end loop;
+         return "";
+      end Fresh_Path;
+
+      Path : constant String := (if Length (Saves_Dir) = 0 then "" else Fresh_Path);
    begin
+      if Length (Save_Path) > 0 then
+         Save_Locks.Release (To_String (Save_Path));
+      end if;
       Record_Log.Clear;
       Previous := Null_Unbounded_String;
       Misses := 0;
       Back := 0;
       Aeterna.Forget_User (Everything => False);
-      Save_Created := To_Unbounded_String (Iso_Date & " " & Clock_Time);
-      Save_Path := (if Length (Saves_Dir) = 0 then Null_Unbounded_String
-                    else To_Unbounded_String (To_String (Saves_Dir) & "/conversation-" & File_Stamp
-                                              & Aeterna_Saves.Extension));
+      Save_Created := To_Unbounded_String (Stamps.Precise (Now));
+      Save_Path := To_Unbounded_String (Path);
       if Greet then
          Note ("New conversation" & (if Length (Save_Path) > 0
                then ", saved as " & Ada.Directories.Base_Name (To_String (Save_Path)) else "") & ".");
@@ -1155,7 +1085,9 @@ procedure Aeterna_Chat is
       Captured := Null_Unbounded_String;
       Capturing := True;
       Note ("> " & Line);
-      if Word = ":load" and then Rest'Length = 0 then
+      if Word in ":load" | ":save" and then Length (Saves_Dir) = 0 then
+         Note ("There is no saves folder to use, so conversations cannot be saved or loaded.");
+      elsif Word = ":load" and then Rest'Length = 0 then
          Choices := Listed;
          Tell_Bad_Files;
          if Choices.Is_Empty then
@@ -1184,6 +1116,8 @@ procedure Aeterna_Chat is
                Note ("Give it a name: :save <name> (letters, digits, - and _).");
             elsif Ada.Directories.Exists (Path) and then Path /= To_String (Save_Path) then
                Note ("A conversation is already called " & Name & ". Choose another name.");
+            elsif not Claimed (Path) then
+               Note ("Another window is using the name " & Name & ". Choose another name.");
             else
                declare
                   Old : constant String := To_String (Save_Path);
@@ -1192,12 +1126,18 @@ procedure Aeterna_Chat is
                   Save_Now;
                   if Save_Failed then
                      --  The old file is the only copy: it stays.
+                     if Old /= Path then
+                        Save_Locks.Release (Path);
+                     end if;
                      Save_Path := To_Unbounded_String (Old);
                      Note ("It could not be saved as " & Name & ", so it keeps its old name.");
                   else
                      Note ("This conversation is now saved as " & Name & ".");
                      if Old'Length > 0 and then Old /= Path and then Ada.Directories.Exists (Old) then
                         Ada.Directories.Delete_File (Old);   --  moved, not copied
+                     end if;
+                     if Old'Length > 0 and then Old /= Path then
+                        Save_Locks.Release (Old);
                      end if;
                   end if;
                end;
@@ -1236,24 +1176,27 @@ procedure Aeterna_Chat is
                end if;
             end;
          end if;
-      elsif Word = ":read" or else (Word = ":learn" and then Rest'Length > 0 and then Is_Text_File (Rest)) then
+      elsif Word = ":read" or else (Word = ":learn" and then Rest'Length > 0 and then Prose_Files.Is_Text_File (Rest)) then
          if Rest'Length = 0 then
             Note (":read takes a text file: :read ~/notes.txt");
-         elsif not Is_Text_File (Rest) then
+         elsif not Prose_Files.Is_Text_File (Rest) then
             Note ("There is no file " & Rest & ".");
          else
             declare
-               Prose, Problem : Unbounded_String;
+               Prose, Problem, Left_Out : Unbounded_String;
             begin
-               Read_Text (Rest, Prose, Problem);
+               Prose_Files.Read (Rest, Prose, Problem, Left_Out);
                if Length (Problem) > 0 then
-                  Note (Ada.Directories.Simple_Name (Path_Of (Rest)) & " " & To_String (Problem) & ".");
+                  Note (Ada.Directories.Simple_Name (Prose_Files.Path_Of (Rest)) & " " & To_String (Problem) & ".");
                else
                   declare
                      Ack : constant String := Aeterna.Keep_Text (To_String (Prose));
                   begin
-                     Note ("She has read " & Ada.Directories.Simple_Name (Path_Of (Rest)) & ". "
+                     Note ("She has read " & Ada.Directories.Simple_Name (Prose_Files.Path_Of (Rest)) & ". "
                            & (if Ack'Length > 0 then Ack else "There was no sentence in it to keep."));
+                     if Length (Left_Out) > 0 then
+                        Note (To_String (Left_Out));
+                     end if;
                      if Word = ":learn" and then Ack'Length > 0 then
                         case Aeterna.Learn_In_Background (Home, Force => True) is
                            when Aeterna.Learning_Started =>
@@ -1345,6 +1288,11 @@ procedure Aeterna_Chat is
       when Aeterna_Saves.Bad_Save =>
          Note ("That file is damaged, or not a conversation this version can read. It has not been changed.");
          Flush_Command;
+      when E : others =>
+         Note ("That did not work: "
+               & (if Ada.Exceptions.Exception_Message (E)'Length > 0 then Ada.Exceptions.Exception_Message (E)
+                  else Ada.Exceptions.Exception_Name (E)) & ".");
+         Flush_Command;
    end Command;
 
    --  Start working out a reply; Finish_Answer says it when Replier is done.
@@ -1379,6 +1327,12 @@ procedure Aeterna_Chat is
    begin
       Busy := False;
       Aeterna.Set_Stage (Aeterna.Idle);
+      if Length (D.Error) > 0 then
+         Note ("Something went wrong inside her on that one, so there is no reply. The fault is hers, not yours. "
+               & "What broke: " & To_String (D.Error));
+         Status := To_Unbounded_String ("Source: none, an internal error");
+         return;
+      end if;
       case R.Kind is
          when Aeterna.Silent =>
             Note ("No response. No rule or plan applies to this entry.");
@@ -1441,15 +1395,28 @@ begin
    declare
       use Ada.Directories;
       Dir : constant String := Home & "/transcripts";
+
+      --  Two windows can open in the same second.
+      function Unused (Base, Extension : String) return String is
+      begin
+         for N in 2 .. 99 loop
+            exit when not Exists (Base & Extension);
+            if not Exists (Base & "-" & Trimmed (N) & Extension) then
+               return Base & "-" & Trimmed (N) & Extension;
+            end if;
+         end loop;
+         return Base & Extension;
+      end Unused;
    begin
       if not Exists (Dir) then
          Create_Directory (Dir);
       end if;
-      Transcript_Markdown.Open (Dir & "/eternity-" & File_Stamp & ".md", Long_Date, Clock_Time);
+      Transcript_Markdown.Open (Unused (Dir & "/eternity-" & Stamps.File_Stamp (Clock), ".md"), Stamps.Long_Date (Clock), Clock_Time);
    exception
-      when others => null;   --  no transcript; the conversation still works
+      when E : others =>   --  no transcript; the conversation still works
+         No_Transcript := To_Unbounded_String (Ada.Exceptions.Exception_Message (E));
    end;
-   Note ("Session opened " & Long_Date & ". Intellectus: "
+   Note ("Session opened " & Stamps.Long_Date (Clock) & ". Intellectus: "
          & (if not Aeterna.Has_Intellectus then "off (no weights found)"
             elsif Aeterna.Learned_Applied then "on (it reads your questions, with what it learned from you)"
             else "on (it reads your questions)") & ".");
@@ -1467,14 +1434,28 @@ begin
          Create_Directory (Dir);
       end if;
       Saves_Dir := To_Unbounded_String (Dir);
+      Saved := Listed;
    exception
-      when others => null;   --  no saves; the conversation still works
+      when E : others =>   --  no saves; the conversation still works
+         Saves_Dir := Null_Unbounded_String;
+         No_Saves := To_Unbounded_String (Ada.Exceptions.Exception_Message (E));
    end;
-   declare
-      Saved : constant Aeterna_Saves.Info_Vectors.Vector := Listed;
    begin
       if Saved.Is_Empty then
          New_Save (Greet => False);
+         Say (Aeterna.Name, Them, "Hello! I'm " & Aeterna.Name & ".", Speech);
+      elsif not Claimed (To_String (Saved.First_Element.Path)) then
+         --  She keeps what she was told, as with :new; the other window has
+         --  the conversation.
+         begin
+            Remember (Aeterna_Saves.Read (To_String (Saved.First_Element.Path)), Introduction => False);
+         exception
+            when Aeterna_Saves.Bad_Save => null;
+         end;
+         New_Save (Greet => False);
+         Note ("The last conversation, " & To_String (Saved.First_Element.Name) & ", is open in another window. "
+               & "Two windows writing one conversation would undo each other, so this is a new one. "
+               & "She knows what you had told her until now.");
          Say (Aeterna.Name, Them, "Hello! I'm " & Aeterna.Name & ".", Speech);
       else
          Load_Save (To_String (Saved.First_Element.Path));
@@ -1483,6 +1464,14 @@ begin
       end if;
       --  Told here: opening a conversation clears the record above.
       Tell_Bad_Files;
+      if Length (No_Saves) > 0 then
+         Note ("The saves folder cannot be used (" & To_String (No_Saves)
+               & "), so nothing said here will be kept.");
+      end if;
+      if Length (No_Transcript) > 0 then
+         Note ("The transcripts folder cannot be used (" & To_String (No_Transcript)
+               & "), so there is no Markdown transcript.");
+      end if;
       if Length (Weights_Problem) > 0 then
          Note ("Intellectus is off, because its weights cannot be used: " & To_String (Weights_Problem)
                & ". She answers by her rules alone.");
@@ -1625,7 +1614,7 @@ begin
             end case;
          end if;
       end loop;
-      Voice.Stop;
+      Voice.Shut_Down;
       --  Intellectus learns what was told, between sessions.
       if not Busy then
          declare
@@ -1638,7 +1627,7 @@ begin
       Leave (T);
    exception
       when others =>
-         Voice.Stop;
+         Voice.Shut_Down;
          Leave (T);
          raise;
    end;

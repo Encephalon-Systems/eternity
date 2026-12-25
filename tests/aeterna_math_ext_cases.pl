@@ -287,3 +287,7 @@ expect(aeterna_math_more('What is 77.81% of 115.91?'), some('77.81% of 115.91 is
 expect(aeterna_math_more('What percentage of 1020 is 474?'), some('474 is about 46.470588% of 1020.')).
 expect(aeterna_math_more('What is 230% of 3.63?'), some('230% of 3.63 is 8.349.')).
 expect(aeterna_math_more('What percentage of 619 is 831?'), some('831 is about 134.248788% of 619.')).
+% The least 64-bit number, in a sum or alone, was an error and not an answer.
+expect(aeterna_math_reply('0 -9223372036854775808'), none).
+expect(aeterna_math_reply('9223372036854775807 -9223372036854775808'), none).
+expect(aeterna_math_reply('What is 2 + 2?'), some('2 + 2 = 4')).

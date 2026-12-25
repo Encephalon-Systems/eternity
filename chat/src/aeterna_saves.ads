@@ -8,7 +8,7 @@
 --
 --     aeterna-save<TAB>1<TAB>sealed
 --     created<TAB>2026-12-23 15:33
---     updated<TAB>2026-12-23 16:02
+--     updated<TAB>2026-12-23 16:02:41.250   (to the minute in older saves)
 --     memory<TAB>user-name<TAB>Joey          a name given as "My name is …"
 --     conversation<TAB>user-name<TAB>Joey    a name given in an introduction
 --     memory<TAB>fact<TAB>user<TAB>named:dog<TAB>Rex<TAB>Your dog is called Rex.

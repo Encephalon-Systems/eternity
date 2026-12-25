@@ -38,4 +38,20 @@ package body Safe_Files is
       end if;
    end Replace;
 
+   procedure Drop (F : in out Ada.Streams.Stream_IO.File_Type; Tmp : String) is
+   begin
+      begin
+         if Ada.Streams.Stream_IO.Is_Open (F) then
+            Ada.Streams.Stream_IO.Close (F);
+         end if;
+      exception
+         when others => null;   --  a full disk fails the close too
+      end;
+      if Ada.Directories.Exists (Tmp) then
+         Ada.Directories.Delete_File (Tmp);
+      end if;
+   exception
+      when others => null;
+   end Drop;
+
 end Safe_Files;

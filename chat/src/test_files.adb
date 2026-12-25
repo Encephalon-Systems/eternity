@@ -1,0 +1,262 @@
+--  Times at the edges of the day; a text file read whole, or said to be cut;
+--  one window to a conversation; the transcript kept whole when it cannot
+--  be written; her voice ends its own player and no other, and leaves
+--  nothing behind. Works in a new folder under the temporary folder.
+--  test_files VOICE_FOLDER (eternity/voice). It runs itself again as the
+--  other window (--claim FILE) and with a stand-in for the player (--voice).
+with Ada.Calendar;          use Ada.Calendar;
+with Ada.Command_Line;      use Ada.Command_Line;
+with Ada.Directories;       use Ada.Directories;
+with Ada.Environment_Variables;
+with Ada.Strings.Fixed;     use Ada.Strings.Fixed;
+with Ada.Strings.Maps;
+with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
+with Ada.Text_IO;           use Ada.Text_IO;
+with GNAT.OS_Lib;           use GNAT.OS_Lib;
+with Prose_Files;
+with Save_Locks;            use Save_Locks;
+with Stamps;
+with Transcript_Markdown;
+with Voice;
+
+procedure Test_Files is
+   Failures : Natural := 0;
+
+   procedure Expect (Ok : Boolean; What : String) is
+   begin
+      Put_Line ((if Ok then "ok   " else "FAIL ") & What);
+      if not Ok then
+         Failures := Failures + 1;
+      end if;
+   end Expect;
+
+   Dir : constant String :=
+     Ada.Environment_Variables.Value ("TMPDIR", "/tmp") & "/test_files-"
+     & Trim (Integer'Image (Pid_To_Integer (Current_Process_Id)), Ada.Strings.Left);
+
+   procedure Put_File (Path, Contents : String) is
+      F  : constant File_Descriptor := Create_File (Path, Binary);
+      Ok : constant Boolean := Write (F, Contents'Address, Contents'Length) = Contents'Length;
+   begin
+      Close (F);
+      if not Ok then
+         raise Program_Error with "cannot write " & Path;
+      end if;
+   end Put_File;
+
+   function File_Text (Path : String) return String is
+      F : File_Type;
+      R : Unbounded_String;
+   begin
+      Open (F, In_File, Path);
+      while not End_Of_File (F) loop
+         Append (R, Get_Line (F) & ASCII.LF);
+      end loop;
+      Close (F);
+      return To_String (R);
+   end File_Text;
+
+   --  This program again; its exit status.
+   function Again (First, Second : String) return Integer is
+      Args : Argument_List := [new String'(First), new String'(Second)];
+      Code : Integer;
+   begin
+      Code := Spawn (Full_Name (Command_Name), Args);
+      for A of Args loop
+         Free (A);
+      end loop;
+      return Code;
+   end Again;
+
+   ------------------------------------------------------------- her voice
+
+   Player_Ran : constant String := "/player.pid";
+
+   function State_Of (Pid : String) return Character is   --  '-' when there is none
+   begin
+      if not Exists ("/proc/" & Pid & "/stat") then
+         return '-';
+      end if;
+      declare
+         S : constant String := File_Text ("/proc/" & Pid & "/stat");
+      begin
+         return S (Index (S, ")", Ada.Strings.Backward) + 2);
+      end;
+   end State_Of;
+
+   function Sound_Folder (Under : String) return String is
+      S : Search_Type;
+      I : Directory_Entry_Type;
+      R : Unbounded_String;
+   begin
+      Start_Search (S, Under, "aeterna-voice-*");
+      while More_Entries (S) loop
+         Get_Next_Entry (S, I);
+         R := To_Unbounded_String (Full_Name (I));
+      end loop;
+      End_Search (S);
+      return To_String (R);
+   end Sound_Folder;
+
+   --  Speak, and the number of the player that then ran.
+   function Player_For (Text : String) return String is
+      Seen : constant String := Ada.Environment_Variables.Value ("TMPDIR") & Player_Ran;
+   begin
+      if Exists (Seen) then
+         Delete_File (Seen);
+      end if;
+      Voice.Speak (Text);
+      for I in 1 .. 200 loop
+         delay 0.05;
+         if Exists (Seen) and then Size (Seen) > 1 then
+            return Trim (File_Text (Seen), Ada.Strings.Maps.To_Set (" " & ASCII.LF), Ada.Strings.Maps.To_Set (" " & ASCII.LF));
+         end if;
+      end loop;
+      return "none";
+   end Player_For;
+
+   procedure Voice_Tests (Dictionary : String) is
+      Here : constant String := Ada.Environment_Variables.Value ("TMPDIR");
+      Ok   : Boolean;
+   begin
+      Put_File (Here & "/aeterna-voice-999999999-0.wav", "old");
+      Voice.Start (Dictionary, Ok);
+      Expect (Ok and then Voice.Can_Play, "the voice starts");
+      declare
+         First : constant String := Player_For ("One.");
+      begin
+         Expect (State_Of (First) in 'S' | 'R', "a reply is played");
+         Expect (not Exists (Here & "/aeterna-voice-999999999-0.wav"), "a file an earlier crash left is removed");
+         Expect (Sound_Folder (Here)'Length > 0
+                 and then Exists (Sound_Folder (Here) & "/reply.wav"), "from a file in a folder of its own");
+         Voice.Stop;
+         Expect (State_Of (First) = '-', "Stop ends the player");
+         Expect (not Exists (Sound_Folder (Here) & "/reply.wav"), "and removes the file");
+      end;
+      Put_File (Here & "/quick", "");   --  the stand-in now ends at once
+      declare
+         Done : constant String := Player_For ("Two.");
+      begin
+         delay 0.5;
+         --  Finished, but not yet waited for: Linux keeps its number, so no
+         --  other program can have it when Stop ends it.
+         Expect (State_Of (Done) = 'Z', "a finished player's number stays its own until Stop");
+         Voice.Stop;
+         Expect (State_Of (Done) = '-', "and is given up then");
+      end;
+      Voice.Speak ("Three. This one is cut off before it is made into sound.");
+      Voice.Shut_Down;
+      delay 1.0;
+      Expect (Sound_Folder (Here) = "", "nothing is left behind after leaving");
+   end Voice_Tests;
+
+begin
+   if Argument_Count = 2 and then Argument (1) = "--claim" then
+      Set_Exit_Status (Exit_Status (Claim_Result'Pos (Claim (Argument (2)))));
+      return;
+   elsif Argument_Count = 2 and then Argument (1) = "--voice" then
+      Voice_Tests (Argument (2));
+      Set_Exit_Status (if Failures = 0 then Success else Failure);
+      return;
+   end if;
+   Create_Directory (Dir);
+
+   --  Times.
+   Expect (Stamps.Whole_Seconds (86_399.999) = 86_399 and then Stamps.Whole_Seconds (0.7) = 0
+           and then Stamps.Whole_Seconds (59.5) = 59, "seconds are rounded down");
+   declare
+      Late : constant Time := Time_Of (2026, 12, 31, 86_399.996);
+   begin
+      Expect (Stamps.Exact_Time (Late) = "23:59:59" and then Stamps.File_Stamp (Late) = "2026-12-31-235959"
+              and then Stamps.Precise (Late) = "2026-12-31 23:59:59.996", "just before midnight is not 24:00");
+      Expect (Stamps.Precise (Late) > Stamps.Precise (Late - 0.01), "a later time is greater, within a second too");
+      Expect (Stamps.Long_Date (Late) = "31 December 2026"
+              and then Stamps.Long_Date (Time_Of (2027, 1, 5)) = "5 January 2027", "dates in words");
+   end;
+
+   --  Text files.
+   declare
+      Prose, Problem, Left_Out : Unbounded_String;
+      Name : constant String := Dir & "/notes.txt";
+      Line : constant String := "The harbour is old." & ASCII.LF;
+   begin
+      Put_File (Name, "# Notes" & ASCII.LF & "- *one*" & ASCII.CR & ASCII.LF & "- two." & ASCII.LF & ASCII.LF & "a_b _c_");
+      Prose_Files.Read (Name, Prose, Problem, Left_Out);
+      Expect (To_String (Prose) = "Notes. one. two. a_b c. " and then Length (Problem) = 0
+              and then Length (Left_Out) = 0, "a short file is read whole");
+      Put_File (Name, 20_000 * Line);
+      Prose_Files.Read (Name, Prose, Problem, Left_Out);
+      Expect (Length (Problem) = 0 and then Index (Left_Out, "only the first 256 KB of 391 KB") > 0
+              and then Tail (Prose, 20) = "The harbour is old. ", "a long one is cut after a whole line, and that is said");
+      Put_File (Name, 20_000 * "The harbour is old. ");
+      Prose_Files.Read (Name, Prose, Problem, Left_Out);
+      Expect (Length (Left_Out) > 0 and then Tail (Prose, 20) = "The harbour is old. ",
+              "a long line is cut after a whole sentence");
+      Put_File (Name, 13_107 * "The harbour is old. " & "abc.");   --  Max_Read bytes exactly
+      Prose_Files.Read (Name, Prose, Problem, Left_Out);
+      Expect (Size (Name) = Prose_Files.Max_Read and then Length (Left_Out) = 0, "one of the longest length is whole");
+      Put_File (Name, "text" & ASCII.NUL);
+      Prose_Files.Read (Name, Prose, Problem, Left_Out);
+      Expect (To_String (Problem) = "is not a text file", "a file that is not text is refused");
+      Put_File (Name, "");
+      Prose_Files.Read (Name, Prose, Problem, Left_Out);
+      Expect (To_String (Problem) = "has no text in it", "an empty one too");
+   end;
+
+   --  One window to a conversation.
+   declare
+      One : constant String := Dir & "/one.aeterna";
+      Two : constant String := Dir & "/two.aeterna";
+      function Other (Path : String) return Claim_Result is (Claim_Result'Val (Again ("--claim", Path)));
+   begin
+      Expect (Claim (One) = Claimed and then Claim (One) = Claimed, "a conversation is claimed");
+      Expect (Other (One) = In_Use_Elsewhere, "another window cannot claim it");
+      Expect (Other (Two) = Claimed, "but can claim a different one");
+      Expect (Claim (Two) = Claimed, "a claim ends with its process");
+      Release (One);
+      Expect (Other (One) = Claimed and then Other (Two) = In_Use_Elsewhere, "one is given up, the other kept");
+   end;
+
+   --  The transcript.
+   declare
+      Folder : constant String := Dir & "/transcripts";
+      Path   : constant String := Folder & "/talk.md";
+   begin
+      Create_Directory (Folder);
+      Transcript_Markdown.Open (Path, "25 December 2026", "10:00");
+      Transcript_Markdown.Add ("User", "10:01", "one");
+      Expect (Index (File_Text (Path), "one") > 0 and then not Transcript_Markdown.Failing, "the transcript is written");
+      Create_Directory (Path & ".tmp");   --  in the way of the next write
+      Transcript_Markdown.Add ("User", "10:02", "two");
+      Expect (Transcript_Markdown.Failing and then Index (File_Text (Path), "one") > 0,
+              "a write that fails is known, and leaves the one before");
+      Delete_Directory (Path & ".tmp");
+      Transcript_Markdown.Add ("User", "10:03", "three");
+      Expect (not Transcript_Markdown.Failing and then Index (File_Text (Path), "two") > 0
+              and then Index (File_Text (Path), "three") > 0, "the next one writes everything");
+   end;
+
+   --  Her voice, in a process that finds a stand-in for the player first.
+   if Argument_Count = 1 then
+      declare
+         Bin : constant String := Dir & "/bin";
+         Ok  : Integer;
+      begin
+         Create_Directory (Bin);
+         Put_File (Bin & "/aplay", "#!/bin/sh" & ASCII.LF & "echo $$ > """ & Dir & Player_Ran & """" & ASCII.LF
+                   & "test -e """ & Dir & "/quick"" || exec sleep 30" & ASCII.LF);
+         Set_Executable (Bin & "/aplay");
+         Ada.Environment_Variables.Set ("PATH", Bin & ":" & Ada.Environment_Variables.Value ("PATH"));
+         Ada.Environment_Variables.Set ("TMPDIR", Dir);
+         Ok := Again ("--voice", Full_Name (Argument (1)) & "/cmudict.dict");
+         Expect (Ok = 0, "her voice");
+      end;
+   else
+      Put_Line ("     (her voice not tested: give the voice folder)");
+   end if;
+
+   Delete_Tree (Dir);
+   New_Line;
+   Put_Line (if Failures = 0 then "all passed" else Failures'Image & " FAILED");
+   Set_Exit_Status (if Failures = 0 then Success else Failure);
+end Test_Files;

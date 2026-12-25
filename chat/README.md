@@ -25,6 +25,7 @@ Sermo, which used to rank her plans and offer small talk, was removed on
 | `intellectus_oracle` | the Ada side of `tests/intellectus_parity.sh` |
 | `test_aeterna` | who she is, a few plans and whole turns |
 | `test_saves` | save files: kept whole, never missing while rewritten, kept when a write fails |
+| `test_files` | times at midnight, reading a file, one window to a conversation, the transcript, her voice's player and files |
 | `test_damage` | thousands of damaged weight and save files: each refused cleanly |
 
 Needs [Discere](https://github.com/Encephalon-Systems/discere),
@@ -39,10 +40,15 @@ tests/intellectus_parity.sh      # needs the Encephalon checkout and cargo
 bin/test_aeterna ../prolog
 bin/test_saves
 bin/test_damage
+bin/test_files ../voice
+python3 tests/windows.py [intellectus.bin]   # the real chat, two windows at once
 ```
 
 `tools/chat.sh` passes Encephalon's `experiments/intellectus/intellectus.bin`
 (or `INTELLECTUS`); without it she runs on her rules alone.
+One window writes a conversation at a time (`Save_Locks`): a second window
+starts a new one, knowing what she had been told.
+
 `AETERNA_HOME` moves `saves/`, `transcripts/` and `learned/` (the tests use
 it, so they never touch your conversations).
 
@@ -60,7 +66,7 @@ sha256sum intellectus.bin > intellectus.bin.sha256
 
 Type `:` for the list. Among them:
 
-- `:read <file>`: keep a text file (up to 256 KB; Markdown marks stripped)
+- `:read <file>`: keep a text file (the first 256 KB, and she says when there is more; Markdown marks stripped)
   as notes, word for word; she answers questions from it.
 - `:learn [text | file]`: keep it, then have Intellectus learn everything
   you have told her (`aeterna_memory_lessons`), in the background on half
