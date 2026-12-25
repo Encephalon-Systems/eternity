@@ -55,6 +55,8 @@ begin
       function Reply (Input : String) return Response is (Converse (Input, "", Misses));
    begin
       Expect (Reply ("What is 2 + 2?").Kind = By_Calculation, "arithmetic by calculation");
+      Expect (Reply ("What day is it today?").Kind = By_Calculation, "the date by calculation");
+      Expect (Reply ("What time is it in Tokyo?").Kind /= By_Calculation, "no local time for another place");
       Expect (Reply ("What is a whale?").Kind = By_Knowledge, "a whale from what she knows");
       Expect (Reply ("Blah blah blah.").Kind = Silent, "no reply to nonsense");
    end;

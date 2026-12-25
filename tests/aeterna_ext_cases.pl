@@ -14,7 +14,7 @@ expect(aeterna_social_stock('Hey, what\'s up?'), some('Not much. I\'m here to ta
 expect(aeterna_social_stock('Can I ask you something?'), some('Of course. What would you like to talk about?')).
 expect(aeterna_social_stock('What is a koala?'), none).
 expect(t_identity_reading('What are you?'), some('I\'m Aeterna. My rules are written in Prolog and Ada, and they answer you; a language model, Intellectus, reads your questions. So far I can talk about what you tell me, about animals, and about words.')).
-expect(aeterna_rule_reply('What can you do?'), some('So far I can talk with you about yourself: your name, how you are, what you like doing and your news. I can also work out arithmetic, say what words mean, and tell you about animals: ask me what a gorilla is.')).
+expect(aeterna_rule_reply('What can you do?'), some('So far I can talk with you about yourself: your name, how you are, what you like doing and your news. I can also work out arithmetic and dates, say what words mean, and tell you about animals: ask me what a gorilla is.')).
 expect(aeterna_rule_reply('I love gorillas.'), none).
 expect(aeterna_dont_know(1), some('I don\'t know that one. So far I can talk about what you tell me, arithmetic, words and animals.')).
 expect(aeterna_dont_know(2), some('That one is beyond me, I\'m afraid.')).

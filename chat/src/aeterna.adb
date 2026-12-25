@@ -92,6 +92,9 @@ package body Aeterna is
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_user.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_memory.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_turns.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/chronos.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/chronos_ext.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_dates.pl");
       Started := True;
    end Start;
 
@@ -709,7 +712,29 @@ package body Aeterna is
          raise;
    end Converse;
 
+   --  A question about a date or the time, answered by Chronos from this
+   --  computer's clock (aeterna_dates.pl), or "".
+   function Date_Reply (Input : String) return String is
+      Y    : Ada.Calendar.Year_Number;
+      M    : Ada.Calendar.Month_Number;
+      D    : Ada.Calendar.Day_Number;
+      Secs : Ada.Calendar.Day_Duration;
+   begin
+      Ada.Calendar.Split (Ada.Calendar.Clock, Y, M, D, Secs);
+      declare
+         --  Rounded down: 21:05:59 is still 21:05.
+         Minutes : constant Natural := Natural (Float'Floor (Float (Secs) / 60.0)) mod 1440;
+         Today   : constant Cell :=
+           Mk_Struct (Intern ("date"), [Mk_Int (Long_Long_Integer (Y)), Mk_Int (Long_Long_Integer (M)),
+                                        Mk_Int (Long_Long_Integer (D))]);
+      begin
+         return Answer ("aeterna_date_reply",
+                        [Mk_Struct (Intern ("now"), [Today, Mk_Int (Long_Long_Integer (Minutes))]), Atom (Input)]);
+      end;
+   end Date_Reply;
+
    function Converse_Staged (Input, Previous : String; Misses : in out Natural) return Response is
+      Dated : constant String := Date_Reply (Input);
       --  Arithmetic first, as Lexi's answer does: worked out exactly by
       --  aeterna_math.pl, never worded by a model.
       --  Every turn is heard for a name the user gives ("My name is Joey.").
@@ -748,6 +773,9 @@ package body Aeterna is
          else Answer ("aeterna_kinds_reply", [1 => Atom (Input)]));
    begin
       pragma Assert (Heard);
+      if Dated'Length > 0 then
+         return (By_Calculation, To_Unbounded_String (Dated));
+      end if;
       if Sum'Length > 0 then
          return (By_Calculation, To_Unbounded_String (Sum));
       end if;

@@ -28,7 +28,7 @@ aeterna_says(model_does_not_talk,
 aeterna_says(where_she_is,
     'I\'m a program running on this computer, so I can\'t see where I am.').
 aeterna_says(abilities,
-    'So far I can talk with you about yourself: your name, how you are, what you like doing and your news. I can also work out arithmetic, say what words mean, and tell you about animals: ask me what a gorilla is.').
+    'So far I can talk with you about yourself: your name, how you are, what you like doing and your news. I can also work out arithmetic and dates, say what words mean, and tell you about animals: ask me what a gorilla is.').
 aeterna_says(dont_know_first,
     'I don\'t know that one. So far I can talk about what you tell me, arithmetic, words and animals.').
 aeterna_says(dont_know(0), 'I\'m afraid I don\'t know.').
