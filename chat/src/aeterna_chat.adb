@@ -477,6 +477,9 @@ procedure Aeterna_Chat is
    --  :learn, or from start-up when a learner from the last session still
    --  runs. Its bar takes the status line while no reply is worked out.
    Watching    : Boolean := False;
+   --  Something was told while Intellectus was still learning: learn again
+   --  as soon as it is done.
+   Learn_Again : Boolean := False;
    Learn_State : Aeterna.Learning_State;
 
    function Learning_Line (Room : Natural) return String is
@@ -1320,7 +1323,8 @@ procedure Aeterna_Chat is
                               Note ("Intellectus is learning it in the background; the bar below shows how far it is.");
                            when Aeterna.Still_Learning =>
                               Watching := True;
-                              Note ("Intellectus is still learning from the last time; it learns this when you leave.");
+                              Learn_Again := True;
+                              Note ("Intellectus is still learning from the last time; it learns this as soon as it is done.");
                            when others =>
                               null;
                         end case;
@@ -1349,8 +1353,8 @@ procedure Aeterna_Chat is
                            & "It is kept in " & Home & "/learned, apart from the model.");
                   when Aeterna.Still_Learning =>
                      Watching := True;
-                     Note ("Intellectus is still learning from the last time. When you leave, "
-                           & "it learns again whatever it has not learned yet.");
+                     Learn_Again := True;
+                     Note ("Intellectus is still learning from the last time; it learns this as soon as it is done.");
                   when Aeterna.Nothing_To_Learn =>
                      Note ("You haven't told her anything for Intellectus to learn yet.");
                   when Aeterna.Already_Learned =>
@@ -1758,6 +1762,13 @@ begin
                                  & "see " & Home & "/learned/learning.log.");
                         end if;
                      end;
+                     if Learn_Again then
+                        Learn_Again := False;
+                        if Aeterna."=" (Aeterna.Learn_In_Background (Home, Force => False), Aeterna.Learning_Started) then
+                           Watching := True;
+                           Note ("Intellectus is now learning what you told her while it was busy.");
+                        end if;
+                     end if;
                   end if;
                when Aeterna.Stopped =>
                   Watching := False;

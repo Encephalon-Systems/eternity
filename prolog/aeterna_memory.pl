@@ -1090,6 +1090,8 @@ aeterna_memory_note_partial(Input, Reply) :-
     %  "The war ended ..." -> "the war ended ..."; a name keeps its capital
     %  (one the question also writes with a capital).
     (   ag_tokens(Bare0, [W|_]), ag_tokens(Input, Ts), aeterna_memberchk(W, Ts) -> Bare = Bare0
+    ;   ag_tokens(Bare0, [W, W2|_]), ag_capital(W2), W2 \== 'I',
+        aeterna_lower_atom(W, Lw), \+ ag_stop(Lw) -> Bare = Bare0   % "Martin Luther King ..."
     ;   amem_uncap(Bare0, Bare)
     ),
     atomic_list_concat_(['You only told me that ', Bare, '.'], Reply).
@@ -1099,6 +1101,9 @@ aeterna_memory_note_partial(Input, Reply) :-
 % question asking nothing more ("Who was George Washington?") is answered
 % by any note about the subject.
 amem_note_answers(Input, Best) :-
+    %  "What is a racist?" asks what the word means: a note that only uses
+    %  it ("... disobeying racist laws") does not say.
+    (   amem_definition_asked(Input, X) -> amem_note_defines(Best, X) ; true ),
     amem_question_groups(Input, Qs),
     ag_tokens(Input, Ts),
     findall(L, ( aeterna_member(T, Ts), ag_capital(T), aeterna_lower_atom(T, L0), ag_norm(L0, L) ), Caps),
@@ -1109,6 +1114,31 @@ amem_note_answers(Input, Best) :-
     ;   amem_content_stems(Best, Ss),
         aeterna_member(G, Others), aeterna_member(F, G), aeterna_memberchk(F, Ss)
     ), !.
+
+% amem_definition_asked(+Input, -Stem): "What is a racist?", "What are
+% racists?", "What does racist mean?", "Who is a racist?": the stem of
+% the one lower-case word asked about.
+amem_definition_asked(Input, F) :-
+    ag_tokens(Input, Ts0), amem_words_only(Ts0, Ts),
+    (   Ts = [What, Is | Rest], aeterna_memberchk(What, [what, 'What', who, 'Who']),
+        aeterna_memberchk(Is, [is, are, was, were]),
+        ( Rest = [D, W], aeterna_memberchk(D, [a, an, the]) ; Rest = [W] )
+    ;   Ts = [What, does, W, mean], aeterna_memberchk(What, [what, 'What'])
+    ),
+    \+ ag_capital(W), \+ ag_stop(W), ag_norm(W, F), !.
+
+% amem_note_defines(+Note, +Stem): the note says what the word is: "A
+% racist is ...", "Racists are ...", "Racist means ...".
+amem_note_defines(Note, F) :-
+    ag_tokens(Note, Ts0), amem_words_only(Ts0, Ts1), ag_lowers(Ts1, Ts),
+    ( Ts = [D, W, V | _], aeterna_memberchk(D, [a, an, the]) ; Ts = [W, V | _] ),
+    aeterna_memberchk(V, [is, are, was, were, means, mean, refers]),
+    ag_norm(W, F), !.
+
+amem_words_only([], []).
+amem_words_only([T|Ts], Ws) :-
+    (   \+ aeterna_memberchk(T, ['?', '.', '!', ',', ';', ':']) -> Ws = [T|Ws1] ; Ws = Ws1 ),
+    amem_words_only(Ts, Ws1).
 
 amem_generic(F) :-
     aeterna_member(W, [happen, happened, know, tell, mean, say, about, thing, things, anything, something,
@@ -1169,18 +1199,48 @@ amem_drop_lead(Ws, Ws).
 % among its neighbours is what Intellectus already does at run time.
 amem_note_lesson(Line) :-
     aeterna_memory_fact(_, line, _, S),
+    (   amem_note_definition(S, D, W)
+    ->  %  "A racist is ...": asked as what the word means.
+        ( ag_tokens(S, Ts), aeterna_memberchk(are, Ts), \+ aeterna_memberchk(is, Ts) -> Is = 'are ' ; Is = 'is ' ),
+        (   atomic_list_concat_(['Entry: ', S, '\tWhat ', Is, D, '?\t', S], Line)
+        ;   atomic_list_concat_(['\tWhat ', Is, D, '?\t', S], Line)
+        ;   atomic_list_concat_(['\tWhat does ', W, ' mean?\t', S], Line)
+        )
+    ;   amem_note_key_lesson(S, Line)
+    ).
+amem_note_key_lesson(S, Line) :-
     amem_note_key(S, Key),
     (   atomic_list_concat_(['Entry: ', S, '\tTell me about ', Key, '.\t', S], Line)
     ;   atomic_list_concat_(['\tTell me about ', Key, '.\t', S], Line)
     ;   atomic_list_concat_(['\tWhat do you know about ', Key, '?\t', S], Line)
     ).
 
-% A sentence's key: its first name (a capital past the first word), else
-% its longest content word.
+% amem_note_definition(+Note, -Asked, -Word): "A racist is ...": Asked
+% "a racist", Word "racist"; "Penguins are ...": "penguins".
+amem_note_definition(S, Asked, W) :-
+    ag_tokens(S, Ts0), amem_words_only(Ts0, Ts1), ag_lowers(Ts1, Ts),
+    (   Ts = [D, W, V | _], aeterna_memberchk(D, [a, an]), atomic_list_concat_([D, ' ', W], Asked)
+    ;   Ts = [W, V | _], Asked = W
+    ),
+    aeterna_memberchk(V, [is, are, means]),
+    \+ ag_stop(W), Ts1 = [F|_], \+ ( ag_capital(F), Ts = [W|_], Ts1 = [_, C|_], ag_capital(C) ), !.
+
+% A sentence's key: its first name (capitals from the first word, when
+% the first word is not a common word), else a name past the first word,
+% else its longest content word.
+amem_note_key(S, Key) :-
+    ag_tokens(S, [W|Rest]), ag_capital(W), W \== 'I',
+    aeterna_lower_atom(W, L), \+ ag_stop(L), \+ amem_asking_word(L),
+    amem_capital_run(Rest, More), More \== [], !,
+    aeterna_join_words([W|More], Key).
 amem_note_key(S, Key) :-
     ag_tokens(S, [_|Later]), aeterna_append(_, [W|Rest], Later), ag_capital(W), W \== 'I', !,
     amem_capital_run(Rest, More), aeterna_join_words([W|More], Key).
 
+amem_note_key(S, Key) :-        % "The war ended in 1648.": the war
+    ag_tokens(S, [The, N|_]), aeterna_lower_atom(The, the),
+    \+ ag_capital(N), \+ ag_stop(N), !,
+    atomic_list_concat_(['the ', N], Key).
 amem_note_key(S, Key) :-
     ag_tokens(S, Ts), ag_lowers(Ts, Ls),
     findall(Len-L, ( aeterna_member(L, Ls), \+ ag_stop(L), \+ amem_asking_word(L), atom_length(L, Len) ), Cs),

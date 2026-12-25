@@ -43,6 +43,23 @@ expect(t_reading_ok('The war ended in 1945.', 'No. The passage says: "The war en
 expect(t_partial(['Martin Luther King fought for civil rights.'], 'When was Martin Luther King born?'),
        some('You only told me that Martin Luther King fought for civil rights.')).
 expect(t_note(['Martin Luther King fought for civil rights.'], 'When was Martin Luther King born?'), none).
+% "What is a racist?" asks what the word means: a note that only uses the
+% word does not say, and one that defines it does.
+expect(t_note(['Martin Luther King was in jail for disobeying racist laws.'], 'What is a racist?'), none).
+expect(t_partial(['Martin Luther King was in jail for disobeying racist laws.'], 'What is a racist?'),
+       some('You only told me that Martin Luther King was in jail for disobeying racist laws.')).
+expect(t_note(['Martin Luther King was in jail for disobeying racist laws.', 'A racist is a person who hates someone for being a different race.'], 'What is a racist?'),
+       some('A racist is a person who hates someone for being a different race.')).
+expect(t_note(['A racist is a person who hates someone for being a different race.'], 'What does racist mean?'),
+       some('A racist is a person who hates someone for being a different race.')).
+expect(t_note(['Martin Luther King was in jail for disobeying racist laws.'], 'Why was Martin Luther King in jail?'),
+       some('Martin Luther King was in jail for disobeying racist laws.')).
+% Lessons ask about the whole name, the thing defined, or the subject.
+expect(t_lesson(['Martin Luther King fought for civil rights.'], 'Entry: Martin Luther King fought for civil rights.\tTell me about Martin Luther King.\tMartin Luther King fought for civil rights.'), some(ok)).
+expect(t_lesson(['A racist is a person who hates.'], 'Entry: A racist is a person who hates.\tWhat is a racist?\tA racist is a person who hates.'), some(ok)).
+expect(t_lesson(['Penguins are birds that cannot fly.'], '\tWhat does penguins mean?\tPenguins are birds that cannot fly.'), some(ok)).
+expect(t_lesson(['Penguins are birds that cannot fly.'], 'Entry: Penguins are birds that cannot fly.\tWhat are penguins?\tPenguins are birds that cannot fly.'), some(ok)).
+expect(t_lesson(['The war ended in 1648.'], '\tTell me about the war.\tThe war ended in 1648.'), some(ok)).
 expect(t_note(['Martin Luther King fought for civil rights.'], 'What did Martin Luther King do?'),
        some('Martin Luther King fought for civil rights.')).
 expect(t_note(['Martin Luther King fought for civil rights.'], 'What did Martin Luther King fight for?'),
@@ -151,3 +168,4 @@ t_partial(Texts, Q, R) :- aeterna_memory_forget, t_notes(Texts), aeterna_memory_
 t_recall(Told, Recalled, ok) :- aeterna_memory_forget, aeterna_user_forget, t_told(Told), aeterna_memory_recall_ok(Recalled).
 t_told([]).
 t_told([T|Ts]) :- ( aeterna_memory_hear(T, _) -> true ; aeterna_memory_note(T, _) ), t_told(Ts).
+t_lesson(Texts, Line, ok) :- aeterna_memory_forget, t_notes(Texts), aeterna_memory_lessons(Ls), aeterna_memberchk(Line, Ls).
