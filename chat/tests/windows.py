@@ -1,12 +1,12 @@
 """The real chat in a terminal: two windows on one conversation, saves in
 the same second, a saves folder that cannot be used, a long file, a rule
-that breaks. Every conversation is in a temporary folder.
+that breaks; and typing: pastes, the wheel, Esc, messages in line. Every conversation is in a temporary folder.
 
-    python3 tests/windows.py [intellectus.bin]     (from chat/, after gprbuild; ~40 s)
+    python3 tests/windows.py [intellectus.bin]     (from chat/, after gprbuild; ~30 s)
 
 With the weights, also: a note made while a conversation is loaded.
 """
-import fcntl, glob, os, pty, select, shutil, signal, struct, sys, tempfile, termios, time
+import fcntl, glob, multiprocessing, os, pty, re, select, shutil, signal, struct, sys, tempfile, termios, time
 
 TOP = tempfile.mkdtemp(prefix='aeterna-windows-')
 
@@ -44,6 +44,37 @@ class Chat:
         ok = self.wait(lambda: until in saved(self.home) or until.encode() in self.out, limit)
         self.wait(lambda: False, .3)
         return ok
+
+    def send(self, data, pause=.4):
+        """Raw keys, and time for them to show."""
+        if not self.dead:
+            os.write(self.fd, data.encode())
+            self.wait(lambda: False, pause)
+
+    def screen(self):
+        """The rows now on screen: Fenestra writes text, colours, places and
+        whole clearings, nothing else."""
+        cells, x, y = {}, 0, 0
+        for m in re.finditer(r'\x1b\[([?0-9;]*)([A-Za-z])|([^\x00-\x1f])', self.out.decode(errors='replace')):
+            args, code, char = m.groups()
+            if char:
+                cells[y, x] = char
+                x += 1
+            elif code == 'H':
+                y, x = [int(n) - 1 for n in args.split(';')] if args else (0, 0)
+            elif code == 'J':
+                cells.clear()
+        return [''.join(cells.get((r, c), ' ') for c in range(130)).rstrip() for r in range(40)]
+
+    def entry(self):
+        """The entry box's rows, without its border."""
+        rows = self.screen()
+        top = max(i for i, r in enumerate(rows) if '┌ ENTRY' in r)
+        end = next(i for i in range(top + 1, 40) if rows[i].startswith('└'))
+        return [r[1:].rstrip('│ ') for r in rows[top + 1:end]]
+
+    def shows(self, text):
+        return any(text in r for r in self.screen())
 
     def quit(self):
         if not self.dead:
@@ -148,6 +179,108 @@ def broken_rule():
     a.quit()
 
 
+PASTE, PASTED = '\x1b[200~', '\x1b[201~'
+UP, DOWN, ESC = '\x1b[A', '\x1b[B', '\x1b'
+
+
+def typing():
+    home = new('typing')
+    a = Chat(home)
+    a.send(PASTE + 'What is\ra whale?\r' + PASTED)
+    yield 'a paste of two lines waits in the box, on two rows', (
+        a.entry() == ['What is', 'a whale?'] and 'whale' not in saved(home))
+    a.say('', 'marine mammal')
+    yield 'and is sent as one message', '\tWhat is a whale?' in saved(home)
+    a.say('What is 2 plus 2?', '2 + 2 = 4')
+    a.send('half a')
+    a.send(UP)
+    first = a.entry()
+    a.send(UP), a.send(UP)
+    second = a.entry()
+    a.send(DOWN), a.send(DOWN), a.send(DOWN)
+    yield 'Up brings back the last message, then the one before', (first, second) == (
+        ['What is 2 plus 2?'], ['What is', 'a whale?'])
+    yield 'and Down what was being typed', a.entry() == ['half a']
+    a.send(ESC)
+    yield 'Esc clears the text and does not quit', a.entry() == [''] and not a.dead
+    a.send(UP)
+    yield 'which Up brings back', a.entry() == ['half a']
+    a.send(ESC)
+    a.send('word ' * 60)
+    rows = a.entry()
+    yield 'a long message is shown on several rows', len(rows) == 3 and ' '.join(rows).split() == ['word'] * 60
+    a.send(ESC), a.send(PASTE + '\r'.join(f'line {i}' for i in range(1, 13)) + PASTED)
+    yield 'at most five, the cursor in view', a.entry() == [f'line {i}' for i in range(8, 13)] and a.shows('line 12 of 12')
+    a.send(ESC), a.send(PASTE + 'x' * 9000 + PASTED)
+    yield 'one too long is refused, and said', a.entry() == [''] and a.shows('Too long for one message')
+    a.send(PASTE + ':forget\r' + PASTED)
+    yield 'a pasted command is not run', a.entry() == [':forget'] and not a.shows('FORGET WHAT')
+    a.send(ESC), a.send(ESC)
+    a.send(ESC)
+    asked = a.shows('Press Esc again to leave') and not a.dead
+    a.send('x'), a.send(ESC), a.send(ESC)
+    yield 'Esc asks before it leaves, and typing calls it off', asked and not a.dead
+    a.send(ESC)
+    yield 'pressed twice it leaves', a.wait(lambda: a.dead, 5) and a.quit() == 0
+
+
+def erasing():
+    home = new('erasing')
+    a = Chat(home)
+    a.say('My dog is called Rex.', 'your dog is called Rex')
+    a.send(':forget\r')
+    asked = a.shows('FORGET WHAT YOU TOLD HER')
+    a.send('\r'), a.send(PASTE + 'y' + PASTED), a.send('n')
+    a.say('What is my dog called?', 'Your dog is called Rex.')
+    yield ':forget asks, and No keeps everything', asked and 'Your dog is called Rex.' in saved(home)
+    a.send(':clear now\r')
+    asked = a.shows('CLEAR THIS CONVERSATION')
+    a.send(ESC)
+    yield ':clear asks, and Esc keeps everything', asked and 'My dog is called Rex.' in saved(home) and not a.dead
+    a.send(':clear\r'), a.send('y')
+    yield 'and Yes clears', 'My dog is called Rex.' not in saved(home) and 'Conversation cleared.' in saved(home)
+    a.send(UP)
+    yield 'also from Up', a.entry() == ['']
+    a.send(':forget\r'), a.send('Y')
+    a.say('What is my dog called?', "You haven't told me")
+    yield 'and Yes forgets', "You haven't told me" in saved(home)
+    a.quit()
+
+
+def in_line():
+    """Three messages sent at once: the first is slow to answer."""
+    home = new('inline')
+    shutil.copytree('../prolog', home + '/prolog')
+    rules = open(home + '/prolog/aeterna_math.pl').read()
+    head = 'aeterna_math_reply(Input, Reply) :-'
+    open(home + '/prolog/aeterna_math.pl', 'w').write(rules.replace(
+        head, "slow_count(0).\nslow_count(N) :- N > 0, M is N - 1, slow_count(M).\n"
+        "aeterna_math_reply(slowly, 'Done slowly.') :- slow_count(SLOW).\n".replace('SLOW', '12000000') + head, 1))
+    a = Chat(home, home + '/prolog')
+    a.send('slowly\r'), a.send('What is 2 plus 2?\r'), a.send('What is 3 plus 3?\r'), a.send('What is 4 plus 4?\r')
+    early = 'Done slowly.' in saved(home)
+    waiting = sum('waiting' in r for r in a.screen())
+    a.send(ESC)
+    taken = a.entry()
+    a.send(ESC)
+    a.wait(lambda: '3 + 3 = 6' in saved(home), 60)
+    text = saved(home)
+    order = [text.find(t) for t in ('Done slowly.', '\tWhat is 2 plus 2?', '2 + 2 = 4', '\tWhat is 3 plus 3?', '3 + 3 = 6')]
+    yield 'messages sent while she answers wait in line, and show', not early and waiting == 3
+    yield 'Esc takes the last one back', taken == ['What is 4 plus 4?'] and '4 + 4' not in text
+    yield 'the rest are answered in their order', -1 not in order and order == sorted(order)
+    a.send(''.join(f'word{i} ' for i in range(3)), .3)
+    a.send(ESC)
+    a.say(':read ../README.md', 'She has read')
+    for _ in range(14):
+        a.say('What is 2 plus 2?', 'nothing to wait for', .5)
+    a.send(UP * 3)
+    yield 'the wheel scrolls the transcript, not the history', a.shows('lines back') and a.entry() == ['']
+    a.send(DOWN * 3)
+    yield 'and back', not a.shows('lines back')
+    a.quit()
+
+
 def loading_another():
     """Loading alpha makes a note (Intellectus must learn again); written
     too soon, it put alpha's record in beta's file."""
@@ -171,14 +304,25 @@ def loading_another():
         time.sleep(.2)
 
 
-failed = 0
-try:
-    for part in (two_windows, newest_first, no_folder, long_file, broken_rule,
-                 *([loading_another] if len(sys.argv) > 1 else [])):
-        for what, ok in part():
-            print('ok  ' if ok else 'FAIL', what, flush=True)
-            failed += not ok
-finally:
-    shutil.rmtree(TOP)
-print('\nall passed' if not failed else f'\n{failed} FAILED')
-sys.exit(bool(failed))
+def run(part):
+    try:
+        return list(part())
+    except Exception as e:                        # one part broken: the rest still count
+        return [(f'{part.__name__}: {e!r}', False)]
+
+
+if __name__ == '__main__':
+    parts = [two_windows, newest_first, no_folder, long_file, broken_rule, typing, erasing, in_line]
+    parts += [loading_another] if len(sys.argv) > 1 else []
+    failed = 0
+    try:
+        # Each part has its own folder and its own chats.
+        with multiprocessing.get_context('fork').Pool(3) as pool:
+            for results in pool.imap(run, parts, 1):
+                for what, ok in results:
+                    print('ok  ' if ok else 'FAIL', what, flush=True)
+                    failed += not ok
+    finally:
+        shutil.rmtree(TOP)
+    print('\nall passed' if not failed else f'\n{failed} FAILED')
+    sys.exit(bool(failed))

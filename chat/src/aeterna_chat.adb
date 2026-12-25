@@ -5,8 +5,11 @@
 --
 --     aeterna_chat <eternity/prolog> [intellectus.bin]   (tools/chat.sh finds both)
 --
---  Enter sends; Page Up/Down scroll; a line starting with ":" is a command
---  (typing the colon lists them); Esc or Ctrl+C quits.
+--  Enter sends, and while she is answering, puts the message in line; Up
+--  brings back earlier messages; Page Up/Down and the mouse wheel scroll; a
+--  line starting with ":" is a command (typing the colon lists them). Esc
+--  steps back: it closes the list, clears the text, takes back a waiting
+--  message, and quits when pressed twice with nothing left. Ctrl+C quits.
 with Ada.Calendar;          use Ada.Calendar;
 with Ada.Containers.Vectors;
 with Ada.Directories;
@@ -21,6 +24,7 @@ with Fenestra.Geometry;     use Fenestra.Geometry;
 with Fenestra.Input;        use Fenestra.Input;
 with Fenestra.Layout;       use Fenestra.Layout;
 with Fenestra.Terminals;    use Fenestra.Terminals;
+with Fenestra.Terminals.Keys;
 with Fenestra.Texts;        use Fenestra.Texts;
 with Fenestra.UTF8;
 with Fenestra.Widgets;      use Fenestra.Widgets;
@@ -35,8 +39,12 @@ with Voice;
 with Prose_Files;
 with Save_Locks;
 with Stamps;
+with Entry_Layout;
 
 procedure Aeterna_Chat is
+   package Keys renames Fenestra.Terminals.Keys;
+   use all type Keys.Input_Kind;
+
    --  An institutional palette: navy bands, slate rules, labels in small
    --  capitals. The user's text keeps the terminal's own colour; her replies
    --  are a faint yellow, to tell the two apart (made for a dark background).
@@ -67,10 +75,28 @@ procedure Aeterna_Chat is
    package Entry_Vectors is new Ada.Containers.Vectors (Positive, Entry_Line);
    Record_Log : Entry_Vectors.Vector;
    Field    : Text_Input;
+   Field_Top : Positive := 1;       --  the first of its rows shown
+   Max_Rows    : constant := 5;     --  the most rows the entry box takes
+   Max_Message : constant := 8_000; --  bytes; a longer text is a file for :read
+   --  What was entered, the newest last, for Up. Recalled counts back from
+   --  the newest; 0 is what was being typed, kept in Draft meanwhile.
+   package Text_Vectors is new Ada.Containers.Vectors (Positive, Unbounded_String);
+   History  : Text_Vectors.Vector;
+   Recalled : Natural := 0;
+   Draft    : Unbounded_String;
+   --  Entered while she was answering; each is sent when its turn comes.
+   Waiting  : Text_Vectors.Vector;
+   --  A command that erases, until the user says yes.
+   Asking_For : Unbounded_String;   --  ":clear", ":forget" or ""
+   --  Said on the status line until Notice_Until. Leaving: the notice is
+   --  that Esc, pressed again, quits.
+   Notice       : Unbounded_String;
+   Notice_Until : Time := Clock;
+   Leaving      : Boolean := False;
    Back     : Natural := 0;   --  lines scrolled back from the newest
    Page     : Positive := 5;  --  the transcript's height at the last draw
    Quit     : Boolean := False;
-   E        : Event;
+   I        : Keys.Input;
    Previous : Unbounded_String;
    Misses   : Natural := 0;   --  questions she has admitted not knowing
    Status   : Unbounded_String := To_Unbounded_String ("Loading…");
@@ -334,6 +360,7 @@ procedure Aeterna_Chat is
 
    --  The record as lines Width columns wide: " 23:05  AETERNA  " and then
    --  the text, word-wrapped with a hanging indent.
+   --  The messages in line come last, in the colour of a note.
    function Rendered (Width : Natural; From : Positive := 1) return Text is
       function Shown (E : Entry_Line) return String is
         (case Times is
@@ -348,10 +375,15 @@ procedure Aeterna_Chat is
       Latest : constant Natural := (if Folded then Last_Asked else 0);
       Room   : constant Natural := (if Width > Indent + 10 then Width - Indent else 10);
       Result : Text;
+      Said   : constant Natural := Record_Log.Last_Index;
+      In_Line : constant String := "waiting";
    begin
-      for Index in From .. Record_Log.Last_Index loop
+      for Index in From .. Said + Waiting.Last_Index loop
          declare
-            E     : Entry_Line renames Record_Log (Index);
+            E     : constant Entry_Line :=
+              (if Index <= Said then Record_Log (Index)
+               else (Stamp => [others => ' '], Date => [others => ' '], Tag => +In_Line, Tag_Style => Muted,
+                     Body_Text => Waiting (Index - Said), Body_Style => Muted, Evidence => <>));
             Tag   : constant String := To_String (E.Tag);
             Pad   : constant String (1 .. Natural'Max (1, Label_Width - Tag'Length)) := [others => ' '];
             Words : constant String := To_String (E.Body_Text);
@@ -657,10 +689,46 @@ procedure Aeterna_Chat is
       return Found (1 .. N);
    end Matches;
 
+   --  What pressing Esc does now, for the status line.
+   function Esc_Does return String is
+     (if Length (Field.Value) > 0 then "Clear" elsif not Waiting.Is_Empty then "Take back" else "Exit");
+
+   --  A box in the middle of the window for a question to answer Y or N.
+   procedure Draw_Question (Frame : in out Buffer; Title, First, Second, Third : String) is
+      Full  : constant Rect := Area (Frame);
+      W     : constant Natural := Natural'Min (70, Full.Width);
+      H     : constant Natural := Natural'Min (7, Full.Height);
+      Box_R : constant Rect := (X => Full.X + (Full.Width - W) / 2, Y => Full.Y + (Full.Height - H) / 2,
+                                Width => W, Height => H);
+      Pad   : constant String (1 .. W) := [others => ' '];
+      Lines : Text;
+   begin
+      for R in 0 .. H - 1 loop
+         Set_String (Frame, Box_R.X, Box_R.Y + R, Pad, Plain, W);
+      end loop;
+      Lines.Append (To_Line (" " & First));
+      Lines.Append (To_Line (" " & Second));
+      Lines.Append (To_Line (" " & Third, Muted));
+      Lines.Append (To_Line (""));
+      Lines.Append (To_Line (" Y Yes, erase it   N or Esc No, keep it", Band_B));
+      Render (Paragraph'(Content => Lines, Has_Block => True,
+                         Frame => (Titled (" " & Title & " ", Plain_Border) with delta Border_Style => Rule),
+                         others => <>),
+              Box_R, Frame);
+   end Draw_Question;
+
    procedure Draw_Frame is
       Frame  : Buffer (Width (T), Height (T));
+      --  The entry box grows with its text, and leaves the record most of
+      --  the window.
+      Typed   : constant String := To_String (Field.Value);
+      Written : constant Entry_Layout.Layout :=
+        Entry_Layout.Lay_Out (Typed, Field.Cursor, Positive'Max (1, Width (T) - 2));
+      Lines_In : constant Positive := Positive (Written.Rows.Length);
+      Room_In  : constant Positive := Positive'Max (1, Integer'Min (Max_Rows, Height (T) - 14));
+      Shown_In : constant Positive := Positive'Min (Lines_In, Room_In);
       Rows   : constant Rect_Array :=
-        Split (Area (Frame), Vertical, [Length (1), Length (1), Fill, Length (3), Length (1)]);
+        Split (Area (Frame), Vertical, [Length (1), Length (1), Fill, Length (Shown_In + 2), Length (1)]);
       --  The hardware panel takes the right of the transcript when there is room.
       Show_HW : constant Boolean := Width (T) >= 110;
       Main    : constant Rect :=
@@ -671,14 +739,17 @@ procedure Aeterna_Chat is
         (Content => Rendered (Natural'Max (0, Main.Width - 2)), Has_Block => True,
          Frame   => (Titled (" TRANSCRIPT ", Plain_Border) with delta Border_Style => Rule),
          others  => <>);
-      Box    : constant Block := (Titled (" ENTRY ", Plain_Border) with delta Border_Style => Rule);
+      Box    : constant Block :=
+        (Titled (" ENTRY " & (if Lines_In > Shown_In
+                              then " |  line " & Trimmed (Written.Cursor_Row) & " of " & Trimmed (Lines_In) & " "
+                              else ""),
+                 Plain_Border) with delta Border_Style => Rule);
       --  Scrolled back, the latest exchange stays in view: the last entry
       --  from the user and everything after it, in its own box on top.
       Latest_From : Natural := 0;
       Latest      : Paragraph;
       Latest_H    : Natural := 0;
       Talk_Area   : Rect := Main;
-      Cx          : Coord;
    begin
       --  Scrolling back means nothing when the whole record fits: clamp
       --  first, so the box appears only when something is out of view.
@@ -731,7 +802,7 @@ procedure Aeterna_Chat is
             Page := Positive'Max (1, Inside.Height - 1);
             Talk.Frame := (Titled ((if Back = 0 then " TRANSCRIPT "
                                     else " TRANSCRIPT  |  " & Trimmed (Back) & " of "
-                                         & Trimmed (Lines) & " lines back; PgDn or Down to return "),
+                                         & Trimmed (Lines) & " lines back; PgDn to return "),
                                    Plain_Border) with delta Border_Style => Rule);
          end;
       end if;
@@ -748,10 +819,26 @@ procedure Aeterna_Chat is
          end;
       end if;
       Render (Box, Rows (4), Frame);
-      Render (Field, Inner (Box, Rows (4)), Frame, Plain, Cx);
+      --  As few rows as possible move: the window on the text follows the cursor.
+      Field_Top := Positive'Min (Field_Top, Lines_In - Shown_In + 1);
+      Field_Top := Positive'Min (Field_Top, Written.Cursor_Row);
+      Field_Top := Positive'Max (Field_Top, Integer'Max (1, Written.Cursor_Row - Shown_In + 1));
+      declare
+         Inside : constant Rect := Inner (Box, Rows (4));
+      begin
+         for R in 0 .. Integer'Min (Shown_In, Inside.Height) - 1 loop
+            declare
+               Part : constant Entry_Layout.Row := Written.Rows (Field_Top + R);
+            begin
+               Set_String (Frame, Inside.X, Inside.Y + R, Typed (Part.First .. Part.Last), Plain, Inside.Width);
+            end;
+         end loop;
+      end;
       Set_Style (Frame, Rows (5), Band);
       declare
-         Keys : constant String := "Enter Submit  PgUp/PgDn Scroll  : Commands  Esc Exit";
+         Keys : constant String :=
+           (if Rows (5).Width >= 110 then "Up Last message  " else "")
+           & "Enter " & (if Busy then "Queue" else "Submit") & "  PgUp/PgDn Scroll  : Commands  Esc " & Esc_Does;
          Room : constant Integer := Rows (5).Width - Keys'Length - 5;
          Shown : constant String :=
            (if Busy then Progress_Line (Natural'Max (0, Room))
@@ -761,7 +848,9 @@ procedure Aeterna_Chat is
             elsif Save_Failed then "Could not write the save file; the conversation is not being kept"
             else To_String (Status));
       begin
-         if Room >= 20 then
+         if Length (Notice) > 0 and then Clock < Notice_Until then
+            Set_String (Frame, Rows (5).X + 1, Rows (5).Y, To_String (Notice), Band_B, Rows (5).Width - 2);
+         elsif Room >= 20 then
             Set_String (Frame, Rows (5).X + 1, Rows (5).Y, Shown, Band, Room);
             Right (Frame, Rows (5), Keys, Band);
          else
@@ -852,7 +941,24 @@ procedure Aeterna_Chat is
                     Box_R, Frame);
          end;
       end if;
-      Draw (T, Frame, Cursor => (True, Cx, Inner (Box, Rows (4)).Y));
+      if Asking_For = ":clear" then
+         Draw_Question (Frame, "CLEAR THIS CONVERSATION",
+                        "Everything in it goes, from the screen and from its save file.",
+                        "This cannot be undone.",
+                        "She still remembers what you told her about yourself.");
+      elsif Asking_For = ":forget" then
+         Draw_Question (Frame, "FORGET WHAT YOU TOLD HER",
+                        "Your name goes, and what she kept from you: " & Trimmed (Natural (Known_Facts.Length))
+                        & (if Natural (Known_Facts.Length) = 1 then " fact or note." else " facts and notes."),
+                        "This cannot be undone.",
+                        "The conversation itself stays; :clear empties that.");
+      end if;
+      declare
+         Inside : constant Rect := Inner (Box, Rows (4));
+      begin
+         Draw (T, Frame, Cursor => (Length (Asking_For) = 0 and then not Picking,
+                                    Inside.X + Written.Cursor_Col, Inside.Y + Written.Cursor_Row - Field_Top));
+      end;
    end Draw_Frame;
 
    --  ---------------------------------------------------------- save files
@@ -940,6 +1046,14 @@ procedure Aeterna_Chat is
          end;
       end loop;
       Remember (D, Introduction => True);
+      --  Up goes back through what was said in this conversation.
+      History.Clear;
+      Recalled := 0;
+      for E of Record_Log loop
+         if To_String (E.Tag) = "USER" then
+            History.Append (E.Body_Text);
+         end if;
+      end loop;
       Save_Path := To_Unbounded_String (Path);
       Save_Created := D.Created;
       --  What Intellectus learned must fit the model now loaded: if it was
@@ -1033,6 +1147,8 @@ procedure Aeterna_Chat is
    procedure Clear_Conversation is
    begin
       Record_Log.Clear;
+      History.Clear;
+      Recalled := 0;
       Previous := Null_Unbounded_String;
       Misses := 0;
       Back := 0;
@@ -1295,6 +1411,71 @@ procedure Aeterna_Chat is
          Flush_Command;
    end Command;
 
+   procedure Tell (What : String; Seconds : Duration := 4.0) is
+   begin
+      Notice := To_Unbounded_String (What);
+      Notice_Until := Clock + Seconds;
+      Leaving := False;
+   end Tell;
+
+   --  Put S in the entry box, the cursor after it. The list of commands
+   --  does not open for it: Up and Down go on through the history.
+   procedure Fill_Field (S : Unbounded_String) is
+   begin
+      Field := (Value => S, Cursor => 0);
+      End_Of_Line (Field);
+      Hidden_For := S;
+      Suggested := 1;
+   end Fill_Field;
+
+   --  Up and Down: within a text of several rows from row to row, and from
+   --  its first or last row on through what was entered before.
+   procedure Up_Or_Down (Up : Boolean) is
+      S      : constant String := To_String (Field.Value);
+      L      : constant Entry_Layout.Layout :=
+        Entry_Layout.Lay_Out (S, Field.Cursor, Positive'Max (1, Width (T) - 2));
+      Target : constant Integer := L.Cursor_Row + (if Up then -1 else 1);
+   begin
+      if Target in 1 .. Natural (L.Rows.Length) then
+         Field.Cursor := Entry_Layout.Cursor_At (S, L, Target, L.Cursor_Col);
+      elsif Up and then Recalled < Natural (History.Length) then
+         if Recalled = 0 then
+            Draft := Field.Value;
+         end if;
+         Recalled := Recalled + 1;
+         Fill_Field (History (History.Last_Index - Recalled + 1));
+      elsif not Up and then Recalled > 0 then
+         Recalled := Recalled - 1;
+         Fill_Field (if Recalled = 0 then Draft else History (History.Last_Index - Recalled + 1));
+      end if;
+   end Up_Or_Down;
+
+   --  The text changed: it is what is being typed now, whatever it began as.
+   procedure Edited is
+   begin
+      Recalled := 0;
+      Suggested := 1;
+   end Edited;
+
+   procedure Keep_In_History (S : Unbounded_String) is
+   begin
+      Recalled := 0;
+      if Length (S) > 1 and then (History.Is_Empty or else History.Last_Element /= S) then
+         History.Append (S);
+      end if;
+   end Keep_In_History;
+
+   procedure Type_In (S : String) is
+   begin
+      if Length (Field.Value) + S'Length > Max_Message then
+         Tell ("Too long for one message (" & Trimmed (Max_Message)
+               & " characters at most). Put it in a text file, then :read it.", 8.0);
+      else
+         Insert (Field, S);
+         Edited;
+      end if;
+   end Type_In;
+
    --  Start working out a reply; Finish_Answer says it when Replier is done.
    procedure Answer (Msg : String) is
    begin
@@ -1305,6 +1486,70 @@ procedure Aeterna_Chat is
       Aeterna.Set_Stage (Aeterna.Rules);
       Replier.Ask (Msg, To_String (Previous));
    end Answer;
+
+   --  One message or command, when she is free. A command that erases asks
+   --  first.
+   procedure Run (Line : String) is
+      Space      : constant Natural := Ada.Strings.Fixed.Index (Line, " ");
+      First_Word : constant String := (if Space = 0 then Line else Line (Line'First .. Space - 1));
+   begin
+      if Line'Length > 1 and then Line (Line'First) = ':' then
+         if First_Word in ":clear" | ":forget" then
+            Asking_For := To_Unbounded_String (First_Word);
+         else
+            Command (Line);
+         end if;
+      else
+         Answer (Line);
+      end if;
+   end Run;
+
+   --  Enter: Typed goes out, or in line while she is answering.
+   procedure Submit (Typed : String) is
+      Flat : String := Typed;
+   begin
+      --  Pasted lines are one message.
+      for C of Flat loop
+         if C = ASCII.LF then
+            C := ' ';
+         end if;
+      end loop;
+      declare
+         --  Trimmed: a trailing space was kept in the save file.
+         Msg : constant String := Ada.Strings.Fixed.Trim (Flat, Ada.Strings.Both);
+      begin
+         if Msg'Length = 0 then
+            return;
+         end if;
+         Keep_In_History (To_Unbounded_String (Ada.Strings.Fixed.Trim (Typed, Ada.Strings.Both)));
+         if Msg in ":quit" | ":exit" or else (not Busy and then Waiting.Is_Empty) then
+            Run (Msg);
+         else
+            Waiting.Append (To_Unbounded_String (Msg));
+            Back := 0;
+         end if;
+      end;
+   end Submit;
+
+   --  Esc: one step back, and out only when pressed twice with nothing
+   --  left to step back from.
+   procedure Step_Back is
+   begin
+      if Length (Field.Value) > 0 then
+         --  Up brings it back.
+         Keep_In_History (Field.Value);
+         Field := (others => <>);
+      elsif not Waiting.Is_Empty then
+         Fill_Field (Waiting.Last_Element);
+         Waiting.Delete_Last;
+      elsif Leaving and then Clock < Notice_Until then
+         Quit := True;
+      else
+         Tell ("Press Esc again to leave. The conversation is "
+               & (if Length (Saves_Dir) = 0 or else Save_Failed then "NOT saved." else "saved."), 3.0);
+         Leaving := True;
+      end if;
+   end Step_Back;
 
    --  Where a reply's content came from. Who worded it is said apart: only
    --  By_Model is Intellectus's own say.
@@ -1478,7 +1723,7 @@ begin
       end if;
    end;
    Status := To_Unbounded_String ("Ready");
-   Enter (T, Wheel_Keys => True);
+   Keys.Enter_With_Paste (T);
    begin
       while not Quit loop
          if Busy then
@@ -1524,10 +1769,48 @@ begin
                   null;
             end case;
          end if;
+         --  The next message in line, unless a question or the list of
+         --  conversations is open.
+         if not Busy and then not Waiting.Is_Empty and then not Picking and then Length (Asking_For) = 0
+           and then not Quit
+         then
+            declare
+               Line : constant String := To_String (Waiting.First_Element);
+            begin
+               Waiting.Delete_First;
+               Run (Line);
+            end;
+         end if;
          Draw_Frame;
-         Next_Event (T, (if Busy then 80 else 1000), E);
-         if E.Kind = Key_Press and then Picking then
-            case E.K.Code is
+         Keys.Next (T, (if Busy then 80 elsif Quit then 0 else 1000), I);
+         --  The wheel moves in a list as the arrows do.
+         if I.Kind = Wheel and then (Picking or else Matches'Length > 0) then
+            I := (Kind => Key_Press, K => (Code => (if I.Lines > 0 then Up else Down), others => <>), others => <>);
+         end if;
+         if I.Kind in Key_Press | Paste and then not (I.Kind = Key_Press and then I.K.Code = Esc) then
+            Leaving := False;
+            Notice := Null_Unbounded_String;
+         end if;
+         if Length (Asking_For) > 0 then
+            if I.Kind = Key_Press then
+               if I.K.Code = Char and then I.K.Ctrl and then I.K.Ch = Character'Pos ('c') then
+                  Quit := True;
+               elsif I.K.Code = Char and then not I.K.Ctrl and then I.K.Ch in Character'Pos ('y') | Character'Pos ('Y') then
+                  declare
+                     Line : constant String := To_String (Asking_For);
+                  begin
+                     Asking_For := Null_Unbounded_String;
+                     Command (Line);
+                  end;
+               elsif I.K.Code = Esc
+                 or else (I.K.Code = Char and then I.K.Ch in Character'Pos ('n') | Character'Pos ('N'))
+               then
+                  Asking_For := Null_Unbounded_String;
+                  Tell ("Kept. Nothing was erased.");
+               end if;
+            end if;
+         elsif I.Kind = Key_Press and then Picking then
+            case I.K.Code is
                when Esc  => Picking := False;
                when Up   => Chosen := (if Chosen > 1 then Chosen - 1 else Chosen);
                when Down => Chosen := (if Chosen < Natural (Choices.Length) then Chosen + 1 else Chosen);
@@ -1541,8 +1824,8 @@ begin
                   end;
                when others => null;
             end case;
-         elsif E.Kind = Key_Press and then Matches'Length > 0
-           and then E.K.Code in Esc | Up | Down | Tab | Enter
+         elsif I.Kind = Key_Press and then Matches'Length > 0
+           and then I.K.Code in Esc | Up | Down | Tab | Enter
          then
             declare
                M    : constant Index_Array := Matches;
@@ -1555,59 +1838,45 @@ begin
                             Cursor => Length (C.Name) + (if Length (C.Args) > 0 then 1 else 0));
                end Complete;
             begin
-               case E.K.Code is
+               case I.K.Code is
                   when Esc  => Hidden_For := Field.Value;
                   when Up   => Suggested := (if Pick > 1 then Pick - 1 else Pick);
                   when Down => Suggested := (if Pick < M'Length then Pick + 1 else Pick);
                   when Tab  => Complete;
                   when Enter =>
-                     if Busy then
-                        null;   --  as for a message: Enter waits for the reply
-                     elsif Typed = To_String (C.Name) or else Ada.Strings.Fixed.Index (To_String (C.Args), "<") = 0 then
+                     if Typed = To_String (C.Name) or else Ada.Strings.Fixed.Index (To_String (C.Args), "<") = 0 then
                         --  A whole command, or one that needs nothing more: run it.
                         Field := (others => <>);
                         Suggested := 1;
-                        Command (To_String (C.Name));
+                        Submit (To_String (C.Name));
                      else
                         Complete;   --  :save needs a name first
                      end if;
                   when others => null;
                end case;
             end;
-         elsif E.Kind = Key_Press then
-            case E.K.Code is
-               when Esc => Quit := True;
+         elsif I.Kind = Paste and then not Picking then
+            Type_In (To_String (I.Text));
+         elsif I.Kind = Wheel then
+            Back := Integer'Max (0, Back + I.Lines);
+         elsif I.Kind = Key_Press then
+            case I.K.Code is
+               when Esc => Step_Back;
                when Char =>
-                  if E.K.Ctrl and then E.K.Ch = Character'Pos ('c') then
+                  if I.K.Ctrl and then I.K.Ch = Character'Pos ('c') then
                      Quit := True;
-                  elsif not E.K.Ctrl then
-                     Insert (Field, Fenestra.UTF8.Encode (E.K.Ch));
-                     Suggested := 1;
+                  elsif not I.K.Ctrl then
+                     Type_In (Fenestra.UTF8.Encode (I.K.Ch));
                   end if;
-               --  While a reply is worked out, Enter waits (the
-               --  typed text stays in the field).
-               when Enter =>
-                  if not Busy then
-                     declare
-                        --  Trimmed: a trailing space was kept in the save file.
-                        Msg : constant String := Ada.Strings.Fixed.Trim (Take (Field), Ada.Strings.Both);
-                     begin
-                        if Msg'Length > 1 and then Msg (Msg'First) = ':' then
-                           Command (Msg);
-                        elsif Msg'Length > 0 then
-                           Answer (Msg);
-                        end if;
-                     end;
-                  end if;
-               when Backspace => Backspace (Field); Suggested := 1;
-               when Delete    => Delete (Field); Suggested := 1;
+               when Enter     => Submit (Take (Field));
+               when Backspace => Backspace (Field); Edited;
+               when Delete    => Delete (Field); Edited;
                when Left      => Move_Left (Field);
                when Right     => Move_Right (Field);
                when Home      => Home (Field);
                when End_Key   => End_Of_Line (Field);
-               --  The wheel arrives as Up and Down (Enter's Wheel_Keys).
-               when Up        => Back := Back + 1;
-               when Down      => Back := (if Back > 0 then Back - 1 else 0);
+               when Up        => Up_Or_Down (Up => True);
+               when Down      => Up_Or_Down (Up => False);
                when Page_Up   => Back := Back + Page;
                when Page_Down => Back := (if Back > Page then Back - Page else 0);
                when others    => null;
@@ -1624,11 +1893,11 @@ begin
             null;
          end;
       end if;
-      Leave (T);
+      Keys.Leave_With_Paste (T);
    exception
       when others =>
          Voice.Shut_Down;
-         Leave (T);
+         Keys.Leave_With_Paste (T);
          raise;
    end;
 end Aeterna_Chat;

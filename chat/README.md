@@ -26,6 +26,7 @@ Sermo, which used to rank her plans and offer small talk, was removed on
 | `test_aeterna` | who she is, a few plans and whole turns |
 | `test_saves` | save files: kept whole, never missing while rewritten, kept when a write fails |
 | `test_files` | times at midnight, reading a file, one window to a conversation, the transcript, her voice's player and files |
+| `test_typing` | pastes, the mouse wheel and keys told apart; the entry box's rows |
 | `test_damage` | thousands of damaged weight and save files: each refused cleanly |
 
 Needs [Discere](https://github.com/Encephalon-Systems/discere),
@@ -41,7 +42,8 @@ bin/test_aeterna ../prolog
 bin/test_saves
 bin/test_damage
 bin/test_files ../voice
-python3 tests/windows.py [intellectus.bin]   # the real chat, two windows at once
+bin/test_typing
+python3 tests/windows.py [intellectus.bin]   # the real chat, driven in a terminal
 ```
 
 `tools/chat.sh` passes Encephalon's `experiments/intellectus/intellectus.bin`
@@ -61,6 +63,24 @@ once, beside it, and again whenever you replace the weights:
 ```sh
 sha256sum intellectus.bin > intellectus.bin.sha256
 ```
+
+## Keys
+
+- **Enter** sends. While she is answering, the message waits in line and is
+  sent when its turn comes.
+- **Up / Down**: earlier messages, and back to what you were typing. In a
+  message of several rows they move through it first.
+- **Page Up / Page Down** or the mouse wheel: scroll the transcript. (The
+  wheel is told from the arrow keys by its arrows coming several at once; in
+  a terminal that sends one a notch, use the Page keys.)
+- **Esc** steps back: it closes a list, clears the text (Up brings it back),
+  takes the last waiting message back, and leaves when pressed twice with
+  nothing left. **Ctrl+C** leaves at once.
+- A **paste** goes into the box whole, line breaks and all, and is sent as
+  one message when you press Enter; at most 8,000 characters. Longer texts
+  are for `:read`.
+
+`:clear` and `:forget` ask before they erase.
 
 ## Commands
 
