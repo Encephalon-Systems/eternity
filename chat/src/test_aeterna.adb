@@ -60,6 +60,22 @@ begin
       Expect (Reply ("What is 17% of 340?").Kind = By_Calculation, "a percentage by calculation");
       Expect (Reply ("What is the square root of 2?").Kind = By_Calculation, "a square root by calculation");
       Expect (Reply ("What is a whale?").Kind = By_Knowledge, "a whale from what she knows");
+      Expect (Ada.Strings.Fixed.Index (Last_Evidence, "Entry: ") > 0
+              and then Ada.Strings.Fixed.Index (Last_Evidence, "Rule: aeterna_") = 1,
+              "a whale's rule and entry are given");
+      Expect (Reply ("What is 17% of 340?").Kind = By_Calculation
+              and then Last_Evidence = "Rule: aeterna_math_more/2, aeterna_math_ext.pl",
+              "a sum's rule is given, and nothing left over from the reply before");
+      Expect (Reply ("My dog is called Rex.").Kind = By_Memory
+              and then Reply ("What is my dog called?").Kind = By_Memory
+              and then Ada.Strings.Fixed.Index (Last_Evidence, "What you told her: ") > 0,
+              "what the user told her is given as such");
+      Expect (Keep_Text ("The Glomar tower was built in 1874 by Ada Finch.")'Length > 0
+              and then Reply ("Who built the Glomar tower?").Kind = By_Document
+              and then Ada.Strings.Fixed.Index (Last_Evidence, "Passage you gave her: ") > 0,
+              "a text the user gave is told from a fact the user told");
+      Forget_User (Everything => True);
+      Expect (Reply ("Blah blah blah.").Kind = Silent and then Last_Evidence = "", "silence claims no source");
       Expect (Reply ("Blah blah blah.").Kind = Silent, "no reply to nonsense");
    end;
    Expect (not Candidates ("Kwame and I went birdwatching this morning.").Is_Empty,

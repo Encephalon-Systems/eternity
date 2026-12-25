@@ -118,7 +118,8 @@ package body Aeterna_Saves is
             E : Saved_Entry renames Data.Entries (I);
          begin
             Line ("entry" & TAB & Escape (To_String (E.Date)) & TAB & Escape (To_String (E.Stamp))
-                  & TAB & Escape (To_String (E.Tag)) & TAB & Escape (To_String (E.Text)));
+                  & TAB & Escape (To_String (E.Tag)) & TAB & Escape (To_String (E.Text))
+                  & (if Length (E.Source) > 0 then TAB & Escape (To_String (E.Source)) else ""));
          end;
       end loop;
       Line (Sum & GNAT.SHA256.Digest (Hash));
@@ -255,7 +256,8 @@ package body Aeterna_Saves is
             elsif Kind = "conversation" and then N >= 3 and then To_String (V (2)) = "user-name" then
                Data.Intro_Name := V (3);
             elsif Kind = "entry" and then N >= 5 then
-               Data.Entries.Append (Saved_Entry'(V (2), V (3), V (4), V (5)));
+               Data.Entries.Append 
+                 (Saved_Entry'(V (2), V (3), V (4), V (5), (if N >= 6 then V (6) else Null_Unbounded_String)));
             elsif Kind = "sum" then
                raise Bad_Save;   --  a sum, but the first line lost its seal
             end if;   --  anything else: a later version's record

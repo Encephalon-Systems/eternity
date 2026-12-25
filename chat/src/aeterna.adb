@@ -9,6 +9,7 @@ with Ada.Directories;
 with Ada.IO_Exceptions;
 with Ada.Text_IO;
 with Ada.Calendar;
+with Ada.Real_Time;
 with Ada.Strings.Fixed;
 with GNAT.OS_Lib;
 
@@ -502,6 +503,85 @@ package body Aeterna is
          return Cannot_Start;
    end Learn_In_Background;
 
+   --------------------------------------------------- what a reply rests on
+
+   E_Rule  : Unbounded_String;   --  the rule that answered
+   E_Steps : Unbounded_String;   --  what it answered from, a line each
+
+   procedure Clear_Evidence is
+   begin
+      E_Rule := Null_Unbounded_String;
+      E_Steps := Null_Unbounded_String;
+   end Clear_Evidence;
+
+   procedure Cite (Label, What : String) is
+   begin
+      if Length (E_Steps) > 0 then
+         Append (E_Steps, ASCII.LF);
+      end if;
+      Append (E_Steps, Label & ": " & What);
+   end Cite;
+
+   --  A reply, and the rule it came from: "aeterna_math_more/2, aeterna_math_ext.pl".
+   function Reply_By (Kind : Reply_Kind; Said, Rule : String) return Response is
+   begin
+      E_Rule := To_Unbounded_String (Rule);
+      return (Kind, To_Unbounded_String (Said));
+   end Reply_By;
+
+   function Last_Evidence return String is
+     (if Length (E_Rule) = 0 then To_String (E_Steps)
+      else "Rule: " & To_String (E_Rule)
+           & (if Length (E_Steps) = 0 then "" else ASCII.LF & To_String (E_Steps)));
+
+   --  Time spent in the model, for the hardware panel.
+   protected Meter is
+      procedure Start;
+      procedure Stop;
+      function Total return Duration;
+      function Latest return Duration;
+   private
+      Running : Boolean := False;
+      Since   : Ada.Real_Time.Time := Ada.Real_Time.Time_First;
+      Sum     : Duration := 0.0;
+      Last    : Duration := 0.0;
+   end Meter;
+
+   protected body Meter is
+      procedure Start is
+      begin
+         Running := True;
+         Since := Ada.Real_Time.Clock;
+      end Start;
+      procedure Stop is
+      begin
+         if Running then
+            Last := Ada.Real_Time.To_Duration (Ada.Real_Time."-" (Ada.Real_Time.Clock, Since));
+            Sum := Sum + Last;
+            Running := False;
+         end if;
+      end Stop;
+      function Total return Duration is
+        (if Running then Sum + Ada.Real_Time.To_Duration (Ada.Real_Time."-" (Ada.Real_Time.Clock, Since))
+         else Sum);
+      function Latest return Duration is (Last);
+   end Meter;
+
+   function Inference_Seconds return Duration is (Meter.Total);
+   function Last_Inference return Duration is (Meter.Latest);
+
+   function Read_With_Model (Context, Input : String) return String is
+   begin
+      Meter.Start;
+      return Read : constant String := Intellectus.Reader.Reading (I_Model, Context, Input) do
+         Meter.Stop;
+      end return;
+   exception
+      when others =>
+         Meter.Stop;
+         raise;
+   end Read_With_Model;
+
    function Last_Reading return String is (To_String (I_Reading));
 
    I_Retold : Boolean := False;
@@ -512,9 +592,6 @@ package body Aeterna is
    --  Reply; Intellectus only says it again, in other words, or is not heard.
    function Own_Words (Input, Reply : String) return String is
    begin
-      if not I_Loaded then
-         return Reply;
-      end if;
       declare
          Fetched    : constant String := Answer ("aeterna_retelling_entry", [Atom (Input), Atom (Reply)]);
          --  A fact the user told her is retold from its own entry.
@@ -524,18 +601,25 @@ package body Aeterna is
          if Entry_Text'Length = 0 then
             return Reply;
          end if;
+         Cite ((if Fetched'Length > 0 then "Entry" else "What you told her"), Entry_Text);
+         if not I_Loaded then
+            return Reply;
+         end if;
          Set_Stage (Reading);
          declare
             Retold : constant String :=
-              Intellectus.Reader.Reading (I_Model, "Entry: " & Entry_Text, Input);
+              Read_With_Model ("Entry: " & Entry_Text, Input);
          begin
             Set_Stage (Fetching);
             if Retold'Length > 0
               and then Holds ("aeterna_retelling_ok", [Atom (Entry_Text), Atom (Retold)])
             then
                I_Retold := True;
+               Cite ("Wording", "Intellectus's own, checked: no word, number or name that the entry lacks");
                return Retold;
             end if;
+            Cite ("Wording", "the rules' own; Intellectus's was refused because it did not hold to the entry"
+                  & (if Retold'Length > 0 then ": """ & Retold & """" else ""));
          end;
          return Reply;
       end;
@@ -608,15 +692,17 @@ package body Aeterna is
          return "";
       end if;
       Set_Stage (Reading);
-      I_Reading := To_Unbounded_String (Intellectus.Reader.Reading (I_Model, "", Input));
+      I_Reading := To_Unbounded_String (Read_With_Model ("", Input));
       Set_Stage (Fetching);
       declare
          Said : constant String :=
            Answer ("aeterna_intellectus_reply", [Atom (To_String (I_Reading)), Atom (Input)]);
       begin
          if Said'Length > 0 and then Said /= Previous then
+            Cite ("Intellectus read the question as", To_String (I_Reading));
             return Said;
          end if;
+         Cite ("Intellectus read the question as", To_String (I_Reading) & " (not used: no rule answered that)");
          return "";
       end;
    end Understood;
@@ -666,10 +752,15 @@ package body Aeterna is
       end if;
       Set_Stage (Reading);
       declare
-         Read : constant String := Intellectus.Reader.Reading (I_Model, Ctx, Q);
+         Read : constant String := Read_With_Model (Ctx, Q);
       begin
          I_Reading := To_Unbounded_String (Read);
          Set_Stage (Done);
+         Clear_Evidence;
+         Cite ("Rules", "off; Intellectus answered alone and nothing checked it");
+         if Ctx'Length > 0 then
+            Cite ("Passage", Ctx);
+         end if;
          return (By_Model, To_Unbounded_String
                    (if Read'Length > 0 then Read else "(no reading: the prompt does not fit its context)"));
       end;
@@ -681,6 +772,7 @@ package body Aeterna is
       Plain : constant String := Answer ("aeterna_opener_split", [1 => Atom (Input)]);
    begin
       I_Retold := False;
+      Clear_Evidence;
       if not Rules_Enabled then
          return Model_Alone (Input);
       end if;
@@ -702,6 +794,7 @@ package body Aeterna is
                return R;
             end if;
             Set_Stage (Rules);
+            Clear_Evidence;
          end if;
       end;
       R := Converse_Staged (Input, Previous, Misses);
@@ -777,22 +870,27 @@ package body Aeterna is
    begin
       pragma Assert (Heard);
       if Dated'Length > 0 then
-         return (By_Calculation, To_Unbounded_String (Dated));
+         return Reply_By (By_Calculation, Dated, "aeterna_date_reply/3, aeterna_dates.pl");
       end if;
       if Sum'Length > 0 then
-         return (By_Calculation, To_Unbounded_String (Sum));
+         return Reply_By (By_Calculation, Sum, (if Ported'Length > 0 then "aeterna_math_reply/2, aeterna_math.pl"
+                                                else "aeterna_math_more/2, aeterna_math_ext.pl"));
       end if;
       if Mine'Length > 0 then
-         return (By_Memory, To_Unbounded_String (Mine));
+         return Reply_By (By_Memory, Mine,
+                          (if Named'Length > 0 then "aeterna_user_reply/2, aeterna_user.pl"
+                           elsif Forgot'Length > 0 then "aeterna_memory_forget_reply/2, aeterna_memory.pl"
+                           elsif Recall'Length > 0 then "aeterna_memory_reply/2, aeterna_memory.pl"
+                           else "aeterna_memory_hear/2, aeterna_memory.pl"));
       end if;
       if Taste'Length > 0 then
-         return (By_Rule, To_Unbounded_String (Taste));
+         return Reply_By (By_Rule, Taste, "aeterna_taste_reply/2, aeterna_turns.pl");
       end if;
       if Rule'Length > 0 then
-         return (By_Rule, To_Unbounded_String (Rule));
+         return Reply_By (By_Rule, Rule, "aeterna_rule_reply/2, aeterna_ext.pl");
       end if;
       if Kinds'Length > 0 then
-         return (By_Knowledge, To_Unbounded_String (Kinds));
+         return Reply_By (By_Knowledge, Kinds, "aeterna_kinds_reply/2, aeterna_ext.pl");
       end if;
       --  What was given to learn, word for word: the sentences that share
       --  most with the question. Intellectus reads them to answer; its
@@ -801,35 +899,40 @@ package body Aeterna is
          Partial : constant String := Answer ("aeterna_memory_note_partial", [1 => Atom (Input)]);
       begin
          if Partial'Length > 0 then
-            return (By_Memory, To_Unbounded_String (Partial));
+            return Reply_By (By_Document, Partial, "aeterna_memory_note_partial/2, aeterna_memory.pl");
          end if;
       end;
       declare
          Passage : constant String := Answer ("aeterna_memory_note_passage_text", [1 => Atom (Input)]);
       begin
          if Passage'Length > 0 then
+            Cite ("Passage you gave her", Passage);
             if I_Loaded then
                Set_Stage (Reading);
                declare
-                  Read : constant String := Intellectus.Reader.Reading (I_Model, Passage, Input);
+                  Read : constant String := Read_With_Model (Passage, Input);
                begin
                   if Read'Length > 0
                     and then Holds ("aeterna_memory_reading_ok", [Atom (Passage), Atom (Read)])
                   then
                      I_Retold := True;
-                     return (By_Memory, To_Unbounded_String ("From what you gave me: " & Read));
+                     Cite ("Wording", "Intellectus's own, checked against the passage");
+                     return Reply_By (By_Document, "From what you gave me: " & Read, "aeterna_memory_reading_ok/2, aeterna_memory.pl");
                   end if;
+                  Cite ("Wording", "the passage's own; Intellectus's was refused because it did not hold to it"
+                        & (if Read'Length > 0 then ": """ & Read & """" else ""));
                end;
             end if;
-            return (By_Memory, To_Unbounded_String
-                      ("From what you gave me: " & Answer ("aeterna_memory_note_best_text", [1 => Atom (Input)])));
+            return Reply_By (By_Document,
+                              "From what you gave me: " & Answer ("aeterna_memory_note_best_text", [1 => Atom (Input)]),
+                              "aeterna_memory_note_best_text/2, aeterna_memory.pl");
          end if;
       end;
       declare
          Read : constant String := Understood (Input, Previous);
       begin
          if Read'Length > 0 then
-            return (By_Intellectus, To_Unbounded_String (Own_Words (Input, Read)));
+            return Reply_By (By_Intellectus, Own_Words (Input, Read), "aeterna_intellectus_reply/3, aeterna_intellectus_rules.pl");
          end if;
       end;
       --  What Intellectus learned from you, recalled closed-book (its
@@ -839,20 +942,21 @@ package body Aeterna is
       --  here, for what was learned.
       if I_Learned and then Length (I_Reading) = 0 and then Holds ("amem_note_asked", [1 => Atom (Input)]) then
          Set_Stage (Reading);
-         I_Reading := To_Unbounded_String (Intellectus.Reader.Reading (I_Model, "", Input));
+         I_Reading := To_Unbounded_String (Read_With_Model ("", Input));
       end if;
       if I_Learned and then Length (I_Reading) > 0
         and then Holds ("aeterna_memory_recall_ok", [1 => Atom (To_String (I_Reading))])
       then
          I_Retold := True;
-         return (By_Memory, I_Reading);
+         Cite ("Wording", "Intellectus's own, from what it learned; checked: you told her this");
+         return Reply_By (By_Memory, To_String (I_Reading), "aeterna_memory_recall_ok/1, aeterna_memory.pl");
       end if;
       Set_Stage (Reasoning);
       declare
          Verdict : constant String := Answer ("aeterna_isa_reply", [1 => Atom (Input)]);
       begin
          if Verdict'Length > 0 then
-            return (By_Reasoning, To_Unbounded_String (Verdict));
+            return Reply_By (By_Reasoning, Verdict, "aeterna_isa_reply/2, aeterna_reason.pl");
          end if;
       end;
       Set_Stage (Fetching);
@@ -860,7 +964,7 @@ package body Aeterna is
          Known : constant String := Knowledge (Input, Previous);
       begin
          if Known'Length > 0 then
-            return (By_Knowledge, To_Unbounded_String (Own_Words (Input, Known)));
+            return Reply_By (By_Knowledge, Own_Words (Input, Known), "aeterna_knowledge_replies/2, aeterna_ext.pl");
          end if;
       end;
       --  However the question is worded: anything she knows that it names
@@ -869,7 +973,7 @@ package body Aeterna is
          Topic : constant String := Answer ("aeterna_topic_reply", [1 => Atom (Input)]);
       begin
          if Topic'Length > 0 and then Topic /= Previous then
-            return (By_Knowledge, To_Unbounded_String (Own_Words (Input, Topic)));
+            return Reply_By (By_Knowledge, Own_Words (Input, Topic), "aeterna_topic_reply/2, aeterna_ext.pl");
          end if;
       end;
       Set_Stage (Rules);
@@ -877,6 +981,8 @@ package body Aeterna is
          R : constant Response := Respond (Input);
       begin
          if R.Kind /= Silent and then To_String (R.Text) /= Previous then
+            E_Rule := To_Unbounded_String (if R.Kind = By_Plan then "aeterna_candidates/2, aeterna.pl"
+                                           else "aeterna_identity/2, aeterna.pl");
             return R;
          end if;
       end;
@@ -885,7 +991,7 @@ package body Aeterna is
          Stock : constant String := Answer ("aeterna_social_stock", [1 => Atom (Input)]);
       begin
          if Stock'Length > 0 and then Stock /= Previous then
-            return (By_Rule, To_Unbounded_String (Stock));
+            return Reply_By (By_Rule, Stock, "aeterna_social_stock/2, aeterna_ext.pl");
          end if;
       end;
       --  A liking kept for a plan that did not come ("I love jazz.").
@@ -893,7 +999,7 @@ package body Aeterna is
          Ack : constant String := Answer ("aeterna_memory_late_ack", [1 => Atom (Input)]);
       begin
          if Ack'Length > 0 then
-            return (By_Memory, To_Unbounded_String (Ack));
+            return Reply_By (By_Memory, Ack, "aeterna_memory_late_ack/2, aeterna_memory.pl");
          end if;
       end;
       --  A question asking for information that nothing answered is
@@ -905,9 +1011,8 @@ package body Aeterna is
          return (Silent, Null_Unbounded_String);
       end if;
       Misses := Misses + 1;
-      return (By_Rule,
-              To_Unbounded_String
-                (Answer ("aeterna_dont_know", [1 => Mk_Int (Long_Long_Integer (Misses))])));
+      return Reply_By (By_Rule, Answer ("aeterna_dont_know", [1 => Mk_Int (Long_Long_Integer (Misses))]),
+                       "aeterna_dont_know/2, aeterna_ext.pl: nothing she has answers this");
    end Converse_Staged;
 
 end Aeterna;

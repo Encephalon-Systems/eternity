@@ -274,7 +274,9 @@ begin
       D.Facts.Append (Saved_Fact'(U ("user"), U ("named:dog"), U ("Rex"), U ("Your dog is called Rex.")));
       for I in 1 .. 4 loop
          D.Entries.Append (Saved_Entry'(U ("2026-12-25"), U ("10:00"), U ("USER"),
-                                        U ("a tab" & ASCII.HT & "a line" & ASCII.LF & "a \ and" & I'Image)));
+                                        U ("a tab" & ASCII.HT & "a line" & ASCII.LF & "a \ and" & I'Image),
+                                        (if I mod 2 = 0 then U ("Rule: r/2" & ASCII.LF & "Entry: e")
+                                         else Null_Unbounded_String)));
       end loop;
       Write (Path, D);
    end;

@@ -67,6 +67,11 @@ Type `:` for the list. Among them:
   the cores, with a progress bar. On quit she relearns anything new.
 - `:rules on|off`: with the rules off, Intellectus answers alone and nothing
   checks it (`passage || question` gives it a passage).
+- `:why [n]`: what her last reply (or the nth last) rests on: the rule and
+  its file, the entry or passage, how Intellectus read the question, and
+  whether its wording was said or refused. Kept in the save file.
+- `:fold on|off`, `:time minutes|seconds|date|off`: how the transcript is
+  shown, for this session.
 - `:voice on|off`: speak her replies.
 
 ## What she learns
@@ -113,7 +118,7 @@ In order (`Aeterna.Converse`; rules in `../prolog`):
 3. **Intellectus**, when its weights are present: it reads the question
    ("The question asks what a koala eats."); `aeterna_intellectus_rules.pl`
    turns the reading into a query only if its subject is in your own words,
-   and the rules answer from the facts. The status band shows the reading;
+   and the rules answer from the facts. `:why` shows the reading;
 4. "Is a chimpanzee an ape?" by Lexi's reasoner, ported to Prolog
    (`aeterna_reason.pl`): Yes with its chain, No only when earned;
 5. what she **knows**: one word gets Lexi's own answer

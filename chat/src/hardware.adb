@@ -3,6 +3,7 @@ with Ada.Directories;
 with Ada.Strings.Fixed;
 with Ada.Strings.Unbounded;   use Ada.Strings.Unbounded;
 with Ada.Text_IO;
+with Interfaces.C;
 
 package body Hardware is
 
@@ -215,6 +216,89 @@ package body Hardware is
          return "";
    end GPU_Device;
 
+   ------------------------------------------------------------- the disks
+
+   Disk_Path : Unbounded_String := To_Unbounded_String ("/");
+
+   procedure Watch_Disk (Path : String) is
+   begin
+      Disk_Path := To_Unbounded_String (Path);
+   end Watch_Disk;
+
+   --  statvfs, whose first fields are unsigned longs on 64-bit Linux:
+   --  block size, fragment size, blocks, free, free to ordinary users. The
+   --  rest (the struct has 112 bytes) is room for the C library to write.
+   type Statvfs_Buffer is array (0 .. 31) of Interfaces.C.unsigned_long with Convention => C;
+   function C_Statvfs (Path : Interfaces.C.char_array; Buf : out Statvfs_Buffer) return Interfaces.C.int
+     with Import, Convention => C, External_Name => "statvfs";
+
+   procedure Read_Space (Used, Total : out Long_Float) is
+      use type Interfaces.C.int;
+      B : Statvfs_Buffer := [others => 0];
+   begin
+      Used := -1.0;
+      Total := -1.0;
+      if Interfaces.C.unsigned_long'Size = 64
+        and then C_Statvfs (Interfaces.C.To_C (To_String (Disk_Path)), B) = 0
+      then
+         --  As df counts: what root alone may use is not free.
+         declare
+            Frag : constant Long_Float := Long_Float (B (1));
+            U    : constant Long_Float := (Long_Float (B (2)) - Long_Float (B (3))) * Frag;
+            T    : constant Long_Float := U + Long_Float (B (4)) * Frag;
+         begin
+            if T > 0.0 then
+               Used := U;
+               Total := T;
+            end if;
+         end;
+      end if;
+   end Read_Space;
+
+   --  Milliseconds each real disk (one /sys/block gives a device) has been
+   --  at work: field 10 of its stat file.
+   Max_Disks : constant := 32;
+   type Disk_Ticks is record
+      Name : Unbounded_String;
+      Busy : Long_Long_Integer := 0;
+   end record;
+   type Disk_List is array (1 .. Max_Disks) of Disk_Ticks;
+   Disks_Prev   : Disk_List;
+   N_Disks_Prev : Natural := 0;
+
+   procedure Read_Disks (List : out Disk_List; N : out Natural) is
+      use Ada.Directories;
+      Search : Search_Type;
+      Item   : Directory_Entry_Type;
+   begin
+      List := [others => <>];
+      N := 0;
+      if not Exists ("/sys/block") then
+         return;
+      end if;
+      Start_Search (Search, "/sys/block", "*");
+      while N < Max_Disks and then More_Entries (Search) loop
+         Get_Next_Entry (Search, Item);
+         declare
+            Dir : constant String := "/sys/block/" & Simple_Name (Item);
+         begin
+            if Simple_Name (Item) not in "." | ".." and then Exists (Dir & "/device") then
+               declare
+                  V : constant Number_Array := Numbers (First_Line (Dir & "/stat"), 10);
+               begin
+                  if V'Length = 10 then
+                     N := N + 1;
+                     List (N) := (To_Unbounded_String (Simple_Name (Item)), V (10));
+                  end if;
+               end;
+            end if;
+         end;
+      end loop;
+      End_Search (Search);
+   exception
+      when others => null;   --  what was read stands
+   end Read_Disks;
+
    function Current return Snapshot is
       Now : constant Time := Clock;
    begin
@@ -248,6 +332,26 @@ package body Hardware is
             S.Self_CPU := Float'Min (1.0, Float (Self - Self_Prev) / Ticks_Per_Second
                                      / Float (Elapsed) / Float (Cores));
          end if;
+         S.Self_Threads := Natural (Field_KB ("/proc/self/status", "Threads:") / 1024.0);
+         Read_Space (S.Disk_Used, S.Disk_Total);
+         S.Disk_Temp := Temperature (" nvme drivetemp ");
+         declare
+            Disks : Disk_List;
+            N     : Natural;
+         begin
+            Read_Disks (Disks, N);
+            for I in 1 .. N loop
+               S.Disk_Busy := Float'Max (S.Disk_Busy, 0.0);
+               for J in 1 .. N_Disks_Prev loop
+                  if Sampled and then Elapsed > 0.0 and then Disks_Prev (J).Name = Disks (I).Name then
+                     S.Disk_Busy := Float'Max (S.Disk_Busy, Float'Min
+                       (1.0, Float (Disks (I).Busy - Disks_Prev (J).Busy) / 1000.0 / Float (Elapsed)));
+                  end if;
+               end loop;
+            end loop;
+            Disks_Prev := Disks;
+            N_Disks_Prev := N;
+         end;
          S.CPU_Temp := Temperature (" k10temp coretemp zenpower cpu_thermal ");
          S.GPU_Temp := Temperature (" amdgpu nouveau radeon i915 xe ");
          declare

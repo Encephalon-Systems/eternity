@@ -14,9 +14,11 @@
 --     memory<TAB>fact<TAB>user<TAB>named:dog<TAB>Rex<TAB>Your dog is called Rex.
 --                                    a fact the user told her (aeterna_memory.pl):
 --                                    subject, relation, value, entry
---     entry<TAB>2026-12-23<TAB>15:33<TAB>USER<TAB>What is my name?
---     entry<TAB>2026-12-23<TAB>15:33<TAB>AETERNA<TAB>You're Joey.
---     entry<TAB>2026-12-23<TAB>15:34<TAB><TAB>a note of the session
+--     entry<TAB>2026-12-23<TAB>15:33:20<TAB>USER<TAB>What is my name?
+--     entry<TAB>2026-12-23<TAB>15:33:21<TAB>AETERNA<TAB>You're Joey.<TAB>Source: ...
+--                                    a last field, when there is one: what
+--                                    the reply rests on
+--     entry<TAB>2026-12-23<TAB>15:34:02<TAB><TAB>a note of the session
 --     sum<TAB>9f86d081...                    the SHA-256 of every byte above
 --
 --  A sealed file whose sum does not match is damaged, and is not read. Saves
@@ -41,9 +43,10 @@ package Aeterna_Saves is
 
    type Saved_Entry is record
       Date  : Unbounded_String;   --  "2026-12-23"
-      Stamp : Unbounded_String;   --  "15:33"
+      Stamp : Unbounded_String;   --  "15:33:20"; "15:33" in older saves
       Tag   : Unbounded_String;   --  "USER", "AETERNA", or "" for a note
       Text  : Unbounded_String;
+      Source : Unbounded_String;  --  what a reply rests on (Aeterna.Last_Evidence), or ""
    end record;
    package Entry_Vectors is new Ada.Containers.Vectors (Positive, Saved_Entry);
 

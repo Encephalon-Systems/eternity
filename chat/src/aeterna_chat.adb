@@ -35,8 +35,8 @@ with Voice;
 
 procedure Aeterna_Chat is
    --  An institutional palette: navy bands, slate rules, labels in small
-   --  capitals. Body text keeps the terminal's own colour, so it reads on a
-   --  light background as on a dark one.
+   --  capitals. The user's text keeps the terminal's own colour; her replies
+   --  are a faint yellow, to tell the two apart (made for a dark background).
    Navy   : constant Color := Rgb (24, 40, 68);
    Slate  : constant Color := Rgb (96, 112, 136);
    Paper  : constant Color := Rgb (236, 238, 242);
@@ -46,18 +46,20 @@ procedure Aeterna_Chat is
    Muted  : constant Style := (Fg => Slate, others => <>);
    You    : constant Style := (Fg => Slate, Bold => True, others => <>);
    Them   : constant Style := (Fg => Rgb (70, 110, 160), Bold => True, others => <>);
+   Speech : constant Style := (Fg => Rgb (232, 222, 170), others => <>);   --  her replies: a faint yellow
    Label_Width : constant := 9;   --  "AETERNA" and "USER", padded to one column
 
    T        : Terminal;
    --  The record, kept as entries and wrapped to the window on every draw,
    --  so a long entry continues under its text, not under the time.
    type Entry_Line is record
-      Stamp      : String (1 .. 5);
+      Stamp      : String (1 .. 8);    --  "15:33:20"; "15:33   " from an older save
       Date       : String (1 .. 10);   --  "2026-12-23", for the save file
       Tag        : Unbounded_String;   --  "AETERNA", "USER", or "" for a note
       Tag_Style  : Style;
       Body_Text  : Unbounded_String;
       Body_Style : Style;
+      Evidence   : Unbounded_String;   --  what a reply rests on, for :why; "" for any other entry
    end record;
    package Entry_Vectors is new Ada.Containers.Vectors (Positive, Entry_Line);
    Record_Log : Entry_Vectors.Vector;
@@ -92,10 +94,17 @@ procedure Aeterna_Chat is
       (+":rules",  +" [on|off]", +"off: Intellectus answers alone, unchecked (passage || question to give it a passage)"),
       (+":read",   +" <file>", +"read a text file for her to keep and answer from"),
       (+":learn",  +" [fact|file]", +"let Intellectus learn what you told her now, with a bar until it is done (it also learns when you leave); with a fact, teach it first"),
+      (+":why",    +" [n]",    +"show what her last reply rests on; :why 2 for the reply before it"),
+      (+":fold",   +" [on|off]", +"shorten long entries but the latest exchange to two lines each"),
+      (+":time",   +" [form]", +"times in the transcript: minutes, seconds, date or off"),
       (+":quit",   +"",        +"leave; every conversation is saved as you go")];
    type Index_Array is array (Positive range <>) of Positive;
    --  Her voice speaks each reply while this is set (:voice).
    Voice_On : Boolean := False;
+   --  How the transcript is shown (:fold, :time); for this session only.
+   Folded : Boolean := False;
+   type Time_Form is (Off, Minutes, Seconds, Date);
+   Times  : Time_Form := Minutes;
    Suggested   : Positive := 1;                 --  the highlighted command
    Hidden_For  : Unbounded_String;              --  Esc closed the list for this text
    --  The picker :load opens: the save files, newest first.
@@ -194,6 +203,16 @@ procedure Aeterna_Chat is
       Split (Clock, Y, Mo, D, Secs);
       return Two (Natural (Secs) / 3600) & ":" & Two (Natural (Secs) / 60 mod 60);
    end Clock_Time;
+
+   --  "23:05:09", local time.
+   function Exact_Time return String is
+      Y : Year_Number; Mo : Month_Number; D : Day_Number; Secs : Day_Duration;
+      S : Natural;
+   begin
+      Split (Clock, Y, Mo, D, Secs);
+      S := Natural (Float'Floor (Float (Secs))) mod 86_400;
+      return Two (S / 3600) & ":" & Two (S / 60 mod 60) & ":" & Two (S mod 60);
+   end Exact_Time;
 
    function Month_Name (M : Month_Number) return String is
      (case M is
@@ -382,7 +401,8 @@ procedure Aeterna_Chat is
       end loop;
       for E of Record_Log loop
          Data.Entries.Append (Aeterna_Saves.Saved_Entry'(To_Unbounded_String (E.Date),
-                              To_Unbounded_String (E.Stamp), E.Tag, E.Body_Text));
+                              To_Unbounded_String (Ada.Strings.Fixed.Trim (E.Stamp, Ada.Strings.Right)),
+                              E.Tag, E.Body_Text, E.Evidence));
       end loop;
       Aeterna_Saves.Write (To_String (Save_Path), Data);
       Save_Failed := False;
@@ -392,10 +412,11 @@ procedure Aeterna_Chat is
    end Save_Now;
 
    --  One entry of the record: "23:05  AETERNA  text".
-   procedure Say (Who : String; Who_Style : Style; What : String; What_Style : Style := Plain) is
+   procedure Say (Who : String; Who_Style : Style; What : String; What_Style : Style := Plain;
+                  Evidence : String := "") is
    begin
-      Record_Log.Append (Entry_Line'(Clock_Time, Iso_Date, To_Unbounded_String (Upper (Who)), Who_Style,
-                          To_Unbounded_String (What), What_Style));
+      Record_Log.Append (Entry_Line'(Exact_Time, Iso_Date, To_Unbounded_String (Upper (Who)), Who_Style,
+                          To_Unbounded_String (What), What_Style, To_Unbounded_String (Evidence)));
       Flush_Command;
       Transcript_Markdown.Add (Who, Clock_Time, What);
       Save_Now;
@@ -404,8 +425,8 @@ procedure Aeterna_Chat is
    --  A line of the record that no one said: the session's own notes.
    procedure Note (What : String) is
    begin
-      Record_Log.Append (Entry_Line'(Clock_Time, Iso_Date, Null_Unbounded_String, Muted,
-                          To_Unbounded_String (What), Muted));
+      Record_Log.Append (Entry_Line'(Exact_Time, Iso_Date, Null_Unbounded_String, Muted,
+                          To_Unbounded_String (What), Muted, Null_Unbounded_String));
       if Capturing then
          if Length (Captured) > 0 then
             Append (Captured, ASCII.LF);
@@ -427,10 +448,31 @@ procedure Aeterna_Chat is
       return Trimmed (Y) & "-" & Two (Mo) & "-" & Two (D) & "-" & Two (S / 3600) & Two (S / 60 mod 60) & Two (S mod 60);
    end File_Stamp;
 
+   --  The user's last entry, which begins the latest exchange; 0 when none.
+   function Last_Asked return Natural is
+   begin
+      for I in reverse Record_Log.First_Index .. Record_Log.Last_Index loop
+         if To_String (Record_Log (I).Tag) = "USER" then
+            return I;
+         end if;
+      end loop;
+      return 0;
+   end Last_Asked;
+
    --  The record as lines Width columns wide: " 23:05  AETERNA  " and then
    --  the text, word-wrapped with a hanging indent.
    function Rendered (Width : Natural; From : Positive := 1) return Text is
-      Indent : constant Natural := 1 + 5 + 2 + Label_Width;
+      function Shown (E : Entry_Line) return String is
+        (case Times is
+            when Off     => " ",
+            when Minutes => " " & E.Stamp (1 .. 5) & "  ",
+            when Seconds => " " & E.Stamp & "  ",
+            when Date    => " " & E.Date & " " & E.Stamp (1 .. 5) & "  ");
+      Indent : constant Natural :=
+        (case Times is when Off => 1, when Minutes => 8, when Seconds => 11, when Date => 19) + Label_Width;
+      --  Folded, an entry before the latest exchange is cut to its first
+      --  two lines, the second saying how many more there are.
+      Latest : constant Natural := (if Folded then Last_Asked else 0);
       Room   : constant Natural := (if Width > Indent + 10 then Width - Indent else 10);
       Result : Text;
    begin
@@ -440,9 +482,10 @@ procedure Aeterna_Chat is
             Tag   : constant String := To_String (E.Tag);
             Pad   : constant String (1 .. Natural'Max (1, Label_Width - Tag'Length)) := [others => ' '];
             Words : constant String := To_String (E.Body_Text);
-            L     : Line := To_Line (" " & E.Stamp & "  ", Muted);
+            L     : Line := To_Line (Shown (E), Muted);
             Used  : Natural := 0;
             First : Positive := Words'First;
+            Start : constant Natural := Natural (Result.Length);
             procedure Put_Word (W : String) is
                N : constant Natural := Fenestra.Texts.Width (To_Line (W));
             begin
@@ -474,6 +517,15 @@ procedure Aeterna_Chat is
                Put_Word (Words (First .. Words'Last));
             end if;
             Result.Append (L);
+            if Index < Latest and then Natural (Result.Length) - Start > 3 then
+               declare
+                  More : constant Natural := Natural (Result.Length) - Start - 1;
+               begin
+                  Result.Set_Length (Ada.Containers.Count_Type (Start + 1));
+                  Result.Append (To_Line (String'(1 .. Indent => ' ') & "… " & Trimmed (More)
+                                          & " more lines (:fold off)", Muted));
+               end;
+            end if;
          end;
       end loop;
       return Result;
@@ -553,7 +605,10 @@ procedure Aeterna_Chat is
 
    --  The hardware panel: a coloured cell per CPU core (its height and colour
    --  are its load), then bars for the whole CPU, memory, the GPU and its
-   --  memory, Aeterna's own share, and the load average. Sampled at most once
+   --  memory, the disk's space and how busy the disks are, and the load
+   --  average; then Aeterna's own share, apart: her part of the CPU and of
+   --  memory, how much of the time Intellectus was reading, and what she and
+   --  the learner are doing. A row is there only when the machine reports it. Sampled at most once
    --  a second (Hardware.Current).
    Panel_Width : constant := 36;
    Good  : constant Color := Rgb (90, 170, 110);
@@ -587,18 +642,41 @@ procedure Aeterna_Chat is
       return [1 .. Natural'Max (0, 4 - P'Length) => ' '] & P;
    end Percent;
 
-   --  Bytes as "10.3G".
+   --  Bytes as "10.3G", or "468G" from 100 up, so two fit in the panel.
    function GB (B : Long_Float) return String is
       Tenths : constant Natural := Natural (Long_Float'Max (0.0, B) / 1.0E8 / 1.073741824);
       W      : constant String := Natural'Image (Tenths / 10);
    begin
-      return W (W'First + 1 .. W'Last) & "." & Character'Val (48 + Tenths mod 10) & "G";
+      return W (W'First + 1 .. W'Last)
+        & (if Tenths >= 1000 then "" else "." & Character'Val (48 + Tenths mod 10)) & "G";
    end GB;
 
    function Degrees (C : Integer) return String is
      (if C < 0 then "" else "  " & Trimmed (C) & "°C");
 
-   function Hardware_Panel return Text is
+   --  The share of the time Intellectus was reading, over the last second or
+   --  so, as Hardware.Current samples.
+   Read_At    : Time := Clock;
+   Read_Total : Duration := 0.0;
+   Read_Share : Float := 0.0;
+
+   function Inference_Share return Float is
+      Now : constant Time := Clock;
+   begin
+      if Now - Read_At >= 1.0 then
+         declare
+            Total : constant Duration := Aeterna.Inference_Seconds;
+         begin
+            Read_Share := Float'Min (1.0, Float (Total - Read_Total) / Float (Now - Read_At));
+            Read_Total := Total;
+            Read_At := Now;
+         end;
+      end if;
+      return Read_Share;
+   end Inference_Share;
+
+   --  Room: the panel's height. The blank lines go first when it is short.
+   function Hardware_Panel (Room : Natural) return Text is
       H     : constant Hardware.Snapshot := Hardware.Current;
       Bar_W : constant := 14;
       Glyph : constant array (0 .. 8) of String (1 .. 3) :=
@@ -613,8 +691,14 @@ procedure Aeterna_Chat is
          Append (L, Raw (" " & Value));
          Result.Append (L);
       end Row;
+      procedure State (Label, Value : String) is
+         L : Line := To_Line (" " & Label & [1 .. 6 - Label'Length => ' '], Muted);
+      begin
+         Append (L, Raw (Value));
+         Result.Append (L);
+      end State;
    begin
-      Result.Append (To_Line (" CORES  " & Trimmed (H.Cores) & " threads", Muted));
+      Result.Append (To_Line (" THIS COMPUTER  " & Trimmed (H.Cores) & " threads", Muted));
       declare
          Per_Row : constant := 8;
          L       : Line := To_Line (" ");
@@ -639,14 +723,39 @@ procedure Aeterna_Chat is
       if H.VRAM_Total > 0.0 then
          Row ("VRAM", Float (H.VRAM_Used / H.VRAM_Total), GB (H.VRAM_Used) & "/" & GB (H.VRAM_Total));
       end if;
+      if H.Disk_Total > 0.0 then
+         Row ("DISK", Float (H.Disk_Used / H.Disk_Total), GB (H.Disk_Used) & "/" & GB (H.Disk_Total));
+      end if;
+      if H.Disk_Busy >= 0.0 then
+         Row ("I/O", H.Disk_Busy, Percent (H.Disk_Busy) & Degrees (H.Disk_Temp));
+      end if;
+      Result.Append (To_Line (" LOAD  " & H.Load_Avg, Muted));
       Result.Append (To_Line (""));
-      Result.Append (To_Line (" AETERNA", Muted));
+      Result.Append (To_Line (" AETERNA'S OWN SHARE", Muted));
       Row ("CPU", H.Self_CPU, Percent (H.Self_CPU));
       if H.Mem_Total > 0.0 then
          Row ("RAM", Float (H.Self_RSS / H.Mem_Total), GB (H.Self_RSS));
       end if;
+      if Aeterna.Has_Intellectus then
+         Row ("MODEL", Inference_Share, Percent (Inference_Share));
+      end if;
       Result.Append (To_Line (""));
-      Result.Append (To_Line (" LOAD   " & H.Load_Avg, Muted));
+      State ("STATE", (if Busy then "answering" else "ready")
+             & (if H.Self_Threads > 0 then ", " & Trimmed (H.Self_Threads) & " threads" else ""));
+      State ("READ", (if not Aeterna.Has_Intellectus then "Intellectus is off"
+                       elsif Aeterna.Last_Inference > 0.0
+                       then "last one took " & Fixed (Float (Aeterna.Last_Inference)) & " s"
+                       else "loaded, not used yet"));
+      if Watching and then Learn_State.Phase in Aeterna.Preparing | Aeterna.Training then
+         State ("LEARN", Trimmed (Natural (Learn_State.Fraction * 100.0)) & "% done");
+      end if;
+      if Natural (Result.Length) > Room then
+         for I in reverse Result.First_Index .. Result.Last_Index loop
+            if Fenestra.Texts.Width (Result (I)) = 0 then
+               Result.Delete (I);
+            end if;
+         end loop;
+      end if;
       return Result;
    end Hardware_Panel;
 
@@ -712,12 +821,7 @@ procedure Aeterna_Chat is
          end if;
       end;
       if Back > 0 then
-         for I in reverse Record_Log.First_Index .. Record_Log.Last_Index loop
-            if To_String (Record_Log (I).Tag) = "USER" then
-               Latest_From := I;
-               exit;
-            end if;
-         end loop;
+         Latest_From := Last_Asked;
       end if;
       if Latest_From > 0 then
          Latest := (Content => Rendered (Natural'Max (0, Main.Width - 2), Latest_From), Has_Block => True,
@@ -763,7 +867,7 @@ procedure Aeterna_Chat is
       if Show_HW then
          declare
             Panel : constant Paragraph :=
-              (Content => Hardware_Panel, Has_Block => True,
+              (Content => Hardware_Panel (Natural'Max (2, Side.Height) - 2), Has_Block => True,
                Frame   => (Titled (" HARDWARE ", Plain_Border) with delta Border_Style => Rule),
                others  => <>);
          begin
@@ -881,7 +985,8 @@ procedure Aeterna_Chat is
 
 
    function Saved_Style (Tag : String) return Style is
-     (if Tag = "USER" then You elsif Tag = Upper (Aeterna.Name) then Them else Muted);
+     (if Tag = "USER" then You elsif Tag = Upper (Aeterna.Name) or else Tag = "INTELLECTUS" then Them
+      else Muted);
 
    --  Continue the conversation in Path: its record on screen, and what she
    --  remembered of the user then.
@@ -893,15 +998,18 @@ procedure Aeterna_Chat is
       for E of D.Entries loop
          declare
             Tag   : constant String := To_String (E.Tag);
-            Stamp : String (1 .. 5) := [others => ' '];
+            Stamp : String (1 .. 8) := [others => ' '];
             Date  : String (1 .. 10) := [others => ' '];
             S     : constant String := To_String (E.Stamp);
             Dt    : constant String := To_String (E.Date);
          begin
-            Stamp (1 .. Natural'Min (5, S'Length)) := S (S'First .. S'First + Natural'Min (5, S'Length) - 1);
+            Stamp (1 .. Natural'Min (8, S'Length)) := S (S'First .. S'First + Natural'Min (8, S'Length) - 1);
             Date (1 .. Natural'Min (10, Dt'Length)) := Dt (Dt'First .. Dt'First + Natural'Min (10, Dt'Length) - 1);
             Record_Log.Append (Entry_Line'(Stamp, Date, E.Tag, Saved_Style (Tag), E.Text,
-                                           (if Tag = "USER" or else Tag = Upper (Aeterna.Name) then Plain else Muted)));
+                                           (if Tag = "USER" then Plain
+                                            elsif Tag = Upper (Aeterna.Name) or else Tag = "INTELLECTUS" then Speech
+                                            else Muted),
+                                           E.Source));
             if Tag = Upper (Aeterna.Name) then
                Previous := E.Text;
             end if;
@@ -986,7 +1094,7 @@ procedure Aeterna_Chat is
       if Greet then
          Note ("New conversation" & (if Length (Save_Path) > 0
                then ", saved as " & Ada.Directories.Base_Name (To_String (Save_Path)) else "") & ".");
-         Say (Aeterna.Name, Them, "Hello! I'm " & Aeterna.Name & ".");
+         Say (Aeterna.Name, Them, "Hello! I'm " & Aeterna.Name & ".", Speech);
       end if;
    end New_Save;
 
@@ -1000,6 +1108,35 @@ procedure Aeterna_Chat is
       Back := 0;
       Note ("Conversation cleared.");
    end Clear_Conversation;
+
+   --  What her Nth last reply rests on, as kept with it.
+   procedure Why (Which : String) is
+      N    : Natural := (if Which'Length in 1 .. 4 and then (for all C of Which => C in '0' .. '9')
+                         then Natural'Value (Which) elsif Which'Length = 0 then 1 else 0);
+      Said : constant Natural := N;
+   begin
+      if N = 0 then
+         Note ("Say which reply by number: :why 1 is the last, :why 2 the one before it.");
+         return;
+      end if;
+      for I in reverse Record_Log.First_Index .. Record_Log.Last_Index loop
+         if Length (Record_Log (I).Evidence) > 0 then
+            N := N - 1;
+            if N = 0 then
+               declare
+                  --  A copy: Note adds to the record, which must not be
+                  --  held open by a reference into it.
+                  E : constant Entry_Line := Record_Log.Element (I);
+               begin
+                  Note ("Reply: " & To_String (E.Body_Text) & ASCII.LF & To_String (E.Evidence));
+               end;
+               return;
+            end if;
+         end if;
+      end loop;
+      Note (if Said = 1 then "No reply here has its source recorded yet."
+            else "There are not that many replies with their source recorded.");
+   end Why;
 
    procedure Command (Line : String) is
       Space : constant Natural := Ada.Strings.Fixed.Index (Line, " ");
@@ -1183,6 +1320,19 @@ procedure Aeterna_Chat is
             Note ("Rules on: Aeterna answers again.");
             Status := To_Unbounded_String ("Ready");
          end if;
+      elsif Word = ":why" then
+         Why (Rest);
+      elsif Word = ":fold" then
+         Folded := (if Rest = "on" then True elsif Rest = "off" then False else not Folded);
+         Note (if Folded then "Long entries are shortened to two lines; the latest exchange stays whole. :fold off undoes it."
+               else "Every entry is shown whole.");
+      elsif Word = ":time" then
+         if Rest in "minutes" | "seconds" | "date" | "off" then
+            Times := Time_Form'Value (Rest);
+            Note ("Times in the transcript: " & Rest & ".");
+         else
+            Note ("Say how: :time minutes, :time seconds, :time date or :time off.");
+         end if;
       elsif Word = ":quit" or else Word = ":exit" then
          Quit := True;
       elsif Word = ":clear" then
@@ -1208,6 +1358,21 @@ procedure Aeterna_Chat is
       Replier.Ask (Msg, To_String (Previous));
    end Answer;
 
+   --  Where a reply's content came from. Who worded it is said apart: only
+   --  By_Model is Intellectus's own say.
+   function Source_Name (K : Aeterna.Reply_Kind) return String is
+     (case K is
+         when Aeterna.By_Rule        => "rule",
+         when Aeterna.By_Calculation => "calculation, exact",
+         when Aeterna.By_Memory      => "what you told her",
+         when Aeterna.By_Document    => "document you gave her",
+         when Aeterna.By_Intellectus => "knowledge base, question read by Intellectus",
+         when Aeterna.By_Reasoning   => "reasoning over the taxonomy",
+         when Aeterna.By_Knowledge   => "knowledge base",
+         when Aeterna.By_Plan        => "plan, from your words",
+         when Aeterna.By_Model       => "language model alone, unchecked (rules off)",
+         when Aeterna.Silent         => "none");
+
    procedure Finish_Answer (D : Outcome_Data) is
       R    : Aeterna.Response renames D.R;
       Secs : constant Float := Float (Clock - Asked_At);
@@ -1218,36 +1383,21 @@ procedure Aeterna_Chat is
          when Aeterna.Silent =>
             Note ("No response. No rule or plan applies to this entry.");
             Status := To_Unbounded_String ("Source: none");
-         when Aeterna.By_Model =>
-            Say ("Intellectus", Them, To_String (R.Text));
-            if Voice_On then
-               Voice.Speak (To_String (R.Text));
-            end if;
-            Previous := R.Text;
-            Status := To_Unbounded_String
-              ("Source: Intellectus alone, unchecked (rules off)  |  " & Fixed (Secs) & " s");
          when others =>
-            Say (Aeterna.Name, Them, To_String (R.Text));
-            if Voice_On then
-               Voice.Speak (To_String (R.Text));
-            end if;
-            Previous := R.Text;
-            Status := To_Unbounded_String
-              ("Source: "
-               & (case R.Kind is
-                    when Aeterna.By_Rule  => "rule",
-                    when Aeterna.By_Calculation => "calculation, worked out exactly (Prolog)",
-                    when Aeterna.By_Memory => "what she remembers of you (Prolog)",
-                    when Aeterna.By_Intellectus => "knowledge base, read by Intellectus, answered by rule",
-                    when Aeterna.By_Reasoning => "reasoning over the taxonomy (Prolog)",
-                    when Aeterna.By_Knowledge => "knowledge base (Prolog)",
-                    when Aeterna.By_Plan  => "plan, from your words (Prolog)",
-                    when Aeterna.By_Model => "Intellectus alone",
-                    when Aeterna.Silent   => "none")
-               & (if Aeterna."=" (R.Kind, Aeterna.By_Intellectus)
-                  then "  |  reading: " & Aeterna.Last_Reading else "")
-               & (if Aeterna.Last_Retold then "  |  in Intellectus's own words, checked against the entry" else "")
-               & "  |  " & Fixed (Secs) & " s");
+            declare
+               By_Model : constant Boolean := Aeterna."=" (R.Kind, Aeterna.By_Model);
+               Source   : constant String :=
+                 "Source: " & Source_Name (R.Kind)
+                 & (if Aeterna.Last_Retold then "  |  worded by Intellectus, checked" else "");
+            begin
+               Say ((if By_Model then "Intellectus" else Aeterna.Name), Them, To_String (R.Text),
+                    What_Style => Speech, Evidence => Source & ASCII.LF & Aeterna.Last_Evidence);
+               if Voice_On then
+                  Voice.Speak (To_String (R.Text));
+               end if;
+               Previous := R.Text;
+               Status := To_Unbounded_String (Source & "  |  " & Fixed (Secs) & " s  |  :why");
+            end;
       end case;
    end Finish_Answer;
 
@@ -1257,6 +1407,7 @@ begin
       Set_Exit_Status (Failure);
       return;
    end if;
+   Hardware.Watch_Disk (Home);
    Aeterna.Start (Argument (1));
    if Argument_Count = 2 and then Ada.Directories.Exists (Argument (2)) then
       begin
@@ -1314,7 +1465,7 @@ begin
    begin
       if Saved.Is_Empty then
          New_Save (Greet => False);
-         Say (Aeterna.Name, Them, "Hello! I'm " & Aeterna.Name & ".");
+         Say (Aeterna.Name, Them, "Hello! I'm " & Aeterna.Name & ".", Speech);
       else
          Load_Save (To_String (Saved.First_Element.Path));
          --  The session was announced above; this is only the hint.

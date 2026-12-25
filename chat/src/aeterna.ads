@@ -81,6 +81,18 @@ package Aeterna is
    --  list named in part). Otherwise the rules' wording was said.
    function Last_Retold return Boolean;
 
+   --  How the last reply was come to, a line for each step: the rule that
+   --  answered and its file, the entry or passage it came from, what
+   --  Intellectus read, and whether its wording was said or refused (and
+   --  what it was). "" when there was no reply.
+   function Last_Evidence return String;
+
+   --  Seconds Intellectus has spent reading since the start, any reading
+   --  still going on included; and the length of the last whole reading.
+   --  May be called from any task.
+   function Inference_Seconds return Duration;
+   function Last_Inference return Duration;
+
    --  What she remembers of the user (aeterna_user.pl), for the save file:
    --  a name given as "My name is …" (Memory, kept across conversations) or
    --  in an introduction (Intro, this conversation's). "" when none.
@@ -131,7 +143,8 @@ package Aeterna is
    --  the turn, in the rules' own order.
    function Chosen (Input : String) return Plan_Vectors.Vector;
 
-   type Reply_Kind is (By_Rule, By_Calculation, By_Memory, By_Intellectus, By_Reasoning, By_Knowledge, By_Plan,
+   --  By_Document: from a text the user gave her (:read, :learn).
+   type Reply_Kind is (By_Rule, By_Calculation, By_Memory, By_Document, By_Intellectus, By_Reasoning, By_Knowledge, By_Plan,
                        By_Model, Silent);
 
    --  With the rules off (:rules off), a turn is Intellectus alone: its
