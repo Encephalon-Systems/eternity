@@ -626,9 +626,15 @@ amem_name_asked(Ws, Subj) :-
 
 amem_name_subject(Xs0, Subj) :-
     aeterna_strip_det(Xs0, Xs), Xs \= [],
+    %  Longer than any name: joining a page of words after every "about" in
+    %  it took seconds.
+    \+ amem_longer_than(20, Xs),
     aeterna_join_words(Xs, J), atomic_list_concat_(['the ', J], TJ),
     aeterna_memory_fact(Subj, is, _, _), amem_after('name:', Subj, N), aeterna_lower_atom(N, L),
     ( L == J ; L == TJ ), !.
+
+amem_longer_than(0, [_|_]).
+amem_longer_than(N, [_|Xs]) :- N > 0, N1 is N - 1, amem_longer_than(N1, Xs).
 
 amem_is_user(X) :- catch(aeterna_user_name(N), _, fail), aeterna_lower_atom(N, X).
 
