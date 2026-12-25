@@ -1390,8 +1390,15 @@ procedure Aeterna_Chat is
                  "Source: " & Source_Name (R.Kind)
                  & (if Aeterna.Last_Retold then "  |  worded by Intellectus, checked" else "");
             begin
-               if Aeterna.Last_Typos'Length > 0 then
-                  Note ("Read " & Aeterna.Last_Typos & ".");
+               if Aeterna.Last_Read_As'Length > 0 then
+                  declare
+                     Read_As : constant String := Aeterna.Last_Read_As;
+                     --  A whole sentence has its own mark inside the quotes.
+                     Marked  : constant Boolean :=
+                       Read_As'Length > 1 and then Read_As (Read_As'Last - 1) in '.' | '?' | '!';
+                  begin
+                     Note ("Read " & Read_As & (if Marked then "" else "."));
+                  end;
                end if;
                Say ((if By_Model then "Intellectus" else Aeterna.Name), Them, To_String (R.Text),
                     What_Style => Speech, Evidence => Source & ASCII.LF & Aeterna.Last_Evidence);

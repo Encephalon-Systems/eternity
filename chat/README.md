@@ -111,6 +111,12 @@ dictionary is touched, never a name or anything you have told her, and only
 when one known word is the best within one slip; in a statement, only when it
 is an everyday word. If that draws no answer, the turn is answered as typed.
 
+Slips of grammar come next (`aeterna_grammar.pl`), one sentence at a time and
+by a fixed list of rules: words out of order ("what my dog called"), words
+that do not agree ("does koalas eat"), and small words, apostrophes or the
+question mark left out. The transcript shows the reading when words were
+changed; an ordinary sentence comes through untouched.
+
 Then, in order (`Aeterna.Converse`; rules in `../prolog`):
 
 1. a greeting before more ("Hello. Who am I?") is answered "Hello!", then

@@ -93,7 +93,7 @@ aty_name_next([is, name|_]).
 aty_reading(W, _, _, V) :- aty_short(W, V), !.
 aty_reading(W, Cs, Mode, V) :-
     aty_plain(Cs, 0, N), N >= 3, N =< 20,
-    \+ aeterna_word(W, _, _), \+ aty_core(W), \+ aty_form(W), \+ aty_animal(W), \+ aty_told(W),
+    \+ aeterna_word(W, _, _), \+ aty_core(W), \+ aty_form(W), \+ aty_run_together(W), \+ aty_animal(W), \+ aty_told(W),
     findall(S-X, ( aty_slip(Cs, N, Cost, Xs), atom_codes(X, Xs), aty_known(X, Mode, T), S is Cost + T ), Found),
     Found = [F|Fs], aty_least(Fs, F, Least-V),
     ( N =:= 3 -> Least =< 2 ; true ),
@@ -104,6 +104,11 @@ aty_form(W) :- aty_base(W, B), aeterna_word(B, n, _), !.
 % A word of the zoology pack: "polar" bears.
 aty_animal(W) :-
     aeterna_knows(_, common_name, V), aeterna_words(V, Ws), aeterna_memberchk(W, Ws), !.
+
+% Left to aeterna_grammar.pl, which knows what they stand for.
+aty_run_together(W) :-
+    aeterna_memberchk(W, [whats, whatis, whos, whois, wheres, whereis, hows, whens, whatare, howmany, howmuch, tellme,
+                          im, ive, dont, doesnt, didnt, isnt, cant, arent, wasnt]).
 
 aty_least([], B, B).
 aty_least([S-X|Fs], S0-X0, B) :- ( S < S0 -> aty_least(Fs, S-X, B) ; aty_least(Fs, S0-X0, B) ).

@@ -27,6 +27,7 @@ expect(aeterna_typos_fix('What is a wale?'), none).
 expect(aeterna_typos_fix('Tell me about polar bears.'), none).
 expect(aeterna_typos_fix('What are giraffes?'), none).
 expect(aeterna_typos_fix('What is ibs?'), none).
+expect(aeterna_typos_fix('whats a whale'), none).
 expect(aeterna_typos_fix('My dog is called Rex.'), none).
 expect(aeterna_typos_fix('What is a Glomar?'), none).
 expect(aeterna_typos_fix('Who is Jorja Smith?'), none).

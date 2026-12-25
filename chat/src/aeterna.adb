@@ -94,6 +94,7 @@ package body Aeterna is
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_user.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_memory.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_typos.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_grammar.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_turns.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/chronos.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/chronos_ext.pl");
@@ -805,34 +806,53 @@ package body Aeterna is
          raise;
    end Converse_As_Read;
 
-   I_Typos : Unbounded_String;
-   function Last_Typos return String is (To_String (I_Typos));
+   I_Read_As : Unbounded_String;
+   function Last_Read_As return String is (To_String (I_Read_As));
 
    function Converse (Input, Previous : String; Misses : in out Natural) return Response is
    begin
-      I_Typos := Null_Unbounded_String;
+      I_Read_As := Null_Unbounded_String;
       if not Rules_Enabled then
          return Model_Alone (Input);
       end if;
       Set_Stage (Rules);
-      --  Slips of the keyboard first: a fact would otherwise be kept with
-      --  its slip in it. When that reading draws no answer, the turn is
-      --  answered as it was typed.
+      --  Slips of the keyboard first, then of grammar: a fact would
+      --  otherwise be kept with its slips in it. When a reading draws no
+      --  answer the one before it is tried, and last the turn as typed.
       declare
-         Fixed : constant String := Answer ("aeterna_typos_fix", [1 => Atom (Input)]);
-         --  Listed before the turn is answered: answering can teach her words.
-         Slips : constant String :=
-           (if Fixed'Length > 0 then Answer ("aeterna_typos_list", [1 => Atom (Input)]) else "");
-         Tried : Natural := Misses;
-         R     : Response;
+         function Or_Else (Fixed, As_It_Was : String) return String is
+           (if Fixed'Length > 0 then Fixed else As_It_Was);
+
+         Typed   : constant String := Or_Else (Answer ("aeterna_typos_fix", [1 => Atom (Input)]), Input);
+         Grammar : constant String := Or_Else (Answer ("aeterna_grammar_fix", [1 => Atom (Typed)]), Typed);
+         --  Asked before the turn is answered: answering can teach her words.
+         Slips   : constant String :=
+           (if Typed /= Input then Answer ("aeterna_typos_list", [1 => Atom (Input)]) else "");
+         Reading : constant String :=
+           (if Grammar /= Typed then Answer ("aeterna_grammar_note", [1 => Atom (Typed)]) else "");
+         R       : Response;
+
+         --  Whether Text drew an answer (in R).
+         function Answered (Text : String) return Boolean is
+            Tried : Natural := Misses;
+         begin
+            R := Converse_As_Read (Text, Previous, Tried);
+            return R.Kind /= Silent and then Tried = Misses;
+         end Answered;
       begin
-         if Fixed'Length > 0 then
-            R := Converse_As_Read (Fixed, Previous, Tried);
-            if R.Kind /= Silent and then Tried = Misses then
-               I_Typos := To_Unbounded_String (Slips);
+         if Grammar /= Typed and then Answered (Grammar) then
+            I_Read_As := To_Unbounded_String (Or_Else (Reading, Slips));
+            if Slips'Length > 0 then
                Cite ("Read past a typo", Slips);
-               return R;
             end if;
+            if Reading'Length > 0 then
+               Cite ("Read past the grammar", Reading);
+            end if;
+            return R;
+         elsif Typed /= Input and then Answered (Typed) then
+            I_Read_As := To_Unbounded_String (Slips);
+            Cite ("Read past a typo", Slips);
+            return R;
          end if;
       end;
       return Converse_As_Read (Input, Previous, Misses);

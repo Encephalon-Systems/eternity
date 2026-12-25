@@ -75,20 +75,29 @@ begin
               and then Ada.Strings.Fixed.Index (Last_Evidence, "Passage you gave her: ") > 0,
               "a text the user gave is told from a fact the user told");
       Forget_User (Everything => True);
-      Expect (Reply ("What is a whlae?").Kind = By_Knowledge and then Last_Typos = """whlae"" as ""whale""",
+      Expect (Reply ("What is a whlae?").Kind = By_Knowledge and then Last_Read_As = """whlae"" as ""whale""",
               "a typo is read past, and said");
-      Expect (Reply ("What is a whale?").Kind = By_Knowledge and then Last_Typos = "",
+      Expect (Reply ("What is a whale?").Kind = By_Knowledge and then Last_Read_As = "",
               "no typo is claimed where there is none");
       declare
          Before : constant Natural := Misses;
          R      : constant Response := Reply ("What is the captial of France?");
       begin
-         Expect (R.Kind = By_Rule and then Misses = Before + 1 and then Last_Typos = "",
+         Expect (R.Kind = By_Rule and then Misses = Before + 1 and then Last_Read_As = "",
                  "a typo in a question she cannot answer counts one miss, and is not mentioned");
       end;
       Expect (To_String (Reply ("My dgo is called Rex.").Text) = "I'll remember that your dog is called Rex."
               and then To_String (Reply ("What is my dgo caled?").Text) = "Your dog is called Rex.",
               "a fact is kept without its typo");
+      Forget_User (Everything => True);
+      Expect (To_String (Reply ("My dog name is Rex.").Text) = "I'll remember that your dog is called Rex."
+              and then Last_Read_As = "that as ""My dog is called Rex.""",
+              "a fact is kept without its grammar slip, and the reading said");
+      Expect (To_String (Reply ("waht my dog called").Text) = "Your dog is called Rex."
+              and then Last_Read_As = "that as ""What is my dog called?""",
+              "a typo and a grammar slip in one turn");
+      Expect (Index (Reply ("What is my name").Text, "I don't know your name yet") = 1 and then Last_Read_As = "",
+              "a question about the user's name without its mark is no introduction");
       Forget_User (Everything => True);
       Expect (Reply ("Blah blah blah.").Kind = Silent and then Last_Evidence = "", "silence claims no source");
       Expect (Reply ("Blah blah blah.").Kind = Silent, "no reply to nonsense");
