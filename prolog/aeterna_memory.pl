@@ -17,8 +17,15 @@
 %             checks it: in the second person ("Your dog is called Rex."),
 %             since it is said to the user, whose words "you" and "your"
 %             must be the entry's own for a retelling to use them.
-% Single-valued relations are replaced by a new value; likes, dislikes and
-% has accumulate, and liking a thing undoes disliking it.
+% Single-valued relations are replaced by a new value; likes, dislikes, has
+% and is_a accumulate ("I'm a teacher.", "I'm a vegetarian."), and liking a
+% thing undoes disliking it.
+%
+% A fact about the user is kept only when its value is a plain phrase she
+% can say back (amem_value/3): one with a clause in it ("my wife but I hate
+% mornings") or true only for now ("a bit tired today") is not kept, and
+% the turn goes on to the other rules. The user's "my wife" is kept as
+% "your wife", as she says it.
 %
 % Requires unicode.pl, aeterna.pl, aeterna_definitions.pl,
 % aeterna_knowledge.pl, aeterna_concepts.pl and aeterna_user.pl. Portable
@@ -45,7 +52,7 @@ amem_store(S, R, V, Said) :-
     ),
     assertz(aeterna_memory_fact(S, R, V, Said)).
 
-amem_multi(likes). amem_multi(dislikes). amem_multi(has). amem_multi(also). amem_multi(line).
+amem_multi(likes). amem_multi(dislikes). amem_multi(has). amem_multi(is_a). amem_multi(also). amem_multi(line).
 amem_opposite(likes, dislikes). amem_opposite(dislikes, likes).
 
 % ------------------------------------------------------------ hearing facts
@@ -60,12 +67,95 @@ aeterna_memory_hear(Input, Ack) :-
     amem_hear_more(More, S, Extra),
     amem_ack_more(Ack0, Extra, Ack), !.
 
+amem_hear_one(Sentence, user, Ack) :-
+    amem_tokens(Sentence, Ts, Ws),
+    (   amem_several(Ws, Ts, Ack) -> true
+    ;   amem_moved(Ws, Ts, Ack) -> true
+    ;   amem_no_longer(Ws, Ts, Ack)
+    ), !.
 amem_hear_one(Sentence, S, Ack) :-
     amem_tokens(Sentence, Ts, Ws),
     amem_fact(Ws, Ts, S, R, V),
     amem_said(S, R, V, Said),
     amem_store(S, R, V, Said),
     amem_ack(S, R, V, Ack).
+
+% "I have a cat and a dog.", "I'm a teacher and a mother.": each is kept.
+amem_several(Ws, Ts, Ack) :-
+    aeterna_member(R-Lead, [has-[i, have], is_a-['i\'m'], is_a-[i, am]]),
+    aeterna_append(Lead, Rest, Ws), !,
+    aeterna_length(Lead, N), amem_drop(N, Ts, Rt),
+    amem_items(Rest, Rt, R, Vs), Vs = [_, _|_],
+    amem_store_all(Vs, R),
+    amem_with_articles(Vs, As), aeterna_join_list(As, L),
+    ( R = has -> Verb = 'have ' ; Verb = 'are ' ),
+    atomic_list_concat_(['I\'ll remember that you ', Verb, L, '.'], Ack).
+
+amem_items([A|Ws], [_|Ts], R, [V|Vs]) :-
+    aeterna_memberchk(A, [a, an]),
+    aeterna_append(Thing, After, Ws), amem_thing(Thing), amem_item_end(After),
+    \+ ( aeterna_member(C, Thing), aeterna_memberchk(C, [called, named]) ),
+    aeterna_length(Thing, N), amem_take(N, Ts, Vt), aeterna_join_words(Vt, V0),
+    amem_value(R, V0, V),
+    amem_drop(N, Ts, Ts1),
+    (   After = [] -> Vs = []
+    ;   After = [and|W2] -> Ts1 = [_|T2], amem_items(W2, T2, R, Vs)
+    ;   amem_items(After, Ts1, R, Vs)
+    ), !.
+amem_item_end([]).
+amem_item_end([and, A|_]) :- aeterna_memberchk(A, [a, an]).
+amem_item_end([A|_]) :- aeterna_memberchk(A, [a, an]).
+
+amem_store_all([], _).
+amem_store_all([V|Vs], R) :- amem_said(user, R, V, Said), amem_store(user, R, V, Said), amem_store_all(Vs, R).
+amem_with_articles([], []).
+amem_with_articles([V|Vs], [W|Ws]) :- aeterna_a_n(V, A), atomic_list_concat_([A, ' ', V], W), amem_with_articles(Vs, Ws).
+
+% "I moved to Rome.", "I've just moved to New York last week.": a place by
+% its capitals, with nothing after it but when.
+amem_moved(Ws, Ts, Ack) :-
+    (   Ws = [i|W1], N0 = 1 ; Ws = ['i\'ve'|W1], N0 = 1 ; Ws = [i, have|W1], N0 = 2 ),
+    (   W1 = [J, moved, to|_], aeterna_memberchk(J, [just, recently, now]) -> N is N0 + 3
+    ;   W1 = [moved, to|_], N is N0 + 2
+    ), !,
+    amem_drop(N, Ts, Tt), amem_place(Tt, Pt, After), Pt \= [],
+    amem_lowers(After, Al), amem_only_when(Al),
+    aeterna_join_words(Pt, V),
+    amem_said(user, lives_in, V, Said), amem_store(user, lives_in, V, Said),
+    amem_ack(user, lives_in, V, Ack).
+amem_place([T|Ts], [T|Ps], After) :- amem_capitalised(T), \+ aeterna_lower_atom(T, i), !, amem_place(Ts, Ps, After).
+amem_place(After, [], After).
+amem_only_when([]).
+amem_only_when([W|Ws]) :-
+    aeterna_memberchk(W, [last, this, a, few, two, three, week, weeks, month, months, year, years, day, days, ago,
+                          yesterday, recently, today, now, in, january, february, march, april, may, june, july,
+                          august, september, october, november, december, spring, summer, autumn, winter, fall]),
+    amem_only_when(Ws).
+
+% "I don't live in Oslo any more.", "I'm not a teacher.", "I no longer have
+% a dog.": what she was told is taken back. Fails when she was not told it.
+amem_no_longer(Ws0, Ts0, Ack) :-
+    amem_drop_any_more(Ws0, Ts0, Ws, Ts),
+    amem_taken_back(Ws, Lead, R),
+    aeterna_append(Lead, [_|_], Ws), aeterna_length(Lead, N), amem_drop(N, Ts, Vt),
+    aeterna_join_words(Vt, V0), amem_swap_value(V0, V1), aeterna_lower_atom(V1, L),
+    amem_fact_value(R, L, V), !,
+    retractall(aeterna_memory_fact(user, R, V, _)),
+    amem_user_sentence(second, R, V, S0), amem_uncap(S0, S),
+    atomic_list_concat_(['Thank you. I no longer have it that ', S], Ack).
+
+amem_drop_any_more(Ws0, Ts0, Ws, Ts) :-
+    (   aeterna_member(E, [[anymore], [any, more], [any, longer], [now]]), aeterna_append(Ws, E, Ws0)
+    ->  aeterna_length(Ws, N), amem_take(N, Ts0, Ts)
+    ;   Ws = Ws0, Ts = Ts0
+    ).
+amem_taken_back(Ws, Lead, R) :-
+    aeterna_member(Lead-R, [
+        [i, 'don\'t', live, in]-lives_in, [i, do, not, live, in]-lives_in, [i, no, longer, live, in]-lives_in,
+        ['i\'m', not, a]-is_a, ['i\'m', not, an]-is_a, [i, am, not, a]-is_a, [i, am, not, an]-is_a,
+        ['i\'m', no, longer, a]-is_a, ['i\'m', no, longer, an]-is_a, [i, am, no, longer, a]-is_a, [i, am, no, longer, an]-is_a,
+        [i, 'don\'t', have, a]-has, [i, 'don\'t', have, an]-has, [i, no, longer, have, a]-has, [i, no, longer, have, an]-has]),
+    aeterna_append(Lead, _, Ws).
 
 % The sentences after the first: one that goes on about a taught subject
 % ("It enables you to understand English.") is kept with it, in her words
@@ -141,13 +231,59 @@ amem_rest(Front, Ws, Ts, V, Max) :-
 amem_drop(0, L, L) :- !.
 amem_drop(N, [_|T], R) :- N1 is N - 1, amem_drop(N1, T, R).
 
-amem_fact(Ws, Ts, user, R, V) :- amem_user_fact(Ws, Ts, R, V), !.
+amem_fact(Ws, Ts, user, R, V) :- amem_user_fact(Ws, Ts, R, V0), !, amem_value(R, V0, V).
 % "Joey is a teacher." from Joey is about the user.
 amem_fact(Ws, Ts, user, is_a, V) :-
     Ws = [X, is, A|_], aeterna_memberchk(A, [a, an]), amem_is_user(X),
-    amem_rest([X, is, A], Ws, Ts, V), !.
+    amem_rest([X, is, A], Ws, Ts, V0), !, amem_value(is_a, V0, V).
 amem_fact(Ws, Ts, Subj, is, V) :- amem_topic_fact(Ws, Ts, Subj, V), !.
 amem_fact(Ws, Ts, Subj, is, V) :- amem_name_fact(Ws, Ts, Subj, V), !.
+
+% amem_value(+Relation, +Typed, -Value): Typed as she keeps it, in her
+% words for the user ("my wife" -> "your wife"). Fails for a value she
+% could not say back truly later: a clause, a passing state.
+amem_value(R, V0, V) :-
+    ( R = lives_in -> amem_drop_now(V0, V1) ; V1 = V0 ),
+    amem_tokens(V1, Ts, Ws), Ws \= [],
+    \+ amem_clause_in(Ts),
+    \+ ( aeterna_member(T, Ts), amem_passing(T) ),      % typed small: "Lost" may be a film
+    \+ ( aeterna_memberchk(R, [is_a, has]), amem_passing_state(R, Ws) ),
+    \+ ( ( R == named ; amem_after('named:', R, _) ), aeterna_append(_, [and, A|_], Ws), aeterna_memberchk(A, [a, an, my, the]) ),
+    amem_swap_value(V1, V).
+
+amem_drop_now(V0, V) :-
+    ( amem_tokens(V0, Ts, Ws), aeterna_append(F, [now], Ws), F \= [] ->
+      aeterna_length(F, N), amem_take(N, Ts, Vt), aeterna_join_words(Vt, V) ; V = V0 ).
+
+amem_swap_value(V0, V) :-
+    amem_tokens(V0, Ts, Ws),
+    (   aeterna_member(W, Ws), amem_swap(W, _) -> amem_swap_persons(Ts, Us), aeterna_join_words(Us, V)
+    ;   V = V0
+    ).
+
+% A small word that joins or starts a clause, typed small: one with a
+% capital may be part of a title ("The Man Who Knew Too Much").
+amem_clause_in([T|Ts]) :-
+    (   aeterna_memberchk(T, ['I', 'I\'m', 'I\'ve', 'I\'d', 'I\'ll', i, 'i\'m', it, 'it\'s', he, she, they, we,
+                              'he\'s', 'she\'s', 'they\'re', 'we\'re', this, that, 'that\'s', these, those, them, him,
+                              but, because, although, though, when, while, where, if, unless, until, since, so, or, than,
+                              who, which, whose, what, how, why,
+                              is, are, was, were, am, has, had, have, do, does, did, will, would, can, could, should, might,
+                              not, 'isn\'t', 'don\'t', 'doesn\'t', 'didn\'t', 'can\'t', 'won\'t', never]) -> true
+    ;   amem_clause_in(Ts)
+    ).
+
+amem_passing(W) :-
+    aeterna_memberchk(W, [today, tonight, tomorrow, yesterday, now, currently, lately, recently, again, still, already,
+                          sick, ill, unwell, poorly, hurt, injured, tired, asleep, hungry, late, missing, lost, dying]).
+
+% "I'm a bit tired.", "I'm a mess.", "I have a headache.", "I have a question."
+amem_passing_state(is_a, [W|_]) :- aeterna_memberchk(W, [bit, little, lot, tad, touch, mess, wreck, failure, burden, disaster]).
+amem_passing_state(has, Ws) :-
+    aeterna_member(W, Ws),
+    aeterna_memberchk(W, [headache, migraine, cold, fever, cough, flu, hangover, stomachache, toothache, backache, pain, ache,
+                          question, problem, idea, feeling, meeting, appointment, exam, test, interview, deadline,
+                          date, plan, bit, lot, minute, moment, second, dream, nightmare]), !.
 
 % "Intellectus is a language model.": a name she does not know, said with
 % its capital, then what it is. Kept under the name as typed.
@@ -197,6 +333,18 @@ amem_user_fact(Ws, Ts, R, V) :-
     amem_thing(Thing), \+ aeterna_memberchk(name, Thing),
     aeterna_append(Nt, _, Ts), aeterna_length(Nt, N), aeterna_join_words(Nt, V), amem_capitalised(V),
     amem_rel(named, Thing, R).
+% "My sister Ana is a doctor.": her name is kept too, and the rest is the
+% sister's.
+amem_user_fact(Ws, Ts, R, V) :-
+    Ws = [my|T], aeterna_append(Thing, [is|_], T),
+    aeterna_append(Kin, Name, Thing), Name = [_|_], aeterna_length(Name, K), K =< 2,
+    aeterna_append(_, [Who], Kin), amem_living(Who), amem_thing(Kin),
+    aeterna_length(Kin, N), N1 is N + 1, amem_drop(N1, Ts, Tn), amem_take(K, Tn, Nt), amem_all_capitalised(Nt), !,
+    aeterna_append([my|Thing], [is], Front), amem_rest(Front, Ws, Ts, V),
+    amem_value(my, V, _),
+    aeterna_join_words(Nt, Nm), amem_rel(named, Kin, Rn),
+    amem_said(user, Rn, Nm, Said), amem_store(user, Rn, Nm, Said),
+    amem_rel(my, Kin, R).
 % "My job is teaching." / "My birthday is in May." (not "My name is").
 amem_user_fact(Ws, Ts, R, V) :-
     Ws = [my|T], aeterna_append(Thing, [is|_], T), amem_thing(Thing),
@@ -233,7 +381,7 @@ amem_user_fact(Ws, Ts, has, V) :-
     aeterna_append(F, Rest, Ws),
     (   aeterna_append(Thing, [C|_], Rest), aeterna_memberchk(C, [called, named]),
         amem_thing(Thing), aeterna_append(F, Thing, F2), aeterna_append(F2, [C], F3),
-        amem_rest(F3, Ws, Ts, Name), amem_capitalised(Name)
+        amem_rest(F3, Ws, Ts, Name), amem_capitalised(Name), amem_value(named, Name, _)
     ->  aeterna_join_words(Thing, V), amem_rel(named, Thing, R2),
         amem_said(user, R2, Name, Said2), amem_store(user, R2, Name, Said2)
     ;   amem_thing(Rest), aeterna_join_words(Rest, V)
@@ -250,6 +398,13 @@ amem_possessive(Ws0, Ws) :-
 amem_thing(Ws) :-
     Ws = [_|_], aeterna_length(Ws, N), N =< 3,
     \+ ( aeterna_member(W, Ws), aeterna_memberchk(W, [is, are, was, my, your, i, you, a, an, the, and, not]) ).
+
+% People and pets who may be called by name after what they are.
+amem_living(W) :-
+    aeterna_memberchk(W, [mother, mom, mum, father, dad, brother, sister, twin, son, daughter, child, baby,
+                          husband, wife, partner, boyfriend, girlfriend, fiance, grandmother, grandma, grandfather, grandpa,
+                          grandson, granddaughter, uncle, aunt, cousin, nephew, niece, friend, neighbour, neighbor,
+                          colleague, boss, teacher, dog, puppy, cat, kitten, horse, rabbit, hamster, parrot, bird, fish, pet]).
 
 amem_capitalised(V) :- atom_codes(V, [C|_]), C >= 0'A, C =< 0'Z.
 
@@ -389,14 +544,17 @@ amem_answer(Ws, Reply) :-
 % "What is my dog called?" / "What's my dog's name?" / "Who is my brother?"
 % / "What is the name of my dog?"
 amem_answer(Ws, Reply) :-
-    (   ( Ws = [what, is, my|T0] ; Ws = ['what\'s', my|T0] ), aeterna_append(T, [C], T0), aeterna_memberchk(C, [called, named])
-    ;   ( Ws = [what, is, my|T0] ; Ws = ['what\'s', my|T0] ), aeterna_append(T1, [name], T0), amem_possessive(T1, T)
-    ;   ( Ws = [what, is, the, name, of, my|T] ; Ws = ['what\'s', the, name, of, my|T] )
-    ;   ( Ws = [who, is, my|T] ; Ws = ['who\'s', my|T] )
+    (   ( Ws = [what, is, my|T0] ; Ws = ['what\'s', my|T0] ), aeterna_append(T, [C], T0), aeterna_memberchk(C, [called, named]), Asked = name
+    ;   ( Ws = [what, is, my|T0] ; Ws = ['what\'s', my|T0] ), aeterna_append(T1, [name], T0), amem_possessive(T1, T), Asked = name
+    ;   ( Ws = [what, is, the, name, of, my|T] ; Ws = ['what\'s', the, name, of, my|T] ), Asked = name
+    ;   ( Ws = [who, is, my|T] ; Ws = ['who\'s', my|T] ), Asked = who
     ),
     amem_thing(T), amem_rel(named, T, R), aeterna_join_words(T, Thing),
     (   aeterna_memory_fact(user, R, _, _) -> amem_told(R, Reply, [])
-    ;   amem_rel(my, T, R2), aeterna_memory_fact(user, R2, _, _) -> amem_told(R2, Reply, [])
+    ;   amem_rel(my, T, R2), aeterna_memory_fact(user, R2, V2, _),
+        ( Asked = who -> true ; amem_capitalised(V2) )      % "My brother is Kwame.", not "My dog is old."
+    ->  amem_told(R2, Reply, [])
+    ;   Asked = name -> atomic_list_concat_(['You haven\'t told me what your ', Thing, ' is called.'], Reply)
     ;   atomic_list_concat_(['You haven\'t told me who your ', Thing, ' is yet.'], Reply)
     ).
 % "What is my job?" / "When is my birthday?" / "Where is my office?"
@@ -408,7 +566,7 @@ amem_answer(Ws, Reply) :-
     amem_rel(my, T, R), amem_rel(named, T, Rn),
     (   aeterna_memory_fact(user, R, _, _) -> amem_told(R, Reply, [])
     ;   aeterna_memory_fact(user, Rn, _, _) -> amem_told(Rn, Reply, [])
-    ;   T = [job], aeterna_memory_fact(user, is_a, _, _) -> amem_told(is_a, Reply, [])
+    ;   T = [job], amem_all_is_a(Reply) -> true
     ;   atomic_list_concat_(['You haven\'t told me your ', Thing, ' yet.'], Reply)
     ).
 % "Where do I live?" / "Where am I from?" / "Where was I born?" / "What do I do?"
@@ -417,9 +575,9 @@ amem_answer([where, am, i, from], Reply) :- amem_told(from, Reply, ['You haven\'
 amem_answer([where, do, i, come, from], Reply) :- amem_told(from, Reply, ['You haven\'t told me where you\'re from.']).
 amem_answer([where, was, i, born], Reply) :- amem_told(born_in, Reply, ['You haven\'t told me where you were born.']).
 amem_answer([when, was, i, born], Reply) :- amem_told(born_in, Reply, ['You haven\'t told me when you were born.']).
-amem_answer([what, do, i, do], Reply) :- amem_told(is_a, Reply, ['You haven\'t told me what you do.']).
-amem_answer([what, do, i, do, for, a, living], Reply) :- amem_told(is_a, Reply, ['You haven\'t told me what you do.']).
-amem_answer([what, am, i], Reply) :- aeterna_memory_fact(user, is_a, _, _), amem_told(is_a, Reply, []).
+amem_answer([what, do, i, do], Reply) :- amem_occupation(Reply).
+amem_answer([what, do, i, do, for, a, living], Reply) :- amem_occupation(Reply).
+amem_answer([what, am, i], Reply) :- amem_all_is_a(Reply).
 % "What do I like?" / "Do I like jazz?" / "Do I have a dog?"
 amem_answer([what, do, i, Lk], Reply) :- aeterna_memberchk(Lk, [like, love, enjoy]),
     amem_all(likes, Reply, 'You haven\'t told me what you like yet.').
@@ -505,6 +663,19 @@ amem_topic_asked(Ws, X) :-
     ;   Ws = [define, X]
     ), !.
 
+% What the user does: the job they named, else all they said they are.
+amem_occupation(Reply) :-
+    (   aeterna_memory_fact(user, 'my:job', _, _) -> amem_told('my:job', Reply, [])
+    ;   amem_all_is_a(Reply) -> true
+    ;   Reply = 'You haven\'t told me what you do.'
+    ).
+
+% "You are a teacher and a vegetarian."
+amem_all_is_a(Reply) :-
+    findall(V, aeterna_memory_fact(user, is_a, V, _), Vs), Vs \= [],
+    amem_with_articles(Vs, As), aeterna_join_list(As, L),
+    atomic_list_concat_(['You are ', L, '.'], Reply).
+
 amem_told(R, Reply, Otherwise) :-
     (   aeterna_memory_fact(user, R, V, _)
     ->  amem_user_sentence(second, R, V, Reply)
@@ -517,7 +688,7 @@ amem_all(R, Reply, None) :-
     ;   aeterna_join_list(Vs, L), amem_verb(second, R, Verb), atomic_list_concat_(['You told me you ', Verb, ' ', L, '.'], Reply)
     ).
 
-amem_value_words(T, V) :- aeterna_join_words(T, V).
+amem_value_words(T, V) :- aeterna_join_words(T, V0), amem_swap_value(V0, V).
 amem_fact_value(R, V, Vt) :- aeterna_memory_fact(user, R, Vt, _), aeterna_lower_atom(Vt, L), L == V, !.
 
 % aeterna_memory_entry(+Reply, -Entry): the entry a memory reply came from,
@@ -542,6 +713,11 @@ aeterna_memory_forget_reply(Input, Reply) :-
         amem_rel(fav, T, R), aeterna_memory_fact(user, R, _, _)
     ->  retractall(aeterna_memory_fact(user, R, _, _)), aeterna_join_words(T, Th),
         atomic_list_concat_(['Done. I\'ve forgotten your favourite ', Th, '.'], Reply)
+    ;   Ws = [forget, my, job], amem_all_is_a(_)
+        % She cannot tell which of these is the job: all go, and she says so.
+    ->  amem_all_is_a(A0), amem_uncap(A0, A1),
+        retractall(aeterna_memory_fact(user, 'my:job', _, _)), retractall(aeterna_memory_fact(user, is_a, _, _)),
+        atomic_list_concat_(['Done. I\'ve forgotten your job, and that ', A1], Reply)
     ;   Ws = [forget, my|T], amem_thing(T), amem_rel(my, T, R1), amem_rel(named, T, R2),
         ( aeterna_memory_fact(user, R1, _, _) ; aeterna_memory_fact(user, R2, _, _) )
     ->  retractall(aeterna_memory_fact(user, R1, _, _)), retractall(aeterna_memory_fact(user, R2, _, _)),
@@ -609,7 +785,10 @@ amem_asking(user, R, _, Q) :- amem_after('my:', R, T),
 amem_asking(user, lives_in, _, 'Where do I live?').
 amem_asking(user, from, _, 'Where am I from?').
 amem_asking(user, born_in, _, 'Where was I born?').
-amem_asking(user, is_a, _, 'What do I do?').
+% One reply to one question: several (or a job named) have no lesson of
+% their own under it.
+amem_asking(user, is_a, _, 'What do I do?') :-
+    findall(V, aeterna_memory_fact(user, is_a, V, _), [_]), \+ aeterna_memory_fact(user, 'my:job', _, _).
 amem_asking(user, likes, V, Q) :- atomic_list_concat_(['Do I like ', V, '?'], Q).
 amem_asking(user, dislikes, V, Q) :- atomic_list_concat_(['Do I like ', V, '?'], Q).
 amem_asking(user, has, V, Q) :- atomic_list_concat_(['Do I have ', V, '?'], Q).
