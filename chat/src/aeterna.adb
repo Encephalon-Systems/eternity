@@ -89,6 +89,7 @@ package body Aeterna is
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_intellectus_rules.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_ext.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_math.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_math_ext.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_user.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_memory.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_turns.pl");
@@ -739,7 +740,9 @@ package body Aeterna is
       --  aeterna_math.pl, never worded by a model.
       --  Every turn is heard for a name the user gives ("My name is Joey.").
       Heard : constant Boolean := Holds ("aeterna_user_hear", [1 => Atom (Input)]);
-      Sum  : constant String := Answer ("aeterna_math_reply", [1 => Atom (Input)]);
+      Ported : constant String := Answer ("aeterna_math_reply", [1 => Atom (Input)]);
+      Sum  : constant String :=
+        (if Ported'Length > 0 then Ported else Answer ("aeterna_math_more", [1 => Atom (Input)]));
       Named : constant String :=
         (if Sum'Length > 0 then "" else Answer ("aeterna_user_reply", [1 => Atom (Input)]));
       --  What the user told her (aeterna_memory.pl): "Forget my favourite

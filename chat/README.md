@@ -94,7 +94,8 @@ In order (`Aeterna.Converse`; rules in `../prolog`):
    the rest (`aeterna_turns.pl`);
 2. dates and the time, from this computer's clock (`aeterna_dates.pl`, over
    Chronos: "What day is next Friday?", "How many days until 5 March?");
-   arithmetic, worked out exactly (`aeterna_math.pl`); what she remembers
+   arithmetic, worked out exactly (`aeterna_math.pl`;
+   percentages and square roots, `aeterna_math_ext.pl`); what she remembers
    of you (`aeterna_user.pl`); questions about her tastes; who she is and
    what she can do (`aeterna_ext.pl`);
 3. **Intellectus**, when its weights are present: it reads the question

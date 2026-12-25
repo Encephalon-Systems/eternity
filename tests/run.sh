@@ -55,6 +55,7 @@ check cosmos lexicon_cosmos prolog/unicode.pl prolog/cosmos.pl tests/cosmos_harn
 check aeterna_ext - prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_knowledge.pl prolog/aeterna_definitions.pl prolog/aeterna_concepts.pl prolog/aeterna_reason.pl prolog/aeterna_ext.pl prolog/aeterna_turns.pl
 check aeterna_intellectus - prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_knowledge.pl prolog/aeterna_definitions.pl prolog/aeterna_concepts.pl prolog/aeterna_reason.pl prolog/aeterna_intellectus.pl prolog/aeterna_intellectus_rules.pl prolog/aeterna_ext.pl
 check aeterna_memory - prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_knowledge.pl prolog/aeterna_definitions.pl prolog/aeterna_concepts.pl prolog/aeterna_reason.pl prolog/aeterna_ext.pl prolog/aeterna_user.pl prolog/aeterna_memory.pl
+check aeterna_math_ext - prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_math.pl prolog/aeterna_math_ext.pl
 check aeterna_dates - prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_knowledge.pl prolog/aeterna_definitions.pl prolog/aeterna_concepts.pl prolog/aeterna_reason.pl prolog/aeterna_ext.pl prolog/chronos.pl prolog/chronos_ext.pl prolog/aeterna_dates.pl
 check aeterna_user lexi:user-cases prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_user.pl
 check aeterna_turns lexi:turn-cases prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_user.pl prolog/aeterna_turns.pl
