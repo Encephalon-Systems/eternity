@@ -10,3 +10,10 @@ intellectus/data/boolq.*
 intellectus/sources/raw/boolq/
 # Python byte code.
 __pycache__/
+
+# Her voice: fetched by chat/tools/get_voice.sh
+voice/piper/
+voice/*.onnx
+voice/*.onnx.json
+voice/*.part
+voice/MODEL_CARD

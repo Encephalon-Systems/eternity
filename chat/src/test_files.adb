@@ -2,8 +2,8 @@
 --  one window to a conversation; the transcript kept whole when it cannot
 --  be written; her voice ends its own player and no other, and leaves
 --  nothing behind. Works in a new folder under the temporary folder.
---  test_files VOICE_FOLDER (eternity/voice). It runs itself again as the
---  other window (--claim FILE) and with a stand-in for the player (--voice).
+--  It runs itself again as the other window (--claim FILE) and with
+--  stand-ins for the player and for Piper (--voice).
 with Ada.Calendar;          use Ada.Calendar;
 with Ada.Command_Line;      use Ada.Command_Line;
 with Ada.Directories;       use Ada.Directories;
@@ -115,12 +115,12 @@ procedure Test_Files is
       return "none";
    end Player_For;
 
-   procedure Voice_Tests (Dictionary : String) is
+   procedure Voice_Tests (Folder : String) is
       Here : constant String := Ada.Environment_Variables.Value ("TMPDIR");
       Ok   : Boolean;
    begin
       Put_File (Here & "/aeterna-voice-999999999-0.wav", "old");
-      Voice.Start (Dictionary, Ok);
+      Voice.Start (Folder, Ok);
       Expect (Ok and then Voice.Can_Play, "the voice starts");
       declare
          First : constant String := Player_For ("One.");
@@ -237,7 +237,8 @@ begin
    end;
 
    --  Her voice, in a process that finds a stand-in for the player first.
-   if Argument_Count = 1 then
+   --  (Piper and Sam are stand-ins too: no voice folder is needed.)
+   if Argument_Count = 0 then
       declare
          Bin : constant String := Dir & "/bin";
          Ok  : Integer;
@@ -246,13 +247,20 @@ begin
          Put_File (Bin & "/aplay", "#!/bin/sh" & ASCII.LF & "echo $$ > """ & Dir & Player_Ran & """" & ASCII.LF
                    & "test -e """ & Dir & "/quick"" || exec sleep 30" & ASCII.LF);
          Set_Executable (Bin & "/aplay");
+         --  A stand-in for Piper and its voice: it writes the sound file.
+         Create_Directory (Dir & "/voice");
+         Put_File (Dir & "/voice/en_US-sam-medium.onnx", "");
+         Put_File (Dir & "/voice/en_US-sam-medium.onnx.json", "{}");
+         Put_File (Bin & "/piper", "#!/bin/sh" & ASCII.LF & "said=$(cat)" & ASCII.LF
+                   & "while [ $# -gt 0 ]; do [ ""$1"" = -f ] && [ -n ""$said"" ] && echo RIFF > ""$2""; shift; done"
+                   & ASCII.LF);   --  only when it was given the text
+         Set_Executable (Bin & "/piper");
+         Ada.Environment_Variables.Set ("AETERNA_PIPER", Bin & "/piper");
          Ada.Environment_Variables.Set ("PATH", Bin & ":" & Ada.Environment_Variables.Value ("PATH"));
          Ada.Environment_Variables.Set ("TMPDIR", Dir);
-         Ok := Again ("--voice", Full_Name (Argument (1)) & "/cmudict.dict");
+         Ok := Again ("--voice", Dir & "/voice");
          Expect (Ok = 0, "her voice");
       end;
-   else
-      Put_Line ("     (her voice not tested: give the voice folder)");
    end if;
 
    Delete_Tree (Dir);

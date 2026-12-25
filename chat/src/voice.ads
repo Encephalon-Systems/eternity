@@ -1,16 +1,20 @@
---  Aeterna's voice: a formant synthesizer, so no recordings and no model.
---  Text becomes phonemes (the CMU Pronouncing Dictionary, and spelling rules
---  for a word it lacks); phonemes become a woman's voice from the sound
---  library (Voice.Phonemes) by Voice.Synth. The same text gives the same
---  samples every time. Speech is played by the system's player (aplay or
---  paplay) in the background, so the conversation never waits for it.
+--  Aeterna's voice: Sam, a non-binary voice for Piper (en_US-sam-medium,
+--  trained on Accenture's Sam recordings, Apache 2.0). Piper makes each
+--  reply into a WAV file; the system's player (aplay or paplay) plays it
+--  in the background, so the conversation never waits for it. The voice
+--  and Piper are fetched by tools/get_voice.sh into eternity/voice, and
+--  are not in the repository (see voice/README.md).
 package Voice is
 
-   Rate : constant := 22_050;   --  samples a second, 16-bit mono
+   --  The voice file in the voice folder.
+   Voice_File : constant String := "en_US-sam-medium.onnx";
 
-   --  Load the pronouncing dictionary. Ok is False when it cannot be read;
-   --  then nothing is said.
-   procedure Start (Dictionary : String; Ok : out Boolean);
+   --  Find Piper and the voice. Piper is AETERNA_PIPER if that is set,
+   --  else Folder/piper/bin/piper, else piper on the PATH; the voice is
+   --  AETERNA_PIPER_VOICE if that is set, else Folder/Voice_File (with its
+   --  .json beside it). Ok is False when either is missing; then nothing
+   --  is said.
+   procedure Start (Folder : String; Ok : out Boolean);
    function Ready return Boolean;
 
    --  Whether a player was found (aplay or paplay).
@@ -24,8 +28,5 @@ package Voice is
 
    --  Stop for good, and leave no sound file behind. Before leaving.
    procedure Shut_Down;
-
-   --  Text as a 16-bit mono WAV file (for tests and for Speak).
-   procedure Write_Wav (Text : String; Path : String);
 
 end Voice;

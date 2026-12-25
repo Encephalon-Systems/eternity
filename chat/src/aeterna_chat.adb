@@ -1275,18 +1275,19 @@ procedure Aeterna_Chat is
          elsif Rest'Length > 0 and then Rest /= "on" then
             Note (":voice takes on or off.");
          else
-            --  The pronouncing dictionary is in eternity/voice, beside the
-            --  Prolog folder the launcher names.
+            --  Sam's voice and Piper are in eternity/voice, beside the
+            --  Prolog folder the launcher names (tools/get_voice.sh).
             declare
-               Dictionary : constant String :=
-                 Ada.Directories.Containing_Directory (Ada.Directories.Full_Name (Argument (1))) & "/voice/cmudict.dict";
-               Ok         : Boolean := Voice.Ready;
+               Folder : constant String :=
+                 Ada.Directories.Containing_Directory (Ada.Directories.Full_Name (Argument (1))) & "/voice";
+               Ok     : Boolean := Voice.Ready;
             begin
                if not Ok then
-                  Voice.Start (Dictionary, Ok);
+                  Voice.Start (Folder, Ok);
                end if;
                if not Ok then
-                  Note ("Her voice needs " & Dictionary & ", which cannot be read.");
+                  Note ("Her voice needs Piper and the Sam voice in " & Folder
+                        & "; chat/tools/get_voice.sh fetches them.");
                elsif not Voice.Can_Play then
                   Note ("Her voice needs a sound player (aplay or paplay), and neither was found.");
                else

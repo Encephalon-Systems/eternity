@@ -1,68 +1,78 @@
 with Ada.Directories;
 with Ada.Environment_Variables;
-with Ada.Streams.Stream_IO;
 with Ada.Strings.Fixed;
 with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
 with GNAT.OS_Lib;
-with Interfaces; use Interfaces;
 with Interfaces.C;
 with System;
-with Voice.Synth;
-with Voice.Words;
 
 package body Voice is
 
-   function Ready return Boolean is (Voice.Words.Loaded);
+   ------------------------------------------------------------- the voice
 
-   procedure Start (Dictionary : String; Ok : out Boolean) is
+   function Env (Name : String) return String is
+     (if Ada.Environment_Variables.Exists (Name) then Ada.Environment_Variables.Value (Name) else "");
+
+   Piper_Path  : Unbounded_String;   --  "" until Start finds it
+   Voice_Path  : Unbounded_String;
+   Started     : Boolean := False;
+
+   function Ready return Boolean is (Started);
+
+   function Piper_Program (Folder : String) return String;
+   function Found (Name : String) return String;
+
+   procedure Start (Folder : String; Ok : out Boolean) is
+      Model : constant String :=
+        (if Env ("AETERNA_PIPER_VOICE")'Length > 0 then Env ("AETERNA_PIPER_VOICE")
+         else Folder & "/" & Voice_File);
+      Piper : constant String := Piper_Program (Folder);
    begin
-      Voice.Words.Load (Dictionary, Ok);
+      Ok := Piper'Length > 0 and then Ada.Directories.Exists (Model)
+        and then Ada.Directories.Exists (Model & ".json");
+      if Ok then
+         Piper_Path := To_Unbounded_String (Piper);
+         Voice_Path := To_Unbounded_String (Model);
+         Started := True;
+      end if;
    end Start;
 
-   --------------------------------------------------------------- the file
+   function Piper_Program (Folder : String) return String is
+      Own : constant String := Folder & "/piper/bin/piper";
+   begin
+      if Env ("AETERNA_PIPER")'Length > 0 then
+         return (if Ada.Directories.Exists (Env ("AETERNA_PIPER")) then Env ("AETERNA_PIPER") else "");
+      elsif Ada.Directories.Exists (Own) then
+         return Own;
+      else
+         return Found ("piper");
+      end if;
+   end Piper_Program;
 
-   procedure Put_Wav (Samples : Voice.Synth.Sample_Vectors.Vector; Path : String) is
-      use Ada.Streams.Stream_IO;
-      Bytes   : constant Unsigned_32 := Unsigned_32 (Samples.Length) * 2;
-      F       : File_Type;
-      S       : Stream_Access;
-
-      procedure Tag (T : String) is
+   --  What she says, as Piper should read it: her name as it sounds, and
+   --  the signs of a sum as words.
+   function Spoken (Text : String) return String is
+      R : Unbounded_String := To_Unbounded_String (Text);
+      procedure Swap (From, To : String) is
+         I : Natural;
       begin
-         String'Write (S, T);
-      end Tag;
+         loop
+            I := Index (R, From);
+            exit when I = 0;
+            Replace_Slice (R, I, I + From'Length - 1, To);
+         end loop;
+      end Swap;
    begin
-      Create (F, Out_File, Path);
-      S := Stream (F);
-      --  RIFF, little-endian: 16-bit PCM, one channel, Rate samples a second.
-      Tag ("RIFF");
-      Unsigned_32'Write (S, 36 + Bytes);
-      Tag ("WAVEfmt ");
-      Unsigned_32'Write (S, 16);
-      Unsigned_16'Write (S, 1);
-      Unsigned_16'Write (S, 1);
-      Unsigned_32'Write (S, Rate);
-      Unsigned_32'Write (S, Rate * 2);
-      Unsigned_16'Write (S, 2);
-      Unsigned_16'Write (S, 16);
-      Tag ("data");
-      Unsigned_32'Write (S, Bytes);
-      for X of Samples loop
-         Integer_16'Write (S, X);
-      end loop;
-      Close (F);
-   exception
-      when others =>
-         if Is_Open (F) then
-            Close (F);
-         end if;
-         raise;
-   end Put_Wav;
-
-   procedure Write_Wav (Text : String; Path : String) is
-   begin
-      Put_Wav (Voice.Synth.Render (Voice.Words.Phrases (Text)), Path);
-   end Write_Wav;
+      Swap ("Aeterna", "Eterna");
+      Swap (" + ", " plus ");
+      Swap (" = ", " equals ");
+      Swap (" * ", " times ");
+      Swap (" × ", " times ");
+      Swap (" − ", " minus ");
+      Swap (" - ", " minus ");
+      Swap (" / ", " divided by ");
+      return To_String (R);
+   end Spoken;
 
    ------------------------------------------------------------ the player
 
@@ -98,6 +108,7 @@ package body Voice is
       then Ada.Environment_Variables.Value ("TMPDIR") else "/tmp");
    Stem : constant String := "aeterna-voice-";
    Wav  : constant String := "/reply.wav";
+   Next : constant String := "/next.wav";   --  being made by Piper
 
    function C_Mkdtemp (Template : System.Address) return System.Address
      with Import, Convention => C, External_Name => "mkdtemp";
@@ -114,6 +125,7 @@ package body Voice is
       Ignored : Interfaces.C.int;
    begin
       GNAT.OS_Lib.Delete_File (Path & Wav, Ok);
+      GNAT.OS_Lib.Delete_File (Path & Next, Ok);
       Ignored := C_Rmdir (Interfaces.C.To_C (Path));
    end Remove_Folder;
 
@@ -200,12 +212,12 @@ package body Voice is
       end if;
    end End_Player;
 
-   --  While holding Turn.
-   procedure Play (Samples : Voice.Synth.Sample_Vectors.Vector) is
+   --  The folder for the sound files, made the first time. While holding
+   --  Turn.
+   procedure Make_Folder is
       use GNAT.OS_Lib;
       use type System.Address;
    begin
-      End_Player;
       if Length (Folder) = 0 then
          Remove_Leftovers;
          declare
@@ -213,28 +225,48 @@ package body Voice is
               (Integer'Image (Pid_To_Integer (Current_Process_Id)), Ada.Strings.Left);
             Name : aliased Interfaces.C.char_array := Interfaces.C.To_C (Work_Dir & "/" & Stem & Pid & "-XXXXXX");
          begin
-            if C_Mkdtemp (Name'Address) = System.Null_Address then
-               return;
+            if C_Mkdtemp (Name'Address) /= System.Null_Address then
+               Folder := To_Unbounded_String (Interfaces.C.To_Ada (Name));
             end if;
-            Folder := To_Unbounded_String (Interfaces.C.To_Ada (Name));
          end;
       end if;
-      Put_Wav (Samples, To_String (Folder) & Wav);
-      declare
-         Quiet : constant Boolean := Ada.Directories.Simple_Name (Player_Path) = "aplay";
-         --  The shell only shuts the player's output out of the chat's
-         --  screen, then becomes the player: names are never read as code.
-         Args  : Argument_List :=
-           [new String'("-c"), new String'("exec ""$0"" ""$@"" </dev/null >/dev/null 2>&1"),
-            new String'(Player_Path), new String'(if Quiet then "-q" else "--"),
-            new String'(To_String (Folder) & Wav)];
-      begin
-         Playing := Non_Blocking_Spawn ("/bin/sh", Args);
-         for A of Args loop
-            Free (A);
-         end loop;
-      end;
+   end Make_Folder;
+
+   --  Play the reply's file. While holding Turn.
+   procedure Play is
+      use GNAT.OS_Lib;
+      Quiet : constant Boolean := Ada.Directories.Simple_Name (Player_Path) = "aplay";
+      --  The shell only shuts the player's output out of the chat's
+      --  screen, then becomes the player: names are never read as code.
+      Args  : Argument_List :=
+        [new String'("-c"), new String'("exec ""$0"" ""$@"" </dev/null >/dev/null 2>&1"),
+         new String'(Player_Path), new String'(if Quiet then "-q" else "--"),
+         new String'(To_String (Folder) & Wav)];
+   begin
+      Playing := Non_Blocking_Spawn ("/bin/sh", Args);
+      for A of Args loop
+         Free (A);
+      end loop;
    end Play;
+
+   --  Piper makes Text into Path, and is waited for; the text goes in on
+   --  its input, never read as code. Not while holding Turn: Stop need not
+   --  wait for it.
+   function Make_Sound (Text, Path : String) return Boolean is
+      use GNAT.OS_Lib;
+      Args : Argument_List :=
+        [new String'("-c"),
+         new String'("printf '%s\n' ""$1"" | ""$2"" -m ""$3"" -f ""$4"" >/dev/null 2>&1"),
+         new String'("sh"), new String'(Text), new String'(To_String (Piper_Path)),
+         new String'(To_String (Voice_Path)), new String'(Path)];
+      Ok : Boolean;
+   begin
+      Spawn ("/bin/sh", Args, Ok);
+      for A of Args loop
+         Free (A);
+      end loop;
+      return Ok and then Ada.Directories.Exists (Path);
+   end Make_Sound;
 
    ------------------------------------------------------------ the speaker
 
@@ -247,6 +279,7 @@ package body Voice is
       procedure Take (Text : out Unbounded_String; Number : out Natural; Got : out Boolean);
       procedure Cancel (For_Good : Boolean);
       function Wanted (Number : Natural) return Boolean;
+      function Is_Closed return Boolean;
    private
       Latest  : Unbounded_String;
       Newest  : Natural := 0;
@@ -287,6 +320,7 @@ package body Voice is
       end Cancel;
 
       function Wanted (Number : Natural) return Boolean is (Number = Newest);
+      function Is_Closed return Boolean is (Closed);
    end Mailbox;
 
    procedure Stop is
@@ -329,19 +363,29 @@ package body Voice is
             begin
                Mailbox.Take (Text, Number, Got);
                exit when not Got;
+               Turn.Seize;
+               Make_Folder;
                declare
-                  Samples : constant Voice.Synth.Sample_Vectors.Vector :=
-                    Voice.Synth.Render (Voice.Words.Phrases (To_String (Text)));
+                  Where : constant String := To_String (Folder);
                begin
-                  Turn.Seize;
-                  begin
-                     if Mailbox.Wanted (Number) then
-                        Play (Samples);
-                     end if;
-                  exception
-                     when others => null;   --  as below
-                  end;
                   Turn.Release;
+                  if Where'Length > 0 and then Make_Sound (Spoken (To_String (Text)), Where & Next) then
+                     Turn.Seize;
+                     begin
+                        if Mailbox.Wanted (Number) and then To_String (Folder) = Where then
+                           End_Player;
+                           Ada.Directories.Rename (Where & Next, Where & Wav);
+                           Play;
+                        elsif Mailbox.Is_Closed then
+                           Remove_Folder (Where);   --  she left while it was being made
+                        else
+                           Ada.Directories.Delete_File (Where & Next);
+                        end if;
+                     exception
+                        when others => null;   --  as below
+                     end;
+                     Turn.Release;
+                  end if;
                end;
             exception
                when others =>

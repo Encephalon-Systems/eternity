@@ -41,7 +41,7 @@ tests/intellectus_parity.sh      # needs the Encephalon checkout and cargo
 bin/test_aeterna ../prolog
 bin/test_saves
 bin/test_damage
-bin/test_files ../voice
+bin/test_files
 bin/test_typing
 python3 tests/windows.py [intellectus.bin]   # the real chat, driven in a terminal
 ```
@@ -98,7 +98,7 @@ Type `:` for the list. Among them:
   whether its wording was said or refused. Kept in the save file.
 - `:fold on|off`, `:time minutes|seconds|date|off`: how the transcript is
   shown, for this session.
-- `:voice on|off`: speak her replies.
+- `:voice on|off`: speak her replies, in Sam's voice (fetch it once with `tools/get_voice.sh`; see `../voice/README.md`).
 
 ## What she learns
 
