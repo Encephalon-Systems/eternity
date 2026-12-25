@@ -914,6 +914,15 @@ procedure Aeterna_Chat is
          Aeterna.Restore_Fact (Aeterna.Fact'(F.Subject, F.Relation, F.Value, F.Said));
       end loop;
       Known_Facts := Aeterna.Facts;
+      --  What Intellectus learned must fit the model now loaded: if it was
+      --  learned on another (or is missing), learn it again for this one.
+      if Aeterna.Has_Intellectus and then not Aeterna.Learned_Fits (Home) and then not Watching then
+         if Aeterna."=" (Aeterna.Learn_In_Background (Home, Force => False), Aeterna.Learning_Started) then
+            Watching := True;
+            Note ("What Intellectus learned from you was for another model, or is missing; "
+                  & "it is learning it again for this one, in the background.");
+         end if;
+      end if;
       Save_Path := To_Unbounded_String (Path);
       Save_Created := D.Created;
       Misses := 0;

@@ -649,12 +649,26 @@ aeterna_topic_reply(Input, Reply) :-
     (   aeterna_member(W, Ws), aeterna_memberchk(W, [i, me, 'i\'d']) -> aeterna_topic_request(Ws) ; true ),
     aeterna_you_only_asking(Ws),
     aeterna_topic(Ws, Thing, Rest),
+    % A capitalised word of the thing next to a capitalised word that is not
+    % part of it is part of a name: "When was Martin Luther King born?" is
+    % not about kings ("Tell me about Polar Bears." still is about bears).
+    \+ aeterna_topic_in_name(Input, Thing),
     aeterna_topic_known(Thing, [R0|_]),
     (   aeterna_topic_more(Rest)
     ->  aeterna_join_words(Thing, Typed),
         atomic_list_concat_(['I can\'t answer that exactly, but here is what I know about ', Typed, ': ', R0], Reply)
     ;   Reply = R0
     ), !.
+
+aeterna_topic_in_name(Input, Thing) :-
+    ag_tokens(Input, Ts),
+    aeterna_append(_, [A, B|_], Ts), ag_capital(A), ag_capital(B),
+    aeterna_lower_atom(A, La), aeterna_lower_atom(B, Lb),
+    (   aeterna_topic_word(La, Thing), \+ aeterna_topic_word(Lb, Thing)
+    ;   aeterna_topic_word(Lb, Thing), \+ aeterna_topic_word(La, Thing)
+    ), !.
+aeterna_topic_word(W, Thing) :- aeterna_memberchk(W, Thing), !.
+aeterna_topic_word(W, Thing) :- ag_norm(W, N), aeterna_member(T, Thing), ag_norm(T, N), !.
 
 aeterna_ends_in_question(Input) :-
     atom_codes(Input, Cs0), aeterna_trim(Cs0, Cs), aeterna_append(_, [0'?], Cs), !.

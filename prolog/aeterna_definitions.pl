@@ -1333,7 +1333,7 @@ aeterna_definition('emigrant', ['An emigrant is a person who leaves their own co
 aeterna_definition('eminent', ['Eminent is famous and respected within a field.']).
 aeterna_definition('emotion', ['An emotion is a strong feeling.']).
 aeterna_definition('empathy', ['Empathy is the ability to understand another\'s feelings.']).
-aeterna_definition('emperor', ['Emperor is the largest species of penguin.']).
+aeterna_definition('emperor', ['An emperor is a man who rules an empire. It is a kind of ruler. Like all humans, it is intelligent and bipedal.', 'An emperor is a man who rules an empire. It is a kind of ruler, and like all humans it is intelligent and bipedal.']).
 aeterna_definition('emphasis', ['Emphasis is special importance or stress placed on something.']).
 aeterna_definition('empire', ['An empire is a group of states or peoples ruled by a single authority.']).
 aeterna_definition('employer', ['An employer is a person or company that employs others.']).
@@ -2277,7 +2277,7 @@ aeterna_definition('kin', ['Kin is one\'s family and relations.']).
 aeterna_definition('kind', ['Kind is having a friendly, generous nature.']).
 aeterna_definition('kindergarten', ['A kindergarten is a school for young children.']).
 aeterna_definition('kindly', ['Kindly is kind, warm-hearted, and gentle.']).
-aeterna_definition('king', ['A king is a large penguin second in size only to the emperor. It is a kind of ruler. Like all humans, it is intelligent and bipedal.', 'A king is a large penguin second in size only to the emperor. It is a kind of ruler, and like all humans it is intelligent and bipedal.']).
+aeterna_definition('king', ['A king is a man who rules an independent state, usually by right of birth. It is a kind of ruler. Like all humans, it is intelligent and bipedal.', 'A king is a man who rules an independent state, usually by right of birth. It is a kind of ruler, and like all humans it is intelligent and bipedal.']).
 aeterna_definition('kingdom', ['A kingdom is a country or territory ruled by a king or queen.']).
 aeterna_definition('kingfisher', ['A kingfisher is a brightly colored bird that dives for fish.']).
 aeterna_definition('kiosk', ['A kiosk is a small stand for selling goods or providing information.']).
@@ -2682,7 +2682,7 @@ aeterna_definition('mole', ['A mole is a small burrowing mammal with velvety fur
 aeterna_definition('molecule', ['Molecule is the smallest unit of a compound retaining its properties.']).
 aeterna_definition('mom', ['A mom is an informal word for a mother.']).
 aeterna_definition('momentum', ['Momentum is the impetus of a moving body.']).
-aeterna_definition('monarch', ['A monarch is a large orange-and-black migratory butterfly.']).
+aeterna_definition('monarch', ['A monarch is a king, queen or emperor who rules a state. It is a kind of ruler. Like all humans, it is intelligent and bipedal.', 'A monarch is a king, queen or emperor who rules a state. It is a kind of ruler, and like all humans it is intelligent and bipedal.']).
 aeterna_definition('monarchy', ['A monarchy is a form of government with a king or queen as head of state.']).
 aeterna_definition('monastery', ['A monastery is a building occupied by a community of monks.']).
 aeterna_definition('money', ['A money is a medium of exchange in the form of coins and notes.']).
@@ -8482,7 +8482,7 @@ aeterna_entry('empanel', 'empanel — (verb) enroll on a jury or list\nSynonyms:
 aeterna_entry('empathetic', 'empathetic — (adj) able to understand and share another\'s feelings\nSynonyms: compassionate, understanding, sympathetic\nAntonyms: indifferent').
 aeterna_entry('empathize', 'empathize — (verb) understand and share another\'s feelings\nSynonyms: sympathize, relate, identify, feel').
 aeterna_entry('empathy', 'empathy — (noun) the ability to understand another\'s feelings\nSynonyms: compassion, understanding, sympathy').
-aeterna_entry('emperor', 'emperor — (noun) the largest species of penguin\nSynonyms: penguin').
+aeterna_entry('emperor', 'emperor — (noun) a man who rules an empire\nSynonyms: sovereign\nBroader: ruler, person, human').
 aeterna_entry('emphasis', 'emphasis — (noun) special importance or stress placed on something\nSynonyms: stress, importance, weight, prominence\nAntonyms: understatement').
 aeterna_entry('emphasize', 'emphasize — (verb) give special importance to\nSynonyms: stress, underline, accentuate, highlight\nAntonyms: downplay').
 aeterna_entry('emphatic', 'emphatic — (adj) expressing something forcibly and clearly\nSynonyms: forceful, insistent, decided\nAntonyms: tentative, hesitant').
@@ -11459,7 +11459,7 @@ aeterna_entry('kindly', 'kindly — (adj) kind, warm-hearted, and gentle; (adv) 
 aeterna_entry('kindness', 'kindness — (noun) the quality of being friendly and considerate\nSynonyms: benevolence, compassion, generosity\nAntonyms: cruelty').
 aeterna_entry('kindred', 'kindred — (adj) similar in kind; related\nSynonyms: akin, allied, like\nAntonyms: unrelated, dissimilar').
 aeterna_entry('kinetic', 'kinetic — (adj) relating to or resulting from motion').
-aeterna_entry('king', 'king — (verb) make or rule as a king; (noun) a large penguin second in size only to the emperor\nSynonyms: crown, enthrone, rule, reign, penguin\nBroader: ruler, person, human').
+aeterna_entry('king', 'king — (verb) make or rule as a king; (noun) a man who rules an independent state, usually by right of birth\nSynonyms: crown, enthrone, rule, reign, monarch, sovereign\nAntonyms: queen\nBroader: ruler, person, human').
 aeterna_entry('king-size', 'king-size — (adj) extra large\nSynonyms: oversized, extra-large, jumbo\nAntonyms: small, compact').
 aeterna_entry('kingdom', 'kingdom — (noun) a country or territory ruled by a king or queen\nSynonyms: realm, monarchy, domain').
 aeterna_entry('kingfisher', 'kingfisher — (noun) a brightly colored bird that dives for fish').
@@ -12499,7 +12499,7 @@ aeterna_entry('momentarily', 'momentarily — (adv) for a very short time; very 
 aeterna_entry('momentary', 'momentary — (adj) lasting for a very short time\nSynonyms: brief, fleeting, transient\nAntonyms: lasting').
 aeterna_entry('momentous', 'momentous — (adj) of great importance or significance\nSynonyms: significant, weighty, historic\nAntonyms: trivial, insignificant').
 aeterna_entry('momentum', 'momentum — (noun) the impetus of a moving body\nSynonyms: impetus, drive, thrust').
-aeterna_entry('monarch', 'monarch — (noun) a large orange-and-black migratory butterfly\nSynonyms: butterfly').
+aeterna_entry('monarch', 'monarch — (noun) a king, queen or emperor who rules a state\nSynonyms: sovereign\nBroader: ruler, person, human').
 aeterna_entry('monarchy', 'monarchy — (noun) a form of government with a king or queen as head of state\nSynonyms: kingdom\nAntonyms: republic').
 aeterna_entry('monastery', 'monastery — (noun) a building occupied by a community of monks\nSynonyms: abbey, priory, convent').
 aeterna_entry('monastic', 'monastic — (adj) relating to monks; austere and secluded\nSynonyms: austere, ascetic, cloistered\nAntonyms: worldly, indulgent').

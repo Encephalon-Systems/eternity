@@ -38,6 +38,29 @@ expect(t_note(['George Washington was the first president of the United States o
 expect(t_reading_ok('George Washington was the first president of the United States of America.', 'Not was a first president of America.'), none).
 expect(t_reading_ok('The war ended in 1945. It was long.', 'The war ended in 1945.'), some(ok)).
 expect(t_reading_ok('The war ended in 1945.', 'No. The passage says: "The war ended in 1945."'), some(ok)).
+% A note about the subject that does not answer what is asked is said as
+% all she was told.
+expect(t_partial(['Martin Luther King fought for civil rights.'], 'When was Martin Luther King born?'),
+       some('You only told me that Martin Luther King fought for civil rights.')).
+expect(t_note(['Martin Luther King fought for civil rights.'], 'When was Martin Luther King born?'), none).
+expect(t_note(['Martin Luther King fought for civil rights.'], 'What did Martin Luther King do?'),
+       some('Martin Luther King fought for civil rights.')).
+expect(t_note(['Martin Luther King fought for civil rights.'], 'What did Martin Luther King fight for?'),
+       some('Martin Luther King fought for civil rights.')).
+expect(t_partial(['The Treaty of Westphalia ended the war in 1648.'], 'Who signed the Treaty of Westphalia?'),
+       some('You only told me that the Treaty of Westphalia ended the war in 1648.')).
+expect(t_partial(['Martin Luther King fought for civil rights.'], 'Who was Martin Luther King?'), none).
+% What Intellectus recalls closed-book is said only if she was told it.
+expect(t_recall(['My dog is called Rex.'], 'Your dog is called Rex.'), some(ok)).
+expect(t_recall(['My dog is called Rex.'], 'Your dog is called Max.'), none).
+expect(t_recall(['A quokka is a small wallaby.'], 'A quokka is a small wallaby.'), some(ok)).
+expect(t_recall(['Martin Luther King fought for civil rights.'], 'Martin Luther King fought for civil rights.'), some(ok)).
+expect(t_recall(['Martin Luther King fought for civil rights.'], 'Martin Luther King was born in 1929.'), none).
+expect(t_recall(['My dog is called Rex.'], 'The question asks what my dog is called.'), none).
+% A request asks what its question asks.
+expect(t_after(['My dog is called Rex.'], 'Tell me my dog\'s name.'), some('Your dog is called Rex.')).
+expect(t_after(['My dog is called Rex.'], 'Tell me what my dog is called.'), some('Your dog is called Rex.')).
+expect(t_after(['I live in Lisbon.'], 'Remind me where I live.'), some('You live in Lisbon.')).
 % Not facts: a name (aeterna_user.pl's), a feeling, a question, a thing she
 % already knows.
 expect(t_hear('My name is Joey.'), none).
@@ -82,3 +105,7 @@ t_note(Texts, Q, Best) :- aeterna_memory_forget, t_notes(Texts), aeterna_memory_
 t_notes([]).
 t_notes([T|Ts]) :- aeterna_memory_note(T, _), t_notes(Ts).
 t_reading_ok(P, R, ok) :- aeterna_memory_reading_ok(P, R).
+t_partial(Texts, Q, R) :- aeterna_memory_forget, t_notes(Texts), aeterna_memory_note_partial(Q, R).
+t_recall(Told, Recalled, ok) :- aeterna_memory_forget, aeterna_user_forget, t_told(Told), aeterna_memory_recall_ok(Recalled).
+t_told([]).
+t_told([T|Ts]) :- ( aeterna_memory_hear(T, _) -> true ; aeterna_memory_note(T, _) ), t_told(Ts).

@@ -225,6 +225,26 @@ package body Aeterna is
 
    function Learned_Path (Home : String) return String is (Home & "/learned/intellectus.dsc");
 
+   function Learned_Fits (Home : String) return Boolean is
+      use Ada.Directories;
+      P : constant String := Learned_Path (Home);
+      F : Ada.Text_IO.File_Type;
+   begin
+      if not I_Loaded or else not Exists (P) or else not Exists (P & ".model") then
+         return False;
+      end if;
+      Ada.Text_IO.Open (F, Ada.Text_IO.In_File, P & ".model");
+      declare
+         Print : constant String := Ada.Text_IO.Get_Line (F);
+      begin
+         Ada.Text_IO.Close (F);
+         return Print = Intellectus.Network.Learning.Fingerprint (To_String (I_Path));
+      end;
+   exception
+      when others =>
+         return False;
+   end Learned_Fits;
+
    procedure Apply_Learned (Home : String; Applied : out Boolean) is
       use Ada.Directories;
       P : constant String := Learned_Path (Home);
@@ -415,7 +435,9 @@ package body Aeterna is
          Remove (Lessons);
          return Nothing_To_Learn;
       end if;
-      if not Force and then Exists (Learned_Path (Home)) and then Old_Lessons = To_String (Told) then
+      --  Unchanged lessons are learned again only for another model: an
+      --  adapter fits the model it was trained on and no other.
+      if not Force and then Learned_Fits (Home) and then Old_Lessons = To_String (Told) then
          return Already_Learned;
       end if;
       Create_Path (Dir);
@@ -745,6 +767,13 @@ package body Aeterna is
       --  most with the question. Intellectus reads them to answer; its
       --  answer is said only if it holds to them, else the sentence is.
       declare
+         Partial : constant String := Answer ("aeterna_memory_note_partial", [1 => Atom (Input)]);
+      begin
+         if Partial'Length > 0 then
+            return (By_Memory, To_Unbounded_String (Partial));
+         end if;
+      end;
+      declare
          Passage : constant String := Answer ("aeterna_memory_note_passage_text", [1 => Atom (Input)]);
       begin
          if Passage'Length > 0 then
@@ -772,6 +801,21 @@ package body Aeterna is
             return (By_Intellectus, To_Unbounded_String (Own_Words (Input, Read)));
          end if;
       end;
+      --  What Intellectus learned from you, recalled closed-book (its
+      --  reading of the question, with the adapter merged): said only when
+      --  it repeats, word for word, something you told her.
+      --  A request ("Tell me my dog's name.") is not read above: read it
+      --  here, for what was learned.
+      if I_Learned and then Length (I_Reading) = 0 and then Holds ("amem_note_asked", [1 => Atom (Input)]) then
+         Set_Stage (Reading);
+         I_Reading := To_Unbounded_String (Intellectus.Reader.Reading (I_Model, "", Input));
+      end if;
+      if I_Learned and then Length (I_Reading) > 0
+        and then Holds ("aeterna_memory_recall_ok", [1 => Atom (To_String (I_Reading))])
+      then
+         I_Retold := True;
+         return (By_Memory, I_Reading);
+      end if;
       Set_Stage (Reasoning);
       declare
          Verdict : constant String := Answer ("aeterna_isa_reply", [1 => Atom (Input)]);

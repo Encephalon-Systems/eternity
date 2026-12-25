@@ -359,8 +359,26 @@ amem_uncap(A, B) :-
 % her. Fails for any other turn. What was not told is said so.
 aeterna_memory_reply(Input, Reply) :-
     amem_tokens(Input, _, Ws0),
-    ( aeterna_append(Ws, [please], Ws0) -> true ; Ws = Ws0 ),
-    amem_answer(Ws, Reply), !.
+    ( aeterna_append(Ws1, [please], Ws0) -> true ; Ws1 = Ws0 ),
+    ( Ws1 = [please|Ws2] -> true ; Ws2 = Ws1 ),
+    (   amem_answer(Ws2, Reply)
+    ;   amem_request_as_question(Ws2, Ws), amem_answer(Ws, Reply)
+    ), !.
+
+% A request asks what its question asks: "Tell me my dog's name." is "What
+% is my dog's name?"; "Tell me what my dog is called." is "What is my dog
+% called?"; "Remind me where I live." is "Where do I live?".
+amem_request_as_question(Ws0, Ws) :-
+    aeterna_append([V, me], Rest, Ws0), aeterna_memberchk(V, [tell, remind, say]),
+    (   Rest = [W|_], aeterna_memberchk(W, [what, who, where, when, which, how]) -> amem_embedded(Rest, Ws)
+    ;   Rest = [_|_], Ws = [what, is|Rest]
+    ).
+% "what my dog is called" -> "what is my dog called"; "where I live" ->
+% "where do I live".
+amem_embedded([Q|Rest], [Q, Be|Before]) :-
+    aeterna_append(Front, [Be|After], Rest), aeterna_memberchk(Be, [is, are, was]), Front = [_|_], !,
+    aeterna_append(Front, After, Before).
+amem_embedded([Q|Rest], [Q, do|Rest]).
 
 % "What is my favourite colour?"
 amem_answer(Ws, Reply) :-
@@ -788,8 +806,9 @@ amem_note_best(Input, Subj, K, Sentence) :-
     findall(W, ( aeterna_member(_-W-rare, Ws0) ), Rare), aeterna_length(Rare, NR0),
     %  When no word is rare (a single note, or every line names it), all count.
     (   NR0 > 0 -> Ws = Ws0, NR = NR0
-    ;   amem_all_rare(Ws0, Ws), aeterna_length(Ws, NR)
+    ;   amem_all_rare(Ws0, Ws), findall(x, aeterna_member(_-_-rare, Ws), Xs), aeterna_length(Xs, NR)
     ),
+    NR > 0,
     Need is max(1, (NR + 1) // 2),
     findall(Sc-(S-Kk-Se),
             ( aeterna_member(S-Kk-Se-Ss, Lines),
@@ -803,10 +822,12 @@ amem_weights([], _, _, []).
 amem_weights([G|Gs], Lines, NL, [G-W-Kind|Ws]) :-
     amem_df(G, Lines, Df),
     W is log((NL + 1) / (Df + 0.5)),
-    ( Df * 2 =< NL -> Kind = rare ; Kind = common ),
+    %  A word in no line cannot pick one, and does not count toward the
+    %  words a line must match.
+    ( Df =:= 0 -> Kind = absent ; Df * 2 =< NL -> Kind = rare ; Kind = common ),
     amem_weights(Gs, Lines, NL, Ws).
 amem_all_rare([], []).
-amem_all_rare([G-W-_|Xs], [G-W-rare|Ys]) :- amem_all_rare(Xs, Ys).
+amem_all_rare([G-W-K|Xs], [G-W-K1|Ys]) :- ( K == absent -> K1 = absent ; K1 = rare ), amem_all_rare(Xs, Ys).
 
 amem_df(G, Lines, Df) :-
     findall(x, ( aeterna_member(_-_-_-Ss, Lines), once(( aeterna_member(F, G), aeterna_memberchk(F, Ss) )) ), Xs),
@@ -864,9 +885,50 @@ amem_best([S-V|Xs], Best) :- amem_best(Xs, S2-V2), ( S >= S2 -> Best = S-V ; Bes
 % what was given to learn, the best sentence with the ones either side of
 % it (what Intellectus reads), and the best sentence alone (what is quoted).
 aeterna_memory_note_passage(Input, Passage, Best) :-
-    ( amem_question(Input) ; amem_tokens(Input, _, [W|_]), aeterna_memberchk(W, [tell, explain, describe]) ),
+    amem_note_asked(Input),
     amem_note_best(Input, Subj, K, Best),
+    amem_note_answers(Input, Best),
     amem_note_window(Subj, K, Passage), !.
+
+amem_note_asked(Input) :-
+    ( amem_question(Input) ; amem_tokens(Input, _, [W|_]), aeterna_memberchk(W, [tell, explain, describe]) ), !.
+
+% aeterna_memory_note_partial(+Input, -Reply): the best note is about the
+% question's subject but matches nothing else it asks ("When was Martin
+% Luther King born?" with only "Martin Luther King fought for civil
+% rights."): she says what she was told, and that it goes no further.
+aeterna_memory_note_partial(Input, Reply) :-
+    amem_note_asked(Input),
+    amem_note_best(Input, _, _, Best),
+    \+ amem_note_answers(Input, Best), !,
+    amem_no_stop(Best, Bare0),
+    %  "The war ended ..." -> "the war ended ..."; a name keeps its capital
+    %  (one the question also writes with a capital).
+    (   ag_tokens(Bare0, [W|_]), ag_tokens(Input, Ts), aeterna_memberchk(W, Ts) -> Bare = Bare0
+    ;   amem_uncap(Bare0, Bare)
+    ),
+    atomic_list_concat_(['You only told me that ', Bare, '.'], Reply).
+
+% A note answers a question when it matches something the question asks
+% besides its subject (its capitalised words) and generic words; a
+% question asking nothing more ("Who was George Washington?") is answered
+% by any note about the subject.
+amem_note_answers(Input, Best) :-
+    amem_question_groups(Input, Qs),
+    ag_tokens(Input, Ts),
+    findall(L, ( aeterna_member(T, Ts), ag_capital(T), aeterna_lower_atom(T, L0), ag_norm(L0, L) ), Caps),
+    findall(G, ( aeterna_member(G, Qs),
+                 \+ ( aeterna_member(F, G), aeterna_memberchk(F, Caps) ),
+                 \+ ( aeterna_member(F, G), amem_generic(F) ) ), Others),
+    (   Others == [] -> true
+    ;   amem_content_stems(Best, Ss),
+        aeterna_member(G, Others), aeterna_member(F, G), aeterna_memberchk(F, Ss)
+    ), !.
+
+amem_generic(F) :-
+    aeterna_member(W, [happen, happened, know, tell, mean, say, about, thing, things, anything, something,
+                       info, information, more, else, stuff]),
+    ag_norm(W, F), !.
 
 amem_note_window(Subj, K, Passage) :-
     atom_codes(K, Kc), number_codes(N, Kc), Q is N + 1,
@@ -885,6 +947,27 @@ aeterna_memory_reading_ok(Passage, Reading) :-
     ag_tokens(Passage, Pt0), ag_lowers(Pt0, Pt),
     aeterna_sentences(Reading, Rs), Rs \= [],
     amem_runs_of(Rs, Pt), !.
+% aeterna_memory_recall_ok(+Recalled): what Intellectus recalled with no
+% context (from its adapter) is something the user told her: each sentence
+% word for word in one thing she keeps, a note's line or a fact as she says
+% it back ("Your dog is called Rex."), and at least one of three words or
+% more. A reading ("The question asks ...") never is.
+aeterna_memory_recall_ok(Recalled) :-
+    aeterna_sentences(Recalled, Rs), Rs \= [],
+    findall(T, amem_kept_text(T), Ts), Ts \= [],
+    amem_each_kept(Rs, Ts),
+    once(( aeterna_member(R, Rs), ag_tokens(R, [_, _, _|_]) )), !.
+amem_each_kept([], _).
+amem_each_kept([R|Rs], Ts) :-
+    once(( aeterna_member(T, Ts), ag_tokens(T, Pt0), ag_lowers(Pt0, Pt), amem_runs_of([R], Pt) )),
+    amem_each_kept(Rs, Ts).
+amem_kept_text(T) :- aeterna_memory_fact(_, line, _, T).
+amem_kept_text(T) :- aeterna_memory_fact(user, R, V, _), amem_user_sentence(second, R, V, T).
+amem_kept_text(T) :- aeterna_memory_fact(_, R, _, T), R \== line.
+amem_kept_text(T) :- aeterna_memory_fact(S, R, _, _), R == (is), S \== user,
+                     ( amem_topic_reply(S, T) ; amem_topic_entry(S, T) ).
+amem_kept_text(T) :- aeterna_memory_fact(S, R, V, _), R == (is), S \== user, amem_topic_sentence(S, V, T).
+
 amem_runs_of([], _).
 amem_runs_of([R|Rs], Pt) :-
     ag_tokens(R, Rt0), ag_lowers(Rt0, Rt1), amem_drop_lead(Rt1, Rt),

@@ -53,6 +53,9 @@ expect(t_retelling_fits('Known about the Nile crocodile: class Reptilia (reptile
 expect(aeterna_kinds_reply('What types of bears are there?'), some('I know of two kinds: the Brown Bear and the Polar Bear. Ask me about one of them.')).
 expect(aeterna_kinds_reply('How many kinds of eagles do you know?'), some('I know of two kinds: the Bald Eagle and the Golden Eagle. Ask me about one of them.')).
 expect(aeterna_kinds_reply('What kind of animal is a koala?'), none).
+% A word of a name is not a topic: not a definition of "king".
+expect(aeterna_topic_reply('When was Martin Luther King born?'), none).
+expect(aeterna_topic_reply('Tell me about Polar Bears.'), some('A polar bear is a mammal of the order Carnivora and the family Ursidae. It is found in the Arctic and is a carnivore.')).
 expect(aeterna_topic_reply('Any info on bears?'), some('A bear is a large heavy mammal with thick fur and a short tail. Like all mammals, it is warm-blooded and live-bearing.')).
 expect(aeterna_topic_reply('Can you tell me something about polar bears?'), some('A polar bear is a mammal of the order Carnivora and the family Ursidae. It is found in the Arctic and is a carnivore.')).
 expect(aeterna_topic_reply('I\'d like to learn about giraffes.'), some('A giraffe is a tall African mammal with a very long neck and legs. It is a kind of ungulate. Like all mammals, it is warm-blooded and live-bearing.')).

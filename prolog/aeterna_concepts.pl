@@ -279,6 +279,7 @@ aeterna_neighbours('elbow', [part_of-'arm',part_of-'body']).
 aeterna_neighbours('elephant', [isa-'mammal',isa-'animal']).
 aeterna_neighbours('elm', [isa-'tree',isa-'plant']).
 aeterna_neighbours('emotion', [has_kind-'anger',has_kind-'disgust',has_kind-'fear',has_kind-'grief',has_kind-'hate',has_kind-'hope',has_kind-'jealousy',has_kind-'joy',has_kind-'love',has_kind-'pride',has_kind-'sadness',has_property-'abstract',has_property-'felt']).
+aeterna_neighbours('emperor', [isa-'ruler',isa-'person',isa-'human']).
 aeterna_neighbours('engine', [part_of-'car',part_of-'machine',part_of-'vehicle']).
 aeterna_neighbours('engineer', [isa-'person',isa-'human']).
 aeterna_neighbours('enormous', [synonym_of-'big']).
@@ -406,7 +407,7 @@ aeterna_neighbours('hotel', [isa-'building',isa-'structure']).
 aeterna_neighbours('house', [isa-'building',isa-'structure',synonym_of-'home',synonym_of-'dwelling',synonym_of-'residence',has_part-'attic',has_part-'basement',has_part-'bathroom',has_part-'bedroom',has_part-'cellar',has_part-'chimney',has_part-'door',has_part-'fireplace',has_part-'floor',has_part-'garage',has_part-'hallway',has_part-'kitchen',has_part-'porch',has_part-'roof',has_part-'room',has_part-'stair',has_part-'wall',has_part-'window']).
 aeterna_neighbours('house mouse', [isa-'rodent',has_property-'small',has_part-'tail']).
 aeterna_neighbours('huge', [synonym_of-'big',antonym_of-'small']).
-aeterna_neighbours('human', [isa-'primate',isa-'mammal',isa-'animal',has_kind-'actor',has_kind-'adult',has_kind-'artist',has_kind-'baby',has_kind-'baker',has_kind-'boy',has_kind-'brother',has_kind-'carpenter',has_kind-'chef',has_kind-'child',has_kind-'dancer',has_kind-'dentist',has_kind-'doctor',has_kind-'driver',has_kind-'engineer',has_kind-'farmer',has_kind-'father',has_kind-'friend',has_kind-'girl',has_kind-'judge',has_kind-'king',has_kind-'lawyer',has_kind-'man',has_kind-'mechanic',has_kind-'mother',has_kind-'musician',has_kind-'neighbor',has_kind-'nurse',has_kind-'painter',has_kind-'parent',has_kind-'people',has_kind-'person',has_kind-'philosopher',has_kind-'pilot',has_kind-'plumber',has_kind-'president',has_kind-'priest',has_kind-'professor',has_kind-'queen',has_kind-'sailor',has_kind-'scientist',has_kind-'sibling',has_kind-'singer',has_kind-'sister',has_kind-'soldier',has_kind-'stranger',has_kind-'student',has_kind-'teacher',has_kind-'woman',has_kind-'writer',synonym_of-'person',has_property-'intelligent',has_property-'bipedal',has_property-'language-using']).
+aeterna_neighbours('human', [isa-'primate',isa-'mammal',isa-'animal',has_kind-'actor',has_kind-'adult',has_kind-'artist',has_kind-'baby',has_kind-'baker',has_kind-'boy',has_kind-'brother',has_kind-'carpenter',has_kind-'chef',has_kind-'child',has_kind-'dancer',has_kind-'dentist',has_kind-'doctor',has_kind-'driver',has_kind-'emperor',has_kind-'engineer',has_kind-'farmer',has_kind-'father',has_kind-'friend',has_kind-'girl',has_kind-'judge',has_kind-'king',has_kind-'lawyer',has_kind-'man',has_kind-'mechanic',has_kind-'monarch',has_kind-'mother',has_kind-'musician',has_kind-'neighbor',has_kind-'nurse',has_kind-'painter',has_kind-'parent',has_kind-'people',has_kind-'person',has_kind-'philosopher',has_kind-'pilot',has_kind-'plumber',has_kind-'president',has_kind-'priest',has_kind-'professor',has_kind-'queen',has_kind-'sailor',has_kind-'scientist',has_kind-'sibling',has_kind-'singer',has_kind-'sister',has_kind-'soldier',has_kind-'stranger',has_kind-'student',has_kind-'teacher',has_kind-'woman',has_kind-'writer',synonym_of-'person',has_property-'intelligent',has_property-'bipedal',has_property-'language-using']).
 aeterna_neighbours('iguana', [isa-'reptile',isa-'animal']).
 aeterna_neighbours('immobile', [antonym_of-'mobile']).
 aeterna_neighbours('inanimate', [antonym_of-'alive',antonym_of-'animate']).
@@ -526,6 +527,7 @@ aeterna_neighbours('mirror', [part_of-'car']).
 aeterna_neighbours('miserable', [synonym_of-'sad',antonym_of-'happy']).
 aeterna_neighbours('mobile', [antonym_of-'immobile',antonym_of-'stationary']).
 aeterna_neighbours('mollusk', [isa-'invertebrate',isa-'animal',has_kind-'octopus',has_kind-'snail']).
+aeterna_neighbours('monarch', [isa-'ruler',isa-'person',isa-'human']).
 aeterna_neighbours('monday', [isa-'day']).
 aeterna_neighbours('monitor', [part_of-'computer']).
 aeterna_neighbours('monkey', [isa-'primate',isa-'mammal',isa-'animal']).
@@ -603,7 +605,7 @@ aeterna_neighbours('penguin', [isa-'bird',isa-'animal']).
 aeterna_neighbours('people', [isa-'person',isa-'human']).
 aeterna_neighbours('pepper', [isa-'vegetable',isa-'food']).
 aeterna_neighbours('perceive', [has_kind-'glance',has_kind-'glimpse',has_kind-'hear',has_kind-'listen',has_kind-'observe',has_kind-'see',has_kind-'smell',has_kind-'stare',has_kind-'taste',has_kind-'watch']).
-aeterna_neighbours('person', [isa-'human',has_kind-'actor',has_kind-'adult',has_kind-'artist',has_kind-'baby',has_kind-'baker',has_kind-'boy',has_kind-'brother',has_kind-'carpenter',has_kind-'chef',has_kind-'child',has_kind-'dancer',has_kind-'dentist',has_kind-'doctor',has_kind-'driver',has_kind-'engineer',has_kind-'farmer',has_kind-'father',has_kind-'friend',has_kind-'girl',has_kind-'judge',has_kind-'king',has_kind-'lawyer',has_kind-'man',has_kind-'mechanic',has_kind-'mother',has_kind-'musician',has_kind-'neighbor',has_kind-'nurse',has_kind-'painter',has_kind-'parent',has_kind-'people',has_kind-'philosopher',has_kind-'pilot',has_kind-'plumber',has_kind-'president',has_kind-'priest',has_kind-'professor',has_kind-'queen',has_kind-'sailor',has_kind-'scientist',has_kind-'sibling',has_kind-'singer',has_kind-'sister',has_kind-'soldier',has_kind-'stranger',has_kind-'student',has_kind-'teacher',has_kind-'woman',has_kind-'writer',synonym_of-'human',synonym_of-'individual',synonym_of-'somebody']).
+aeterna_neighbours('person', [isa-'human',has_kind-'actor',has_kind-'adult',has_kind-'artist',has_kind-'baby',has_kind-'baker',has_kind-'boy',has_kind-'brother',has_kind-'carpenter',has_kind-'chef',has_kind-'child',has_kind-'dancer',has_kind-'dentist',has_kind-'doctor',has_kind-'driver',has_kind-'emperor',has_kind-'engineer',has_kind-'farmer',has_kind-'father',has_kind-'friend',has_kind-'girl',has_kind-'judge',has_kind-'king',has_kind-'lawyer',has_kind-'man',has_kind-'mechanic',has_kind-'monarch',has_kind-'mother',has_kind-'musician',has_kind-'neighbor',has_kind-'nurse',has_kind-'painter',has_kind-'parent',has_kind-'people',has_kind-'philosopher',has_kind-'pilot',has_kind-'plumber',has_kind-'president',has_kind-'priest',has_kind-'professor',has_kind-'queen',has_kind-'sailor',has_kind-'scientist',has_kind-'sibling',has_kind-'singer',has_kind-'sister',has_kind-'soldier',has_kind-'stranger',has_kind-'student',has_kind-'teacher',has_kind-'woman',has_kind-'writer',synonym_of-'human',synonym_of-'individual',synonym_of-'somebody']).
 aeterna_neighbours('petal', [part_of-'flower']).
 aeterna_neighbours('philosopher', [isa-'person',isa-'human']).
 aeterna_neighbours('phone', [isa-'device',isa-'artifact',has_part-'battery',has_part-'charger',has_part-'screen',has_part-'speaker']).
@@ -691,7 +693,7 @@ aeterna_neighbours('rose', [isa-'flower',isa-'plant',has_part-'thorn']).
 aeterna_neighbours('rubber', [isa-'material',isa-'substance']).
 aeterna_neighbours('rudder', [part_of-'boat',part_of-'plane']).
 aeterna_neighbours('rugby', [isa-'sport',isa-'game']).
-aeterna_neighbours('ruler', [has_kind-'king',has_kind-'queen']).
+aeterna_neighbours('ruler', [has_kind-'emperor',has_kind-'king',has_kind-'monarch',has_kind-'queen']).
 aeterna_neighbours('run', [isa-'move',has_kind-'dash',has_kind-'gallop',has_kind-'jog',has_kind-'sprint',synonym_of-'sprint',synonym_of-'dash',synonym_of-'jog',synonym_of-'race']).
 aeterna_neighbours('sad', [synonym_of-'unhappy',synonym_of-'sorrowful',synonym_of-'gloomy',synonym_of-'miserable',antonym_of-'happy',antonym_of-'joyful',antonym_of-'cheerful']).
 aeterna_neighbours('sadness', [isa-'emotion',isa-'feeling']).
@@ -1151,6 +1153,7 @@ aeterna_filed('earth').
 aeterna_filed('egg').
 aeterna_filed('elephant').
 aeterna_filed('elm').
+aeterna_filed('emperor').
 aeterna_filed('engineer').
 aeterna_filed('equine').
 aeterna_filed('factory').
@@ -1300,6 +1303,7 @@ aeterna_filed('metal').
 aeterna_filed('microwave').
 aeterna_filed('milk').
 aeterna_filed('mollusk').
+aeterna_filed('monarch').
 aeterna_filed('monday').
 aeterna_filed('monkey').
 aeterna_filed('moon').

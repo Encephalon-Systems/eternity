@@ -39,6 +39,9 @@ package Aeterna is
    --  the fingerprint of the model it was learned on. Apply_Learned adds
    --  it to the model in memory, when it was learned on this model, in
    --  place of any it added before. Not while a reply is worked out.
+   --  Whether learned/ holds an adapter trained on the model now loaded.
+   function Learned_Fits (Home : String) return Boolean;
+
    procedure Apply_Learned (Home : String; Applied : out Boolean);
    function Learned_Applied return Boolean;
 
