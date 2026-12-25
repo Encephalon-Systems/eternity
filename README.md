@@ -78,6 +78,9 @@ ada-prolog. See its README.
 tests/run.sh                              # Prolog ports against the Rust, on both systems
 ```
 
+`tests/run.sh --no-rust` runs only the cases kept in `tests/`, which need no
+Encephalon.
+
 `tests/run.sh` needs the following:
 
 - the Encephalon workspace, at `../../rust/Lexicon-Grammaticae` or set by

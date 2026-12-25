@@ -4,11 +4,22 @@
 # pass on both. The cases come from oracles in the Encephalon workspace
 # (crates/<crate>/examples/eternity_cases.rs), which run the Rust itself.
 #
-#   tests/run.sh
+#   tests/run.sh                          every component
+#   tests/run.sh aeterna_ext cosmos       only these
+#   tests/run.sh --no-rust                only the cases kept in tests/, which
+#                                         need no Encephalon (as CI runs it)
 #   ENCEPHALON=/path/to/Encephalon ADAPROLOG=/path/to/adaprolog SCRYER=scryer-prolog tests/run.sh
 set -eu
 here=$(cd "$(dirname "$0")/.." && pwd)
-root=$(cd "${ENCEPHALON:-$here/../../rust/Lexicon-Grammaticae}" && pwd)
+rust=yes
+if [ "${1:-}" = "--no-rust" ]; then
+    rust=no
+    shift
+else
+    root=$(cd "${ENCEPHALON:-$here/../../rust/Lexicon-Grammaticae}" && pwd)
+fi
+only=$*
+ran=0
 SCRYER=${SCRYER:-scryer-prolog}
 ADAPROLOG=${ADAPROLOG:-adaprolog}
 work=$(mktemp -d)
@@ -19,6 +30,19 @@ status=0
 check() {
     name=$1 crate=$2
     shift 2
+    if [ -n "$only" ]; then
+        case " $only " in *" $name "*) ;; *) return 0 ;; esac
+    fi
+    if [ $rust = no ] && [ "$crate" != "-" ]; then
+        if [ ! -f "$here/tests/${name}_cases.pl" ]; then
+            echo "skip $name: all its cases come from the Rust"
+            ran=$((ran + 1))
+            return 0
+        fi
+        echo "note $name: only its cases in tests/, not the Rust's"
+        crate=-
+    fi
+    ran=$((ran + 1))
     if [ "${crate%%:*}" = "lexi" ]; then
         # Only the cases: loading the lexicon prints to stdout as well.
         (cd "$root" && cargo run --release -q -p lexi --example eternity_aeterna -- "${crate#lexi:}" 2> /dev/null) | grep '^expect(' > "$work/$name.cases.pl"
@@ -37,6 +61,11 @@ check() {
         echo ":- use_module('$work/$name.cases.pl')."
     } > "$work/$name.main.pl"
     want=$(grep -c '^expect(' "$work/$name.cases.pl" || true)
+    if [ "$want" -eq 0 ]; then
+        echo "FAIL $name: no cases"
+        status=1
+        return 0
+    fi
     for runtime in "$SCRYER" "$ADAPROLOG"; do
         out=$(echo "check." | "$runtime" "$work/$name.main.pl" 2>&1 | grep -E 'passed|MISMATCH|rror' || true)
         if echo "$out" | grep -q "^passed($want) failed(0)\$"; then
@@ -62,4 +91,8 @@ check aeterna_turns lexi:turn-cases prolog/unicode.pl prolog/aeterna_data.pl pro
 check aeterna_definitions lexi:def-cases prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_knowledge.pl prolog/aeterna_definitions.pl prolog/aeterna_concepts.pl prolog/aeterna_reason.pl prolog/aeterna_ext.pl tests/aeterna_def_harness.pl
 check aeterna_math lexi:math-cases prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_math.pl
 check aeterna_reason lexi:isa-cases prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_concepts.pl prolog/aeterna_reason.pl
+if [ -n "$only" ] && [ $ran -ne $(echo "$only" | wc -w) ]; then
+    echo "FAIL: not every component of '$only' exists"
+    status=1
+fi
 exit $status
