@@ -10,6 +10,10 @@ Written for this corpus: frames, word lists, idioms and readings in
 `corpus/*.pl`. Nothing in it is copied from a dataset. Licence: GPLv3, as the
 rest of Eternity.
 
+The teacher's word table, `corpus/english_words.pl`, lists nouns, their
+plurals and kinds, verbs and adjectives from Encephalon's own lexicon and
+taxonomy (the same author's, GPLv3), not from any dataset.
+
 ## SNLI (`data/snli.*`)
 
 - Source: The Stanford Natural Language Inference Corpus, version 1.0,

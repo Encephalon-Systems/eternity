@@ -118,6 +118,33 @@ The families cover the phenomena the design lists for Intellectus:
 | `time_references` | Let's meet next Friday. | the coming Friday or the one after |
 | `missing_reference`, `intent` | Did Tom finish it? | 'It' has not been identified |
 
+**The teacher** (2026-12-25). The families above use a few hundred words.
+`corpus/english.pl` teaches plain English over every countable noun Lexi's
+dictionary defines (3,147 of them, with 55 verbs, in
+`corpus/english_words.pl`, written by Encephalon's
+`cargo run --release -p lexi --example eternity_aeterna -- teacher <out.pl> <data dir>`).
+Each noun gives one example of each family, its verb and doer chosen by a
+hash among those that fit (a person writes a letter; nobody waters a
+ladder), and every reading is worked out in Prolog, so it is right by
+construction. The engine validated every sentence shape first, and a verb
+it refused would be left out rather than taught: run first, the check
+refused lend, empty, open, clean and read, which turned out to be two
+engine bugs, fixed the same day.
+
+| Family | Example input | Reading |
+|---|---|---|
+| `english_roles` | The baker mentioned the preschool. Who mentioned the preschool? | The baker. The passage says: "…" |
+| `english_voice` | The spine was discussed by the scientist. Who discussed the spine? | The scientist. The passage says: "…" |
+| `english_polarity` | The teacher did not remember the berth. Did the teacher remember the berth? | No. The passage says: "…" |
+| `english_number` | The strangers notice the noises every day. Who notices the noises? | The strangers. The passage says: "…" |
+| `english_modifiers` | The tall teacher considered the apathy. The short teacher considered the investigation. Who considered the investigation? | The short teacher. The passage says: "…" |
+| `english_absent` | The boy discussed the trailer. Who discussed the playhouse? | The passage does not say. |
+
+A tenth of the nouns, and four verbs (forget, tune, fold, pour), occur in
+held-out examples only (`ie_heldout/1`), and none of them occurs in the rest
+of the corpus, so the held-out set measures English with words training
+never showed: 30,906 training and 13,696 held-out examples.
+
 Who a pronoun refers to is never inferred from a name. It is settled by
 what the sentence says, or reported as unclear.
 
