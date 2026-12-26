@@ -1,0 +1,15 @@
+--  Aeterna in a window, drawn by Tabula. It extends the terminal chat's
+--  project, so only this program needs Tabula (../../tabula) and with it
+--  SDL3, FreeType and fontconfig.
+with "../../tabula/tabula.gpr";
+
+project Aeterna_Window extends "aeterna_chat.gpr" is
+   for Source_Dirs use ("window");
+   for Object_Dir use "obj/window";
+   for Create_Missing_Dirs use "True";
+   for Exec_Dir use "bin";
+   for Main use ("aeterna_window.adb");
+
+   package Compiler renames Aeterna_Chat.Compiler;
+   package Linker renames Aeterna_Chat.Linker;
+end Aeterna_Window;

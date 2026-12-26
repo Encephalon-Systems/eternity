@@ -12,6 +12,7 @@ Sermo, which used to rank her plans and offer small talk, was removed on
 |---|---|
 | `Aeterna` | her rules, hosted: the order she answers in (below) |
 | `Sessions` | the conversation, whatever shows it: what was said, commands, saving, learning, her voice |
+| `Command_List` | the commands both front ends offer |
 | `Turn_Taking` * | messages waiting in line, and asking before anything is erased |
 | `Small_Text` | numbers and names as the chat writes them |
 | `Aeterna_Saves` | save files (`../saves/<name>.aeterna`) |
@@ -73,7 +74,7 @@ beside Eternity.
 
 ```sh
 alr build                        # Alire finds ../../discere, ../../fenestra, ../../ada-prolog
-tools/chat.sh                    # talk to Aeterna
+tools/chat.sh                    # talk to Aeterna on a terminal
 tests/intellectus_parity.sh      # needs the Encephalon checkout and cargo
 bin/test_aeterna ../prolog
 bin/test_saves
@@ -85,7 +86,24 @@ tools/prove.sh                   # needs gnatprove
 python3 tests/windows.py [intellectus.bin]   # the real chat, driven in a terminal
 ```
 
-`tools/chat.sh` passes Encephalon's `experiments/intellectus/intellectus.bin`
+### The window
+
+`window/aeterna_window.adb` is a second front end over `Sessions`, drawn by
+[Tabula](https://github.com/Encephalon-Systems/tabula). It has a project of its
+own, so the terminal chat does not need Tabula, SDL3, FreeType or fontconfig:
+
+```sh
+gprbuild -P aeterna_window.gpr   # Tabula beside Eternity, as the others
+tools/window.sh                  # talk to Aeterna in a window
+```
+
+It has the transcript, the hardware panel, the commands, the saved
+conversations and the questions before erasing, by keyboard or pointer.
+`:fold` and `:time` are the terminal's alone. `AETERNA_WINDOW_TEST` runs it from
+a script and saves pictures (see the top of its source); with
+`SDL_VIDEODRIVER=dummy` that needs no display.
+
+`tools/chat.sh` and `tools/window.sh` pass Encephalon's `experiments/intellectus/intellectus.bin`
 (or `INTELLECTUS`); without it she runs on her rules alone.
 One window writes a conversation at a time (`Save_Locks`): a second window
 starts a new one, knowing what she had been told.

@@ -31,6 +31,7 @@ with Fenestra.Width_Table;  use Fenestra.Width_Table;
 with Aeterna;
 with Hardware;
 with Aeterna_Saves;
+with Command_List;          use Command_List;
 with Sessions;
 with Small_Text;            use Small_Text;
 with Stamps;
@@ -78,26 +79,7 @@ procedure Aeterna_Chat is
    Page     : Positive := 5;  --  the transcript's height at the last draw
    Quit     : Boolean := False;
    I        : Keys.Input;
-   --  The commands, for the list that opens when a line
-   --  starts with a colon. Args: "" (none), " [x]" (optional), " <x>" (needed).
-   type Command_Info is record
-      Name, Args, What : Unbounded_String;
-   end record;
    function "+" (S : String) return Unbounded_String renames To_Unbounded_String;
-   Commands : constant array (Positive range <>) of Command_Info :=
-     [(+":load",   +" [name]", +"choose a saved conversation to continue; with a name, load that one"),
-      (+":save",   +" <name>", +"keep this conversation under a name of your own"),
-      (+":new",    +"",        +"start a new conversation (she still remembers what you told her)"),
-      (+":clear",  +"",        +"empty this conversation, on screen and in its save file"),
-      (+":forget", +"",        +"forget what she remembers about you"),
-      (+":voice",  +" [on|off]", +"turn her voice on or off"),
-      (+":rules",  +" [on|off]", +"off: Intellectus answers alone, unchecked (passage || question to give it a passage)"),
-      (+":read",   +" <file>", +"read a text file for her to keep and answer from"),
-      (+":learn",  +" [fact|file]", +"let Intellectus learn what you told her now, with a bar until it is done (it also learns when you leave); with a fact, teach it first"),
-      (+":why",    +" [n]",    +"show what her last reply rests on; :why 2 for the reply before it"),
-      (+":fold",   +" [on|off]", +"shorten long entries but the latest exchange to two lines each"),
-      (+":time",   +" [form]", +"times in the transcript: minutes, seconds, date or off"),
-      (+":quit",   +"",        +"leave; every conversation is saved as you go")];
    type Index_Array is array (Positive range <>) of Positive;
    --  How the transcript is shown (:fold, :time); for this session only.
    Folded : Boolean := False;

@@ -16,12 +16,12 @@ its language model, Sermo, for that; Eternity has none). v3 also takes reading t
 (SQuAD 2.0): given a passage, it answers a question with the passage's own
 words and quotes them as its evidence.
 
-This directory holds its training corpus. The model, v6.1 (84.2M
+This directory holds its training corpus. The model, v6.1.1 (84.2M
 parameters, 24 layers, d_model 512, a 256-token context, 8-bit weights in
 groups of 64: 87 MB), is trained by Encephalon's `lexi_test`; its weights
 are Encephalon's `experiments/intellectus/intellectus.bin`, run in Ada by
-`chat/` (bit-exact with the Rust). It scores 65.3% exact over every
-held-out family (v3: 49.9%) but loses technical, passive and control to
+`chat/` (bit-exact with the Rust). It scores 67.8% exact over every
+held-out family (v3: 49.9%) but loses passive and control to
 v3; it ships by the owner's decision (26 December 2026). It is independent of Lexi's Sermo, so nothing here comes from Sermo's data (SODA, Topical-Chat,
 OASST1).
 
