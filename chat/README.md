@@ -234,6 +234,11 @@ Then, in order (`Aeterna.Converse`; rules in `../prolog`):
 8. "I don't know" to a question asking for information; else nothing, and
    the chat says so.
 
+Last, when none of these has a reply, a plan the user states ("I am going to
+conduct a test.") is asked about in their own words (`aeterna_intent.pl`).
+With the rules off, an answer in which Intellectus only repeats itself is left
+out, and the chat says so.
+
 It never says its previous reply again. What is exact and what is
 measured against Lexi is in [`../tests/aeterna`](../tests/aeterna/) and
 `../tests/run.sh`.

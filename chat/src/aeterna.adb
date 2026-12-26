@@ -121,6 +121,7 @@ package body Aeterna is
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_math_ext.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_user.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_memory.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_intent.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_typos.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_grammar.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_turns.pl");
@@ -819,6 +820,22 @@ package body Aeterna is
    function Rules_On return Boolean is (Rules_Enabled);
 
    --  Intellectus alone: "passage || question", or the turn by itself.
+   --  Whether Text says the same few words over and over: a model that has
+   --  lost its way goes round until its context is full.
+   function Goes_Round (Text : String) return Boolean is
+      Rounds : constant := 4;
+   begin
+      for Length in 2 .. Integer'Min (80, Text'Length / Rounds) loop
+         for From in Text'First .. Text'Last - Length * Rounds + 1 loop
+            --  Every character the same as the one Length before it.
+            if (for all K in From + Length .. From + Length * Rounds - 1 => Text (K) = Text (K - Length)) then
+               return True;
+            end if;
+         end loop;
+      end loop;
+      return False;
+   end Goes_Round;
+
    function Model_Alone (Input : String) return Response is
       Bar : constant Natural := Ada.Strings.Fixed.Index (Input, "||");
       Ctx : constant String :=
@@ -841,7 +858,10 @@ package body Aeterna is
             Cite ("Passage", Ctx);
          end if;
          return (By_Model, To_Unbounded_String
-                   (if Read'Length > 0 then Read else "(no reading: the prompt does not fit its context)"));
+                   (if Read'Length = 0 then "(no reading: the prompt does not fit its context)"
+                    elsif Goes_Round (Read)
+                    then "(Intellectus lost its way in that one and repeated itself, so its reply is left out.)"
+                    else Read));
       end;
    end Model_Alone;
 
@@ -1171,6 +1191,15 @@ package body Aeterna is
       begin
          if Ack'Length > 0 then
             return Reply_By (By_Memory, Ack, "aeterna_memory_late_ack/2, aeterna_memory.pl");
+         end if;
+      end;
+      --  "I am going to conduct a test.": asked about, when nothing else
+      --  had a reply (aeterna_intent.pl).
+      declare
+         Intent : constant String := Answer ("aeterna_intent_reply", [1 => Atom (Input)]);
+      begin
+         if Intent'Length > 0 and then Intent /= Previous then
+            return Reply_By (By_Rule, Intent, "aeterna_intent_reply/2, aeterna_intent.pl");
          end if;
       end;
       --  A question asking for information that nothing answered is
