@@ -94,6 +94,14 @@ begin
               and then Ada.Strings.Fixed.Index (To_String (Reply ("Jackass.").Text), "insult") > 0
               and then Ada.Strings.Fixed.Index (To_String (Reply ("What is a jackass?").Text), "male donkey") > 0,
               "an insult is answered, not kept, and a jackass is a male donkey");
+      declare
+         Sum    : constant Response := Reply ("What is 17% of 340?");
+         Remark : constant Response := Reply ("You are a jackass.");
+      begin
+         Expect (Sum.Kind = By_Calculation and then Remark.Kind = By_Rule
+                 and then Last_Evidence = "Rule: aeterna_remark_reply/2, aeterna_care.pl",
+                 "a remark's source is its own, not the last reply's");
+      end;
       Forget_User (Everything => True);
       Expect (To_String (Reply ("My dog name is Rex.").Text) = "I'll remember that your dog is called Rex."
               and then Last_Read_As = "that as ""My dog is called Rex.""",

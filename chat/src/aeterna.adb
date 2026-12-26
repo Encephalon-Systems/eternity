@@ -888,7 +888,10 @@ package body Aeterna is
 
    function Converse (Input, Previous : String; Misses : in out Natural) return Response is
    begin
+      --  Nothing of the last reply's: its source is not this one's.
       I_Read_As := Null_Unbounded_String;
+      I_Retold := False;
+      Clear_Evidence;
       --  Someone in danger, or a loss, before anything else, and with the
       --  rules off too: no plan or model answers these (aeterna_care.pl).
       --  "passage || question" is a text to read, not something said.
@@ -901,7 +904,9 @@ package body Aeterna is
          begin
             if Care'Length > 0 then
                Set_Stage (Done);
-               return (By_Rule, To_Unbounded_String (Care));
+               return Reply_By (By_Rule, Care,
+                                (if First'Length > 0 then "aeterna_care_reply/2, aeterna_care.pl"
+                                 else "aeterna_care_followup/3, aeterna_care.pl"));
             end if;
          end;
       end if;
@@ -915,7 +920,7 @@ package body Aeterna is
       begin
          if Remark'Length > 0 then
             Set_Stage (Done);
-            return (By_Rule, To_Unbounded_String (Remark));
+            return Reply_By (By_Rule, Remark, "aeterna_remark_reply/2, aeterna_care.pl");
          end if;
       end;
       Set_Stage (Rules);
