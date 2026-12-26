@@ -42,7 +42,7 @@ Sermo, which used to rank Aeterna's plans and offer small talk, was removed on
 
 ## Proved in SPARK
 
-The units marked * are in SPARK, and `tools/prove.sh` (gnatprove 15) proves
+The units marked * are in SPARK, and `tools/prove.sh` (gnatprove 15 or 16) proves
 every check in them, with nothing assumed or left out:
 
 - none of them can raise a run-time error (an index out of range, an
