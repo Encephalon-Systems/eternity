@@ -1,4 +1,4 @@
-% Hand-written cases for aeterna_ext.pl (Lexi has no oracle for her wording).
+% Hand-written cases for aeterna_ext.pl (Lexi has no oracle for its wording).
 expect(aeterna_rule_reply('Who are you?'), some('I\'m Aeterna. My rules are written in Prolog and Ada, and they answer you. So far I can talk about what you tell me, about animals, and about words.')).
 expect(aeterna_rule_reply('What are you?'), some('I\'m Aeterna. My rules are written in Prolog and Ada, and they answer you. So far I can talk about what you tell me, about animals, and about words.')).
 expect(aeterna_rule_reply('What are you up to?'), none).
@@ -60,7 +60,7 @@ expect(t_retelling_fits('A boat is a small vessel for travel on water. Like all 
 expect(t_retelling_fits('Known about the Nile crocodile: class Reptilia (reptile), order Crocodylia, family Crocodylidae; continents: Africa; habitats: river, lake, swamp; diet: carnivore.', 'Where do Nile crocodiles live?', 'The Nile crocodile lives in Africa, in rivers, lakes and swamps.'), some(yes)).
 expect(t_retelling_fits('Known about the Nile crocodile: class Reptilia (reptile), order Crocodylia, family Crocodylidae; continents: Africa; habitats: river, lake, swamp; diet: carnivore.', 'Where do Nile crocodiles live?', 'The Nile crocodile eats plants.'), none).
 % However a question is worded: the kinds of a thing, and any question or
-% request naming something she knows; not "it", the user, or a taste.
+% request naming something it knows; not "it", the user, or a taste.
 expect(aeterna_kinds_reply('What types of bears are there?'), some('I know of two kinds: the Brown Bear and the Polar Bear. Ask me about one of them.')).
 expect(aeterna_kinds_reply('How many kinds of eagles do you know?'), some('I know of two kinds: the Bald Eagle and the Golden Eagle. Ask me about one of them.')).
 expect(aeterna_kinds_reply('What kind of animal is a koala?'), none).

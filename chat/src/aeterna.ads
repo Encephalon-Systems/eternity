@@ -1,15 +1,15 @@
 --  Aeterna: the Eternity Edition's assistant (Encephalon's is Lexi).
 --
---  Her rules are Prolog (eternity/prolog/*.pl, run in-process by
---  ada-prolog), and they decide and word every reply. Intellectus, her
+--  Its rules are Prolog (eternity/prolog/*.pl, run in-process by
+--  ada-prolog), and they decide and word every reply. Intellectus, its
 --  comprehension model, reads questions, and words some answers anew. In
 --  order:
 --
---  1. arithmetic, what she remembers of the user, her tastes, who she is
---     and what she can do, by rule;
+--  1. arithmetic, what it remembers of the user, its tastes, what it is
+--     and what it can do, by rule;
 --  2. a question Intellectus reads, answered by the rules from what the
 --     reading names;
---  3. the is-a reasoner, then what she knows (the zoology pack and Lexi's
+--  3. the is-a reasoner, then what it knows (the zoology pack and Lexi's
 --     dictionary);
 --  4. a PLAN built from the turn's own words that fits it, the plans
 --     carrying most of the turn first, in the rules' own order
@@ -27,12 +27,12 @@ package Aeterna is
    --  user's. The message names the rule and the error.
    Rule_Error : exception;
 
-   --  Load her rules: unicode.pl, aeterna_data.pl and aeterna.pl from
+   --  Load its rules: unicode.pl, aeterna_data.pl and aeterna.pl from
    --  Prolog_Dir (eternity/prolog). Call once.
    procedure Start (Prolog_Dir : String);
 
-   --  Intellectus, her comprehension model (chat/src/intellectus.ads): load
-   --  its weights to make it read her questions. The rules answer what its
+   --  Intellectus, its comprehension model (chat/src/intellectus.ads): load
+   --  its weights to make it read the user's questions. The rules answer what its
    --  reading names (aeterna_intellectus_rules.pl).
    procedure Load_Intellectus (Path : String);
 
@@ -49,7 +49,7 @@ package Aeterna is
    procedure Apply_Learned (Home : String; Applied : out Boolean);
    function Learned_Applied return Boolean;
 
-   --  Start aeterna_learn in the background on what the user has told her
+   --  Start aeterna_learn in the background on what the user has told it
    --  (aeterna_memory_lessons). Without Force, not when it has learned
    --  exactly these lessons already. With nothing told, the learned file
    --  is removed, so what was forgotten is unlearned too. One learner at a
@@ -65,12 +65,12 @@ package Aeterna is
    end record;
    function Learning_Status (Home : String) return Learning_State;
 
-   --  Hear Text as something to remember (aeterna_memory_hear): her
-   --  acknowledgement, or "" when it is not a fact she can keep.
+   --  Hear Text as something to remember (aeterna_memory_hear): its
+   --  acknowledgement, or "" when it is not a fact it can keep.
    function Teach (Text : String) return String;
 
    --  Keep Text word for word, a sentence at a time (aeterna_memory_note):
-   --  for what her rules cannot read as a fact, and for text files. Her
+   --  for what its rules cannot read as a fact, and for text files. Its
    --  acknowledgement, or "" when there was no sentence in it.
    function Keep_Text (Text : String) return String;
 
@@ -109,7 +109,7 @@ package Aeterna is
    function Inference_Seconds return Duration;
    function Last_Inference return Duration;
 
-   --  What she remembers of the user (aeterna_user.pl), for the save file:
+   --  What it remembers of the user (aeterna_user.pl), for the save file:
    --  a name given as "My name is …" (Memory, kept across conversations) or
    --  in an introduction (Intro, this conversation's). "" when none.
    type Name_Kind is (Memory, Intro);
@@ -119,7 +119,7 @@ package Aeterna is
    --  this conversation's introduction.
    procedure Forget_User (Everything : Boolean);
 
-   --  What the user told her (aeterna_memory.pl), for the save file: each
+   --  What the user told it (aeterna_memory.pl), for the save file: each
    --  fact as Subject, Relation, Value and its entry. Kept across
    --  conversations, as the name given as "My name is ..." is.
    type Fact is record
@@ -129,7 +129,7 @@ package Aeterna is
    function Facts return Fact_Lists.Vector;
    procedure Restore_Fact (F : Fact);
 
-   --  The reply to a question about who she is, or "".
+   --  The reply to a question about what it is, or "".
    function Identity_Reply (Input : String) return String;
 
    ------------------------------------------------------------- plans
@@ -155,11 +155,11 @@ package Aeterna is
 
    ---------------------------------------------------------- a turn
 
-   --  The plans she would say, in order: the tier that carries the most of
+   --  The plans it would say, in order: the tier that carries the most of
    --  the turn, in the rules' own order.
    function Chosen (Input : String) return Plan_Vectors.Vector;
 
-   --  By_Document: from a text the user gave her (:read, :learn).
+   --  By_Document: from a text the user gave it (:read, :learn).
    type Reply_Kind is (By_Rule, By_Calculation, By_Memory, By_Document, By_Intellectus, By_Reasoning, By_Knowledge, By_Plan,
                        By_Model, Silent);
 
@@ -175,13 +175,13 @@ package Aeterna is
       Text : Unbounded_String;
    end record;
 
-   --  Who she is, else the first plan that fits (the plan machinery ported
+   --  What it is, else the first plan that fits (the plan machinery ported
    --  from Lexi's sermo_reply).
    function Respond (Input : String) return Response;
 
-   --  What she says in a conversation (see the top of this file).
-   --  Previous is her last reply, never said twice. Misses counts the
-   --  questions she has admitted not knowing (start at 0).
+   --  What it says in a conversation (see the top of this file).
+   --  Previous is its last reply, never said twice. Misses counts the
+   --  questions it has admitted not knowing (start at 0).
    function Converse (Input, Previous : String; Misses : in out Natural) return Response;
 
    --  Where Converse is, for a progress display drawn by another task while
@@ -192,7 +192,7 @@ package Aeterna is
    function Stage_Label (S : Stage) return String is
      (case S is
         when Idle      => "Ready",
-        when Rules     => "Checking her rules",
+        when Rules     => "Checking the rules",
         when Reading   => "Intellectus is reading the question",
         when Fetching  => "Fetching from the knowledge base",
         when Reasoning => "Reasoning over the taxonomy",

@@ -154,7 +154,7 @@ def no_folder():
     open(home + '/transcripts', 'w').write('x')
     a = Chat(home)
     a.say('What is 2 plus 2?', '2 + 2 = 4')
-    yield 'she starts and answers without a saves folder', not a.dead and b'2 + 2 = 4' in a.out
+    yield 'it starts and answers without a saves folder', not a.dead and b'2 + 2 = 4' in a.out
     a.say(':save here', 'no saves folder')
     yield 'and says nothing is kept', b'saves folder cannot be used' in a.out and b'There is no saves folder' in a.out
     yield 'and leaves cleanly', a.quit() == 0
@@ -236,7 +236,7 @@ def erasing():
     a = Chat(home)
     a.say('My dog is called Rex.', 'your dog is called Rex')
     a.send(':forget\r')
-    asked = a.shows('FORGET WHAT YOU TOLD HER')
+    asked = a.shows('FORGET WHAT YOU TOLD AETERNA')
     a.send('\r'), a.send(PASTE + 'y' + PASTED), a.send('n')
     a.say('What is my dog called?', 'Your dog is called Rex.')
     yield ':forget asks, and No keeps everything', asked and 'Your dog is called Rex.' in saved(home)
@@ -273,12 +273,12 @@ def in_line():
     a.wait(lambda: '3 + 3 = 6' in saved(home), 60)
     text = saved(home)
     order = [text.find(t) for t in ('Done slowly.', '\tWhat is 2 plus 2?', '2 + 2 = 4', '\tWhat is 3 plus 3?', '3 + 3 = 6')]
-    yield 'messages sent while she answers wait in line, and show', not early and waiting == 3
+    yield 'messages sent while it answers wait in line, and show', not early and waiting == 3
     yield 'Esc takes the last one back', taken == ['What is 4 plus 4?'] and '4 + 4' not in text
     yield 'the rest are answered in their order', -1 not in order and order == sorted(order)
     a.send(''.join(f'word{i} ' for i in range(3)), .3)
     a.send(ESC)
-    a.say(':read ../README.md', 'She has read')
+    a.say(':read ../README.md', 'Aeterna has read')
     for _ in range(14):
         a.say('What is 2 plus 2?', 'nothing to wait for', .5)
     a.send(UP * 3)
@@ -326,7 +326,7 @@ def learners(home):
 
 def forgetting():
     """One learner at a time, however fast :learn comes again; and :forget
-    unlearns: nothing she was told stays on the disk."""
+    unlearns: nothing it was told stays on the disk."""
     home = new('forgetting')
     a = Chat(home, '../prolog', sys.argv[1])
     try:
@@ -337,7 +337,7 @@ def forgetting():
         a.send('y', 2)
         left = [f for f in glob.glob(home + '/learned/*')]
         yield ':forget ends the learner and deletes its lessons', not learners(home) and left == []
-        yield 'and she goes on', a.say('What is 6 times 7?', '42')
+        yield 'and it goes on', a.say('What is 6 times 7?', '42')
         a.quit()
         yield 'nothing is learned on leaving', not learners(home)
     finally:

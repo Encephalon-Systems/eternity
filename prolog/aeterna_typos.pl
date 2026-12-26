@@ -9,12 +9,12 @@
 %
 % A guess can be wrong, so few are made. A word is touched only when
 %   - it is in no dictionary (aeterna_word/3, 223,000 words with their
-%     inflections and many names), and not in anything the user told her;
+%     inflections and many names), and not in anything the user told it;
 %   - it has no capital letter, unless it begins the turn: a strange word
 %     with a capital is a name;
 %   - exactly one known word is the best within one slip: two letters
 %     swapped, one left out, doubled, added or mistyped;
-%   - in a statement ("My dgo is called Rex."), which she would keep, that
+%   - in a statement ("My dgo is called Rex."), which it would keep, that
 %     word is one of the everyday ones in aty_core/1, and it is not a name
 %     being given ("called ...", "named ...", "my name is ...").
 % The host says what was changed, and uses the turn as typed when the
@@ -122,7 +122,7 @@ aty_short(wat, what).               aty_short(tommorow, tomorrow).
 aty_short(definately, definitely).  aty_short(favrite, favourite).
 aty_short(birfday, birthday).       aty_short(wensday, wednesday).
 
-% Her own names, and any word of what the user told her.
+% Its own names, and any word of what the user told it.
 aty_told(W) :- aeterna_memberchk(W, [aeterna, intellectus, encephalon, lexi]), !.
 aty_told(W) :-
     (   aeterna_memory_fact(_, R, V, Said), aeterna_member(T, [Said, V, R])
@@ -160,7 +160,7 @@ aty_letter(L) :- atom_codes(abcdefghijklmnopqrstuvwxyz, Ls), aeterna_member(L, L
 aty_vowel(L) :- atom_codes(aeiou, Ls), aeterna_memberchk(L, Ls).
 
 % What a slip may be read as, the likeliest first. In a statement only the
-% everyday words; in a question also what she can define, and its forms.
+% everyday words; in a question also what it can define, and its forms.
 aty_known(X, _, 0) :- aty_core(X), !.
 aty_known(X, question, T) :-
     aeterna_word(X, Class, _),

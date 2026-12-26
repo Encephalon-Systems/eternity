@@ -2,30 +2,30 @@
 % (crates/lexi/src/answer/conversation.rs and answer/mod.rs dont_know),
 % which the plan machinery port (aeterna.pl) does not cover:
 %
-%   * who she is, asked in any of Lexi's identity phrasings;
-%   * what she can do;
+%   * what it is, asked in any of Lexi's identity phrasings;
+%   * what it can do;
 %   * an honest admission when a question reaches nothing that can answer
 %     it. Lexi names what it CAN do the first time only, and varies the
 %     wording after that; so does Aeterna.
 %
-% The wording is Aeterna's own, because her abilities are not Lexi's. It is
+% The wording is Aeterna's own, because its abilities are not Lexi's. It is
 % gathered here, in aeterna_says/2, so it can be changed in one place.
 % One deliberate difference: Lexi matches "what are you" anywhere, so "What
 % are you up to?" gets its identity; here it counts only at the end of the
 % question. Requires aeterna.pl. Tests: tests/aeterna_ext_cases.pl.
 
-aeterna_says(about_her_reading,
+aeterna_says(about_self_reading,
     'My rules are written in Prolog and Ada, and they answer you; a language model, Intellectus, reads your questions. So far I can talk about what you tell me, about animals, and about words.').
-aeterna_says(about_her_rules_only,
+aeterna_says(about_self_rules_only,
     'My rules are written in Prolog and Ada, and they answer you. So far I can talk about what you tell me, about animals, and about words.').
-aeterna_says(how_she_is, 'I\'m doing well, thanks. How are you?').
+aeterna_says(how_it_is, 'I\'m doing well, thanks. How are you?').
 aeterna_says(what_is_new, 'Not much. I\'m here to talk. What\'s new with you?').
 aeterna_says(ready_to_talk, 'Of course. What would you like to talk about?').
 aeterna_says(understanding,
     'In my way. Intellectus reads what you write, and my rules answer from what I know. I don\'t understand things the way a person does, so if I get something wrong, say so.').
 aeterna_says(model_does_not_talk,
     'A little. Intellectus reads your questions, and it may say what I looked up in its own words, but only when my rules have checked that it adds nothing the entry does not say. My rules work out every answer.').
-aeterna_says(where_she_is,
+aeterna_says(where_it_is,
     'I\'m a program running on this computer, so I can\'t see where I am.').
 aeterna_says(abilities,
     'So far I can talk with you about yourself: your name, how you are, what you like doing and your news. I can also work out arithmetic and dates, say what words mean, and tell you about animals: ask me what a gorilla is.').
@@ -35,34 +35,34 @@ aeterna_says(dont_know(0), 'I\'m afraid I don\'t know.').
 aeterna_says(dont_know(1), 'I don\'t know that one.').
 aeterna_says(dont_know(2), 'That one is beyond me, I\'m afraid.').
 
-% aeterna_rule_reply(+Input, -Reply): her own rules, before any plan.
+% aeterna_rule_reply(+Input, -Reply): its own rules, before any plan.
 aeterna_rule_reply(Input, Reply) :-
     aeterna_words(Input, Ws),
-    aeterna_asks_who_she_is(Ws), !,
+    aeterna_asks_what_it_is(Ws), !,
     (   aeterna_identity(Input, Base) -> true
     ;   aeterna_name(N), atomic_list_concat_(['I\'m ', N, '.'], Base)
     ),
-    aeterna_about_her(Which),
+    aeterna_about_self(Which),
     aeterna_says(Which, About),
     atomic_list_concat_([Base, ' ', About], Reply).
 aeterna_rule_reply(Input, Reply) :-
     aeterna_words(Input, Ws),
-    aeterna_asks_if_she_understands(Ws), !,
+    aeterna_asks_if_it_understands(Ws), !,
     aeterna_says(understanding, Reply).
 aeterna_rule_reply(Input, Reply) :-
     aeterna_words(Input, Ws),
-    aeterna_asks_if_her_model_talks(Ws), !,
+    aeterna_asks_if_its_model_talks(Ws), !,
     aeterna_says(model_does_not_talk, Reply).
 aeterna_rule_reply(Input, Reply) :-
     aeterna_words(Input, Ws),
-    aeterna_asks_where_she_is(Ws), !,
-    aeterna_says(where_she_is, Reply).
+    aeterna_asks_where_it_is(Ws), !,
+    aeterna_says(where_it_is, Reply).
 aeterna_rule_reply(Input, Reply) :-
     aeterna_words(Input, Ws),
-    aeterna_asks_what_she_does(Ws), !,
+    aeterna_asks_what_it_does(Ws), !,
     aeterna_says(abilities, Reply).
 
-aeterna_asks_who_she_is(Ws) :-
+aeterna_asks_what_it_is(Ws) :-
     (   aeterna_has_phrase(Ws, [who, are, you])
     ;   aeterna_has_phrase(Ws, ['who\'re', you])
     ;   aeterna_has_phrase(Ws, [your, name])
@@ -80,8 +80,8 @@ aeterna_asks_who_she_is(Ws) :-
     ), !.
 
 % "Do you understand me?", "Do you understand what I say?" (Lexi answers it
-% the same way: in her way, and not as a person does).
-aeterna_asks_if_she_understands(Ws) :-
+% the same way: in its way, and not as a person does).
+aeterna_asks_if_it_understands(Ws) :-
     (   Ws = [do, you, understand]
     ;   Ws = [do, you, understand, me]
     ;   Ws = [can, you, understand, me]
@@ -90,7 +90,7 @@ aeterna_asks_if_she_understands(Ws) :-
     ), !.
 
 % "Can your language model talk to me directly?", "Does Intellectus speak?"
-aeterna_asks_if_her_model_talks(Ws) :-
+aeterna_asks_if_its_model_talks(Ws) :-
     (   aeterna_has_phrase(Ws, [language, model])
     ;   aeterna_memberchk(intellectus, Ws)
     ),
@@ -99,7 +99,7 @@ aeterna_asks_if_her_model_talks(Ws) :-
 
 % "Where are you?", "Do you know where you are?": at the end only, so
 % "Where are you from?" and "Where are you going?" are not taken for it.
-aeterna_asks_where_she_is(Ws) :-
+aeterna_asks_where_it_is(Ws) :-
     (   aeterna_append(_, [where, are, you], Ws)
     ;   aeterna_append(_, ['where\'re', you], Ws)
     ;   aeterna_append(_, [where, you, are], Ws)
@@ -107,15 +107,15 @@ aeterna_asks_where_she_is(Ws) :-
     ), !.
 
 % Whether Intellectus is loaded: set by the host (Aeterna.Load_Intellectus),
-% so who she says she is stays true with it off.
+% so what it says it is stays true with it off.
 :- dynamic(aeterna_intellectus_on/0).
 aeterna_set_intellectus(on) :- retractall(aeterna_intellectus_on), assertz(aeterna_intellectus_on).
 aeterna_set_intellectus(off) :- retractall(aeterna_intellectus_on).
 
-% Who she says she is names Intellectus when it is loaded.
-aeterna_about_her(Which) :-
-    (   aeterna_intellectus_on -> Which = about_her_reading
-    ;   Which = about_her_rules_only
+% What it says it is names Intellectus when it is loaded.
+aeterna_about_self(Which) :-
+    (   aeterna_intellectus_on -> Which = about_self_reading
+    ;   Which = about_self_rules_only
     ).
 
 % aeterna_social_stock(+Input, -Reply): a plain reply to a social question.
@@ -134,10 +134,10 @@ aeterna_social_stock(Input, Reply) :-
                            [you, there]]),
         aeterna_has_phrase(Ws, P)
     ->  aeterna_says(ready_to_talk, Reply)
-    ;   aeterna_says(how_she_is, Reply)
+    ;   aeterna_says(how_it_is, Reply)
     ).
 
-aeterna_asks_what_she_does(Ws) :-
+aeterna_asks_what_it_does(Ws) :-
     (   aeterna_has_phrase(Ws, [what, can, you, do])
     ;   aeterna_has_phrase(Ws, [what, do, you, do])
     ;   aeterna_has_phrase(Ws, [how, can, you, help])
@@ -153,7 +153,7 @@ aeterna_has_phrase(Ws, P) :- aeterna_append(_, Rest, Ws), aeterna_append(P, _, R
 aeterna_dont_know(1, Reply) :- !, aeterna_says(dont_know_first, Reply).
 aeterna_dont_know(N, Reply) :- integer(N), N > 1, K is N mod 3, aeterna_says(dont_know(K), Reply).
 
-% ------------------------------------------------------- what she knows
+% ------------------------------------------------------- what it knows
 %
 % "What is a gorilla?", "What are lions?", "Do you know what an orca is?",
 % "Tell me about koalas." Two sources, in this order:
@@ -170,7 +170,7 @@ aeterna_dont_know(N, Reply) :- integer(N), N > 1, K is N mod 3, aeterna_says(don
 %
 % aeterna_knowledge_replies(+Input, -Replies): the same facts in each
 % wording (the host says the first). Fails when the turn asks about
-% nothing she knows.
+% nothing it knows.
 
 aeterna_knowledge_replies(Input, Replies) :-
     aeterna_words(Input, Ws),
@@ -209,7 +209,7 @@ aeterna_entry_of(Ws, Entry) :-
     aeterna_hyphened(Ws, W), aeterna_entry(W, Entry), !.
 
 % aeterna_followup_replies(+Previous, +Input, -Replies): "Brown bear." after
-% she listed the kinds she knows and asked which one.
+% it listed the kinds it knows and asked which one.
 % Also straight after one of them was described ("Polar bear." then
 % "Brown bear."): the offer still stands.
 aeterna_followup_replies(Previous, Input, Replies) :-
@@ -228,7 +228,7 @@ aeterna_followup_replies(Previous, Input, Replies) :-
 
 % What may stand before the kind chosen: "Let's start with", "I'd like to
 % hear about". "My neighbour has a polar bear" and "I like the polar bear"
-% end in a kind too, but tell her something and choose nothing.
+% end in a kind too, but tell it something and choose nothing.
 aeterna_choosing(Front) :-
     \+ ( aeterna_member(W, Front), \+ aeterna_choosing_word(W, Front) ).
 
@@ -460,7 +460,7 @@ aeterna_length([_|T], N) :- aeterna_length(T, M), N is M + 1.
 
 % ------------------------------------------------- which questions are which
 %
-% A SOCIAL question addressed to her ("How are you?") gets a stock reply
+% A SOCIAL question addressed to it ("How are you?") gets a stock reply
 % (aeterna_social_stock/2) or none; an INFORMATION question nothing answered
 % is admitted (aeterna_dont_know/2); any other question (a request, an
 % offer) gets no reply.
@@ -521,7 +521,7 @@ aeterna_retelling_fits(Entry, Question, Retold) :-
     aeterna_length(Rt, NR), aeterna_length(Et, NE), NR =< 2 * NE + 12, !.
 
 % aeterna_conversation_fits(+Earlier, +Turn, +Reply): one question, at most
-% twenty words, no number, no "I" or "we" (she must not invent a life), and
+% twenty words, no number, no "I" or "we" (it must not invent a life), and
 % no name the conversation did not use.
 aeterna_conversation_fits(Earlier, Turn, Reply) :-
     atom_codes(Reply, Cs0), aeterna_trim(Cs0, Cs),
@@ -584,9 +584,9 @@ ag_allowed(W) :- aeterna_memberchk(W,
 
 % ---------------------------------------------- however a question is worded
 %
-% Her frames ("what is X", "tell me about X", ...) are tried first. These
+% Its frames ("what is X", "tell me about X", ...) are tried first. These
 % catch what they miss: questions about the KINDS of a thing, and, last of
-% all, any question or request that names something she knows.
+% all, any question or request that names something it knows.
 
 % aeterna_kinds_reply(+Input, -Reply): "What types of bears are there?",
 % "How many kinds of eagles do you know?", "Name some sorts of sharks.",
@@ -656,14 +656,14 @@ aeterna_kinds_listed(C, Ks, Reply) :-
 
 % aeterna_topic_reply(+Input, -Reply): the last resort before "I don't know
 % that one". A question ("...?") or a request ("tell me something about
-% bears") that names a thing she knows gets what she knows about it, however
+% bears") that names a thing it knows gets what Aeterna knows about it, however
 % it is worded. The thing must be an animal of the zoology pack or a
 % concrete thing (an organism, artifact, substance or food in the taxonomy,
 % or a dictionary noun the taxonomy does not hold: "an aardvark is ..."),
 % so "What day is it?" is not answered with a definition of "day". When the
-% question asked something more ("Are bears dangerous?"), she says she
-% cannot answer that, then what she knows. Not for a question about the
-% user, about her, or about "it" or "this": what those mean is not hers to
+% question asked something more ("Are bears dangerous?"), it says it
+% cannot answer that, then what it knows. Not for a question about the
+% user, about it, or about "it" or "this": what those mean is not its business to
 % guess.
 aeterna_topic_reply(Input, Reply) :-
     aeterna_words(Input, Ws),
@@ -725,7 +725,7 @@ aeterna_you_only_asking(Ws) :-
               After = [V|_], aeterna_memberchk(V, [know, tell, explain, describe, give, say, show, teach,
                                                    name, list, share, think]) ) ).
 
-% The longest run of words naming something she knows (at most three), the
+% The longest run of words naming something it knows (at most three), the
 % first such run when two are as long; Rest is the turn without it.
 aeterna_topic(Ws, Thing, Rest) :-
     aeterna_member(N, [3, 2, 1]),

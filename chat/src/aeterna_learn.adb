@@ -258,7 +258,7 @@ procedure Aeterna_Learn is
    end Learn;
 
 begin
-   --  The safeguards: she acts in the user's space only, never as root.
+   --  The safeguards: it acts in the user's space only, never as root.
    if Safeguards.As_Root then
       Ada.Text_IO.Put_Line ("Aeterna does not run as root.");
       Set_Exit_Status (Failure);

@@ -235,8 +235,8 @@ ar_reverse_([X|Xs], A, R) :- ar_reverse_(Xs, [X|A], R).
 
 % aeterna_isa_reply(+Input, -Reply): answer/thinking.rs's is-X-a-Y routes.
 % Lexi answers every such question; Aeterna answers when the verdict is Yes
-% or No, or when she knows both words (then "I don't know either way" says
-% something). Otherwise the turn goes on to her other rules, so "Are you
+% or No, or when it knows both words (then "I don't know either way" says
+% something). Otherwise the turn goes on to its other rules, so "Are you
 % okay?" is not read as a question about concepts.
 aeterna_isa_reply(Input, Reply) :-
     atom_codes(Input, Cs0), aeterna_lower_codes(Cs0, Cs1), aeterna_curly(Cs1, Cs2),

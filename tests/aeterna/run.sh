@@ -1,7 +1,7 @@
 #!/bin/sh
 # Aeterna's plan rules against Lexi's: the same turns through Encephalon's
 # plan rules (crates/lexi/examples/eternity_aeterna.rs, plan-cases) and
-# through hers (prolog/aeterna.pl, hosted by chat/bin/aeterna_oracle).
+# through Aeterna's (prolog/aeterna.pl, hosted by chat/bin/aeterna_oracle).
 #
 #   tests/aeterna/run.sh
 #

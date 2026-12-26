@@ -4,7 +4,7 @@
 --
 --     aeterna_window <eternity/prolog> [intellectus.bin]   (tools/window.sh finds both)
 --
---  Enter or Submit sends, and while she is answering puts the message in
+--  Enter or Submit sends, and while it is answering puts the message in
 --  line; Up brings back earlier messages; Page Up/Down and the wheel scroll;
 --  a colon lists the commands; Ctrl+V pastes. Esc steps back, as in
 --  aeterna_chat, and leaves when pressed twice; closing the window leaves.
@@ -220,7 +220,7 @@ procedure Aeterna_Window is
                E : constant Sessions.Said := Sessions.Item (I);
             begin
                Items (I) := (Kind => (if Sessions.By (E) = Sessions.User then User
-                                      elsif Sessions.By (E) = Sessions.She then Reply else Note),
+                                      elsif Sessions.By (E) = Sessions.Assistant then Reply else Note),
                              Time => E.Stamp (1 .. 5), Name => E.Tag, Text => E.Body_Text);
             end;
          else
@@ -343,11 +343,11 @@ procedure Aeterna_Window is
       elsif Asked = This_Conversation then
          Draw_Question ("CLEAR THIS CONVERSATION",
                         "Everything in it goes, from the screen and from its save file. This cannot be undone." & ASCII.LF
-                        & "She still remembers what you told her about yourself.",
+                        & "Aeterna still remembers what you told it about yourself.",
                         "Clear it (Y)", "Keep it (Esc)");
       else
-         Draw_Question ("FORGET WHAT YOU TOLD HER",
-                        "Your name goes, and what she kept from you: " & Trimmed (Sessions.Remembered)
+         Draw_Question ("FORGET WHAT YOU TOLD AETERNA",
+                        "Your name goes, and what Aeterna kept from you: " & Trimmed (Sessions.Remembered)
                         & (if Sessions.Remembered = 1 then " fact or note." else " facts and notes.")
                         & " This cannot be undone." & ASCII.LF
                         & "The conversation itself stays; :clear empties that.",
@@ -397,7 +397,7 @@ procedure Aeterna_Window is
          Back := 0;
       else
          Fill_Field (+Typed);
-         Tell ("Too many messages are waiting already. Send it once she has answered some.", 8.0);
+         Tell ("Too many messages are waiting already. Send it once Aeterna has answered some.", 8.0);
       end if;
    end Submit;
 
@@ -595,7 +595,7 @@ procedure Aeterna_Window is
    Script      : Ada.Text_IO.File_Type;
    Shot        : Natural := 0;
 
-   --  After a draw. Saves the picture once she has answered, then enters
+   --  After a draw. Saves the picture once it has answered, then enters
    --  the next line. "> " before a line only types it; "esc" is the key.
    procedure Test_Step is
    begin

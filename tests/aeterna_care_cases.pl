@@ -74,7 +74,7 @@ expect(t_followup('I want to die.', 'No, nobody.'), some(still_here)).
 expect(t_followup('I want to die.', 'What is a whale?'), none).
 expect(t_followup('My dog died.', 'He was old.'), none).
 
-% Remarks about her (transcript, 25 December 2026): never thanked for an
+% Remarks about it (transcript, 25 December 2026): never thanked for an
 % insult, never kept as a fact.
 expect(t_remark('You are a jackass.'), some(insult)).
 expect(t_remark('Jackass.'), some(insult)).

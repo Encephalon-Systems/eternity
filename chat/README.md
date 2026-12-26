@@ -1,17 +1,17 @@
 # Aeterna's chat, and Intellectus in Ada
 
 **Aeterna** is the Eternity Edition's assistant (as Lexi is Encephalon's).
-Her rules are Prolog (`../prolog`, run in-process by ada-prolog), and they
-decide and word every reply. **Intellectus**, her comprehension model, reads
+Its rules are Prolog (`../prolog`, run in-process by ada-prolog), and they
+decide and word every reply. **Intellectus**, its comprehension model, reads
 questions, and words some answers anew, said only when the rules have checked
 them against the entry they came from. There is no other language model:
-Sermo, which used to rank her plans and offer small talk, was removed on
+Sermo, which used to rank Aeterna's plans and offer small talk, was removed on
 23 December 2026.
 
 | Unit | What it is |
 |---|---|
-| `Aeterna` | her rules, hosted: the order she answers in (below) |
-| `Sessions` | the conversation, whatever shows it: what was said, commands, saving, learning, her voice |
+| `Aeterna` | its rules, hosted: the order it answers in (below) |
+| `Sessions` | the conversation, whatever shows it: what was said, commands, saving, learning, its voice |
 | `Command_List` | the commands both front ends offer |
 | `Turn_Taking` * | messages waiting in line, and asking before anything is erased |
 | `Small_Text` | numbers and names as the chat writes them |
@@ -33,9 +33,9 @@ Sermo, which used to rank her plans and offer small talk, was removed on
 | `aeterna_learn` | trains the adapter on your lessons, in the background |
 | `aeterna_oracle` | the Ada side of the plan test (`../tests/aeterna`) |
 | `intellectus_oracle` | the Ada side of `tests/intellectus_parity.sh` |
-| `test_aeterna` | who she is, a few plans and whole turns |
+| `test_aeterna` | what it is, a few plans and whole turns |
 | `test_saves` | save files: kept whole, never missing while rewritten, kept when a write fails |
-| `test_files` | times at midnight, reading a file, one window to a conversation, the transcript, her voice's player and files |
+| `test_files` | times at midnight, reading a file, one window to a conversation, the transcript, its voice's player and files |
 | `test_typing` | pastes, the mouse wheel and keys told apart; the entry box's rows |
 | `test_sessions` | whole conversations with the core, and no terminal |
 | `test_damage` | thousands of damaged weight and save files: each refused cleanly |
@@ -51,7 +51,7 @@ every check in them, with nothing assumed or left out:
   text can break a file's lines or fields; a save's name has only letters,
   digits, `-` and `_`, so it cannot lead out of the saves folder;
 - **turns:** no waiting message is lost, changed or put out of order; none goes
-  to her while she answers another; and the answer to a question allows only
+  to it while it answers another; and the answer to a question allows only
   what was asked about, and only when it is yes;
 - **pastes:** no control character but a line break survives, so a paste cannot
   send commands to the terminal;
@@ -104,9 +104,9 @@ a script and saves pictures (see the top of its source); with
 `SDL_VIDEODRIVER=dummy` that needs no display.
 
 `tools/chat.sh` and `tools/window.sh` pass Encephalon's `experiments/intellectus/intellectus.bin`
-(or `INTELLECTUS`); without it she runs on her rules alone.
+(or `INTELLECTUS`); without it, Aeterna runs on its rules alone.
 One window writes a conversation at a time (`Save_Locks`): a second window
-starts a new one, knowing what she had been told.
+starts a new one, knowing what it had been told.
 
 `AETERNA_HOME` moves `saves/`, `transcripts/` and `learned/` (the tests use
 it, so they never touch your conversations).
@@ -130,7 +130,7 @@ use it as `aeterna_chat` does: `Start` once; `Submit` what the user enters; call
 
 ## Keys
 
-- **Enter** sends. While she is answering, the message waits in line and is
+- **Enter** sends. While it is answering, the message waits in line and is
   sent when its turn comes.
 - **Up / Down**: earlier messages, and back to what you were typing. In a
   message of several rows they move through it first.
@@ -150,23 +150,23 @@ use it as `aeterna_chat` does: `Start` once; `Submit` what the user enters; call
 
 Type `:` for the list. Among them:
 
-- `:read <file>`: keep a text file (the first 256 KB, and she says when there is more; Markdown marks stripped)
-  as notes, word for word; she answers questions from it.
+- `:read <file>`: keep a text file (the first 256 KB, and it says when there is more; Markdown marks stripped)
+  as notes, word for word; it answers questions from it.
 - `:learn [text | file]`: keep it, then have Intellectus learn everything
-  you have told her (`aeterna_memory_lessons`), in the background on half
-  the cores, with a progress bar. On quit she relearns anything new.
+  you have told it (`aeterna_memory_lessons`), in the background on half
+  the cores, with a progress bar. On quit it relearns anything new.
 - `:rules on|off`: with the rules off, Intellectus answers alone and nothing
   checks it (`passage || question` gives it a passage).
-- `:why [n]`: what her last reply (or the nth last) rests on: the rule and
+- `:why [n]`: what its last reply (or the nth last) rests on: the rule and
   its file, the entry or passage, how Intellectus read the question, and
   whether its wording was said or refused. Kept in the save file.
 - `:fold on|off`, `:time minutes|seconds|date|off`: how the transcript is
   shown, for this session.
-- `:voice on|off`: speak her replies, in Sam's voice (fetch it once with `tools/get_voice.sh`; see `../voice/README.md`).
+- `:voice on|off`: speak its replies, in Sam's voice (fetch it once with `tools/get_voice.sh`; see `../voice/README.md`).
 
-## What she learns
+## What it learns
 
-Her rules keep every fact and note you give her (`../prolog/aeterna_memory.pl`,
+Its rules keep every fact and note you give it (`../prolog/aeterna_memory.pl`,
 saved with the conversation); they never depend on Intellectus remembering.
 Intellectus learns them too, into an adapter in `learned/intellectus.dsc`:
 retelling each entry, and answering it closed-book (no entry given). The
@@ -197,7 +197,7 @@ fastest measured; 1 turns the workers off).
 
 Slips of the keyboard are read past first (`aeterna_typos.pl`): "What is a
 whlae?" is answered as "whale", and the transcript says so. Only a word in no
-dictionary is touched, never a name or anything you have told her, and only
+dictionary is touched, never a name or anything you have told it, and only
 when one known word is the best within one slip; in a statement, only when it
 is an everyday word. If that draws no answer, the turn is answered as typed.
 
@@ -214,16 +214,16 @@ Then, in order (`Aeterna.Converse`; rules in `../prolog`):
 2. dates and the time, from this computer's clock (`aeterna_dates.pl`, over
    Chronos: "What day is next Friday?", "How many days until 5 March?");
    arithmetic, worked out exactly (`aeterna_math.pl`;
-   percentages and square roots, `aeterna_math_ext.pl`); what she remembers
-   of you (`aeterna_user.pl`); questions about her tastes; who she is and
-   what she can do (`aeterna_ext.pl`);
+   percentages and square roots, `aeterna_math_ext.pl`); what it remembers
+   of you (`aeterna_user.pl`); questions about its tastes; what it is and
+   what it can do (`aeterna_ext.pl`);
 3. **Intellectus**, when its weights are present: it reads the question
    ("The question asks what a koala eats."); `aeterna_intellectus_rules.pl`
    turns the reading into a query only if its subject is in your own words,
    and the rules answer from the facts. `:why` shows the reading;
 4. "Is a chimpanzee an ape?" by Lexi's reasoner, ported to Prolog
    (`aeterna_reason.pl`): Yes with its chain, No only when earned;
-5. what she **knows**: one word gets Lexi's own answer
+5. what it **knows**: one word gets Lexi's own answer
    (`aeterna_definitions.pl`: its short explanation, or the full dictionary
    entry, for every word Lexi can define); a name the dictionary lacks
    ("brown bear") gets the zoology pack's facts (`aeterna_knowledge.pl`);
@@ -234,6 +234,6 @@ Then, in order (`Aeterna.Converse`; rules in `../prolog`):
 8. "I don't know" to a question asking for information; else nothing, and
    the chat says so.
 
-She never says her previous reply again. What is exact and what is
+It never says its previous reply again. What is exact and what is
 measured against Lexi is in [`../tests/aeterna`](../tests/aeterna/) and
 `../tests/run.sh`.

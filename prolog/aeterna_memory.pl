@@ -1,5 +1,5 @@
 % What the user tells Aeterna, about themselves and about other things, kept
-% as facts by her rules and in her save file. An extension (not a port of
+% as facts by its rules and in its save file. An extension (not a port of
 % Lexi): its own file and its own cases (tests/aeterna_memory_cases.pl).
 %
 % Rules keep the facts: every answer about them is worked out here, and says
@@ -9,7 +9,7 @@
 % fact's entry (aeterna_memory_entry/2) like any other retelling.
 %
 % A fact is aeterna_memory_fact(Subject, Relation, Value, Said), all atoms:
-%   Subject   user, or topic:<word> for a thing the user taught her;
+%   Subject   user, or topic:<word> for a thing the user taught it;
 %   Relation  fav:<thing> (favourite), named:<thing>, my:<thing>, lives_in,
 %             from, born_in, is_a, likes, dislikes, has, is (a topic);
 %   Value     as typed ("Rex", "Paris", "a small wallaby");
@@ -21,11 +21,11 @@
 % and is_a accumulate ("I'm a teacher.", "I'm a vegetarian."), and liking a
 % thing undoes disliking it.
 %
-% A fact about the user is kept only when its value is a plain phrase she
+% A fact about the user is kept only when its value is a plain phrase it
 % can say back (amem_value/3): one with a clause in it ("my wife but I hate
 % mornings") or true only for now ("a bit tired today") is not kept, and
 % the turn goes on to the other rules. The user's "my wife" is kept as
-% "your wife", as she says it.
+% "your wife", as it says it.
 %
 % Requires unicode.pl, aeterna.pl, aeterna_definitions.pl,
 % aeterna_knowledge.pl, aeterna_concepts.pl and aeterna_user.pl. Portable
@@ -57,8 +57,8 @@ amem_opposite(likes, dislikes). amem_opposite(dislikes, likes).
 
 % ------------------------------------------------------------ hearing facts
 
-% aeterna_memory_hear(+Input, -Ack): the turn tells her a fact; it is kept,
-% and Ack is what she says ('' when the turn's own reply should stand, as
+% aeterna_memory_hear(+Input, -Ack): the turn tells it a fact; it is kept,
+% and Ack is what it says ('' when the turn's own reply should stand, as
 % for "I love rowing.", which a plan answers). Fails when no fact is told.
 aeterna_memory_hear(Input, Ack) :-
     \+ amem_question(Input),
@@ -133,7 +133,7 @@ amem_only_when([W|Ws]) :-
     amem_only_when(Ws).
 
 % "I don't live in Oslo any more.", "I'm not a teacher.", "I no longer have
-% a dog.": what she was told is taken back. Fails when she was not told it.
+% a dog.": what it was told is taken back. Fails when it was not told it.
 amem_no_longer(Ws0, Ts0, Ack) :-
     amem_drop_any_more(Ws0, Ts0, Ws, Ts),
     amem_taken_back(Ws, Lead, R),
@@ -158,7 +158,7 @@ amem_taken_back(Ws, Lead, R) :-
     aeterna_append(Lead, _, Ws).
 
 % The sentences after the first: one that goes on about a taught subject
-% ("It enables you to understand English.") is kept with it, in her words
+% ("It enables you to understand English.") is kept with it, in its words
 % ("It enables me to ..."); another fact is heard as itself; anything else
 % is passed over. Extra is what to add to the acknowledgement.
 amem_hear_more([], _, []).
@@ -201,7 +201,7 @@ amem_follow(Sentence, Said) :-
     amem_swap_persons(Ts, Ts1),
     aeterna_join_words(Ts1, J), atomic_list_concat_([J, '.'], S0), aeterna_capital(S0, Said).
 
-% The user's point of view to hers: "you" is Aeterna, "I" the user.
+% The user's point of view to Aeterna's: "you" is Aeterna, "I" the user.
 amem_swap_persons([], []).
 amem_swap_persons([T|Ts], [U|Us]) :-
     aeterna_lower_atom(T, L),
@@ -239,8 +239,8 @@ amem_fact(Ws, Ts, user, is_a, V) :-
 amem_fact(Ws, Ts, Subj, is, V) :- amem_topic_fact(Ws, Ts, Subj, V), !.
 amem_fact(Ws, Ts, Subj, is, V) :- amem_name_fact(Ws, Ts, Subj, V), !.
 
-% amem_value(+Relation, +Typed, -Value): Typed as she keeps it, in her
-% words for the user ("my wife" -> "your wife"). Fails for a value she
+% amem_value(+Relation, +Typed, -Value): Typed as it keeps it, in its
+% words for the user ("my wife" -> "your wife"). Fails for a value it
 % could not say back truly later: a clause, a passing state.
 amem_value(R, V0, V) :-
     ( R = lives_in -> amem_drop_now(V0, V1) ; V1 = V0 ),
@@ -285,7 +285,7 @@ amem_passing_state(has, Ws) :-
                           question, problem, idea, feeling, meeting, appointment, exam, test, interview, deadline,
                           date, plan, bit, lot, minute, moment, second, dream, nightmare]), !.
 
-% "Intellectus is a language model.": a name she does not know, said with
+% "Intellectus is a language model.": a name it does not know, said with
 % its capital, then what it is. Kept under the name as typed.
 amem_name_fact(Ws, Ts, Subj, V) :-
     aeterna_append(Xs, [Be, D|_], Ws), aeterna_memberchk(Be, [is, was]), aeterna_memberchk(D, [a, an, the]),
@@ -299,7 +299,7 @@ amem_name_fact(Ws, Ts, Subj, V) :-
     amem_all_capitalised(Ns),
     \+ ( Xs = [X], amem_is_user(X) ),
     (   Xs = [X] -> amem_unknown(X)
-    ;   \+ aeterna_resolve(Xs, _, _)          % not an animal she knows
+    ;   \+ aeterna_resolve(Xs, _, _)          % not an animal it knows
     ),
     aeterna_append(Xs, [Be], Front),
     amem_rest(Front, Ws, Ts, V0, 12),
@@ -411,13 +411,13 @@ amem_capitalised(V) :- atom_codes(V, [C|_]), C >= 0'A, C =< 0'Z.
 amem_rel(Kind, Thing, R) :- aeterna_join_words(Thing, T), atomic_list_concat_([Kind, ':', T], R).
 
 % "A quokka is a small wallaby." / "Quokkas are small wallabies.": a thing
-% she does not know (no definition, no animal, not in the taxonomy).
+% it does not know (no definition, no animal, not in the taxonomy).
 amem_topic_fact(Ws, Ts, Subj, V) :-
     (   Ws = [A, X, is|_], aeterna_memberchk(A, [a, an]), Front = [A, X, is]
     ;   Ws = [X, are|_], Front = [X, are]
     ),
     amem_unknown(X),
-    % "You are a jackass." is about her, not a thing called "you"
+    % "You are a jackass." is about it, not a thing called "you"
     % (aeterna_remark_reply answers it).
     \+ aeterna_memberchk(X, [you, i, we, they, he, she, it, this, that, these, those, there, here, who, what]),
     amem_rest(Front, Ws, Ts, V0, 12),
@@ -485,7 +485,7 @@ amem_verb(third, likes, likes). amem_verb(second, likes, like).
 amem_verb(third, dislikes, 'does not like'). amem_verb(second, dislikes, 'don\'t like').
 amem_verb(third, has, has). amem_verb(second, has, have).
 
-% What she says on hearing it. A liking keeps the turn's own reply (a plan
+% What it says on hearing it. A liking keeps the turn's own reply (a plan
 % asks about it); everything else is acknowledged.
 amem_ack(user, likes, _, '') :- !.
 amem_ack(user, has, V, Ack) :-
@@ -514,7 +514,7 @@ amem_uncap(A, B) :-
 % ---------------------------------------------------------- answering
 
 % aeterna_memory_reply(+Input, -Reply): a question about what the user told
-% her. Fails for any other turn. What was not told is said so.
+% it. Fails for any other turn. What was not told is said so.
 aeterna_memory_reply(Input, Reply) :-
     amem_tokens(Input, _, Ws0),
     ( aeterna_append(Ws1, [please], Ws0) -> true ; Ws1 = Ws0 ),
@@ -522,6 +522,34 @@ aeterna_memory_reply(Input, Reply) :-
     (   amem_answer(Ws2, Reply)
     ;   amem_request_as_question(Ws2, Ws), amem_answer(Ws, Reply)
     ), !.
+
+% What a list of all that was told is made of, each part a clause without
+% its full stop.
+amem_named_lead(Lead) :-
+    ( aeterna_user_name(N) -> atomic_list_concat_(['You\'re ', N, '. '], Lead) ; Lead = '' ).
+amem_told_of_user(Ss) :-
+    findall(S, ( aeterna_memory_fact(user, R, V, _), amem_user_sentence(second, R, V, S0),
+                 amem_uncap(S0, S1), amem_unstopped(S1, S) ), Ss).
+% At most four things, then how many more. Not "you", which an early version
+% kept as a thing.
+amem_told_of_things(Ss) :-
+    findall(S, ( aeterna_memory_fact(Subj, is, V, _), Subj \== user, Subj \== 'topic:you',
+                 amem_topic_sentence(Subj, V, S0), amem_topic_uncap(Subj, S0, S1), amem_unstopped(S1, S) ), All),
+    aeterna_length(All, N),
+    (   N =< 4 -> Ss = All
+    ;   amem_take(4, All, Four), M is N - 4, number_codes(M, Mc), atom_codes(Ma, Mc),
+        ( M =:= 1 -> More = ' more thing' ; More = ' more things' ),
+        atomic_list_concat_([Ma, More], Rest), aeterna_append(Four, [Rest], Ss)
+    ).
+amem_unstopped(S0, S) :- atom_codes(S0, C), aeterna_append(C1, [0'.], C), atom_codes(S, C1).
+amem_told_lines(0, _, _, '') :- !.
+amem_told_lines(N, Lines, Ss, Kept) :-
+    aeterna_append(_, [Last], Lines), !,
+    ( Ss = [] -> I = 'I keep ' ; I = ' I also keep ' ),
+    (   N =:= 1 -> How = 'one sentence from your notes: '
+    ;   number_codes(N, Nc), atom_codes(Na, Nc), atomic_list_concat_([Na, ' sentences from your notes, the last of them: '], How)
+    ),
+    atomic_list_concat_([I, How, Last], Kept).
 
 % A request asks what its question asks: "Tell me my dog's name." is "What
 % is my dog's name?"; "Tell me what my dog is called." is "What is my dog
@@ -596,18 +624,37 @@ amem_answer([do, i, have, A|T], Reply) :- aeterna_memberchk(A, [a, an]), amem_th
     (   amem_fact_value(has, V, _) -> atomic_list_concat_(['Yes, you told me you have ', Art, ' ', V, '.'], Reply)
     ;   atomic_list_concat_(['You haven\'t told me whether you have ', Art, ' ', V, '.'], Reply)
     ).
-% "What do you know about me?" / "What have I told you?"
+% "What do you know about me?"
 amem_answer(Ws, Reply) :-
-    aeterna_memberchk(Ws, [[what, do, you, know, about, me], [what, have, i, told, you],
-                           [what, do, you, remember, about, me], [tell, me, what, you, know, about, me]]),
-    findall(S, ( aeterna_memory_fact(user, R, V, _), amem_user_sentence(second, R, V, S0),
-                 amem_uncap(S0, S1), atom_codes(S1, C1), aeterna_append(C2, [0'.], C1), atom_codes(S, C2) ), Ss),
-    (   aeterna_user_name(N) -> atomic_list_concat_(['You\'re ', N, '. '], Lead) ; Lead = '' ),
+    aeterna_memberchk(Ws, [[what, do, you, know, about, me], [what, do, you, remember, about, me],
+                           [tell, me, what, you, know, about, me],
+                           [what, did, i, tell, you, about, me], [what, did, i, tell, you, about, myself],
+                           [what, have, i, told, you, about, me], [what, have, i, told, you, about, myself]]),
+    amem_told_of_user(Ss), amem_named_lead(Lead),
     (   Ss = [] , Lead = '' -> Reply = 'You haven\'t told me anything about yourself yet.'
-    ;   Ss = [] -> atomic_list_concat_([Lead, 'That is all you have told me so far.'], Reply)
+    ;   Ss = [] -> atomic_list_concat_([Lead, 'That is all you have told me about yourself so far.'], Reply)
     ;   aeterna_join_list(Ss, L), atomic_list_concat_([Lead, 'You told me that ', L, '.'], Reply)
     ).
-% "What is a quokka?" for a thing the user taught her.
+% "What did I tell you?" / "What are you learning about?": everything kept,
+% the user's own facts, the things they described, and how much of their notes.
+amem_answer(Ws, Reply) :-
+    (   aeterna_memberchk(Ws, [[what, did, i, tell, you], [what, have, i, told, you], [what, do, you, remember],
+                               [what, did, i, teach, you], [what, have, i, taught, you]])
+    ->  How = '', None = 'You haven\'t told me anything yet.'
+    ;   aeterna_memberchk(Ws, [[what, are, you, learning], [what, are, you, learning, about], [what, are, you, learning, now],
+                               [what, are, you, learning, about, now], [what, have, you, learned], [what, did, you, learn],
+                               [what, have, you, learned, about], [what, did, you, learn, about], [what, do, you, learn, from]]),
+        How = 'I learn from what you tell me. ', None = 'I learn from what you tell me, and you haven\'t told me anything yet.'
+    ),
+    ( How = '' -> amem_named_lead(Lead) ; Lead = '' ), amem_told_of_user(Us), amem_told_of_things(Ts), aeterna_append(Us, Ts, Ss),
+    findall(S, aeterna_memory_fact(_, line, _, S), Lines), aeterna_length(Lines, N),
+    (   Ss = [], N =:= 0, Lead = '' -> Reply = None
+    ;   ( Ss = [] -> Said = '' ; aeterna_join_list(Ss, L), atomic_list_concat_(['You told me that ', L, '.'], Said) ),
+        amem_told_lines(N, Lines, Ss, Kept),
+        (   Ss = [], N =:= 0 -> End = 'That is all you have told me so far.' ; End = '' ),
+        atomic_list_concat_([How, Lead, Said, Kept, End], Reply)
+    ).
+% "What is a quokka?" for a thing the user taught it.
 amem_answer(Ws, Reply) :-
     Ws \= [forget|_],
     amem_name_asked(Ws, Subj),
@@ -723,7 +770,7 @@ aeterna_memory_forget_reply(Input, Reply) :-
     ->  retractall(aeterna_memory_fact(user, R, _, _)), aeterna_join_words(T, Th),
         atomic_list_concat_(['Done. I\'ve forgotten your favourite ', Th, '.'], Reply)
     ;   Ws = [forget, my, job], amem_all_is_a(_)
-        % She cannot tell which of these is the job: all go, and she says so.
+        % It cannot tell which of these is the job: all go, and it says so.
     ->  amem_all_is_a(A0), amem_uncap(A0, A1),
         retractall(aeterna_memory_fact(user, 'my:job', _, _)), retractall(aeterna_memory_fact(user, is_a, _, _)),
         atomic_list_concat_(['Done. I\'ve forgotten your job, and that ', A1], Reply)
@@ -841,10 +888,10 @@ amem_take(N, [X|Xs], [X|Ys]) :- N1 is N - 1, amem_take(N1, Xs, Ys).
 
 % ------------------------------------------------------------------ notes
 %
-% Anything else given to learn (":learn" with text her rules cannot read
+% Anything else given to learn (":learn" with text its rules cannot read
 % as a fact, or a text file) is kept word for word, a sentence at a time:
 % aeterna_memory_fact(note:<n>, line, <k>, Sentence), <n> one per text,
-% <k> its sentences in order. Asked about, her rules find the sentences
+% <k> its sentences in order. Asked about, its rules find the sentences
 % that share the most words with the question; Intellectus may read them
 % to answer, checked against them, and otherwise the sentence is quoted.
 
@@ -1084,7 +1131,7 @@ amem_note_asked(Input) :-
 % aeterna_memory_note_partial(+Input, -Reply): the best note is about the
 % question's subject but matches nothing else it asks ("When was Martin
 % Luther King born?" with only "Martin Luther King fought for civil
-% rights."): she says what she was told, and that it goes no further.
+% rights."): it says what it was told, and that it goes no further.
 aeterna_memory_note_partial(Input, Reply) :-
     amem_note_asked(Input),
     amem_note_best(Input, _, _, Best),
@@ -1166,8 +1213,8 @@ aeterna_memory_reading_ok(Passage, Reading) :-
     aeterna_sentences(Reading, Rs), Rs \= [],
     amem_runs_of(Rs, Pt), !.
 % aeterna_memory_recall_ok(+Recalled): what Intellectus recalled with no
-% context (from its adapter) is something the user told her: each sentence
-% word for word in one thing she keeps, a note's line or a fact as she says
+% context (from its adapter) is something the user told it: each sentence
+% word for word in one thing it keeps, a note's line or a fact as it says
 % it back ("Your dog is called Rex."), and at least one of three words or
 % more. A reading ("The question asks ...") never is.
 aeterna_memory_recall_ok(Recalled) :-

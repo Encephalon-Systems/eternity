@@ -11,7 +11,7 @@ It READS questions about what Aeterna knows ("The question asks what a
 koala eats."), and the rules fetch and say the answer. Intellectus v2 also
 worded those answers from the fetched facts; by the owner's decision
 (23 December 2026) v3 drops that: Intellectus understands, deterministic
-engines answer, and her rules word the reply (Encephalon's Lexi uses
+engines answer, and Aeterna's rules word the reply (Encephalon's Lexi uses
 its language model, Sermo, for that; Eternity has none). v3 also takes reading tests
 (SQuAD 2.0): given a passage, it answers a question with the passage's own
 words and quotes them as its evidence.
@@ -203,7 +203,7 @@ What it cannot do yet:
   who worked as a baker" became "understand, who worked as a baker"), and
   every miss in the technical family turns "back up the database" into a
   more familiar verb. Only 68% of its quotes are in the passage word for
-  word. Aeterna is protected: she acts on a reading only if its subject is
+  word. Aeterna is protected: it acts on a reading only if its subject is
   in the user's own words.
 - BoolQ is barely above always saying yes.
 

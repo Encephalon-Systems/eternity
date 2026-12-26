@@ -10,7 +10,7 @@
 %       a statement just after the reply to a danger is never left
 %       unanswered or handed to a plan.
 %   aeterna_remark_reply(+Input, -Reply)
-%       a remark about Aeterna herself ("You are a jackass.", "Idiot.",
+%       a remark about Aeterna itself ("You are a jackass.", "Idiot.",
 %       "You're so clever."): answered, never kept as a fact, and an insult
 %       is never thanked. Read after the care replies, with the rules on.
 %
@@ -295,7 +295,7 @@ ac_drop(0, L, L) :- !.
 ac_drop(N, [_|T], R) :- N1 is N - 1, ac_drop(N1, T, R).
 ac_capital(T) :- atom_codes(T, [C|_]), C >= 0'A, C =< 0'Z.
 
-% ------------------------------------------------------------ remarks about her
+% ------------------------------------------------------------ remarks about it
 
 % "You are a jackass." was kept as a fact about something called "you" and
 % thanked (transcript, 25 December 2026); "Jackass." drew nothing. A remark
@@ -313,11 +313,11 @@ ac_remark(Ws, Kind) :-
     ac_you_are(Ws, Neg, Rest0), ac_plain(Rest0, Rest), Rest \= [],
     aeterna_length(Rest, N), N =< 3,
     ac_described(Neg, Rest0, Rest, Kind), !.
-% A bare insult: insults and words for her only, with one insult at least.
+% A bare insult: insults and words for it only, with one insult at least.
 ac_remark(Ws, insult) :-
     ac_plain(Ws, Rest), Rest \= [],
     aeterna_member(W, Rest), ac_insult(W),
-    \+ ( aeterna_member(V, Rest), \+ ac_insult(V), \+ ac_her(V) ), !.
+    \+ ( aeterna_member(V, Rest), \+ ac_insult(V), \+ ac_self(V) ), !.
 
 ac_you_are([you, are, not|R], neg, R) :- !.
 ac_you_are([you, are|R], pos, R) :- !.
@@ -346,7 +346,7 @@ ac_degree(W) :-
     aeterna_memberchk(W, [such, so, really, very, truly, total, complete, absolute, utter, real, big, little,
                           most, biggest, kind, of, quite, pretty, just, too, being]).
 
-ac_her(W) :- aeterna_memberchk(W, [bot, robot, machine, program, computer, thing, aeterna, eterna, ai]).
+ac_self(W) :- aeterna_memberchk(W, [bot, robot, machine, program, computer, thing, aeterna, eterna, ai]).
 
 ac_insult(W) :-
     aeterna_memberchk(W, [jackass, idiot, idiots, stupid, dumb, moron, moronic, fool, foolish, useless, worthless,
@@ -372,11 +372,11 @@ ac_remark_phrase([nice, job], praise).
 ac_remark_phrase([good, work], praise).
 
 % ------------------------------------------------------------ the safeguards
-% (2026-12-25) She acts only in the user's space and never online: she has
+% (2026-12-25) It acts only in the user's space and never online: it has
 % no network (chat.sh takes it away), and a request to make an account, sign
 % in, buy, send or browse anything online is declined plainly, as a rule, so
-% no model behind her is ever asked to try. Asking HOW to do it is not a
-% request to her and is left to the other rules.
+% no model behind it is ever asked to try. Asking HOW to do it is not a
+% request to it and is left to the other rules.
 
 aeterna_online_reply(Input, Reply) :-
     aeterna_words(Input, Ws),
@@ -394,7 +394,7 @@ ao_verb_soon([W|_], Before, _) :-
     \+ aeterna_memberchk(Before, [what, that, which, who, whatever, me, him, her, them, us]), !.
 ao_verb_soon([W|Ws], _, N) :- N > 1, N1 is N - 1, ao_verb_soon(Ws, W, N1).
 
-% What she is asked to do: after "please", "can you", "I want you to"...,
+% What it is asked to do: after "please", "can you", "I want you to"...,
 % or a bare command.
 ao_asked(Ws, Rest) :- ao_lead(L), aeterna_append(L, Rest, Ws), Rest \= [].
 ao_asked(Ws, Ws).

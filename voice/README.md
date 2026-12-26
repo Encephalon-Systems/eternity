@@ -21,21 +21,21 @@ downloads, from one pinned commit and checked by SHA-256:
 | `MODEL_CARD` | its card: dataset, licence, training |
 
 `AETERNA_PIPER` (the `piper` program) and `AETERNA_PIPER_VOICE` (an `.onnx`
-voice, its `.json` beside it) override where she looks.
+voice, its `.json` beside it) override where it looks.
 
-She speaks one semitone deeper than Sam: at a median of about 135 Hz, where
+It speaks one semitone deeper than Sam: at a median of about 135 Hz, where
 Sam's own is about 143 Hz (measured on three sentences). `AETERNA_VOICE_PITCH`
 sets another pitch, in hundredths of Sam's: 100 is Sam unchanged, 89 two
 semitones deeper; from 70 to 130.
 
-How a reply becomes sound (`chat/src/voice.adb`): her name is written as it
+How a reply becomes sound (`chat/src/voice.adb`): its name is written as it
 sounds ("Eterna") and the signs of a sum as words; Piper makes the text into
 a WAV file in a folder of its own under `$TMPDIR` (or `/tmp`), spoken a little
 faster; the file is marked to be played that much slower, which deepens it and
 keeps the pace; `aplay` or
 `paplay` plays it in the background. A new reply cuts the last one short,
-and nothing is left behind when she leaves.
+and nothing is left behind when it leaves.
 
-Until 25 December 2026 she spoke with a formant synthesizer written for
+Until 25 December 2026 it spoke with a formant synthesizer written for
 Eternity (`voice-synth`, `voice-phonemes`, `voice-words` and the CMU
 Pronouncing Dictionary); it is in the history.

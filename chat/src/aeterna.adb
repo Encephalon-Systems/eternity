@@ -217,7 +217,7 @@ package body Aeterna is
       return (Silent, Null_Unbounded_String);
    end Respond;
 
-   --  What she knows about the thing the turn asks about: the first of the
+   --  What it knows about the thing the turn asks about: the first of the
    --  rules' wordings of the facts, or "".
    function Knowledge (Input, Previous : String) return String is
       Result : Unbounded_String;
@@ -251,7 +251,7 @@ package body Aeterna is
       Intellectus.Network.Load (I_Model, Path);
       I_Path := To_Unbounded_String (Path);
       I_Loaded := True;
-      --  Who she says she is names Intellectus only when it is loaded.
+      --  What it says it is names Intellectus only when it is loaded.
       if not Holds ("aeterna_set_intellectus", [1 => Atom ("on")]) then
          raise Program_Error with "aeterna_set_intellectus/1 failed";
       end if;
@@ -541,7 +541,7 @@ package body Aeterna is
          return Cannot_Start;
    end Learn_In_Background;
 
-   --  All that holds what she was told, or was made from it.
+   --  All that holds what it was told, or was made from it.
    Learned_Files : constant array (1 .. 6) of Unbounded_String :=
      [To_Unbounded_String ("intellectus.dsc"), To_Unbounded_String ("intellectus.dsc.model"),
       To_Unbounded_String ("lessons.tsv"), To_Unbounded_String ("learning.progress"),
@@ -673,14 +673,14 @@ package body Aeterna is
    begin
       declare
          Fetched    : constant String := Answer ("aeterna_retelling_entry", [Atom (Input), Atom (Reply)]);
-         --  A fact the user told her is retold from its own entry.
+         --  A fact the user told it is retold from its own entry.
          Entry_Text : constant String :=
            (if Fetched'Length > 0 then Fetched else Answer ("aeterna_memory_entry", [1 => Atom (Reply)]));
       begin
          if Entry_Text'Length = 0 then
             return Reply;
          end if;
-         Cite ((if Fetched'Length > 0 then "Entry" else "What you told her"), Entry_Text);
+         Cite ((if Fetched'Length > 0 then "Entry" else "What you told Aeterna"), Entry_Text);
          if not I_Loaded then
             return Reply;
          end if;
@@ -924,7 +924,7 @@ package body Aeterna is
       if not Rules_Enabled then
          return Model_Alone (Input);
       end if;
-      --  A remark about her ("You are a jackass.", "Idiot."): answered
+      --  A remark about it ("You are a jackass.", "Idiot."): answered
       --  before memory, which would keep it as a fact (aeterna_care.pl).
       declare
          Remark : constant String := Answer ("aeterna_remark_reply", [1 => Atom (Input)]);
@@ -944,7 +944,7 @@ package body Aeterna is
 
          Typed   : constant String := Or_Else (Answer ("aeterna_typos_fix", [1 => Atom (Input)]), Input);
          Grammar : constant String := Or_Else (Answer ("aeterna_grammar_fix", [1 => Atom (Typed)]), Typed);
-         --  Asked before the turn is answered: answering can teach her words.
+         --  Asked before the turn is answered: answering can teach it words.
          Slips   : constant String :=
            (if Typed /= Input then Answer ("aeterna_typos_list", [1 => Atom (Input)]) else "");
          Reading : constant String :=
@@ -1009,7 +1009,7 @@ package body Aeterna is
         (if Ported'Length > 0 then Ported else Answer ("aeterna_math_more", [1 => Atom (Input)]));
       Named : constant String :=
         (if Sum'Length > 0 then "" else Answer ("aeterna_user_reply", [1 => Atom (Input)]));
-      --  What the user told her (aeterna_memory.pl): "Forget my favourite
+      --  What the user told it (aeterna_memory.pl): "Forget my favourite
       --  colour.", "What is my dog called?", then a fact told ("My dog is
       --  called Rex."), kept and acknowledged; a liking is kept silently
       --  and the turn goes on to its plan ("I love rowing.").
@@ -1027,14 +1027,14 @@ package body Aeterna is
          elsif Forgot'Length > 0 then Forgot
          elsif Recall'Length > 0 then Own_Words (Input, Recall)
          else Told);
-      --  A question about her tastes ("Is there any kind of music you like?").
+      --  A question about its tastes ("Is there any kind of music you like?").
       Taste : constant String :=
         (if Sum'Length > 0 or else Mine'Length > 0 then ""
          else Answer ("aeterna_taste_reply", [1 => Atom (Input)]));
       Rule : constant String :=
         (if Sum'Length > 0 or else Mine'Length > 0 or else Taste'Length > 0 then ""
          else Answer ("aeterna_rule_reply", [1 => Atom (Input)]));
-      --  "What types of bears are there?": the kinds she knows.
+      --  "What types of bears are there?": the kinds it knows.
       Kinds : constant String :=
         (if Sum'Length > 0 or else Mine'Length > 0 or else Taste'Length > 0 or else Rule'Length > 0 then ""
          else Answer ("aeterna_kinds_reply", [1 => Atom (Input)]));
@@ -1077,7 +1077,7 @@ package body Aeterna is
          Passage : constant String := Answer ("aeterna_memory_note_passage_text", [1 => Atom (Input)]);
       begin
          if Passage'Length > 0 then
-            Cite ("Passage you gave her", Passage);
+            Cite ("Passage you gave Aeterna", Passage);
             if I_Loaded then
                Set_Stage (Reading);
                declare
@@ -1108,7 +1108,7 @@ package body Aeterna is
       end;
       --  What Intellectus learned from you, recalled closed-book (its
       --  reading of the question, with the adapter merged): said only when
-      --  it repeats, word for word, something you told her.
+      --  it repeats, word for word, something you told it.
       --  A request ("Tell me my dog's name.") is not read above: read it
       --  here, for what was learned.
       if I_Learned and then Length (I_Reading) = 0 and then Holds ("amem_note_asked", [1 => Atom (Input)]) then
@@ -1119,7 +1119,7 @@ package body Aeterna is
         and then Holds ("aeterna_memory_recall_ok", [1 => Atom (To_String (I_Reading))])
       then
          I_Retold := True;
-         Cite ("Wording", "Intellectus's own, from what it learned; checked: you told her this");
+         Cite ("Wording", "Intellectus's own, from what it learned; checked: you told Aeterna this");
          return Reply_By (By_Memory, To_String (I_Reading), "aeterna_memory_recall_ok/1, aeterna_memory.pl");
       end if;
       Set_Stage (Reasoning);
@@ -1138,7 +1138,7 @@ package body Aeterna is
             return Reply_By (By_Knowledge, Own_Words (Input, Known), "aeterna_knowledge_replies/2, aeterna_ext.pl");
          end if;
       end;
-      --  However the question is worded: anything she knows that it names
+      --  However the question is worded: anything Aeterna knows that it names
       --  (aeterna_topic_reply/2), before plans and before "I don't know".
       declare
          Topic : constant String := Answer ("aeterna_topic_reply", [1 => Atom (Input)]);
@@ -1183,7 +1183,7 @@ package body Aeterna is
       end if;
       Misses := Misses + 1;
       return Reply_By (By_Rule, Answer ("aeterna_dont_know", [1 => Mk_Int (Long_Long_Integer (Misses))]),
-                       "aeterna_dont_know/2, aeterna_ext.pl: nothing she has answers this");
+                       "aeterna_dont_know/2, aeterna_ext.pl: nothing Aeterna has answers this");
    end Converse_Staged;
 
 end Aeterna;

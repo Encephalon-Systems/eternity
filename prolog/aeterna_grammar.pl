@@ -2,7 +2,7 @@
 % dog called?". Not in Lexi, so in a file of its own with its own cases
 % (tests/aeterna_grammar_cases.pl).
 %
-% aeterna_grammar_fix(+Input, -Fixed): Input in the words her rules know;
+% aeterna_grammar_fix(+Input, -Fixed): Input in the words its rules know;
 %   fails when there is nothing to put right.
 % aeterna_grammar_note(+Input, -Text): that reading, to be shown:
 %   'that as "What is my dog called?"'. Fails when only an apostrophe, a
@@ -95,7 +95,7 @@ agr_spell_([F, color|T], [F, colour|T1], S) :-
     aeterna_memberchk(F, [favourite, favorite]), \+ agr_kept_color, !, S = yes, agr_spell_(T, T1, _).
 agr_spell_([W|T], [W|T1], S) :- agr_spell_(T, T1, S).
 
-% Told before colour and color were one word to her: asked for as it was kept.
+% Told before colour and color were one word to it: asked for as it was kept.
 agr_kept_color :-
     aeterna_memory_fact(_, R, _, _), aeterna_words(R, Ws), aeterna_memberchk(color, Ws), !.
 

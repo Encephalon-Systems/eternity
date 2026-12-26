@@ -1,6 +1,6 @@
 --  The Ada side of Aeterna's plan test (tests/aeterna/run.sh): the same
 --  lines as Encephalon's crates/lexi/examples/eternity_aeterna.rs
---  (plan-cases mode), from her Prolog rules, then what she would say.
+--  (plan-cases mode), from its Prolog rules, then what it would say.
 --
 --     aeterna_oracle <turns.tsv> <eternity/prolog>
 with Ada.Command_Line;        use Ada.Command_Line;
@@ -41,7 +41,7 @@ begin
                for C of Candidates (Input) loop
                   Put_Line ("cand " & Img (C.Slots) & " " & To_String (C.Text));
                end loop;
-               --  Not compared with Lexi: what she would say.
+               --  Not compared with Lexi: what it would say.
                declare
                   E : constant Response := Converse (Input, Previous, Misses);
                begin

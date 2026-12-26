@@ -31,4 +31,4 @@ fetch() {   # fetch NAME SHA256
 fetch en_US-sam-medium.onnx c89f55564302e0d0e7e5baa0f45ab21d932018a334cfe6622abe46cc5713ac00
 fetch en_US-sam-medium.onnx.json d46b4a474fbb49e74818f90c1439d453e5203e0306ef6ed6d17319bc03b89cac
 fetch MODEL_CARD d22abf79a44657ce39efecf64730bcabf479b2b430b18ffbcfffb95dd810d248
-echo "Her voice is ready: :voice on in the chat."
+echo "Aeterna's voice is ready: :voice on in the chat."

@@ -51,7 +51,7 @@ package body Voice is
       end if;
    end Piper_Program;
 
-   --  How high she speaks, in hundredths of Sam's own pitch: 94 is one
+   --  How high it speaks, in hundredths of Sam's own pitch: 94 is one
    --  semitone deeper. AETERNA_VOICE_PITCH, 70 .. 130, sets another.
    function Pitch_Wanted return Positive is
       Set : constant String := Env ("AETERNA_VOICE_PITCH");
@@ -67,7 +67,7 @@ package body Voice is
    function Pace return String is
      (Character'Val (48 + Pitch / 100) & "." & Character'Val (48 + Pitch / 10 mod 10) & Character'Val (48 + Pitch mod 10));
 
-   --  What she says, as Piper should read it: her name as it sounds, and
+   --  What it says, as Piper should read it: its name as it sounds, and
    --  the signs of a sum as words.
    function Spoken (Text : String) return String is
       R : Unbounded_String := To_Unbounded_String (Text);
@@ -117,7 +117,7 @@ package body Voice is
 
    function Can_Play return Boolean is (Player_Path'Length > 0);
 
-   --  The sound files hold what she said, so they are in a folder only this
+   --  The sound files hold what it said, so they are in a folder only this
    --  user can open, with a name no one can guess, made at the first reply:
    --  <temporary folder>/aeterna-voice-<process>-XXXXXX/reply.wav.
    Work_Dir : constant String :=
@@ -512,7 +512,7 @@ package body Voice is
                               Play;
                            end if;
                            if Mailbox.Is_Closed then
-                              Remove_Folder (Where);   --  she left while it was being made
+                              Remove_Folder (Where);   --  it left while it was being made
                            else
                               Remove_File (Where & Next);
                               Remove_File (Where & Said);

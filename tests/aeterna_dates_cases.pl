@@ -41,7 +41,7 @@ expect(aeterna_date_reply(now(date(2026,12,25),1265), 'How many days does Februa
 % Midnight, and the last minute.
 expect(aeterna_date_reply(now(date(2026,12,25),0), 'What time is it?'), some('It\'s 00:00.')).
 expect(aeterna_date_reply(now(date(2026,12,25),1439), 'What time is it?'), some('It\'s 23:59.')).
-% Not hers to answer from the calendar.
+% Not Aeterna's to answer from the calendar.
 expect(aeterna_date_reply(now(date(2026,12,25),1265), 'What time is it in Tokyo?'), none).
 expect(aeterna_date_reply(now(date(2026,12,25),1265), 'When is my birthday?'), none).
 expect(aeterna_date_reply(now(date(2026,12,25),1265), 'When is dinner?'), none).

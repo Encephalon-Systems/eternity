@@ -1,4 +1,4 @@
-% Aeterna, Eternity Edition: the rules she speaks by.
+% Aeterna, Eternity Edition: the rules it speaks by.
 %
 % A port of Lexi's plan machinery (Encephalon crates/lexi/src/answer/
 % sermo_reply.rs and speech.rs), without a language model:
@@ -8,7 +8,7 @@
 %     FITS the turn (aeterna_plan_fits/2: its slots come from what the user
 %     said, its polarity matches, greetings answer greetings...). The host
 %     (Ada) says the first candidate of the tier that fills the most slots.
-%   * WHO SHE IS: answered by rule (aeterna_identity/2).
+%   * WHAT IT IS: answered by rule (aeterna_identity/2).
 %
 % EXACT and MEASURED. Lexi reads the turn with the grammar engine; there is
 % no engine here. Everything that works on words alone is ported exactly
@@ -621,7 +621,7 @@ aeterna_fit_h([H|Hs], P, Segs, Input, Fixed, Acc, Out) :-
     ),
     aeterna_fit_h(Hs, P, Segs, Input, Fixed, Acc1, Out).
 
-% ----------------------------------------------------- who she is
+% ----------------------------------------------------- what it is
 
 aeterna_name('Aeterna').
 

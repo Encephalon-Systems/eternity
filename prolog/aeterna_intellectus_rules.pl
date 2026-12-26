@@ -1,4 +1,4 @@
-% Aeterna's rules for Intellectus, her comprehension model.
+% Aeterna's rules for Intellectus, its comprehension model.
 %
 % Intellectus reads a question ("The question asks what a koala eats."),
 % these rules turn the reading into a query and answer it from what Aeterna

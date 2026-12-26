@@ -1,4 +1,4 @@
---  Aeterna's rules (eternity/prolog/aeterna.pl): who she is, a few plans,
+--  Aeterna's rules (eternity/prolog/aeterna.pl): what it is, a few plans,
 --  and a few whole turns. Run from eternity/chat, or give the Prolog
 --  directory.
 with Ada.Command_Line;
@@ -30,7 +30,7 @@ begin
    Asks ("What are you called?", "I'm Aeterna.");
    Asks ("What can I call you?", "I'm Aeterna.");
    Asks ("WHAT IS YOUR NAME", "I'm Aeterna.");
-   --  Not about her.
+   --  Not about it.
    Asks ("Do you know my name?", "");
    Asks ("What's the name of your dog?", "");
    Asks ("I'll call you later.", "");
@@ -59,7 +59,7 @@ begin
       Expect (Reply ("What time is it in Tokyo?").Kind /= By_Calculation, "no local time for another place");
       Expect (Reply ("What is 17% of 340?").Kind = By_Calculation, "a percentage by calculation");
       Expect (Reply ("What is the square root of 2?").Kind = By_Calculation, "a square root by calculation");
-      Expect (Reply ("What is a whale?").Kind = By_Knowledge, "a whale from what she knows");
+      Expect (Reply ("What is a whale?").Kind = By_Knowledge, "a whale from what it knows");
       Expect (Ada.Strings.Fixed.Index (Last_Evidence, "Entry: ") > 0
               and then Ada.Strings.Fixed.Index (Last_Evidence, "Rule: aeterna_") = 1,
               "a whale's rule and entry are given");
@@ -68,11 +68,11 @@ begin
               "a sum's rule is given, and nothing left over from the reply before");
       Expect (Reply ("My dog is called Rex.").Kind = By_Memory
               and then Reply ("What is my dog called?").Kind = By_Memory
-              and then Ada.Strings.Fixed.Index (Last_Evidence, "What you told her: ") > 0,
-              "what the user told her is given as such");
+              and then Ada.Strings.Fixed.Index (Last_Evidence, "What you told Aeterna: ") > 0,
+              "what the user told it is given as such");
       Expect (Keep_Text ("The Glomar tower was built in 1874 by Ada Finch.")'Length > 0
               and then Reply ("Who built the Glomar tower?").Kind = By_Document
-              and then Ada.Strings.Fixed.Index (Last_Evidence, "Passage you gave her: ") > 0,
+              and then Ada.Strings.Fixed.Index (Last_Evidence, "Passage you gave Aeterna: ") > 0,
               "a text the user gave is told from a fact the user told");
       Forget_User (Everything => True);
       Expect (Reply ("What is a whlae?").Kind = By_Knowledge and then Last_Read_As = """whlae"" as ""whale""",
@@ -84,7 +84,7 @@ begin
          R      : constant Response := Reply ("What is the captial of France?");
       begin
          Expect (R.Kind = By_Rule and then Misses = Before + 1 and then Last_Read_As = "",
-                 "a typo in a question she cannot answer counts one miss, and is not mentioned");
+                 "a typo in a question it cannot answer counts one miss, and is not mentioned");
       end;
       Expect (To_String (Reply ("My dgo is called Rex.").Text) = "I'll remember that your dog is called Rex."
               and then To_String (Reply ("What is my dgo caled?").Text) = "Your dog is called Rex.",

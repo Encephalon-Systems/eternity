@@ -1,4 +1,4 @@
-% aeterna_memory.pl: what the user tells her, kept as facts by rule.
+% aeterna_memory.pl: what the user tells it, kept as facts by rule.
 % Each case starts from no facts, hears what was told, then is asked.
 expect(t_hear('My favourite colour is blue.'), some('I\'ll remember that your favourite colour is blue.')).
 expect(t_hear('My dog is called Rex.'), some('I\'ll remember that your dog is called Rex.')).
@@ -10,7 +10,7 @@ expect(t_hear('I don\'t like mushrooms.'), some('I\'ll remember that you don\'t 
 expect(t_hear('I love jazz.'), some('')).
 expect(t_hear('A quokka is a small wallaby.'), some('Thank you. I\'ll remember that a quokka is a small wallaby.')).
 expect(aeterna_memory_late_ack('I love jazz.'), some('I\'ll remember that you like jazz.')).
-% A name she does not know, and what follows about it in her words.
+% A name it does not know, and what follows about it in its words.
 expect(t_hear('Intellectus is a language model. It enables you to understand English.'), some('Thank you. I\'ll remember that Intellectus is a language model, and that it enables me to understand English.')).
 expect(t_after(['Intellectus is a language model. It enables you to understand English.'], 'What is Intellectus?'), some('You told me Intellectus is a language model. It enables me to understand English.')).
 expect(t_after(['A quokka is a small wallaby. It lives in Australia.'], 'What is a quokka?'), some('You told me a quokka is a small wallaby. It lives in Australia.')).
@@ -42,7 +42,7 @@ expect(t_reading_ok('George Washington was the first president of the United Sta
 expect(t_reading_ok('The war ended in 1945. It was long.', 'The war ended in 1945.'), some(ok)).
 expect(t_reading_ok('The war ended in 1945.', 'No. The passage says: "The war ended in 1945."'), some(ok)).
 % A note about the subject that does not answer what is asked is said as
-% all she was told.
+% all it was told.
 expect(t_partial(['Martin Luther King fought for civil rights.'], 'When was Martin Luther King born?'),
        some('You only told me that Martin Luther King fought for civil rights.')).
 expect(t_note(['Martin Luther King fought for civil rights.'], 'When was Martin Luther King born?'), none).
@@ -70,7 +70,7 @@ expect(t_note(['Martin Luther King fought for civil rights.'], 'What did Martin 
 expect(t_partial(['The Treaty of Westphalia ended the war in 1648.'], 'Who signed the Treaty of Westphalia?'),
        some('You only told me that the Treaty of Westphalia ended the war in 1648.')).
 expect(t_partial(['Martin Luther King fought for civil rights.'], 'Who was Martin Luther King?'), none).
-% What Intellectus recalls closed-book is said only if she was told it.
+% What Intellectus recalls closed-book is said only if it was told it.
 expect(t_recall(['My dog is called Rex.'], 'Your dog is called Rex.'), some(ok)).
 expect(t_recall(['My dog is called Rex.'], 'Your dog is called Max.'), none).
 expect(t_recall(['A quokka is a small wallaby.'], 'A quokka is a small wallaby.'), some(ok)).
@@ -81,7 +81,7 @@ expect(t_recall(['My dog is called Rex.'], 'The question asks what my dog is cal
 expect(t_after(['My dog is called Rex.'], 'Tell me my dog\'s name.'), some('Your dog is called Rex.')).
 expect(t_after(['My dog is called Rex.'], 'Tell me what my dog is called.'), some('Your dog is called Rex.')).
 expect(t_after(['I live in Lisbon.'], 'Remind me where I live.'), some('You live in Lisbon.')).
-% Not facts: a name (aeterna_user.pl's), a feeling, a question, a thing she
+% Not facts: a name (aeterna_user.pl's), a feeling, a question, a thing it
 % already knows.
 expect(t_hear('My name is Joey.'), none).
 expect(t_hear('I\'m Joey.'), none).
@@ -106,6 +106,24 @@ expect(t_after(['Zorbles are tiny blue birds.'], 'Tell me about zorbles.'), some
 expect(t_after(['I live in Accra.', 'I love jazz.'], 'What do you know about me?'), some('You told me that you live in Accra and you like jazz.')).
 expect(t_after([], 'What do you know about me?'), some('You haven\'t told me anything about yourself yet.')).
 expect(t_after([], 'What is the capital of France?'), none).
+% "What did I tell you?" and "What are you learning about?" went unanswered
+% (transcript, 26 December 2026): the things and the
+% notes count, not only what is about the user.
+expect(t_after(['I live in Accra.'], 'What did I tell you?'), some('You told me that you live in Accra.')).
+expect(t_after(['Intellectus is a language model.', 'I love jazz.'], 'What did I tell you?'), some('You told me that you like jazz and Intellectus is a language model.')).
+expect(t_after(['A quokka is a small wallaby.'], 'What have I told you?'), some('You told me that a quokka is a small wallaby.')).
+expect(t_after([], 'What did I tell you?'), some('You haven\'t told me anything yet.')).
+expect(t_after([], 'What are you learning about?'), some('I learn from what you tell me, and you haven\'t told me anything yet.')).
+expect(t_after(['A quokka is a small wallaby.'], 'What are you learning about?'), some('I learn from what you tell me. You told me that a quokka is a small wallaby.')).
+expect(t_after(['I live in Accra.'], 'What did I tell you about myself?'), some('You told me that you live in Accra.')).
+expect(t_after(['A quokka is a small wallaby.'], 'What do you know about me?'), some('You haven\'t told me anything about yourself yet.')).
+expect(t_all(['Martin Luther King fought for civil rights.'], 'What did I tell you?'), some('I keep one sentence from your notes: Martin Luther King fought for civil rights.')).
+expect(t_all(['My dog is called Rex.', 'Martin Luther King fought for civil rights.', 'The war ended in 1648.'], 'What did I tell you?'),
+       some('You told me that your dog is called Rex. I also keep 2 sentences from your notes, the last of them: The war ended in 1648.')).
+expect(t_after(['A quokka is a small wallaby.', 'Zed is a town.', 'Yom is a river.', 'Xul is a lake.', 'Wim is a hill.', 'Vex is a road.'], 'What did I tell you?'),
+       some('You told me that a quokka is a small wallaby, Zed is a town, Yom is a river, Xul is a lake and 2 more things.')).
+expect(t_after([], 'What are you?'), none).
+expect(t_after([], 'What did I tell you to do?'), none).
 % Forgotten.
 expect(t_forget(['My favourite colour is blue.'], 'Forget my favourite colour.', 'What is my favourite colour?'),
        some(['Done. I\'ve forgotten your favourite colour.', 'You haven\'t told me your favourite colour yet.'])).
@@ -127,7 +145,7 @@ expect(t_hear('I hate it when you do that.'), none).
 expect(t_hear('My dog is called Rex and he is old.'), none).
 expect(t_hear('My favourite film is The Man Who Knew Too Much.'), some('I\'ll remember that your favourite film is The Man Who Knew Too Much.')).
 expect(t_hear('My favourite film is Lost.'), some('I\'ll remember that your favourite film is Lost.')).
-% The user's words, said back as hers.
+% The user's words, said back as Aeterna's.
 expect(t_hear('I live in Paris with my wife.'), some('I\'ll remember that you live in Paris with your wife.')).
 expect(t_after(['I love my wife.'], 'What do I like?'), some('You told me you like your wife.')).
 expect(t_after(['I love my wife.'], 'Do I like my wife?'), some('Yes, you told me you like your wife.')).
@@ -169,6 +187,7 @@ t_notes([T|Ts]) :- aeterna_memory_note(T, _), t_notes(Ts).
 t_reading_ok(P, R, ok) :- aeterna_memory_reading_ok(P, R).
 t_partial(Texts, Q, R) :- aeterna_memory_forget, t_notes(Texts), aeterna_memory_note_partial(Q, R).
 t_recall(Told, Recalled, ok) :- aeterna_memory_forget, aeterna_user_forget, t_told(Told), aeterna_memory_recall_ok(Recalled).
+t_all(Told, Q, R) :- aeterna_memory_forget, aeterna_user_forget, t_told(Told), aeterna_memory_reply(Q, R).
 t_told([]).
 t_told([T|Ts]) :- ( aeterna_memory_hear(T, _) -> true ; aeterna_memory_note(T, _) ), t_told(Ts).
 t_lesson(Texts, Line, ok) :- aeterna_memory_forget, t_notes(Texts), aeterna_memory_lessons(Ls), aeterna_memberchk(Line, Ls).

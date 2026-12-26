@@ -1,12 +1,12 @@
---  Talk to Aeterna, the Eternity Edition's assistant: her rules in Prolog
+--  Talk to Aeterna, the Eternity Edition's assistant: its rules in Prolog
 --  (eternity/prolog), which decide and word every reply, and Intellectus,
---  which reads her questions (see package Aeterna). The status line says
+--  which reads its questions (see package Aeterna). The status line says
 --  where each reply came from. The conversation itself is in package
 --  Sessions; here is only how it looks on a terminal, and the keys.
 --
 --     aeterna_chat <eternity/prolog> [intellectus.bin]   (tools/chat.sh finds both)
 --
---  Enter sends, and while she is answering, puts the message in line; Up
+--  Enter sends, and while it is answering, puts the message in line; Up
 --  brings back earlier messages; Page Up/Down and the mouse wheel scroll; a
 --  line starting with ":" is a command (typing the colon lists them). Esc
 --  steps back: it closes the list, clears the text, takes back a waiting
@@ -45,7 +45,7 @@ procedure Aeterna_Chat is
    use all type Turn_Taking.Erasure;
 
    --  An institutional palette: navy bands, slate rules, labels in small
-   --  capitals. The user's text keeps the terminal's own colour; her replies
+   --  capitals. The user's text keeps the terminal's own colour; its replies
    --  are a faint yellow, to tell the two apart (made for a dark background).
    Navy   : constant Color := Rgb (24, 40, 68);
    Slate  : constant Color := Rgb (96, 112, 136);
@@ -56,7 +56,7 @@ procedure Aeterna_Chat is
    Muted  : constant Style := (Fg => Slate, others => <>);
    You    : constant Style := (Fg => Slate, Bold => True, others => <>);
    Them   : constant Style := (Fg => Rgb (70, 110, 160), Bold => True, others => <>);
-   Speech : constant Style := (Fg => Rgb (232, 222, 170), others => <>);   --  her replies: a faint yellow
+   Speech : constant Style := (Fg => Rgb (232, 222, 170), others => <>);   --  its replies: a faint yellow
    Label_Width : constant := 9;   --  "AETERNA" and "USER", padded to one column
 
    T        : Terminal;
@@ -117,9 +117,9 @@ procedure Aeterna_Chat is
                      Body_Text => +Sessions.Waiting_Message (Index - Said), Evidence => <>));
             Who   : constant Sessions.Speaker := Sessions.By (E);
             Tag_Style  : constant Style :=
-              (case Who is when Sessions.User => You, when Sessions.She => Them, when Sessions.Session => Muted);
+              (case Who is when Sessions.User => You, when Sessions.Assistant => Them, when Sessions.Session => Muted);
             Body_Style : constant Style :=
-              (case Who is when Sessions.User => Plain, when Sessions.She => Speech, when Sessions.Session => Muted);
+              (case Who is when Sessions.User => Plain, when Sessions.Assistant => Speech, when Sessions.Session => Muted);
             Tag   : constant String := To_String (E.Tag);
             Pad   : constant String (1 .. Natural'Max (1, Label_Width - Tag'Length)) := [others => ' '];
             Words : constant String := To_String (E.Body_Text);
@@ -241,8 +241,8 @@ procedure Aeterna_Chat is
    --  The hardware panel: a coloured cell per CPU core (its height and colour
    --  are its load), then bars for the whole CPU, memory, the GPU and its
    --  memory, the disk's space and how busy the disks are, and the load
-   --  average; then Aeterna's own share, apart: her part of the CPU and of
-   --  memory, how much of the time Intellectus was reading, and what she and
+   --  average; then Aeterna's own share, apart: its part of the CPU and of
+   --  memory, how much of the time Intellectus was reading, and what it and
    --  the learner are doing. A row is there only when the machine reports it. Sampled at most once
    --  a second (Hardware.Current).
    Panel_Width : constant := 36;
@@ -675,10 +675,10 @@ procedure Aeterna_Chat is
          Draw_Question (Frame, "CLEAR THIS CONVERSATION",
                         "Everything in it goes, from the screen and from its save file.",
                         "This cannot be undone.",
-                        "She still remembers what you told her about yourself.");
-      elsif Sessions.Asking = What_She_Remembers then
-         Draw_Question (Frame, "FORGET WHAT YOU TOLD HER",
-                        "Your name goes, and what she kept from you: " & Trimmed (Sessions.Remembered)
+                        "Aeterna still remembers what you told it about yourself.");
+      elsif Sessions.Asking = What_It_Remembers then
+         Draw_Question (Frame, "FORGET WHAT YOU TOLD AETERNA",
+                        "Your name goes, and what Aeterna kept from you: " & Trimmed (Sessions.Remembered)
                         & (if Sessions.Remembered = 1 then " fact or note." else " facts and notes."),
                         "This cannot be undone.",
                         "The conversation itself stays; :clear empties that.");
@@ -774,7 +774,7 @@ procedure Aeterna_Chat is
       return "";
    end Own;
 
-   --  Enter: Typed goes out, or in line while she is answering.
+   --  Enter: Typed goes out, or in line while it is answering.
    procedure Submit (Typed : String) is
       Msg : constant Unbounded_String := To_Unbounded_String (Ada.Strings.Fixed.Trim (Typed, Ada.Strings.Both));
    begin
@@ -790,7 +790,7 @@ procedure Aeterna_Chat is
          end if;
       else
          Fill_Field (+Typed);
-         Tell ("Too many messages are waiting already. Send it once she has answered some.", 8.0);
+         Tell ("Too many messages are waiting already. Send it once Aeterna has answered some.", 8.0);
       end if;
    end Submit;
 
@@ -838,7 +838,7 @@ procedure Aeterna_Chat is
    end Step_Back;
 
 begin
-   --  The safeguards: she acts in the user's space only, never as root.
+   --  The safeguards: it acts in the user's space only, never as root.
    if Safeguards.As_Root then
       Ada.Text_IO.Put_Line ("Aeterna does not run as root.");
       Set_Exit_Status (Failure);

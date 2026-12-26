@@ -52,7 +52,7 @@ expect(aeterna_typos_fix('What is an xy?'), none).
 expect(aeterna_typos_fix('What does déjà vu mean?'), none).
 expect(aeterna_typos_fix('my hamster is called whale'), none).
 expect(aeterna_typos_list('Waht is a whlae?'), some('"Waht" as "What", "whlae" as "whale"')).
-% A word the user told her is hers to know.
+% A word the user told it is a word it knows.
 expect(aty_after_telling('My dog is called Whlae.', 'What does whlae eat?'), none).
 expect(aty_after_telling('My dog is called Rex.', 'What does whlae eat?'), some('What does whale eat?')).
 aty_after_telling(Told, Q, F) :-

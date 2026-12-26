@@ -34,7 +34,7 @@ procedure Test_Sessions is
    function Own (Word, Rest : String) return String is
      (if Word = ":wave" then "Waved" & (if Rest'Length > 0 then " at " & Rest else "") & "." else "");
 
-   --  Step until she has answered all there is.
+   --  Step until it has answered all there is.
    procedure Settle is
       End_By : constant Time := Clock + 60.0;
    begin
@@ -42,7 +42,7 @@ procedure Test_Sessions is
          Step (Own'Access);
          exit when not Sessions.Busy and then (Sessions.Waiting = 0 or else Asking /= Nothing or else Sessions.Choosing);
          if Clock > End_By then
-            Expect (False, "she answers within a minute");
+            Expect (False, "it answers within a minute");
             return;
          end if;
          delay 0.01;
@@ -104,8 +104,8 @@ begin
    Create_Directory (Dir);
    Ada.Environment_Variables.Set ("AETERNA_HOME", Dir);
    Start ((if Argument_Count > 0 then Argument (1) else "../prolog"), "");
-   Expect (Sessions.Count > 0 and then By (Item (Sessions.Count)) = She and then Last = "Hello! I'm Aeterna.",
-           "she says hello");
+   Expect (Sessions.Count > 0 and then By (Item (Sessions.Count)) = Assistant and then Last = "Hello! I'm Aeterna.",
+           "it says hello");
    Expect (Happened = "B" and then Conversation = Kept and then not Quitting and then not Learning,
            "a new conversation, kept");
 
@@ -113,20 +113,20 @@ begin
    Enter ("  What is 2 plus" & ASCII.LF & "2?  ");
    Expect (Last_Asked > 0 and then Item (Last_Asked).Body_Text = "What is 2 plus 2?" and then By (Item (Last_Asked)) = User,
            "what was entered, on one line and trimmed");
-   Expect (Index (Last, "2 + 2 = 4") > 0 and then By (Item (Sessions.Count)) = She
-           and then Index (Item (Sessions.Count).Evidence, "Source: calculation") = 1, "her reply, and what it rests on");
-   Expect (Happened = "A", "the front end is told a message went to her");
+   Expect (Index (Last, "2 + 2 = 4") > 0 and then By (Item (Sessions.Count)) = Assistant
+           and then Index (Item (Sessions.Count).Evidence, "Source: calculation") = 1, "its reply, and what it rests on");
+   Expect (Happened = "A", "the front end is told a message went to it");
    Enter ("   ");
    Expect (Happened = "" and then Index (Last, "2 + 2 = 4") > 0, "nothing entered is nothing said");
    Expect (not Submit ([1 .. Sessions.Max_Message + 1 => 'x'], Own'Access) and then Times_Said ("xxxx") = 0,
            "one too long is not taken");
 
-   --  In line. No Step between: she cannot have been heard yet.
+   --  In line. No Step between: it cannot have been heard yet.
    Taken := Submit ("What is 3 plus 3?", Own'Access) and then Submit ("What is 4 plus 4?", Own'Access)
      and then Submit (":wave", Own'Access) and then Submit ("What is 5 plus 5?", Own'Access)
      and then Submit ("What is 6 plus 6?", Own'Access);
    Expect (Taken and then Sessions.Busy and then Sessions.Waiting = 4 and then Waiting_Message (1) = "What is 4 plus 4?",
-           "messages wait while she answers");
+           "messages wait while it answers");
    Expect (Take_Back = "What is 6 plus 6?" and then Sessions.Waiting = 3, "the last can be taken back");
    Settle;
    declare
@@ -158,13 +158,13 @@ begin
    Enter (":why");
    Expect (Index (Last, "Source: calculation") > 0, ":why");
    Enter ("My dog is called Rex.");
-   Expect (Remembered = 1, "she keeps a fact");
+   Expect (Remembered = 1, "it keeps a fact");
    Enter (":save first");
    Expect (Holds ("first", "My dog is called Rex.") and then Natural (Save ("first").Facts.Length) = 1, ":save");
 
    --  Asked before anything is erased.
    Enter (":forget everything");
-   Expect (Asking = What_She_Remembers and then Remembered = 1, ":forget asks, and has not begun");
+   Expect (Asking = What_It_Remembers and then Remembered = 1, ":forget asks, and has not begun");
    Taken := Submit ("What is my dog called?", Own'Access);
    Step (Own'Access);
    Expect (Taken and then Sessions.Waiting = 1 and then not Sessions.Busy, "a message waits for the answer");
@@ -175,7 +175,7 @@ begin
    Expect (Asking = This_Conversation and then Times_Said ("Rex") > 0, ":clear asks");
    Reply_To_Question (True, Own'Access);
    Expect (Times_Said ("Rex") = 0 and then not Holds ("first", "Rex") and then Remembered = 1,
-           "Yes clears the conversation, and not what she remembers");
+           "Yes clears the conversation, and not what it remembers");
    Reply_To_Question (True, Own'Access);
    Expect (Remembered = 1, "an answer to no question does nothing");
    declare

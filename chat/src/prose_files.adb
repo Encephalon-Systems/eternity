@@ -121,8 +121,8 @@ package body Prose_Files is
       if Last > Max_Read then
          Last := Good_Cut (Buf (1 .. Max_Read));
          Left_Out := To_Unbounded_String
-           ("The file is longer than she can keep: she read only the first " & KB (Long_Long_Integer (Last)) & " of "
-            & KB (Long_Long_Integer (Size (F))) & ". To give her the rest, split it into smaller files.");
+           ("The file is longer than Aeterna can keep: it read only the first " & KB (Long_Long_Integer (Last)) & " of "
+            & KB (Long_Long_Integer (Size (F))) & ". To give Aeterna the rest, split it into smaller files.");
       end if;
       Close (F);
       if (for some I in 1 .. Last => Buf (I) = ASCII.NUL) then

@@ -7,8 +7,8 @@
 %       move of its own: Lexi says "Hello!" and answers the rest. Without it
 %       the question was lost under the greeting's reply.
 %   aeterna_taste_reply(Input, Reply)
-%       A question about her own tastes, in any of Lexi's forms ("Is there any
-%       kind of music you like?", "What music do you listen to?"): she has none,
+%       A question about its own tastes, in any of Lexi's forms ("Is there any
+%       kind of music you like?", "What music do you listen to?"): it has none,
 %       and asks the user's.
 %
 % Strings are atoms and code lists only (portable across Prologs).
@@ -70,7 +70,7 @@ at_is_greeting(Head) :-
 at_greeting([W]) :- at_memberchk(W, [hello, hi, hey, hiya, howdy, greetings]).
 at_greeting([good, W]) :- at_memberchk(W, [morning, afternoon, evening]).
 
-% ------------------------------------------------------------ her tastes
+% ------------------------------------------------------------ its tastes
 
 aeterna_taste_reply(Input, Reply) :-
     atom_codes(Input, Cs0), at_lower(Cs0, L1), at_trim(L1, L2), at_strip_end(L2, L),

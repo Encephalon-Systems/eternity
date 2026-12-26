@@ -26,12 +26,12 @@ package body Sessions is
    package Event_Vectors is new Ada.Containers.Vectors (Positive, Event);
    Events   : Event_Vectors.Vector;
 
-   Previous : Unbounded_String;           --  her last reply
-   Misses   : Natural := 0;               --  questions she has admitted not knowing
+   Previous : Unbounded_String;           --  its last reply
+   Misses   : Natural := 0;               --  questions it has admitted not knowing
    Status_Line : Unbounded_String := To_Unbounded_String ("Loading…");
    Asked_Since : Time := Clock;
    Leaving  : Boolean := False;
-   --  Her voice speaks each reply while this is set (:voice).
+   --  Its voice speaks each reply while this is set (:voice).
    Voice_On : Boolean := False;
    To_Choose : Aeterna_Saves.Info_Vectors.Vector;   --  :load's list, newest first
    Bad_Files : Aeterna_Saves.Name_Vectors.Vector;   --  saves that could not be read, not yet told
@@ -115,10 +115,10 @@ package body Sessions is
    Save_Path    : Unbounded_String;
    Save_Created : Unbounded_String;
    Save_Failed  : Boolean := False;
-   --  What she remembers of the user, read from Prolog only when it is free
+   --  What it remembers of the user, read from Prolog only when it is free
    --  (not while Replier works) and kept here for the file.
    Known_Memory, Known_Intro : Unbounded_String;
-   Known_Facts : Aeterna.Fact_Lists.Vector;   --  as Known_Memory: read while she is not busy
+   Known_Facts : Aeterna.Fact_Lists.Vector;   --  as Known_Memory: read while it is not busy
 
    function Home return String is
      (Ada.Environment_Variables.Value ("AETERNA_HOME", To_String (Eternity)));
@@ -240,7 +240,7 @@ package body Sessions is
       return Save_Locks.Claim (Path) /= Save_Locks.In_Use_Elsewhere;
    end Claimed;
 
-   --  What she knew of the user in D, in place of what she knows now.
+   --  What it knew of the user in D, in place of what it knows now.
    procedure Remember (D : Aeterna_Saves.Save_Data; Introduction : Boolean) is
    begin
       Aeterna.Forget_User (Everything => True);
@@ -255,13 +255,13 @@ package body Sessions is
             Aeterna.Restore_Fact (Aeterna.Fact'(F.Subject, F.Relation, F.Value, F.Said));
          exception
             --  Only an old save, without a sum, can hold a damaged one.
-            when others => Note ("One thing she remembered could not be read, and is lost: " & To_String (F.Said));
+            when others => Note ("One thing Aeterna remembered could not be read, and is lost: " & To_String (F.Said));
          end;
       end loop;
       Known_Facts := Aeterna.Facts;
    end Remember;
 
-   --  Continue the conversation in Path: its record on screen, and what she
+   --  Continue the conversation in Path: its record on screen, and what it
    --  remembered of the user then.
    procedure Load_Save (Path : String) is
       D   : Aeterna_Saves.Save_Data;
@@ -323,8 +323,8 @@ package body Sessions is
          Name : constant String := Ada.Directories.Base_Name (Path);
       begin
          Note ("Conversation " & Name & " loaded (last used " & Head (D.Updated, 16) & ")."
-               & (if Length (D.Intro_Name) > 0 then " She knows you as " & To_String (D.Intro_Name) & "."
-                  elsif Length (D.Memory_Name) > 0 then " She knows you as " & To_String (D.Memory_Name) & "."
+               & (if Length (D.Intro_Name) > 0 then " Aeterna knows you as " & To_String (D.Intro_Name) & "."
+                  elsif Length (D.Memory_Name) > 0 then " Aeterna knows you as " & To_String (D.Memory_Name) & "."
                   else ""));
       end;
    end Load_Save;
@@ -353,7 +353,7 @@ package body Sessions is
       Bad_Files.Clear;
    end Tell_Bad_Files;
 
-   --  A new conversation in its own save file. She keeps what she remembers
+   --  A new conversation in its own save file. It keeps what it remembers
    --  ("My name is …"), and forgets this conversation's introduction.
    procedure New_Save (Greet : Boolean) is
       Now : constant Time := Clock;
@@ -395,7 +395,7 @@ package body Sessions is
    end New_Save;
 
    --  Empty this conversation: the screen and its save file. The file keeps
-   --  its name, and she keeps what she remembers of the user.
+   --  its name, and it keeps what it remembers of the user.
    procedure Clear_Conversation is
    begin
       Record_Log.Clear;
@@ -405,7 +405,7 @@ package body Sessions is
       Note ("Conversation cleared.");
    end Clear_Conversation;
 
-   --  What her Nth last reply rests on, as kept with it.
+   --  What its Nth last reply rests on, as kept with it.
    procedure Why (Which : String) is
       N    : Natural := (if Which'Length in 1 .. 4 and then (for all C of Which => C in '0' .. '9')
                          then Natural'Value (Which) elsif Which'Length = 0 then 1 else 0);
@@ -437,7 +437,7 @@ package body Sessions is
    --  What Word would erase.
    function Erases (Word : String) return Turn_Taking.Erasure is
      (if Word = ":clear" then Turn_Taking.This_Conversation
-      elsif Word = ":forget" then Turn_Taking.What_She_Remembers
+      elsif Word = ":forget" then Turn_Taking.What_It_Remembers
       else Turn_Taking.Nothing);
 
    --  One that erases asks first, unless it is what the user has Allowed.
@@ -522,12 +522,12 @@ package body Sessions is
          Aeterna.Forget_Learned (Home);
          Watching := False;
          Learn_Again := False;
-         Note ("She has forgotten what you told her about yourself.");
+         Note ("Aeterna has forgotten what you told it about yourself.");
       elsif Word = ":voice" then
          if Rest = "off" or else (Rest'Length = 0 and then Voice_On) then
             Voice_On := False;
             Voice.Stop;
-            Note ("Her voice is off.");
+            Note ("Aeterna's voice is off.");
          elsif Rest'Length > 0 and then Rest /= "on" then
             Note (":voice takes on or off.");
          else
@@ -542,13 +542,13 @@ package body Sessions is
                   Voice.Start (Folder, Ok);
                end if;
                if not Ok then
-                  Note ("Her voice needs Piper and the Sam voice in " & Folder
+                  Note ("Aeterna's voice needs Piper and the Sam voice in " & Folder
                         & "; chat/tools/get_voice.sh fetches them.");
                elsif not Voice.Can_Play then
-                  Note ("Her voice needs a sound player (aplay or paplay), and neither was found.");
+                  Note ("Aeterna's voice needs a sound player (aplay or paplay), and neither was found.");
                else
                   Voice_On := True;
-                  Note ("Her voice is on. :voice turns it off.");
+                  Note ("Aeterna's voice is on. :voice turns it off.");
                end if;
             end;
          end if;
@@ -558,8 +558,8 @@ package body Sessions is
          elsif not Prose_Files.Is_Text_File (Rest) then
             Note ("There is no file " & Rest & ".");
          elsif not Safeguards.In_Userspace (Prose_Files.Path_Of (Rest)) then
-            --  The safeguards: she works in the user's space and no other.
-            Note ("She reads only files in your home folder.");
+            --  The safeguards: it works in the user's space and no other.
+            Note ("Aeterna reads only files in your home folder.");
          else
             declare
                Prose, Problem, Left_Out : Unbounded_String;
@@ -571,7 +571,7 @@ package body Sessions is
                   declare
                      Ack : constant String := Aeterna.Keep_Text (To_String (Prose));
                   begin
-                     Note ("She has read " & Ada.Directories.Simple_Name (Prose_Files.Path_Of (Rest)) & ". "
+                     Note ("Aeterna has read " & Ada.Directories.Simple_Name (Prose_Files.Path_Of (Rest)) & ". "
                            & (if Ack'Length > 0 then Ack else "There was no sentence in it to keep."));
                      if Length (Left_Out) > 0 then
                         Note (To_String (Left_Out));
@@ -598,7 +598,7 @@ package body Sessions is
             Ack : constant String := (if Rest'Length > 0 then Aeterna.Teach (Rest) else "");
          begin
             if Rest'Length > 0 and then Ack'Length = 0 then
-               Note ("She can't keep that as a fact. She takes sentences such as "
+               Note ("Aeterna can't keep that as a fact. It takes sentences such as "
                      & """My dog is called Rex."", ""I live in Lisbon."", ""A quokka is a small wallaby."" "
                      & "or ""Intellectus is a language model."", with more about it after (""It ..."").");
             else
@@ -608,17 +608,17 @@ package body Sessions is
                case Aeterna.Learn_In_Background (Home, Force => True) is
                   when Aeterna.Learning_Started =>
                      Watching := True;
-                     Note ("Intellectus is learning what you told her, in the background on half the cores; "
-                           & "the bar below shows how far it is, and she uses it as soon as it is done. "
+                     Note ("Intellectus is learning what you told Aeterna, in the background on half the cores; "
+                           & "the bar below shows how far it is, and Aeterna uses it as soon as it is done. "
                            & "It is kept in " & Home & "/learned, apart from the model.");
                   when Aeterna.Still_Learning =>
                      Watching := True;
                      Learn_Again := True;
                      Note ("Intellectus is still learning from the last time; it learns this as soon as it is done.");
                   when Aeterna.Nothing_To_Learn =>
-                     Note ("You haven't told her anything for Intellectus to learn yet.");
+                     Note ("You haven't told Aeterna anything for Intellectus to learn yet.");
                   when Aeterna.Already_Learned =>
-                     Note ("Intellectus has already learned what you told her.");
+                     Note ("Intellectus has already learned what you told Aeterna.");
                   when Aeterna.No_Model =>
                      Note ("Intellectus is off, so there is nothing to teach.");
                   when Aeterna.Cannot_Start =>
@@ -635,7 +635,7 @@ package body Sessions is
             else
                Aeterna.Set_Rules (False);
                Note ("Rules off: Intellectus answers alone, and nothing checks it. "
-                     & "To give it a passage, write passage || question. :rules on brings her back.");
+                     & "To give it a passage, write passage || question. :rules on brings Aeterna back.");
                Status_Line := To_Unbounded_String ("Rules off: Intellectus alone, unchecked");
             end if;
          else
@@ -741,7 +741,7 @@ package body Sessions is
       case Allowed is
          when Turn_Taking.Nothing             => null;
          when Turn_Taking.This_Conversation   => Command (":clear", Own, Allowed);
-         when Turn_Taking.What_She_Remembers  => Command (":forget", Own, Allowed);
+         when Turn_Taking.What_It_Remembers  => Command (":forget", Own, Allowed);
       end case;
    end Reply_To_Question;
 
@@ -765,8 +765,8 @@ package body Sessions is
      (case K is
          when Aeterna.By_Rule        => "rule",
          when Aeterna.By_Calculation => "calculation, exact",
-         when Aeterna.By_Memory      => "what you told her",
-         when Aeterna.By_Document    => "document you gave her",
+         when Aeterna.By_Memory      => "what you told Aeterna",
+         when Aeterna.By_Document    => "document you gave Aeterna",
          when Aeterna.By_Intellectus => "knowledge base, question read by Intellectus",
          when Aeterna.By_Reasoning   => "reasoning over the taxonomy",
          when Aeterna.By_Knowledge   => "knowledge base",
@@ -781,7 +781,7 @@ package body Sessions is
       Turn.Busy := False;
       Aeterna.Set_Stage (Aeterna.Idle);
       if Length (D.Error) > 0 then
-         Note ("Something went wrong inside her on that one, so there is no reply. The fault is hers, not yours. "
+         Note ("Something went wrong inside Aeterna on that one, so there is no reply. The fault is Aeterna's, not yours. "
                & "What broke: " & To_String (D.Error));
          Status_Line := To_Unbounded_String ("Source: none, an internal error");
          return;
@@ -829,7 +829,7 @@ package body Sessions is
          begin
             Aeterna.Load_Intellectus (Weights);
          exception
-            --  Damaged weights: she runs on her rules alone, and says why.
+            --  Damaged weights: it runs on its rules alone, and says why.
             when E : Intellectus.Network.Format_Error =>
                Weights_Problem := To_Unbounded_String (Ada.Exceptions.Exception_Message (E));
          end;
@@ -872,9 +872,9 @@ package body Sessions is
             & (if not Aeterna.Has_Intellectus then "off (no weights found)"
                elsif Aeterna.Learned_Applied then "on (it reads your questions, with what it learned from you)"
                else "on (it reads your questions)") & ".");
-      --  The safeguards: chat.sh takes the network away before she starts.
+      --  The safeguards: chat.sh takes the network away before it starts.
       if not Safeguards.Offline then
-         Note ("Warning: she is not walled off from the network. Start her with chat.sh, which takes it away.");
+         Note ("Warning: Aeterna is not walled off from the network. Start it with chat.sh, which takes it away.");
       end if;
       if Transcript_Markdown.Path'Length > 0 then
          Note ("This conversation is being written as Markdown to "
@@ -901,7 +901,7 @@ package body Sessions is
             New_Save (Greet => False);
             Say (Aeterna.Name, "Hello! I'm " & Aeterna.Name & ".");
          elsif not Claimed (To_String (Saved.First_Element.Path)) then
-            --  She keeps what she was told, as with :new; the other window has
+            --  It keeps what it was told, as with :new; the other window has
             --  the conversation.
             begin
                Remember (Aeterna_Saves.Read (To_String (Saved.First_Element.Path)), Introduction => False);
@@ -911,7 +911,7 @@ package body Sessions is
             New_Save (Greet => False);
             Note ("The last conversation, " & To_String (Saved.First_Element.Name) & ", is open in another window. "
                   & "Two windows writing one conversation would undo each other, so this is a new one. "
-                  & "She knows what you had told her until now.");
+                  & "Aeterna knows what you had told it until now.");
             Say (Aeterna.Name, "Hello! I'm " & Aeterna.Name & ".");
          else
             Load_Save (To_String (Saved.First_Element.Path));
@@ -930,7 +930,7 @@ package body Sessions is
          end if;
          if Length (Weights_Problem) > 0 then
             Note ("Intellectus is off, because its weights cannot be used: " & To_String (Weights_Problem)
-                  & ". She answers by her rules alone.");
+                  & ". Aeterna answers by its rules alone.");
          end if;
       end;
       Status_Line := To_Unbounded_String ("Ready");
@@ -964,9 +964,9 @@ package body Sessions is
                   begin
                      Aeterna.Apply_Learned (Home, Applied);
                      if Applied then
-                        Note ("✓ Intellectus has finished learning what you told her ("
-                              & Trimmed (Mins) & " min); she uses it from now on.");
-                        Status_Line := To_Unbounded_String ("✓ Intellectus learned what you told her");
+                        Note ("✓ Intellectus has finished learning what you told Aeterna ("
+                              & Trimmed (Mins) & " min); Aeterna uses it from now on.");
+                        Status_Line := To_Unbounded_String ("✓ Intellectus learned what you told Aeterna");
                      else
                         Note ("Intellectus finished learning, but what it learned could not be read; "
                               & "see " & Home & "/learned/learning.log.");
@@ -976,13 +976,13 @@ package body Sessions is
                      Learn_Again := False;
                      if Aeterna."=" (Aeterna.Learn_In_Background (Home, Force => False), Aeterna.Learning_Started) then
                         Watching := True;
-                        Note ("Intellectus is now learning what you told her while it was busy.");
+                        Note ("Intellectus is now learning what you told Aeterna while it was busy.");
                      end if;
                   end if;
                end if;
             when Aeterna.Stopped =>
                Watching := False;
-               Learn_Again := False;   --  :learn takes all she was told
+               Learn_Again := False;   --  :learn takes all it was told
                Note ("Intellectus stopped learning before it finished; see " & Home
                      & "/learned/learning.log. :learn tries again.");
             when Aeterna.Not_Learning =>
@@ -1023,7 +1023,7 @@ package body Sessions is
 
    function By (E : Said) return Speaker is
      (if E.Tag = "USER" then User
-      elsif E.Tag = Upper (Aeterna.Name) or else E.Tag = "INTELLECTUS" then She
+      elsif E.Tag = Upper (Aeterna.Name) or else E.Tag = "INTELLECTUS" then Assistant
       else Session);
 
    function Quitting return Boolean is (Leaving);

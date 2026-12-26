@@ -1,6 +1,6 @@
 --  Times at the edges of the day; a text file read whole, or said to be cut;
 --  one window to a conversation; the transcript kept whole when it cannot
---  be written; her voice ends its own player and no other, and leaves
+--  be written; its voice ends its own player and no other, and leaves
 --  nothing behind. Works in a new folder under the temporary folder.
 --  It runs itself again as the other window (--claim FILE) and with
 --  stand-ins for the player and for Piper (--voice).
@@ -70,7 +70,7 @@ procedure Test_Files is
       return Code;
    end Again;
 
-   ------------------------------------------------------------- her voice
+   ------------------------------------------------------------- its voice
 
    Player_Ran : constant String := "/player.pid";
 
@@ -162,7 +162,7 @@ procedure Test_Files is
                                           Ada.Strings.Maps.To_Set (" " & ASCII.LF));
          Seen  : constant Boolean := Index (File_Text ("/proc/" & Piper & "/cmdline"), "secret") > 0;
       begin
-         Expect (State_Of (Piper) in 'S' | 'R' and then not Seen, "what she says is in no list of programs");
+         Expect (State_Of (Piper) in 'S' | 'R' and then not Seen, "what it says is in no list of programs");
          Delete_File (Here & "/slow");
          Expect (Player_For ("Newer.") /= "none" and then State_Of (Piper) = '-', "a newer reply ends Piper on an older one");
          Put_File (Here & "/slow", "");
@@ -222,7 +222,7 @@ begin
             end if;
             Expect (Safeguards.In_Userspace (Own & "/kept.txt")
                     and then not Safeguards.In_Userspace (Link & "/passwd"),
-                    "her own home is hers, and a link out of it is refused");
+                    "its own home is allowed, and a link out of it is refused");
          end;
       end if;
       if Locate_Exec_On_Path ("unshare") /= null then
@@ -326,7 +326,7 @@ begin
               "and a damaged file shows none");
    end;
 
-   --  Her voice, in a process that finds a stand-in for the player first.
+   --  Its voice, in a process that finds a stand-in for the player first.
    --  (Piper and Sam are stand-ins too: no voice folder is needed.)
    if Argument_Count = 0 then
       declare
@@ -355,7 +355,7 @@ begin
          Ada.Environment_Variables.Set ("PATH", Bin & ":" & Ada.Environment_Variables.Value ("PATH"));
          Ada.Environment_Variables.Set ("TMPDIR", Dir);
          Ok := Again ("--voice", Dir & "/voice");
-         Expect (Ok = 0, "her voice");
+         Expect (Ok = 0, "its voice");
       end;
    end if;
 

@@ -1,7 +1,7 @@
---  Whose turn it is in a conversation: messages sent while she answers wait
+--  Whose turn it is in a conversation: messages sent while it answers wait
 --  in line, and a command that erases waits for a yes. In SPARK: proved
 --  (tools/prove.sh) that no message is lost, changed or put out of order,
---  that none goes to her while she answers another, and that nothing may be
+--  that none goes to it while it answers another, and that nothing may be
 --  erased but what was asked about and answered with yes.
 package Turn_Taking with SPARK_Mode, Pure is
 
@@ -22,17 +22,17 @@ package Turn_Taking with SPARK_Mode, Pure is
    type Message_Array is array (Place) of Message;
 
    --  What a command would erase.
-   type Erasure is (Nothing, This_Conversation, What_She_Remembers);
+   type Erasure is (Nothing, This_Conversation, What_It_Remembers);
 
    type State is record
-      Busy     : Boolean := False;       --  she is working out a reply
+      Busy     : Boolean := False;       --  it is working out a reply
       Choosing : Boolean := False;       --  the user is choosing a conversation
       Asking   : Erasure := Nothing;     --  the question now open
       Count    : Natural range 0 .. Most_Waiting := 0;
       Waiting  : Message_Array;          --  1 .. Count, the first to go first
    end record;
 
-   --  Whether a message may go to her now.
+   --  Whether a message may go to it now.
    function Free (S : State) return Boolean is (not S.Busy and then not S.Choosing and then S.Asking = Nothing);
 
    --  Waiting places From .. To of S are those of Before, Shift further on.
