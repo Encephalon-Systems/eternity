@@ -121,6 +121,25 @@ expect(t_online('I signed up for a class.'), none).
 expect(t_online('Make me a sandwich.'), none).
 expect(t_online('Open the door.'), none).
 expect(t_online('What is an email?'), none).
+expect(t_online('Look up whales online.'), some(online)).
+expect(t_online('Please go on Facebook.'), some(online)).
+expect(t_online('Hey Aeterna, buy me shoes.'), some(online)).
+expect(t_online('I\'d like you to buy me a book.'), some(online)).
+expect(t_online('Can you google whales?'), some(online)).
+expect(t_online('Pay what is owed.'), some(online)).
+expect(t_online('Order a pizza that is big.'), some(online)).
+% A statement that begins with one of those words is not a request.
+expect(t_online('Text is written language.'), none).
+expect(t_online('Text files are small.'), none).
+expect(t_online('Email is useful.'), none).
+expect(t_online('Google is a company.'), none).
+expect(t_online('Rent is expensive.'), none).
+expect(t_online('Book clubs are fun.'), none).
+expect(t_online('Order is important to me.'), none).
+expect(t_online('Sell is the opposite of buy.'), none).
+expect(t_online('Pay attention.'), none).
+expect(t_online('Order the numbers 3, 1 and 2.'), none).
+expect(t_online('Search the dictionary for whale.'), none).
 
 t_care(I, Which) :- aeterna_care_reply(I, R), aeterna_member(Which, [danger, danger_other]),
     aeterna_care_says(Which, S), atom_codes(S, Sc), atom_codes(R, Rc), aeterna_append(Sc, _, Rc), !.

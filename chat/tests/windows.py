@@ -213,6 +213,7 @@ def typing():
     yield 'which Up brings back', a.entry() == ['half a']
     a.send(ESC)
     a.send('word ' * 60)
+    a.wait(lambda: len(' '.join(a.entry()).split()) == 60 and a.entry()[-1].endswith('word'), 5)
     rows = a.entry()
     yield 'a long message is shown on several rows', len(rows) == 3 and ' '.join(rows).split() == ['word'] * 60
     a.send(ESC), a.send(PASTE + '\r'.join(f'line {i}' for i in range(1, 13)) + PASTED)

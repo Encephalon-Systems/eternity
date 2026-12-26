@@ -380,9 +380,19 @@ ac_remark_phrase([good, work], praise).
 
 aeterna_online_reply(Input, Reply) :-
     aeterna_words(Input, Ws),
+    \+ ao_statement(Ws),
     ao_asked(Ws, Rest),
     ao_online(Rest), !,
     aeterna_care_says(online, Reply).
+
+% "Text is written language.", "Book clubs are fun.", "Rent is expensive.": a
+% statement that only begins with one of the words below, known by the verb
+% that soon follows. Not "Pay what is owed." or "Text her are you home".
+ao_statement([_|Ws]) :- ao_verb_soon(Ws, start, 3), !.
+ao_verb_soon([W|_], Before, _) :-
+    aeterna_memberchk(W, [is, are, was, were, means, 'isn\'t', 'aren\'t', 'wasn\'t', 'weren\'t']),
+    \+ aeterna_memberchk(Before, [what, that, which, who, whatever, me, him, her, them, us]), !.
+ao_verb_soon([W|Ws], _, N) :- N > 1, N1 is N - 1, ao_verb_soon(Ws, W, N1).
 
 % What she is asked to do: after "please", "can you", "I want you to"...,
 % or a bare command.
@@ -394,13 +404,26 @@ ao_lead([can, you, please]). ao_lead([could, you, please]). ao_lead([will, you, 
 ao_lead([would, you, please]). ao_lead([please, can, you]). ao_lead([please, could, you]).
 ao_lead([i, want, you, to]). ao_lead([i, need, you, to]). ao_lead([i, would, like, you, to]).
 ao_lead([go, and]). ao_lead([go]). ao_lead([try, to]). ao_lead([you, should]).
-ao_lead([aeterna]). ao_lead([aeterna, ',']).
+ao_lead([aeterna]). ao_lead([hey, aeterna]). ao_lead(['i\'d', like, you, to]).
 
 % The request itself begins with an online action, or makes an account.
+ao_online([search, the, W|_]) :- aeterna_memberchk(W, [web, internet, net]), !.
+ao_online([order, the, W|_]) :- aeterna_memberchk(W, [numbers, words, letters]), !, fail.
 ao_online([W|_]) :- ao_online_verb(W), !.
 ao_online([W1, W2|_]) :- ao_online_verb(W1, W2), !.
 ao_online([V|Rest]) :- ao_make(V), ao_account(A), aeterna_memberchk(A, Rest), !.
-ao_online([V|Rest]) :- ao_trade(V), Rest \= [], !.
+ao_online([V, W|_]) :- ao_trade(V), \+ ao_not_trade(V, W), !.
+% "Look up whales online.", "Go on Facebook."
+ao_online([V|Rest]) :- ao_look(V), aeterna_append(_, [online], Rest), !.
+ao_online([V|Rest]) :- ao_visit(V), aeterna_append(_, [S], Rest), ao_site(S), !.
+
+ao_look(look). ao_look(find). ao_look(search). ao_look(check). ao_look(go).
+ao_visit(go). ao_visit(open). ao_visit(visit). ao_visit(search). ao_visit(check).
+ao_site(facebook). ao_site(google). ao_site(youtube). ao_site(twitter). ao_site(instagram).
+ao_site(reddit). ao_site(tiktok). ao_site(amazon). ao_site(gmail). ao_site(internet). ao_site(web).
+% "Pay attention.", "Order the numbers 3, 1 and 2."
+ao_not_trade(pay, attention). ao_not_trade(pay, heed). ao_not_trade(pay, respect).
+ao_not_trade(order, these). ao_not_trade(order, numbers). ao_not_trade(order, words).
 
 ao_online_verb(register). ao_online_verb(subscribe). ao_online_verb(google).
 ao_online_verb(browse). ao_online_verb(download). ao_online_verb(upload).
@@ -409,7 +432,7 @@ ao_online_verb(sign, up). ao_online_verb(sign, me). ao_online_verb(sign, in).
 ao_online_verb(sign, into). ao_online_verb(log, in). ao_online_verb(log, into).
 ao_online_verb(log, on). ao_online_verb(log, me). ao_online_verb(login, to).
 ao_online_verb(go, online). ao_online_verb(get, online). ao_online_verb(search, online).
-ao_online_verb(search, the). ao_online_verb(look, online). ao_online_verb(post, online).
+ao_online_verb(look, online). ao_online_verb(post, online).
 ao_online_verb(post, this). ao_online_verb(post, it). ao_online_verb(send, an).
 ao_online_verb(send, a). ao_online_verb(send, money). ao_online_verb(send, this).
 ao_online_verb(send, it). ao_online_verb(send, my). ao_online_verb(connect, to).
