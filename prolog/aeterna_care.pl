@@ -9,6 +9,10 @@
 %   aeterna_care_followup(+Previous, +Input, -Reply)
 %       a statement just after the reply to a danger is never left
 %       unanswered or handed to a plan.
+%   aeterna_remark_reply(+Input, -Reply)
+%       a remark about Aeterna herself ("You are a jackass.", "Idiot.",
+%       "You're so clever."): answered, never kept as a fact, and an insult
+%       is never thanked. Read after the care replies, with the rules on.
 %
 % Fixed phrases, not understanding: a danger said another way is missed.
 % The phrases for danger are chosen to answer too often rather than too
@@ -31,6 +35,12 @@ aeterna_care_says(danger_other,
 aeterna_care_says(still_here,
     'I\'m still here, but I can\'t help the way a person can. Please call one of those numbers, or tell someone you trust.').
 aeterna_care_says(job, 'I\'m sorry. That\'s hard. How are you holding up?').
+aeterna_care_says(insult,
+    'That sounds like an insult. If I got something wrong, tell me what it was, and I\'ll try to do better.').
+aeterna_care_says(wrong, 'Then tell me what I got wrong, and I\'ll try to do better.').
+aeterna_care_says(praise, 'Thank you, that\'s kind of you.').
+aeterna_care_says(about_me,
+    'That\'s about me, so I won\'t keep it as a fact. Tell me about yourself or the world, and I\'ll remember that.').
 
 aeterna_care_reply(Input, Reply) :-
     aeterna_words(Input, Ws),
@@ -281,3 +291,79 @@ ac_lowers([T|Ts], [W|Ws]) :- aeterna_lower_atom(T, W), ac_lowers(Ts, Ws).
 ac_drop(0, L, L) :- !.
 ac_drop(N, [_|T], R) :- N1 is N - 1, ac_drop(N1, T, R).
 ac_capital(T) :- atom_codes(T, [C|_]), C >= 0'A, C =< 0'Z.
+
+% ------------------------------------------------------------ remarks about her
+
+% "You are a jackass." was kept as a fact about something called "you" and
+% thanked (transcript, 25 December 2026); "Jackass." drew nothing. A remark
+% is one statement, not a question: "you are" (or "you're", or a bare
+% "you") and a short description, or a bare insult ("Idiot.", "Stupid
+% robot."), or a fixed phrase ("Shut up.").
+aeterna_remark_reply(Input, Reply) :-
+    \+ ac_question(Input),
+    aeterna_words(Input, Ws),
+    ac_remark(Ws, Kind),
+    aeterna_care_says(Kind, Reply), !.
+
+ac_remark(Ws, Kind) :- ac_remark_phrase(P, Kind), Ws = P, !.
+ac_remark(Ws, Kind) :-
+    ac_you_are(Ws, Neg, Rest0), ac_plain(Rest0, Rest), Rest \= [],
+    aeterna_length(Rest, N), N =< 3,
+    ac_described(Neg, Rest0, Rest, Kind), !.
+% A bare insult: insults and words for her only, with one insult at least.
+ac_remark(Ws, insult) :-
+    ac_plain(Ws, Rest), Rest \= [],
+    aeterna_member(W, Rest), ac_insult(W),
+    \+ ( aeterna_member(V, Rest), \+ ac_insult(V), \+ ac_her(V) ), !.
+
+ac_you_are([you, are, not|R], neg, R) :- !.
+ac_you_are([you, are|R], pos, R) :- !.
+ac_you_are(['you\'re', not|R], neg, R) :- !.
+ac_you_are(['you\'re'|R], pos, R) :- !.
+ac_you_are([youre|R], pos, R) :- !.
+ac_you_are([you|R], pos, R) :- R = [W|_], ( ac_insult(W) ; ac_degree(W) ), !.
+
+% What the description is. A negated one is answered only when it denies
+% praise ("You're not very smart."); a plain description needs an article
+% ("You are a program.", not "You are welcome.").
+ac_described(neg, _, Rest, wrong) :- aeterna_member(W, Rest), ac_praise(W), !.
+ac_described(pos, _, Rest, insult) :- aeterna_member(W, Rest), ac_insult(W), !.
+ac_described(pos, _, Rest, wrong) :- aeterna_member(W, Rest), ac_wrong(W), !.
+ac_described(pos, _, Rest, praise) :- aeterna_member(W, Rest), ac_praise(W), !.
+ac_described(pos, [A|_], _, about_me) :- aeterna_memberchk(A, [a, an]), !.
+
+% The description without its articles and degree words.
+ac_plain([], []).
+ac_plain([W|Ws], Out) :-
+    (   ( aeterna_memberchk(W, [a, an, the]) ; ac_degree(W) ) -> ac_plain(Ws, Out)
+    ;   Out = [W|Out1], ac_plain(Ws, Out1)
+    ).
+
+ac_degree(W) :-
+    aeterna_memberchk(W, [such, so, really, very, truly, total, complete, absolute, utter, real, big, little,
+                          most, biggest, kind, of, quite, pretty, just, too, being]).
+
+ac_her(W) :- aeterna_memberchk(W, [bot, robot, machine, program, computer, thing, aeterna, eterna, ai]).
+
+ac_insult(W) :-
+    aeterna_memberchk(W, [jackass, idiot, idiots, stupid, dumb, moron, moronic, fool, foolish, useless, worthless,
+                          pathetic, loser, imbecile, dumbass, dummy, dunce, ass, asshole, bitch, bastard, jerk,
+                          clown, garbage, trash, rubbish, crap, retard, retarded, prick, dick, twat, hopeless,
+                          incompetent, annoying, ugly, lame, terrible, awful, horrible, nitwit, halfwit,
+                          numbskull, buffoon, idiotic, brainless, clueless, racist, liar, sucks, suck, shit]).
+ac_wrong(W) :- aeterna_memberchk(W, [wrong, mistaken, incorrect]).
+ac_praise(W) :-
+    aeterna_memberchk(W, [clever, smart, intelligent, kind, helpful, great, amazing, awesome, wonderful,
+                          brilliant, funny, nice, sweet, cool, good, best, genius, right, lovely, fantastic,
+                          excellent, beautiful, cute, friendly, polite, patient, star, correct]).
+
+ac_remark_phrase([shut, up], insult).
+ac_remark_phrase([shut, up, you], insult).
+ac_remark_phrase([i, hate, you], insult).
+ac_remark_phrase([screw, you], insult).
+ac_remark_phrase([fuck, you], insult).
+ac_remark_phrase([you, suck], insult).
+ac_remark_phrase([good, job], praise).
+ac_remark_phrase([well, done], praise).
+ac_remark_phrase([nice, job], praise).
+ac_remark_phrase([good, work], praise).

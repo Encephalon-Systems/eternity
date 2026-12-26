@@ -89,6 +89,11 @@ begin
       Expect (To_String (Reply ("My dgo is called Rex.").Text) = "I'll remember that your dog is called Rex."
               and then To_String (Reply ("What is my dgo caled?").Text) = "Your dog is called Rex.",
               "a fact is kept without its typo");
+      --  The transcript of 25 December 2026: an insult was thanked and kept.
+      Expect (Ada.Strings.Fixed.Index (To_String (Reply ("You are a jackass.").Text), "insult") > 0
+              and then Ada.Strings.Fixed.Index (To_String (Reply ("Jackass.").Text), "insult") > 0
+              and then Ada.Strings.Fixed.Index (To_String (Reply ("What is a jackass?").Text), "male donkey") > 0,
+              "an insult is answered, not kept, and a jackass is a male donkey");
       Forget_User (Everything => True);
       Expect (To_String (Reply ("My dog name is Rex.").Text) = "I'll remember that your dog is called Rex."
               and then Last_Read_As = "that as ""My dog is called Rex.""",

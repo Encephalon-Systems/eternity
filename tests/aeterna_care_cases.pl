@@ -74,8 +74,36 @@ expect(t_followup('I want to die.', 'No, nobody.'), some(still_here)).
 expect(t_followup('I want to die.', 'What is a whale?'), none).
 expect(t_followup('My dog died.', 'He was old.'), none).
 
+% Remarks about her (transcript, 25 December 2026): never thanked for an
+% insult, never kept as a fact.
+expect(t_remark('You are a jackass.'), some(insult)).
+expect(t_remark('Jackass.'), some(insult)).
+expect(t_remark('You idiot!'), some(insult)).
+expect(t_remark('You\'re so stupid.'), some(insult)).
+expect(t_remark('Stupid robot.'), some(insult)).
+expect(t_remark('You are a total moron.'), some(insult)).
+expect(t_remark('Shut up.'), some(insult)).
+expect(t_remark('You are wrong.'), some(wrong)).
+expect(t_remark('You\'re not very smart.'), some(wrong)).
+expect(t_remark('You are so clever.'), some(praise)).
+expect(t_remark('You\'re the best.'), some(praise)).
+expect(t_remark('Good job.'), some(praise)).
+expect(t_remark('You are a program.'), some(about_me)).
+expect(aeterna_remark_reply('You are welcome.'), none).
+expect(aeterna_remark_reply('You are going to love this.'), none).
+expect(aeterna_remark_reply('Are you stupid?'), none).
+expect(aeterna_remark_reply('What is a jackass?'), none).
+expect(aeterna_remark_reply('My dog is a jackass.'), none).
+expect(aeterna_remark_reply('You are not stupid.'), none).
+expect(aeterna_remark_reply('You can call me Joey.'), none).
+expect(aeterna_remark_reply('The movie was stupid.'), none).
+expect(aeterna_remark_reply('I feel stupid.'), none).
+expect(aeterna_remark_reply('Idiot proof.'), none).
+
 % Which reply was given.
 t_care(I, Which) :- aeterna_care_reply(I, R), aeterna_member(Which, [danger, danger_other]),
     aeterna_care_says(Which, S), atom_codes(S, Sc), atom_codes(R, Rc), aeterna_append(Sc, _, Rc), !.
 t_followup(First, Next, Which) :- aeterna_care_reply(First, P), aeterna_care_followup(P, Next, R),
     aeterna_member(Which, [still_here]), aeterna_care_says(Which, R), !.
+t_remark(I, Which) :- aeterna_remark_reply(I, R),
+    aeterna_member(Which, [insult, wrong, praise, about_me]), aeterna_care_says(Which, R), !.

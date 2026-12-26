@@ -417,6 +417,9 @@ amem_topic_fact(Ws, Ts, Subj, V) :-
     ;   Ws = [X, are|_], Front = [X, are]
     ),
     amem_unknown(X),
+    % "You are a jackass." is about her, not a thing called "you"
+    % (aeterna_remark_reply answers it).
+    \+ aeterna_memberchk(X, [you, i, we, they, he, she, it, this, that, these, those, there, here, who, what]),
     amem_rest(Front, Ws, Ts, V0, 12),
     \+ ( amem_tokens(V0, _, Vw), aeterna_member(W, Vw), aeterna_memberchk(W, [i, you, me, my, your, we]) ),
     amem_singular(X, S), atomic_list_concat_(['topic:', S], Subj),

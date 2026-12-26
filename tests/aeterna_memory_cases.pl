@@ -27,6 +27,9 @@ expect(t_after(['The Eiffel Tower is a tower in Paris.'], 'Tell me about Eiffel 
 expect(t_hear('It is a dog.'), none).
 expect(t_hear('The cat is a mammal.'), none).
 expect(t_hear('Brown Bear is a big animal.'), none).
+expect(t_hear('You are a jackass.'), none).
+expect(t_hear('You are a blorp.'), none).
+expect(t_hear('They are blorps.'), none).
 expect(t_hear('George Washington was the first president of the United States of America.'), some('Thank you. I\'ll remember that George Washington was the first president of the United States of America.')).
 expect(t_after(['George Washington was the first president of the United States of America.'], 'Who was George Washington?'), some('You told me George Washington was the first president of the United States of America.')).
 % A single note: every word counts.

@@ -2198,6 +2198,7 @@ aeterna_definition('ivory', ['Ivory is the hard white material of an elephant\'s
 aeterna_definition('ivy', ['An ivy is a woody evergreen climbing plant that clings to surfaces.']).
 aeterna_definition('jack', ['A jack is a male donkey.']).
 aeterna_definition('jackal', ['A jackal is a wild dog of Africa and Asia that scavenges and hunts.']).
+aeterna_definition('jackass', ['A jackass is a male donkey.']).
 aeterna_definition('jackdaw', ['A jackdaw is a small grey-necked crow that nests in tall structures.']).
 aeterna_definition('jacket', ['A jacket is a short coat. It is a kind of garment. Like all artifacts, it is man-made and inanimate.', 'A jacket is a short coat. It is a kind of garment, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('jackrabbit', ['A jackrabbit is a large North American hare with long ears and legs.']).
@@ -11258,6 +11259,7 @@ aeterna_entry('jab', 'jab — (verb) poke or thrust sharply\nSynonyms: poke, pro
 aeterna_entry('jabber', 'jabber — (verb) talk rapidly and excitedly\nSynonyms: babble, chatter, prattle, gabble').
 aeterna_entry('jack', 'jack — (verb) raise with a mechanical device; increase; (noun) a male donkey\nSynonyms: hoist, lift, raise, boost, donkey, ass\nAntonyms: lower').
 aeterna_entry('jackal', 'jackal — (noun) a wild dog of Africa and Asia that scavenges and hunts\nSynonyms: canine').
+aeterna_entry('jackass', 'jackass — (noun) a male donkey\nSynonyms: donkey, ass, jack').
 aeterna_entry('jackdaw', 'jackdaw — (noun) a small grey-necked crow that nests in tall structures').
 aeterna_entry('jacket', 'jacket — (noun) a short coat\nSynonyms: coat, blazer\nBroader: garment, clothing').
 aeterna_entry('jackknife', 'jackknife — (verb) fold or double up sharply\nSynonyms: fold, buckle, bend, double').

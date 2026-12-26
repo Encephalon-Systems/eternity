@@ -908,6 +908,16 @@ package body Aeterna is
       if not Rules_Enabled then
          return Model_Alone (Input);
       end if;
+      --  A remark about her ("You are a jackass.", "Idiot."): answered
+      --  before memory, which would keep it as a fact (aeterna_care.pl).
+      declare
+         Remark : constant String := Answer ("aeterna_remark_reply", [1 => Atom (Input)]);
+      begin
+         if Remark'Length > 0 then
+            Set_Stage (Done);
+            return (By_Rule, To_Unbounded_String (Remark));
+         end if;
+      end;
       Set_Stage (Rules);
       --  Slips of the keyboard first, then of grammar: a fact would
       --  otherwise be kept with its slips in it. When a reading draws no
