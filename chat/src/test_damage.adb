@@ -100,6 +100,51 @@ procedure Test_Damage is
       return To_String (R);
    end Tiny_Model;
 
+   --  The same shape in the 8-bit file: each matrix in groups of 64 (here
+   --  all shorter than one), a half (the scale) and a signed byte a value.
+   function Tiny_Model_8 return String is
+      R : Unbounded_String := U ("INTELLECTUS2");
+      procedure Halves (N : Natural) is
+      begin
+         for K in 1 .. N loop
+            Append (R, Character'Val (Pick (256)) & Character'Val (16#20# + Pick (28) + 128 * Pick (2)));
+         end loop;
+      end Halves;
+      procedure Matrix (N : Natural) is
+         K : Natural := 0;
+      begin
+         while K < N loop
+            Halves (1);
+            for J in 1 .. Natural'Min (64, N - K) loop
+               Append (R, Character'Val (Pick (256)));
+            end loop;
+            K := K + 64;
+         end loop;
+      end Matrix;
+   begin
+      for N of Unsigned_32_Array'(Vocab, Width, Deep, 2, FF, Room) loop
+         Append (R, Word (N));
+      end loop;
+      for K in 1 .. Vocab loop
+         Append (R, Word (2) & "t" & Character'Val (47 + K));
+      end loop;
+      Matrix (Vocab * Width);
+      Matrix (Room * Width);
+      for L in 1 .. Deep loop
+         Halves (2 * Width);
+         Matrix (Width * 3 * Width);
+         Halves (3 * Width);
+         Matrix (Width * Width);
+         Halves (3 * Width);
+         Matrix (Width * FF);
+         Halves (FF);
+         Matrix (FF * Width);
+         Halves (Width);
+      end loop;
+      Halves (2 * Width);
+      return To_String (R);
+   end Tiny_Model_8;
+
    Refused, Read_Anyway, Wrong : Natural := 0;
 
    procedure Count_From_Zero is
@@ -227,6 +272,29 @@ begin
       end loop;
    end loop;
    Expect (Wrong = 0, "any one bit of the weights changed: refused, or a model that runs" & Counts);
+
+   --  The 8-bit file, likewise.
+   declare
+      Good_8 : constant String := Tiny_Model_8;
+   begin
+      Count_From_Zero;
+      Try_Weights (Good_8);
+      Expect (Read_Anyway = 1 and then Wrong = 0, "a whole 8-bit weight file is read");
+      Count_From_Zero;
+      for N in 0 .. Good_8'Length - 1 loop
+         Try_Weights (Good_8 (1 .. N));
+      end loop;
+      Try_Weights (Good_8 & "x");
+      Expect (Read_Anyway = 0 and then Wrong = 0, "8-bit weights cut short anywhere, or too long, are refused" & Counts);
+      Count_From_Zero;
+      for I in Good_8'Range loop
+         for Bit in 0 .. 7 loop
+            Try_Weights (Flipped (Good_8, I, Bit));
+         end loop;
+      end loop;
+      Expect (Wrong = 0 and then Refused > 0,
+              "any one bit of the 8-bit weights changed: refused, or a model that runs" & Counts);
+   end;
 
    Count_From_Zero;
    for K in 1 .. 20_000 loop

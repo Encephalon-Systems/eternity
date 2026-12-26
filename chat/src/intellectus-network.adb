@@ -42,6 +42,8 @@ package body Intellectus.Network is
       return Result;
    end Bytes_Of;
    Intellectus_Magic : constant Stream_Element_Array := Bytes_Of ("INTELLECTUS1");
+   --  Matrices in 8-bit groups (Weight_Format.Group), the rest as halves.
+   Intellectus_Magic_8 : constant Stream_Element_Array := Bytes_Of ("INTELLECTUS2");
 
    Max_Token  : constant := 1_024;   --  bytes of one token
 
@@ -60,6 +62,7 @@ package body Intellectus.Network is
       At_B  : Stream_Element_Offset := 1;
       C     : Config;
       V     : Vocab.Vocabulary;
+      Eight : Boolean := False;
 
       procedure Refuse (Why : String) with No_Return is
       begin
@@ -136,6 +139,36 @@ package body Intellectus.Network is
          end loop;
          return R;
       end Halves;
+
+      --  N values in 8-bit groups: a half (the scale), then a signed byte
+      --  per value, the value being byte x scale.
+      function Grouped (N : Natural) return Real_Access is
+         R : constant Real_Access := new Real_Array (0 .. N - 1);
+         K : Natural := 0;
+      begin
+         while K < N loop
+            declare
+               Scale : constant Float := F16_To_F32
+                 (Unsigned_16 (Bytes (At_B)) or Shift_Left (Unsigned_16 (Bytes (At_B + 1)), 8));
+               G     : constant Natural := Natural'Min (Weight_Format.Group, N - K);
+            begin
+               At_B := At_B + 2;
+               for J in 0 .. G - 1 loop
+                  declare
+                     B : constant Integer := Integer (Bytes (At_B + Stream_Element_Offset (J)));
+                  begin
+                     R (K + J) := Float (if B >= 128 then B - 256 else B) * Scale;
+                  end;
+               end loop;
+               At_B := At_B + Stream_Element_Offset (G);
+               K := K + G;
+            end;
+         end loop;
+         return R;
+      end Grouped;
+
+      --  A matrix, in the file's format.
+      function Matrix (N : Natural) return Real_Access is (if Eight then Grouped (N) else Halves (N));
    begin
       Open (File, In_File, Path);
       Size := Stream_Element_Offset (Ada.Streams.Stream_IO.Size (File));
@@ -152,7 +185,9 @@ package body Intellectus.Network is
             Refuse ("could not be read whole");
          end if;
       end;
-      if Bytes (1 .. 12) /= Intellectus_Magic then
+      if Bytes (1 .. 12) = Intellectus_Magic_8 then
+         Eight := True;
+      elsif Bytes (1 .. 12) /= Intellectus_Magic then
          Refuse ("not an Intellectus weight file");
       end if;
       Check_Sum;
@@ -169,7 +204,8 @@ package body Intellectus.Network is
       --  The weights need this many bytes, whatever the vocabulary's text.
       declare
          Weights : constant Wide :=
-           Weight_Format.Weight_Bytes (C.Vocab, C.D_Model, C.Layers, C.D_FF, C.Context);
+           (if Eight then Weight_Format.Weight_Bytes_8 (C.Vocab, C.D_Model, C.Layers, C.D_FF, C.Context)
+            else Weight_Format.Weight_Bytes (C.Vocab, C.D_Model, C.Layers, C.D_FF, C.Context));
       begin
          Need (Weights + 4 * Wide (C.Vocab));
          for K in 1 .. C.Vocab loop
@@ -195,15 +231,52 @@ package body Intellectus.Network is
          end if;
       end;
       --  No infinity or not-a-number: one would spread to every answer.
+      --  Every half is checked (in the 8-bit file, each group's scale and
+      --  every tensor that is not a matrix) before the model is touched.
       declare
-         B : Stream_Element_Offset := At_B + 1;
-      begin
-         while B <= Size loop
-            if (Bytes (B) and 16#7C#) = 16#7C# then
-               Refuse ("a weight is not a number");
+         B : Stream_Element_Offset := At_B;
+         D : constant Natural := C.D_Model;
+         F : constant Natural := C.D_FF;
+
+         procedure Halves_Ok (N : Natural) is
+         begin
+            for K in 1 .. N loop
+               if (Bytes (B + 1) and 16#7C#) = 16#7C# then
+                  Refuse ("a weight is not a number");
+               end if;
+               B := B + 2;
+            end loop;
+         end Halves_Ok;
+
+         procedure Matrix_Ok (N : Natural) is
+            K : Natural := 0;
+         begin
+            if not Eight then
+               Halves_Ok (N);
+               return;
             end if;
-            B := B + 2;
+            while K < N loop
+               Halves_Ok (1);
+               B := B + Stream_Element_Offset (Natural'Min (Weight_Format.Group, N - K));
+               K := K + Weight_Format.Group;
+            end loop;
+         end Matrix_Ok;
+      begin
+         Matrix_Ok (C.Vocab * D);
+         Matrix_Ok (C.Context * D);
+         for L in 1 .. C.Layers loop
+            Halves_Ok (2 * D);
+            Matrix_Ok (D * 3 * D);
+            Halves_Ok (3 * D);
+            Matrix_Ok (D * D);
+            Halves_Ok (3 * D);
+            Matrix_Ok (D * F);
+            Halves_Ok (F);
+            Matrix_Ok (F * D);
+            Halves_Ok (D);
          end loop;
+         Halves_Ok (2 * D);
+         pragma Assert (B = Size + 1);
       end;
 
       M.C := C;
@@ -212,21 +285,21 @@ package body Intellectus.Network is
          D : constant Natural := C.D_Model;
          F : constant Natural := C.D_FF;
       begin
-         M.Tok_Emb := Halves (C.Vocab * D);
-         M.Pos_Emb := Halves (C.Context * D);
+         M.Tok_Emb := Matrix (C.Vocab * D);
+         M.Pos_Emb := Matrix (C.Context * D);
          M.Layers := new Layer_Array (0 .. C.Layers - 1);
          for L of M.Layers.all loop
             L.Ln1_G := Halves (D);
             L.Ln1_B := Halves (D);
-            L.Wqkv := Halves (D * 3 * D);
+            L.Wqkv := Matrix (D * 3 * D);
             L.Bqkv := Halves (3 * D);
-            L.Wo := Halves (D * D);
+            L.Wo := Matrix (D * D);
             L.Bo := Halves (D);
             L.Ln2_G := Halves (D);
             L.Ln2_B := Halves (D);
-            L.W1 := Halves (D * F);
+            L.W1 := Matrix (D * F);
             L.B1 := Halves (F);
-            L.W2 := Halves (F * D);
+            L.W2 := Matrix (F * D);
             L.B2 := Halves (D);
          end loop;
          M.Lnf_G := Halves (D);

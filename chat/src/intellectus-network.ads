@@ -2,8 +2,8 @@
 --  lexi_test::intellectus::Model: a decoder-only transformer
 --  (pre-LayerNorm, learned positions, causal multi-head
 --  attention, tanh-GELU feed-forward, output tied to the token embedding),
---  half-precision weights expanded to single precision. Weights live in
---  Discere's arrays.
+--  half-precision or 8-bit weights expanded to single precision. Weights
+--  live in Discere's arrays.
 with Discere;
 with Intellectus.Vocab; use Intellectus.Vocab;
 
@@ -15,7 +15,9 @@ package Intellectus.Network is
 
    type Model is limited private;
 
-   --  Read an Intellectus weight file (magic "INTELLECTUS1"). Raises
+   --  Read an Intellectus weight file: magic "INTELLECTUS1" (every weight a
+   --  half) or "INTELLECTUS2" (each matrix in groups of Weight_Format.Group
+   --  signed bytes after a half-precision scale, the rest halves). Raises
    --  Format_Error, and nothing else, if it is not one, is damaged or cannot
    --  be read; M is then as it was. A changed weight that is still a number
    --  shows only when <Path>.sha256 (from sha256sum) is beside the file: it
