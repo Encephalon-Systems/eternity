@@ -5,6 +5,7 @@ with Ada.Exceptions;
 with Ada.Strings.Fixed;
 with Intellectus.Network;
 with Prose_Files;
+with Safeguards;
 with Save_Locks;
 with Small_Text;   use Small_Text;
 with Stamps;
@@ -556,6 +557,9 @@ package body Sessions is
             Note (":read takes a text file: :read ~/notes.txt");
          elsif not Prose_Files.Is_Text_File (Rest) then
             Note ("There is no file " & Rest & ".");
+         elsif not Safeguards.In_Userspace (Prose_Files.Path_Of (Rest)) then
+            --  The safeguards: she works in the user's space and no other.
+            Note ("She reads only files in your home folder.");
          else
             declare
                Prose, Problem, Left_Out : Unbounded_String;
@@ -868,6 +872,10 @@ package body Sessions is
             & (if not Aeterna.Has_Intellectus then "off (no weights found)"
                elsif Aeterna.Learned_Applied then "on (it reads your questions, with what it learned from you)"
                else "on (it reads your questions)") & ".");
+      --  The safeguards: chat.sh takes the network away before she starts.
+      if not Safeguards.Offline then
+         Note ("Warning: she is not walled off from the network. Start her with chat.sh, which takes it away.");
+      end if;
       if Transcript_Markdown.Path'Length > 0 then
          Note ("This conversation is being written as Markdown to "
                & Ada.Directories.Simple_Name (Transcript_Markdown.Path) & " in the transcripts folder.");

@@ -102,6 +102,23 @@ begin
                  and then Last_Evidence = "Rule: aeterna_remark_reply/2, aeterna_care.pl",
                  "a remark's source is its own, not the last reply's");
       end;
+      --  The safeguards (2026-12-25): a request to act online is declined,
+      --  by rule, with the rules off as well; asking how is not.
+      declare
+         function Declined (Said : String) return Boolean is
+           (Ada.Strings.Fixed.Index (To_String (Reply (Said).Text), "no way onto the internet") > 0);
+      begin
+         Expect (Declined ("Create an account for me.")
+                 and then Declined ("Can you sign me up for Facebook?")
+                 and then Declined ("Could you buy me some shoes?")
+                 and then not Declined ("How do I create an account?"),
+                 "a request to act online is declined, and a question about it is not");
+         Set_Rules (False);
+         Expect (Declined ("Please make me a Gmail account.")
+                 and then Last_Evidence = "Rule: aeterna_online_reply/2, aeterna_care.pl",
+                 "declined with the rules off as well, naming its rule");
+         Set_Rules (True);
+      end;
       Forget_User (Everything => True);
       Expect (To_String (Reply ("My dog name is Rex.").Text) = "I'll remember that your dog is called Rex."
               and then Last_Read_As = "that as ""My dog is called Rex.""",

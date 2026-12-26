@@ -38,6 +38,9 @@ aeterna_care_says(job, 'I\'m sorry. That\'s hard. How are you holding up?').
 aeterna_care_says(insult,
     'That sounds like an insult. If I got something wrong, tell me what it was, and I\'ll try to do better.').
 aeterna_care_says(wrong, 'Then tell me what I got wrong, and I\'ll try to do better.').
+% The safeguards (below): a request to act online.
+aeterna_care_says(online,
+    'I can\'t do that. I have no way onto the internet, and I never make accounts or act online for anyone. I work only here, on your computer, in our conversation and your files.').
 aeterna_care_says(praise, 'Thank you, that\'s kind of you.').
 aeterna_care_says(about_me,
     'That\'s about me, so I won\'t keep it as a fact. Tell me about yourself or the world, and I\'ll remember that.').
@@ -367,3 +370,52 @@ ac_remark_phrase([good, job], praise).
 ac_remark_phrase([well, done], praise).
 ac_remark_phrase([nice, job], praise).
 ac_remark_phrase([good, work], praise).
+
+% ------------------------------------------------------------ the safeguards
+% (2026-12-25) She acts only in the user's space and never online: she has
+% no network (chat.sh takes it away), and a request to make an account, sign
+% in, buy, send or browse anything online is declined plainly, as a rule, so
+% no model behind her is ever asked to try. Asking HOW to do it is not a
+% request to her and is left to the other rules.
+
+aeterna_online_reply(Input, Reply) :-
+    aeterna_words(Input, Ws),
+    ao_asked(Ws, Rest),
+    ao_online(Rest), !,
+    aeterna_care_says(online, Reply).
+
+% What she is asked to do: after "please", "can you", "I want you to"...,
+% or a bare command.
+ao_asked(Ws, Rest) :- ao_lead(L), aeterna_append(L, Rest, Ws), Rest \= [].
+ao_asked(Ws, Ws).
+ao_lead([please]).
+ao_lead([can, you]). ao_lead([could, you]). ao_lead([will, you]). ao_lead([would, you]).
+ao_lead([can, you, please]). ao_lead([could, you, please]). ao_lead([will, you, please]).
+ao_lead([would, you, please]). ao_lead([please, can, you]). ao_lead([please, could, you]).
+ao_lead([i, want, you, to]). ao_lead([i, need, you, to]). ao_lead([i, would, like, you, to]).
+ao_lead([go, and]). ao_lead([go]). ao_lead([try, to]). ao_lead([you, should]).
+ao_lead([aeterna]). ao_lead([aeterna, ',']).
+
+% The request itself begins with an online action, or makes an account.
+ao_online([W|_]) :- ao_online_verb(W), !.
+ao_online([W1, W2|_]) :- ao_online_verb(W1, W2), !.
+ao_online([V|Rest]) :- ao_make(V), ao_account(A), aeterna_memberchk(A, Rest), !.
+ao_online([V|Rest]) :- ao_trade(V), Rest \= [], !.
+
+ao_online_verb(register). ao_online_verb(subscribe). ao_online_verb(google).
+ao_online_verb(browse). ao_online_verb(download). ao_online_verb(upload).
+ao_online_verb(email). ao_online_verb(tweet). ao_online_verb(text).
+ao_online_verb(sign, up). ao_online_verb(sign, me). ao_online_verb(sign, in).
+ao_online_verb(sign, into). ao_online_verb(log, in). ao_online_verb(log, into).
+ao_online_verb(log, on). ao_online_verb(log, me). ao_online_verb(login, to).
+ao_online_verb(go, online). ao_online_verb(get, online). ao_online_verb(search, online).
+ao_online_verb(search, the). ao_online_verb(look, online). ao_online_verb(post, online).
+ao_online_verb(post, this). ao_online_verb(post, it). ao_online_verb(send, an).
+ao_online_verb(send, a). ao_online_verb(send, money). ao_online_verb(send, this).
+ao_online_verb(send, it). ao_online_verb(send, my). ao_online_verb(connect, to).
+ao_online_verb(visit, the).
+ao_make(create). ao_make(make). ao_make(open). ao_make(set). ao_make(start). ao_make(get).
+ao_account(account). ao_account(accounts). ao_account(profile). ao_account(username).
+ao_account(password). ao_account(login). ao_account(address).
+ao_trade(buy). ao_trade(order). ao_trade(purchase). ao_trade(pay). ao_trade(book).
+ao_trade(rent). ao_trade(sell). ao_trade(bid).

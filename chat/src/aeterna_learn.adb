@@ -36,6 +36,7 @@ with Intellectus.Network.Learning;
 with Intellectus.Reader;
 with Discere;
 
+with Safeguards;
 procedure Aeterna_Learn is
 
    package L renames Intellectus.Network.Learning;
@@ -257,6 +258,12 @@ procedure Aeterna_Learn is
    end Learn;
 
 begin
+   --  The safeguards: she acts in the user's space only, never as root.
+   if Safeguards.As_Root then
+      Ada.Text_IO.Put_Line ("Aeterna does not run as root.");
+      Set_Exit_Status (Failure);
+      return;
+   end if;
    if Argument_Count = 2 and then Argument (1) = "--check" then
       Load (M, Argument (2));
       Check;

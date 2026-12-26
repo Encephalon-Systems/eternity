@@ -88,6 +88,33 @@ Encephalon.
 - `scryer-prolog` (or `SCRYER`);
 - `adaprolog` (or `ADAPROLOG`).
 
+## Safeguards
+
+Aeterna acts only in your user space and can never go online or make an
+account anywhere, so she could not go rogue even if a model behind her grew
+able to try. The walls stand outside the models: Intellectus only writes
+text, and fixed rules decide every action.
+
+- `chat/tools/chat.sh` starts her in a namespace of her own with **no
+  network** (only a loopback that is down), as you, never as root. Her voice
+  and files work as before. If the kernel refuses the namespace she still
+  starts, and warns at once that she is not walled off.
+- She refuses to run as root (`chat/src/safeguards.ads`), and so does her
+  learner.
+- `:read` and `:learn` read only files in your home folder; `..` and links
+  out of it are refused.
+- A request to make an account, sign in, buy, send or browse anything online
+  is declined by rule, with `:rules off` as well (`aeterna_online_reply` in
+  `prolog/aeterna_care.pl`). Asking how to do it is not declined.
+- The tests (`test_files`, `test_aeterna`, `tests/run.sh aeterna_care`) fail
+  if any of these is removed, and `test_files` checks that inside the wall
+  there really is no network.
+
+Encephalon's Lexi has the same: no network or process code (a test reads
+every source), Scryer built without HTTP, TLS or foreign calls, and its
+Prolog refuses any query or pack that names a shell, a process, a socket or
+a file write.
+
 ## Not yet ported
 
 In dependency order:

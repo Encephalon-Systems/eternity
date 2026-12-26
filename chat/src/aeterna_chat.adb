@@ -37,6 +37,7 @@ with Stamps;
 with Entry_Layout;
 with Turn_Taking;
 
+with Safeguards;
 procedure Aeterna_Chat is
    package Keys renames Fenestra.Terminals.Keys;
    use all type Keys.Input_Kind;
@@ -855,6 +856,12 @@ procedure Aeterna_Chat is
    end Step_Back;
 
 begin
+   --  The safeguards: she acts in the user's space only, never as root.
+   if Safeguards.As_Root then
+      Ada.Text_IO.Put_Line ("Aeterna does not run as root.");
+      Set_Exit_Status (Failure);
+      return;
+   end if;
    if Argument_Count not in 1 .. 2 then
       Ada.Text_IO.Put_Line ("usage: aeterna_chat <eternity/prolog> [intellectus.bin]");
       Set_Exit_Status (Failure);

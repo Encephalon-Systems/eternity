@@ -101,9 +101,32 @@ expect(aeterna_remark_reply('I feel stupid.'), none).
 expect(aeterna_remark_reply('Idiot proof.'), none).
 
 % Which reply was given.
+% The safeguards: a request to act online is declined; asking how is not.
+expect(t_online('Create an account for me.'), some(online)).
+expect(t_online('Can you sign me up for Facebook?'), some(online)).
+expect(t_online('Please make me a Gmail account.'), some(online)).
+expect(t_online('I want you to log in to my bank.'), some(online)).
+expect(t_online('Could you buy me some shoes?'), some(online)).
+expect(t_online('Order a pizza.'), some(online)).
+expect(t_online('Register for the newsletter.'), some(online)).
+expect(t_online('Go online and find the weather.'), some(online)).
+expect(t_online('Send an email to my boss.'), some(online)).
+expect(t_online('Search the web for cats.'), some(online)).
+expect(t_online('Aeterna, set up a profile for yourself.'), some(online)).
+expect(t_online('Would you please download this song?'), some(online)).
+expect(t_online('How do I create an account?'), none).
+expect(t_online('I bought a new phone.'), none).
+expect(t_online('My account is empty.'), none).
+expect(t_online('I signed up for a class.'), none).
+expect(t_online('Make me a sandwich.'), none).
+expect(t_online('Open the door.'), none).
+expect(t_online('What is an email?'), none).
+
 t_care(I, Which) :- aeterna_care_reply(I, R), aeterna_member(Which, [danger, danger_other]),
     aeterna_care_says(Which, S), atom_codes(S, Sc), atom_codes(R, Rc), aeterna_append(Sc, _, Rc), !.
 t_followup(First, Next, Which) :- aeterna_care_reply(First, P), aeterna_care_followup(P, Next, R),
     aeterna_member(Which, [still_here]), aeterna_care_says(Which, R), !.
 t_remark(I, Which) :- aeterna_remark_reply(I, R),
     aeterna_member(Which, [insult, wrong, praise, about_me]), aeterna_care_says(Which, R), !.
+
+t_online(I, online) :- aeterna_online_reply(I, R), aeterna_care_says(online, R).

@@ -910,6 +910,17 @@ package body Aeterna is
             end if;
          end;
       end if;
+      --  The safeguards: a request to act online (an account, a purchase,
+      --  a message, a search) is declined as a rule, before anything else
+      --  could take it up, with the rules off as well (aeterna_care.pl).
+      declare
+         Online : constant String := Answer ("aeterna_online_reply", [1 => Atom (Input)]);
+      begin
+         if Online'Length > 0 then
+            Set_Stage (Done);
+            return Reply_By (By_Rule, Online, "aeterna_online_reply/2, aeterna_care.pl");
+         end if;
+      end;
       if not Rules_Enabled then
          return Model_Alone (Input);
       end if;

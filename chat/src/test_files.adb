@@ -15,6 +15,7 @@ with Ada.Text_IO;           use Ada.Text_IO;
 with GNAT.OS_Lib;           use GNAT.OS_Lib;
 with Aeterna;
 with Prose_Files;
+with Safeguards;
 with Save_Locks;            use Save_Locks;
 with Stamps;
 with Transcript_Markdown;
@@ -191,8 +192,46 @@ begin
       Voice_Tests (Argument (2));
       Set_Exit_Status (if Failures = 0 then Success else Failure);
       return;
+   elsif Argument_Count = 1 and then Argument (1) = "--offline" then
+      Set_Exit_Status (if Safeguards.Offline then Success else Failure);
+      return;
    end if;
    Create_Directory (Dir);
+
+   --  The safeguards (2026-12-25): never root; files only in the user's
+   --  space, a way out by ".." or by a link refused; and the wall chat.sh
+   --  puts up really leaves no network.
+   declare
+      Home : constant String := Ada.Environment_Variables.Value ("HOME", "");
+      Own  : constant String := Ada.Environment_Variables.Value ("AETERNA_HOME", "");
+   begin
+      Expect (not Safeguards.As_Root, "not run as root");
+      Expect (not Safeguards.In_Userspace ("/etc/passwd")
+              and then not Safeguards.In_Userspace (Home & "/../../etc/passwd")
+              and then not Safeguards.In_Userspace (Home & "x/notes.txt")
+              and then Safeguards.In_Userspace (Home & "/notes-not-made-yet.txt"),
+              "files only in the user's home");
+      if Own'Length > 0 and then Exists (Own) then
+         declare
+            Link : constant String := Own & "/way-out";
+            Ok   : Boolean;
+            pragma Unreferenced (Ok);
+         begin
+            if not Exists (Link) then
+               Ok := Spawn ("/bin/ln", [new String'("-s"), new String'("/etc"), new String'(Link)]) = 0;
+            end if;
+            Expect (Safeguards.In_Userspace (Own & "/kept.txt")
+                    and then not Safeguards.In_Userspace (Link & "/passwd"),
+                    "her own home is hers, and a link out of it is refused");
+         end;
+      end if;
+      if Locate_Exec_On_Path ("unshare") /= null then
+         Expect (Spawn (Locate_Exec_On_Path ("unshare").all,
+                        [new String'("--user"), new String'("--net"), new String'("--map-current-user"),
+                         new String'(Full_Name (Command_Name)), new String'("--offline")]) = 0,
+                 "inside chat.sh's wall there is no network");
+      end if;
+   end;
 
    --  Times.
    Expect (Stamps.Whole_Seconds (86_399.999) = 86_399 and then Stamps.Whole_Seconds (0.7) = 0
