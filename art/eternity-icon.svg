@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">Eternity</title>
+  <rect width="256" height="256" rx="52" fill="#011122"/>
+  <g transform="translate(128 128)" fill="none">
+    <circle r="108" stroke="#5DA7D3" stroke-width="10"/>
+    <path stroke="#C0C4CA" stroke-width="22" d="M12 -12L22.6 -22.6A32 32 0 1 1 22.6 22.6L-22.6 -22.6A32 32 0 1 0 -22.6 22.6L-12 12"/>
+  </g>
+</svg>

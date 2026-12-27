@@ -36,6 +36,7 @@ with Tabula.Fonts;               use Tabula.Fonts;
 with Tabula.Widgets;             use Tabula.Widgets;
 with Tabula.Windows;             use Tabula.Windows;
 with Turn_Taking;
+with Window_Icon;
 
 procedure Aeterna_Window is
    use all type Turn_Taking.Erasure;
@@ -655,6 +656,7 @@ begin
    end if;
    --  The window first: without a display nothing has been begun.
    Open (W, "Eternity Edition: Aeterna", 1200, 780);
+   Window_Icon.Show;
    if Test_Folder /= "" then
       Ada.Text_IO.Open (Script, Ada.Text_IO.In_File, Test_Folder & "/script");
    end if;

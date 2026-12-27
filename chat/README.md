@@ -97,6 +97,9 @@ gprbuild -P aeterna_window.gpr   # Tabula beside Eternity, as the others
 tools/window.sh                  # talk to Aeterna in a window
 ```
 
+Its icon is `../art/eternity-icon.svg`, worked out again by `Window_Icon` from
+the same measures: change one and change the other.
+
 It has the transcript, the hardware panel, the commands, the saved
 conversations and the questions before erasing, by keyboard or pointer.
 `:fold` and `:time` are the terminal's alone. `AETERNA_WINDOW_TEST` runs it from

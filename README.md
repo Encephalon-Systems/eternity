@@ -1,3 +1,5 @@
+<p align="center"><img src="art/eternity.svg" alt="Eternity: an infinity loop inside a ring, with two stars" width="640"></p>
+
 # Encephalon: Eternity Edition
 
 The Eternity Edition rewrites Encephalon for durability. Its assistant is
