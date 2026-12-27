@@ -58,7 +58,10 @@ begin
       Expect (Reply ("What day is it today?").Kind = By_Calculation, "the date by calculation");
       Expect (Reply ("What time is it in Tokyo?").Kind /= By_Calculation, "no local time for another place");
       Expect (Reply ("What is 17% of 340?").Kind = By_Calculation, "a percentage by calculation");
-      Expect (Reply ("What is the square root of 2?").Kind = By_Calculation, "a square root by calculation");
+      Expect (Reply ("What is the square root of 9?").Kind = By_Calculation, "a square root by calculation");
+      Expect (Reply ("What is the square root of 2?").Kind = By_Rounding
+              and then Reply ("What is 10 divided by 3?").Kind = By_Rounding
+              and then Reply ("What is 10 divided by 4?").Kind = By_Calculation, "a rounded value is not called exact");
       Expect (Reply ("What is a whale?").Kind = By_Knowledge, "a whale from what it knows");
       Expect (Ada.Strings.Fixed.Index (Last_Evidence, "Entry: ") > 0
               and then Ada.Strings.Fixed.Index (Last_Evidence, "Rule: aeterna_") = 1,

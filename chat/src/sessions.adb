@@ -766,6 +766,7 @@ package body Sessions is
      (case K is
          when Aeterna.By_Rule        => "rule",
          when Aeterna.By_Calculation => "calculation, exact",
+         when Aeterna.By_Rounding    => "calculation, rounded",
          when Aeterna.By_Memory      => "what you told Aeterna",
          when Aeterna.By_Document    => "document you gave Aeterna",
          when Aeterna.By_Intellectus => "knowledge base, question read by Intellectus",
@@ -789,7 +790,7 @@ package body Sessions is
       end if;
       case R.Kind is
          when Aeterna.Silent =>
-            Note ("No response. No rule or plan applies to this entry.");
+            Note ("Aeterna has no reply to that. Try asking a question, or telling it a fact to remember.");
             Status_Line := To_Unbounded_String ("Source: none");
          when others =>
             declare

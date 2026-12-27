@@ -29,6 +29,7 @@ private
       (+":why",    +" [n]",    +"show what Aeterna's last reply rests on; :why 2 for the reply before it"),
       (+":fold",   +" [on|off]", +"shorten long entries but the latest exchange to two lines each"),
       (+":time",   +" [form]", +"times in the transcript: minutes, seconds, date or off"),
+      (+":hardware", +" [on|off]", +"show or hide the hardware panel"),
       (+":quit",   +"",        +"leave; every conversation is saved as you go")];
 
 end Command_List;

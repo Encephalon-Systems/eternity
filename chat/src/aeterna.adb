@@ -1064,7 +1064,7 @@ package body Aeterna is
          return Reply_By (By_Calculation, Dated, "aeterna_date_reply/3, aeterna_dates.pl");
       end if;
       if Sum'Length > 0 then
-         return Reply_By (By_Calculation, Sum, (if Ported'Length > 0 then "aeterna_math_reply/2, aeterna_math.pl"
+         return Reply_By ((if Holds ("aeterna_math_rounded", [1 => Atom (Sum)]) then By_Rounding else By_Calculation), Sum, (if Ported'Length > 0 then "aeterna_math_reply/2, aeterna_math.pl"
                                                 else "aeterna_math_more/2, aeterna_math_ext.pl"));
       end if;
       if Mine'Length > 0 then

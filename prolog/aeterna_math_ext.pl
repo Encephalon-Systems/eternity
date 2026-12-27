@@ -27,6 +27,18 @@ aeterna_math_more(Input, Reply) :-
     (   catch(ame_reply(Cs, R), am_too_large, am_append_all(['That is too large for me to work out exactly.'], R)) ),
     atom_codes(Reply, R), !.
 
+% aeterna_math_rounded(+Reply): Reply, from here or from aeterna_math.pl,
+% gives a value that was rounded: it says "about", or it is "10 / 3 =
+% 3.333333", which (as the Rust) does not. Its source is then not "exact".
+aeterna_math_rounded(Reply) :-
+    atom_codes(Reply, Cs),
+    (   am_split_once(' about ', Cs, _, _) -> true
+    ;   am_split_once(' = ', Cs, Sum, _),
+        am_calc_tokens(Sum, Ts), am_parse_all(Ts, E),
+        catch(am_eval(E, r(_, D)), am_too_large, fail),
+        1000000 mod D =\= 0
+    ), !.
+
 % "percent", "per cent" and "percentage" after a word are "%"; "1,500" is
 % "1500".
 ame_plain(Cs0, Cs) :-

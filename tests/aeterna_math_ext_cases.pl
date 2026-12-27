@@ -291,3 +291,17 @@ expect(aeterna_math_more('What percentage of 619 is 831?'), some('831 is about 1
 expect(aeterna_math_reply('0 -9223372036854775808'), none).
 expect(aeterna_math_reply('9223372036854775807 -9223372036854775808'), none).
 expect(aeterna_math_reply('What is 2 + 2?'), some('2 + 2 = 4')).
+% Which replies were rounded, and so are not called exact.
+expect(t_rounded('What is the square root of 2?'), some(yes)).
+expect(t_rounded('What percentage of 1020 is 474?'), some(yes)).
+expect(t_rounded('30 is 7% of what?'), some(yes)).
+expect(t_rounded('What is 10 divided by 3?'), some(yes)).
+expect(t_rounded('What is 1/3 + 1/3?'), some(yes)).
+expect(t_rounded('What is 0.001 * 0.0001?'), some(yes)).
+expect(t_rounded('What is the square root of 9?'), none).
+expect(t_rounded('What is 17% of 340?'), none).
+expect(t_rounded('What is 10 / 4?'), none).
+expect(t_rounded('What is 1/3 + 1/3 + 1/3?'), none).
+expect(t_rounded('Is 2 + 2 = 4?'), none).
+expect(t_rounded('What is 1 / 0?'), none).
+t_rounded(Q, yes) :- ( aeterna_math_reply(Q, R) -> true ; aeterna_math_more(Q, R) ), aeterna_math_rounded(R).

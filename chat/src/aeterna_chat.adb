@@ -83,6 +83,7 @@ procedure Aeterna_Chat is
    type Index_Array is array (Positive range <>) of Positive;
    --  How the transcript is shown (:fold, :time); for this session only.
    Folded : Boolean := False;
+   Hardware_On : Boolean := True;   --  :hardware, where there is room for it
    type Time_Form is (Off, Minutes, Seconds, Date);
    Times  : Time_Form := Minutes;
    Suggested   : Positive := 1;                 --  the highlighted command
@@ -447,6 +448,8 @@ procedure Aeterna_Chat is
               Box_R, Frame);
    end Draw_Question;
 
+   Hardware_From : constant := 110;   --  the narrowest window with the hardware panel
+
    procedure Draw_Frame is
       Frame  : Buffer (Width (T), Height (T));
       --  The entry box grows with its text, and leaves the record most of
@@ -460,7 +463,7 @@ procedure Aeterna_Chat is
       Rows   : constant Rect_Array :=
         Split (Area (Frame), Vertical, [Length (1), Length (1), Fill, Length (Shown_In + 2), Length (1)]);
       --  The hardware panel takes the right of the transcript when there is room.
-      Show_HW : constant Boolean := Width (T) >= 110;
+      Show_HW : constant Boolean := Hardware_On and then Width (T) >= Hardware_From;
       Main    : constant Rect :=
         (if Show_HW then Split (Rows (3), Horizontal, [Fill, Length (Panel_Width)]) (1) else Rows (3));
       Side    : constant Rect :=
@@ -608,7 +611,7 @@ procedure Aeterna_Chat is
                   declare
                      C    : constant Command_Info := Commands (M (I));
                      Head : constant String := To_String (C.Name) & To_String (C.Args);
-                     Col  : constant String := " " & Head & [1 .. Natural'Max (1, 17 - Head'Length) => ' '];
+                     Col  : constant String := " " & Head & [1 .. Natural'Max (1, 20 - Head'Length) => ' '];
                      What : constant String := To_String (C.What);
                      --  One row per command: cut what does not fit (ASCII, so
                      --  a character is a cell), or the row wraps and the box,
@@ -764,6 +767,13 @@ procedure Aeterna_Chat is
          return (if Folded
                  then "Long entries are shortened to two lines; the latest exchange stays whole. :fold off undoes it."
                  else "Every entry is shown whole.");
+      elsif Word = ":hardware" then
+         Hardware_On := (if Rest = "on" then True elsif Rest = "off" then False else not Hardware_On);
+         return (if not Hardware_On then "The hardware panel is hidden. :hardware on shows it."
+                 elsif Width (T) < Hardware_From
+                 then "The hardware panel is on, and shows when the window is at least "
+                      & Trimmed (Hardware_From) & " columns wide."
+                 else "The hardware panel is shown.");
       elsif Word = ":time" then
          if Rest in "minutes" | "seconds" | "date" | "off" then
             Times := Time_Form'Value (Rest);

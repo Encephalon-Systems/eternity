@@ -162,6 +162,7 @@ Type `:` for the list. Among them:
   whether its wording was said or refused. Kept in the save file.
 - `:fold on|off`, `:time minutes|seconds|date|off`: how the transcript is
   shown, for this session.
+- `:hardware on|off`: show or hide the hardware panel, for this session.
 - `:voice on|off`: speak its replies, in Sam's voice (fetch it once with `tools/get_voice.sh`; see `../voice/README.md`).
 
 ## What it learns

@@ -200,6 +200,11 @@ UP, DOWN, ESC = '\x1b[A', '\x1b[B', '\x1b'
 def typing():
     home = new('typing')
     a = Chat(home)
+    shown = a.shows('HARDWARE')
+    a.say(':hardware off', 'panel is hidden')
+    hidden = not a.shows('HARDWARE')
+    a.say(':hardware', 'panel is shown')
+    yield ':hardware hides the panel and brings it back', shown and hidden and a.shows('HARDWARE')
     a.send(PASTE + 'What is\ra whale?\r' + PASTED)
     yield 'a paste of two lines waits in the box, on two rows', (
         a.entry() == ['What is', 'a whale?'] and 'whale' not in saved(home))

@@ -159,8 +159,9 @@ package Aeterna is
    --  the turn, in the rules' own order.
    function Chosen (Input : String) return Plan_Vectors.Vector;
 
+   --  By_Rounding: By_Calculation, and the value said was rounded.
    --  By_Document: from a text the user gave it (:read, :learn).
-   type Reply_Kind is (By_Rule, By_Calculation, By_Memory, By_Document, By_Intellectus, By_Reasoning, By_Knowledge, By_Plan,
+   type Reply_Kind is (By_Rule, By_Calculation, By_Rounding, By_Memory, By_Document, By_Intellectus, By_Reasoning, By_Knowledge, By_Plan,
                        By_Model, Silent);
 
    --  With the rules off (:rules off), a turn is Intellectus alone: its

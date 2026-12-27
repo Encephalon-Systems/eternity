@@ -111,10 +111,21 @@ procedure Aeterna_Window is
       return Result (1 .. N);
    end Matches;
 
-   --  No commands of its own.
+   Hardware_On   : Boolean := True;    --  :hardware, where there is room for it
+   Hardware_Fits : Boolean := True;    --  at the last draw
+
    function Own (Word, Rest : String) return String is
+   begin
+      if Word = ":hardware" then
+         Hardware_On := (if Rest = "on" then True elsif Rest = "off" then False else not Hardware_On);
+         return (if not Hardware_On then "The hardware panel is hidden. :hardware on shows it."
+                 elsif not Hardware_Fits then "The hardware panel is on, and shows when the window is wider."
+                 else "The hardware panel is shown.");
+      end if;
+      return
      (if Word in ":fold" | ":time" then Word & " is for the terminal; the window shows every entry whole"
          & (if Rest = "" then "." else ", so there is nothing to set.") else "");
+   end Own;
 
    ------------------------------------------------------------- drawing
 
@@ -267,7 +278,8 @@ procedure Aeterna_Window is
         (C.Bounds, Vertical,
          [Length (Bar_Height (Look)), Length (G), Fill, Length (G), Length (Field_Height (Look)), Length (G),
           Length (Bar_Height (Look))]);
-      Wide  : constant Boolean := C.Bounds.Width >= 70 * G;
+      Fits  : constant Boolean := C.Bounds.Width >= 70 * G;
+      Wide  : constant Boolean := Hardware_On and then Fits;
       Cols  : constant Rect_Array := Split
         (Parts (3), Horizontal,
          [Length (G), Fill, Length (if Wide then G else 0), Length (if Wide then 28 * G else 0), Length (G)]);
@@ -280,6 +292,7 @@ procedure Aeterna_Window is
         (if Length (Field.Value) > 0 then "Clear" elsif Sessions.Waiting > 0 then "Take back" else "Exit");
       Inside : Rect;
    begin
+      Hardware_Fits := Fits;
       List_At := Nowhere;
       Yes_At := Nowhere;
       No_At := Nowhere;
