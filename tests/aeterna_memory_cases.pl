@@ -123,6 +123,9 @@ expect(t_all(['My dog is called Rex.', 'Martin Luther King fought for civil righ
 expect(t_after(['A quokka is a small wallaby.', 'Zed is a town.', 'Yom is a river.', 'Xul is a lake.', 'Wim is a hill.', 'Vex is a road.'], 'What did I tell you?'),
        some('You told me that a quokka is a small wallaby, Zed is a town, Yom is a river, Xul is a lake and 2 more things.')).
 expect(t_after([], 'What are you?'), none).
+% Replay covers every kind of reading: 62 lessons with no reply, besides the
+% animals' entries and the closed-book questions.
+expect(t_read_replays, some(60)).
 expect(t_after([], 'What did I tell you to do?'), none).
 % Forgotten.
 expect(t_forget(['My favourite colour is blue.'], 'Forget my favourite colour.', 'What is my favourite colour?'),
@@ -188,6 +191,7 @@ t_reading_ok(P, R, ok) :- aeterna_memory_reading_ok(P, R).
 t_partial(Texts, Q, R) :- aeterna_memory_forget, t_notes(Texts), aeterna_memory_note_partial(Q, R).
 t_recall(Told, Recalled, ok) :- aeterna_memory_forget, aeterna_user_forget, t_told(Told), aeterna_memory_recall_ok(Recalled).
 t_all(Told, Q, R) :- aeterna_memory_forget, aeterna_user_forget, t_told(Told), aeterna_memory_reply(Q, R).
+t_read_replays(N) :- findall(L, amem_read_replay(L), Ls), aeterna_length(Ls, N).
 t_told([]).
 t_told([T|Ts]) :- ( aeterna_memory_hear(T, _) -> true ; aeterna_memory_note(T, _) ), t_told(Ts).
 t_lesson(Texts, Line, ok) :- aeterna_memory_forget, t_notes(Texts), aeterna_memory_lessons(Ls), aeterna_memberchk(Line, Ls).

@@ -812,7 +812,8 @@ aeterna_memory_lessons(Lines) :-
     amem_take(400, Ns0, Ns),
     aeterna_append(Ls0, Ns, Ls),
     findall(R, amem_replay(R), Rs0),
-    amem_take(8, Rs0, Rs1), amem_closed_replay(Rs0, Rc), aeterna_append(Rs1, Rc, Rs),
+    amem_take(8, Rs0, Rs1), amem_closed_replay(Rs0, Rc), aeterna_append(Rs1, Rc, Rs2),
+    findall(R, amem_read_replay(R), Rr), aeterna_append(Rs2, Rr, Rs),
     aeterna_append(Ls, Rs, Lines).
 
 % Each fact twice: retold from its entry, and closed-book (no context), so
@@ -875,6 +876,79 @@ amem_replay(Line) :-
                        'What is my name?', 'Where do I work?', 'What is my favourite food?', 'Tell me about horses.',
                        'What is a computer?', 'Who wrote this?', 'What is the capital of Spain?', 'Do I have a car?']),
     atomic_list_concat_(['\t', Q, '\t'], Line).
+
+% Replay of every kind of reading Intellectus was trained on, two of each,
+% from its held-out data (Eternity's intellectus/data/*.heldout.tsv): what
+% it does with a statement, a pronoun, a passage... The questions above
+% alone left those free to drift while it learned, and it did: "I am going
+% to conduct a test." became "What kind of of the test are you a very
+% young." (transcript, 26 December 2026), the young from a note.
+% Not question_reading: its readings ("The question asks for the person
+% who...") are what a taught "Who is X?" must stop giving, and its two
+% replays undid "Who is Harriet Tubman?" in a trial (26 December 2026).
+amem_read_replay(Line) :-
+    amem_replay_read(C, I), atomic_list_concat_([C, '\t', I, '\t'], Line).
+
+amem_replay_read('', 'I asked the participant if they were a US citizen or a Green Card holder.').  % ambiguity
+amem_replay_read('', 'In 2006, the school board decided to close the school.').  % ambiguity
+amem_replay_read('', 'Felix believes Ravi more than Priya does.').  % comparatives
+amem_replay_read('', 'Lena admires Priya more than Mei does.').  % comparatives
+amem_replay_read('', 'Felix is stronger than Priya, and Priya is stronger than Noor.').  % contradictions
+amem_replay_read('', 'Leo is taller than Arjun, and Arjun is taller than Priya.').  % contradictions
+amem_replay_read('', 'Felix is difficult to teach.').  % control
+amem_replay_read('', 'Lena encouraged Mei to book the tickets.').  % control
+amem_replay_read('Earlier: Do you know what the first country song was?', 'No but Country music often consists of ballads and dance tunes with generally simple form.').  % conversation
+amem_replay_read('Earlier: I\'m thinking of a dog. What dog?', 'Domestic dogs are a member of the canine family.').  % conversation
+amem_replay_read('', 'Priya met the local men and women.').  % coordination
+amem_replay_read('', 'Priya met the old doctors and nurses.').  % coordination
+amem_replay_read('', 'Felix can ski, and so can Priya.').  % ellipsis
+amem_replay_read('', 'Lena can juggle, and so can Mei.').  % ellipsis
+amem_replay_read('The carpenter noticed the mule.', 'What did the actor notice?').  % english_absent
+amem_replay_read('The friend described the vine.', 'Who described the telegram?').  % english_absent
+amem_replay_read('The happy student mentioned the wealth. The tired student mentioned the researcher.', 'What did the happy student mention?').  % english_modifiers
+amem_replay_read('The hungry writer ignored the taxation. The sleepy writer ignored the cashier.', 'Who ignored the cashier?').  % english_modifiers
+amem_replay_read('The dancers describe the corianders every day.', 'What do the dancers describe?').  % english_number
+amem_replay_read('The friends describe the cougars every day.', 'What do the friends describe?').  % english_number
+amem_replay_read('The dentist described the intelligence.', 'Did the dentist describe the intelligence?').  % english_polarity
+amem_replay_read('The girl forgot the symbol.', 'Did the girl forget the symbol?').  % english_polarity
+amem_replay_read('The dentist described the cloth.', 'Who described the cloth?').  % english_roles
+amem_replay_read('The girl mentioned the penalty.', 'What did the girl mention?').  % english_roles
+amem_replay_read('', 'The recess was forgotten by the carpenter.').  % english_voice
+amem_replay_read('The delta was discussed by the sailor.', 'Who discussed the delta?').  % english_voice
+amem_replay_read('', 'She dances like a fairy.').  % figurative
+amem_replay_read('', 'The ending was as satisfying as a stale saltine cracker.').  % figurative
+amem_replay_read('', 'Everyone knew that Noor stole the show.').  % idioms
+amem_replay_read('', 'Felix hit the road at the meeting.').  % idioms
+amem_replay_read('', 'Can Priya read music?').  % indirect_requests
+amem_replay_read('', 'Could you pass me the stapler?').  % indirect_requests
+amem_replay_read('A man cycling on road and enjoying.', 'A man enjoys his bike.').  % inference
+amem_replay_read('A woman in a dress is singing and having a good time.', 'A woman is singing karaoke.').  % inference
+amem_replay_read('', 'I need you to move the table to the balcony.').  % instructions
+amem_replay_read('', 'Send the letter to Priya.').  % instructions
+amem_replay_read('', 'I am sure that Priya knows the answer.').  % intent
+amem_replay_read('', 'I do not think Priya is at home.').  % intent
+amem_replay_read('Felix was fixing the car.', 'Did Felix finish it?').  % missing_reference
+amem_replay_read('Felix was writing the report.', 'Did Felix finish it?').  % missing_reference
+amem_replay_read('He was born in Baltimore, Maryland and died in Hagerstown, Maryland at the age of 69.', 'Born in Hagerstown, Maryland, he died at the age of 69 in Baltimore, Maryland.').  % paraphrase
+amem_replay_read('Lucretia Rockwell was born August 1, 1789, in Blandford, Massachusetts, the son of Frederick Winslow Hatch and Timothy Hatch.', 'Lucretia Rockwell was born on 1 August 1789 in Blandford, Massachusetts, the son of Frederick Winslow Hatch and Timothy Hatch.').  % paraphrase
+amem_replay_read('', 'The car got sold by Yusuf.').  % passive
+amem_replay_read('', 'The garden has been designed by Felix.').  % passive
+amem_replay_read('', 'Noor watched the sailor with the loud voice.').  % pp_attachment
+amem_replay_read('', 'Priya poked the woman with the blue coat.').  % pp_attachment
+amem_replay_read('', 'Because she had missed the bus, Mei gave Kofi a lift.').  % pronoun_reference
+amem_replay_read('', 'Because they were lost, Felix asked Priya for directions.').  % pronoun_reference
+amem_replay_read('', 'Do you know where Diego planted the tulips?').  % questions
+amem_replay_read('', 'I wonder when Hana met the new neighbours.').  % questions
+amem_replay_read('Jonas, who worked as a farmer in Dublin, bought a guitar on Saturday. The guitar was given to Amara by Jonas because Amara had asked for one. Amara said that the guitar was heavy.', 'When did Jonas buy the guitar?').  % reading
+amem_replay_read('On Thursday, Elena, who worked as a baker in Hanoi, bought a guitar. Because Amara needed one for work, Elena gave the guitar to Amara. According to Amara, the guitar was heavy.', 'What did Elena buy?').  % reading
+amem_replay_read('', 'The goat the goose bit came back.').  % relative_clauses
+amem_replay_read('', 'The goose that the rabbit chased came back.').  % relative_clauses
+amem_replay_read('Entry: Finger is any of the four slender jointed parts of the hand besides the thumb.', 'What is a finger?').  % retelling
+amem_replay_read('Entry: A mother is a female parent. Like all humans, it is intelligent and bipedal.', 'Tell me about mothers.').  % retelling
+amem_replay_read('', 'First close the valve, then restart the server.').  % technical
+amem_replay_read('', 'First restart the server, then back up the database.').  % technical
+amem_replay_read('', 'Felix needs the file.').  % word_senses
+amem_replay_read('', 'Priya adjusted the pitch of the note.').  % word_senses
 
 % The closed-book replay lessons (they start with a tab: no context).
 amem_closed_replay([], []).

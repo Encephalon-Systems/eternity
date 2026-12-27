@@ -46,7 +46,8 @@ procedure Aeterna_Learn is
    --  training (about 25 minutes on half of six cores); at least 2. A
    --  closed-book lesson (no context: Intellectus must remember, not
    --  read) is short, and needs more passes, so it comes Closed_Weight
-   --  times in each.
+   --  times in each. Replay lessons come once a pass and do not count
+   --  against the budget: more of them must not mean less learning.
    Most_Epochs   : constant := 8;
    Step_Budget   : constant := 900;   --  lessons, for the first estimate
    Token_Budget  : constant := 36_000;
@@ -98,6 +99,7 @@ procedure Aeterna_Learn is
       Set  : Lesson_Vectors.Vector;
       Order : Index_Vectors.Vector;   --  a pass: Set's indices, closed-book ones repeated
       Closed : Index_Vectors.Vector;  --  the closed-book lessons
+      Replays : Index_Vectors.Vector;  --  the replay lessons (no reply given)
       Extra  : Natural := 0;          --  closed-book passes after the full ones
       A    : L.Adapter;
       Started  : constant Ada.Calendar.Time := Ada.Calendar.Clock;
@@ -170,9 +172,12 @@ procedure Aeterna_Learn is
                   begin
                      if L.Usable (Pr) then
                         Set.Append (Pr);
-                        for Times in 1 .. (if T1 = Line'First then Closed_Weight else 1) loop
+                        for Times in 1 .. (if T1 = Line'First and then T2 < Line'Last then Closed_Weight else 1) loop
                            Order.Append (Set.Last_Index);
                         end loop;
+                        if T2 = Line'Last then
+                           Replays.Append (Set.Last_Index);
+                        end if;
                         if T1 = Line'First then
                            Closed.Append (Set.Last_Index);
                         end if;
@@ -190,7 +195,9 @@ procedure Aeterna_Learn is
          Tokens : Natural := 0;
       begin
          for I of Order loop
-            Tokens := Tokens + L.Rows (Set (I));
+            if not Replays.Contains (I) then
+               Tokens := Tokens + L.Rows (Set (I));
+            end if;
          end loop;
          Epochs := Positive'Max (2, Positive'Min (Most_Epochs, Token_Budget / Natural'Max (1, Tokens)));
          --  AETERNA_LEARN_EPOCHS overrides it (for experiments).

@@ -21,7 +21,7 @@ trap 'rm -rf "$work"' EXIT
 # One text: each discontiguous predicate is declared once, in render.pl.
 cat "$here/corpus/render.pl" "$here/corpus/lexicon.pl" "$here/corpus/families.pl" \
     "$here/corpus/authored.pl" "$here/corpus/reading.pl" "$here/corpus/english_words.pl" \
-    "$here/corpus/english.pl" "$here/corpus/build.pl" > "$work/all.pl"
+    "$here/corpus/english.pl" "$here/corpus/conversation.pl" "$here/corpus/build.pl" > "$work/all.pl"
 
 for r in "$SCRYER" "$ADAPROLOG"; do
     echo "build." | "$r" "$work/all.pl" 2>&1 \
