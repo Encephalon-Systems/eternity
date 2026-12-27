@@ -157,7 +157,15 @@ def no_folder():
     yield 'it starts and answers without a saves folder', not a.dead and b'2 + 2 = 4' in a.out
     a.say(':save here', 'no saves folder')
     yield 'and says nothing is kept', b'saves folder cannot be used' in a.out and b'There is no saves folder' in a.out
+    a.say('My dog is called Rex.', 'your dog is called Rex')
+    a.send(':forget\r')
+    yield 'and :forget still counts what was told', a.wait(lambda: a.shows('1 fact or note'), 5)
+    a.send('n')
     yield 'and leaves cleanly', a.quit() == 0
+    a = Chat(home + '/not/made/yet')
+    a.say('What is 2 plus 2?', '2 + 2 = 4')
+    yield 'a home that is not there yet is made', '2 + 2 = 4' in saved(home + '/not/made/yet')
+    a.quit()
 
 
 def long_file():

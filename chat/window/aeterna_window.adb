@@ -468,6 +468,10 @@ procedure Aeterna_Window is
       end if;
    end Take_Command;
 
+   --  The letter that answered a question comes again as typed text, once
+   --  the question is gone: it is not for the entry box.
+   Answered_By : Character := ' ';
+
    procedure Answer (Yes : Boolean) is
    begin
       Sessions.Reply_To_Question (Yes, Own'Access);
@@ -485,15 +489,17 @@ procedure Aeterna_Window is
    procedure Pressed_Key (E : Event) is
       M : constant Index_Array := Matches;
    begin
+      Answered_By := ' ';
       if E.Pressed /= Escape then
          Leaving := False;
       end if;
       if E.Ctrl and then E.Letter = 'c' then
          Quit := True;
       elsif Sessions.Asking /= Nothing then
-         if E.Letter = 'y' then
-            Answer (True);
-         elsif E.Letter = 'n' or else E.Pressed = Escape then
+         if E.Letter in 'y' | 'n' then
+            Answered_By := E.Letter;
+            Answer (E.Letter = 'y');
+         elsif E.Pressed = Escape then
             Answer (False);
          end if;
       elsif Sessions.Choosing then
@@ -567,7 +573,9 @@ procedure Aeterna_Window is
          when Close            => Quit := True;
          when Key_Press        => Pressed_Key (E);
          when Typed            =>
-            if Sessions.Asking = Nothing and then not Sessions.Choosing then
+            if Answered_By /= ' ' then
+               Answered_By := ' ';
+            elsif Sessions.Asking = Nothing and then not Sessions.Choosing then
                Type_In (To_String (E.Text));
             end if;
          when Pointer_Moved    => Pointer := (E.X, E.Y, 1, 1);

@@ -136,13 +136,14 @@ package body Sessions is
    procedure Save_Now is
       Data : Aeterna_Saves.Save_Data;
    begin
-      if Length (Save_Path) = 0 then
-         return;
-      end if;
+      --  Known with nowhere to save as well: :forget says how much goes.
       if not Turn.Busy then
          Known_Memory := To_Unbounded_String (Aeterna.User_Name (Aeterna.Memory));
          Known_Intro := To_Unbounded_String (Aeterna.User_Name (Aeterna.Intro));
          Known_Facts := Aeterna.Facts;
+      end if;
+      if Length (Save_Path) = 0 then
+         return;
       end if;
       Data.Created := Save_Created;
       Data.Updated := To_Unbounded_String (Stamps.Precise (Clock));
@@ -861,7 +862,7 @@ package body Sessions is
          end Unused;
       begin
          if not Exists (Dir) then
-            Create_Directory (Dir);
+            Create_Path (Dir);
          end if;
          Transcript_Markdown.Open (Unused (Dir & "/eternity-" & Stamps.File_Stamp (Clock), ".md"), Stamps.Long_Date (Clock), Clock_Time);
       exception
@@ -887,7 +888,7 @@ package body Sessions is
          Dir : constant String := Home & "/saves";
       begin
          if not Exists (Dir) then
-            Create_Directory (Dir);
+            Create_Path (Dir);
          end if;
          Saves_Dir := To_Unbounded_String (Dir);
          Saved := Listed;
