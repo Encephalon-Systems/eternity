@@ -167,6 +167,10 @@ Type `:` for the list. Among them:
 
 ## What it learns
 
+A question about someone you described is answered with the sentence that
+holds the answer ("Rex is a brown dog. He lives in Ohio.", "Where does Rex
+live?"); when none does, it says you have not told it, and what you have.
+
 Its rules keep every fact and note you give it (`../prolog/aeterna_memory.pl`,
 saved with the conversation); they never depend on Intellectus remembering.
 Intellectus learns them too, into an adapter in `learned/intellectus.dsc`:

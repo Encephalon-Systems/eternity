@@ -1158,6 +1158,15 @@ package body Aeterna is
             return Reply_By (By_Knowledge, Own_Words (Input, Known), "aeterna_knowledge_replies/2, aeterna_ext.pl");
          end if;
       end;
+      --  A question about someone the user described, which nothing they
+      --  said answers ("What does Rex eat?").
+      declare
+         Untold : constant String := Answer ("aeterna_memory_untold", [1 => Atom (Input)]);
+      begin
+         if Untold'Length > 0 then
+            return Reply_By (By_Memory, Untold, "aeterna_memory_untold/2, aeterna_memory.pl");
+         end if;
+      end;
       --  However the question is worded: anything Aeterna knows that it names
       --  (aeterna_topic_reply/2), before plans and before "I don't know".
       declare

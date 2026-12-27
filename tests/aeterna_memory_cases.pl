@@ -176,6 +176,39 @@ expect(t_after(['My brother is Kwame.'], 'What is my brother called?'), some('Yo
 expect(t_hear('My sister Ana is a doctor in Oslo.'), some('I\'ll remember that your sister is a doctor in Oslo.')).
 expect(t_after(['My sister Ana is a doctor in Oslo.'], 'Who is my sister?'), some('Your sister is called Ana.')).
 
+% ------------------------------------------- questions about what was told
+% (26 December 2026): "Where does Rex live?" was not known after being told.
+expect(t_turns(['Rex is a brown dog. He lives in Ohio.'], 'Where does Rex live?'), some('You told me Rex lives in Ohio.')).
+expect(t_turns(['Rex is a brown dog. He lives in Ohio.'], 'Do you know where Rex lives?'), some('You told me Rex lives in Ohio.')).
+expect(t_turns(['Rex is a brown dog. He lives in Ohio.'], 'What colour is Rex?'), some('You told me Rex is a brown dog.')).
+expect(t_turns(['Rex is a brown dog. He lives in Ohio.'], 'Is Rex a dog?'), some('Yes, you told me Rex is a brown dog.')).
+expect(t_turns(['Rex is a brown dog. He lives in Ohio.'], 'Who lives in Ohio?'), some('You told me Rex lives in Ohio.')).
+expect(t_turns(['Rex lives in Ohio.'], 'Where does Rex live?'), some('You told me Rex lives in Ohio.')).
+expect(t_turns(['My dog is called Rex. He lives in Ohio.'], 'Where does my dog live?'), some('You told me Rex lives in Ohio.')).
+expect(t_turns(['My brother is a doctor.', 'He lives in Oslo.'], 'Where is my brother?'), some('You told me your brother lives in Oslo.')).
+expect(t_turns(['Alex is a teacher. They live in Paris.'], 'Where does Alex live?'), some('You told me that they live in Paris.')).
+expect(t_turns(['Rex is a brown dog. He lives in Ohio.', 'Rex lives in Texas.'], 'Where does Rex live?'), some('You told me Rex lives in Texas.')).
+% What it was not told is not made up, and a sentence is not stretched.
+expect(t_turns(['Rex is a brown dog. He lives in Ohio.'], 'What does Rex eat?'), none).
+expect(t_turns(['Rex is a brown dog. He lives in Ohio.'], 'Is Rex a cat?'), none).
+expect(t_turns(['Rex is a brown dog. He lives in Ohio.'], 'Does Rex live in Texas?'), none).
+expect(t_untold(['Rex is a brown dog. He lives in Ohio.'], 'What does Rex eat?'), some('You haven\'t told me that. You told me Rex is a brown dog and Rex lives in Ohio.')).
+expect(t_untold([], 'What does Rex eat?'), none).
+expect(t_turns(['Rex likes dogs and hates cats.'], 'Does Rex like cats?'), none).
+expect(t_turns(['My neighbour lives with a man who likes cats.'], 'Does my neighbour like cats?'), none).
+expect(t_turns(['Rex eats bones and he does not like cats.'], 'Does Rex like cats?'), some('No, you told me Rex eats bones and he does not like cats.')).
+expect(t_turns(['Rex eats bones and he does not like cats.'], 'Does Rex eat bones?'), some('You told me Rex eats bones and he does not like cats.')).
+expect(t_turns(['Rex is a brown dog.', 'He might like cats.'], 'Does Rex like cats?'), some('You told me Rex might like cats.')).
+% "He" is whoever was spoken of last, and no one once the talk has moved on.
+expect(t_turns(['Rex is a brown dog.', 'Who is Kwame?', 'He likes jazz.'], 'Does Rex like jazz?'), none).
+expect(t_turns(['Rex is a brown dog.', 'Hello there.', 'He likes jazz.'], 'Does Rex like jazz?'), none).
+% Not facts for a list.
+expect(t_hear('My dog died.'), none).
+expect(t_hear('My dad hates me.'), none).
+expect(t_hear('My grandmother has dementia.'), none).
+expect(t_hear('Everybody likes cats.'), none).
+expect(t_forget(['Rex is a brown dog. He lives in Ohio.'], 'Forget what I told you about Rex.', 'Where does Rex live?'), some(['Done. I\'ve forgotten what you told me about Rex.', none])).
+
 t_hear(I, A) :- aeterna_memory_forget, aeterna_user_forget, aeterna_memory_hear(I, A).
 t_after(Told, Q, R) :- aeterna_memory_forget, aeterna_user_forget, t_tell(Told), aeterna_memory_reply(Q, R).
 t_forget(Told, F, Q, [A, R]) :- aeterna_memory_forget, t_tell(Told), aeterna_memory_forget_reply(F, A),
@@ -195,3 +228,8 @@ t_read_replays(N) :- findall(L, amem_read_replay(L), Ls), aeterna_length(Ls, N).
 t_told([]).
 t_told([T|Ts]) :- ( aeterna_memory_hear(T, _) -> true ; aeterna_memory_note(T, _) ), t_told(Ts).
 t_lesson(Texts, Line, ok) :- aeterna_memory_forget, t_notes(Texts), aeterna_memory_lessons(Ls), aeterna_memberchk(Line, Ls).
+% Turn by turn, as the chat takes them: a reply, else a fact heard.
+t_turns(Told, Q, R) :- aeterna_memory_forget, aeterna_user_forget, t_turn(Told), aeterna_memory_reply(Q, R).
+t_untold(Told, Q, R) :- aeterna_memory_forget, aeterna_user_forget, t_turn(Told), \+ aeterna_memory_reply(Q, _), aeterna_memory_untold(Q, R).
+t_turn([]).
+t_turn([T|Ts]) :- ( aeterna_memory_reply(T, _) -> true ; aeterna_memory_hear(T, _) -> true ; true ), t_turn(Ts).

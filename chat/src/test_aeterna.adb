@@ -132,6 +132,14 @@ begin
       Expect (Index (Reply ("What is my name").Text, "I don't know your name yet") = 1 and then Last_Read_As = "",
               "a question about the user's name without its mark is no introduction");
       Forget_User (Everything => True);
+      --  What was told of someone answers a question about them, and what was
+      --  not told is said so.
+      Expect (To_String (Reply ("My dog is called Rex. He lives in Ohio.").Text)
+              = "I'll remember that your dog is called Rex, and that he lives in Ohio.", "a fact with one after it");
+      Expect (To_String (Reply ("Where does Rex live?").Text) = "You told me Rex lives in Ohio.", "a question about what was told");
+      Expect (To_String (Reply ("What does Rex eat?").Text)
+              = "You haven't told me that. You told me your dog is called Rex and Rex lives in Ohio.",
+              "a question what was told does not answer");
       Expect (Reply ("Blah blah blah.").Kind = Silent and then Last_Evidence = "", "silence claims no source");
       Expect (Reply ("Blah blah blah.").Kind = Silent, "no reply to nonsense");
    end;

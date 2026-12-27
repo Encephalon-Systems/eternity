@@ -9,7 +9,8 @@
 % fact's entry (aeterna_memory_entry/2) like any other retelling.
 %
 % A fact is aeterna_memory_fact(Subject, Relation, Value, Said), all atoms:
-%   Subject   user, or topic:<word> for a thing the user taught it;
+%   Subject   user; topic:<word> or name:<Name> for a thing the user taught
+%             it; mine:<thing> for one of theirs with no name ("my brother");
 %   Relation  fav:<thing> (favourite), named:<thing>, my:<thing>, lives_in,
 %             from, born_in, is_a, likes, dislikes, has, is (a topic);
 %   Value     as typed ("Rex", "Paris", "a small wallaby");
@@ -32,9 +33,11 @@
 % ISO Prolog.
 
 :- dynamic(aeterna_memory_fact/4).
+% Whom or what the last fact was about, for "He lives in Ohio." after it.
+:- dynamic(amem_recent/1).
 
 % Everything forgotten (a fresh save file, :clear of memory, the tests).
-aeterna_memory_forget :- retractall(aeterna_memory_fact(_, _, _, _)).
+aeterna_memory_forget :- retractall(aeterna_memory_fact(_, _, _, _)), retractall(amem_recent(_)).
 
 % From the save file.
 aeterna_memory_restore(S, R, V, Said) :- amem_store(S, R, V, Said).
@@ -60,10 +63,15 @@ amem_opposite(likes, dislikes). amem_opposite(dislikes, likes).
 % aeterna_memory_hear(+Input, -Ack): the turn tells it a fact; it is kept,
 % and Ack is what it says ('' when the turn's own reply should stand, as
 % for "I love rowing.", which a plan answers). Fails when no fact is told.
+aeterna_memory_hear(Input, _) :-
+    amem_question(Input), amem_tokens(Input, _, Ws), amq_asked_about(Ws), fail.
 aeterna_memory_hear(Input, Ack) :-
     \+ amem_question(Input),
     aeterna_sentences(Input, [First|More]),
-    amem_hear_one(First, S, Ack0),
+    (   amem_hear_one(First, S, Ack0) -> true
+        %  Something else is said: "he" is no longer whom the last fact was about.
+    ;   amem_tokens(First, _, Fw), \+ amq_pronoun_lead(Fw, _, _), retractall(amem_recent(_)), fail
+    ),
     amem_hear_more(More, S, Extra),
     amem_ack_more(Ack0, Extra, Ack), !.
 
@@ -72,13 +80,23 @@ amem_hear_one(Sentence, user, Ack) :-
     (   amem_several(Ws, Ts, Ack) -> true
     ;   amem_moved(Ws, Ts, Ack) -> true
     ;   amem_no_longer(Ws, Ts, Ack)
-    ), !.
-amem_hear_one(Sentence, S, Ack) :-
+    ), !, retractall(amem_recent(_)).
+amem_hear_one(Sentence, About, Ack) :-
     amem_tokens(Sentence, Ts, Ws),
-    amem_fact(Ws, Ts, S, R, V),
+    amem_fact(Ws, Ts, S, R, V), !,
     amem_said(S, R, V, Said),
     amem_store(S, R, V, Said),
+    amq_fact_about(S, R, V, About), amq_now_about(About),
     amem_ack(S, R, V, Ack).
+% "Rex lives in Ohio.", "My brother has a boat."; "He lives in Ohio." after
+% a fact about Rex.
+amem_hear_one(Sentence, S, Ack) :-
+    amq_told_about(Sentence, S, Said),
+    amq_store_also(S, Said), amq_now_about(S),
+    amq_clause(S, Said, How, Clause),
+    (   How = named -> atomic_list_concat_(['Thank you. I\'ll remember that ', Clause, '.'], Ack)
+    ;   amq_shown(S, N), atomic_list_concat_(['Thank you. I\'ll remember that about ', N, ': ', Clause, '.'], Ack)
+    ).
 
 % "I have a cat and a dog.", "I'm a teacher and a mother.": each is kept.
 amem_several(Ws, Ts, Ack) :-
@@ -164,7 +182,7 @@ amem_taken_back(Ws, Lead, R) :-
 amem_hear_more([], _, []).
 amem_hear_more([Sn|Ss], S, Extra) :-
     (   S \= user, amem_follow(Sn, Said)
-    ->  amem_store(S, also, Said, Said), amem_uncap(Said, Lc), Extra = [that(Lc)|Rest]
+    ->  amq_store_also(S, Said), amem_uncap(Said, Lc), Extra = [that(Lc)|Rest]
     ;   amem_hear_one(Sn, _, A), A \= ''
     ->  Extra = [ack(A)|Rest]
     ;   Extra = Rest
@@ -198,6 +216,7 @@ amem_follow(Sentence, Said) :-
     amem_tokens(Sentence, Ts, Ws),
     Ws = [P|_], aeterna_memberchk(P, [it, they, he, she, 'it\'s', 'they\'re', 'he\'s', 'she\'s']),
     aeterna_length(Ws, N), N >= 3, N =< 16,
+    \+ amq_sad(Ws),
     amem_swap_persons(Ts, Ts1),
     aeterna_join_words(Ts1, J), atomic_list_concat_([J, '.'], S0), aeterna_capital(S0, Said).
 
@@ -521,7 +540,7 @@ aeterna_memory_reply(Input, Reply) :-
     ( Ws1 = [please|Ws2] -> true ; Ws2 = Ws1 ),
     (   amem_answer(Ws2, Reply)
     ;   amem_request_as_question(Ws2, Ws), amem_answer(Ws, Reply)
-    ), !.
+    ), !, amq_asked_about(Ws2).
 
 % What a list of all that was told is made of, each part a clause without
 % its full stop.
@@ -534,7 +553,10 @@ amem_told_of_user(Ss) :-
 % kept as a thing.
 amem_told_of_things(Ss) :-
     findall(S, ( aeterna_memory_fact(Subj, is, V, _), Subj \== user, Subj \== 'topic:you',
-                 amem_topic_sentence(Subj, V, S0), amem_topic_uncap(Subj, S0, S1), amem_unstopped(S1, S) ), All),
+                 amem_topic_sentence(Subj, V, S0), amem_topic_uncap(Subj, S0, S1), amem_unstopped(S1, S) ), All0),
+    findall(S, ( aeterna_memory_fact(Subj, also, A, _), \+ aeterna_memory_fact(Subj, is, _, _),
+                 amq_clause(Subj, A, How, S), How = named ), Also),
+    aeterna_append(All0, Also, All),
     aeterna_length(All, N),
     (   N =< 4 -> Ss = All
     ;   amem_take(4, All, Four), M is N - 4, number_codes(M, Mc), atom_codes(Ma, Mc),
@@ -588,12 +610,15 @@ amem_answer(Ws, Reply) :-
     ;   Asked = name -> atomic_list_concat_(['You haven\'t told me what your ', Thing, ' is called.'], Reply)
     ;   atomic_list_concat_(['You haven\'t told me who your ', Thing, ' is yet.'], Reply)
     ).
+% "Where is my dog?", "Where is my brother from?": of someone, not a thing's place.
+amem_answer([Q, is, my|T], Reply) :-
+    aeterna_memberchk(Q, [where, when]), amq_answer([Q, is, my|T], Reply).
 % "What is my job?" / "When is my birthday?" / "Where is my office?"
 amem_answer(Ws, Reply) :-
     (   Ws = [Q, is, my|T], aeterna_memberchk(Q, [what, when, where])
     ;   Ws = [Q1, my|T], aeterna_memberchk(Q1, ['what\'s', 'when\'s', 'where\'s'])
     ),
-    amem_thing(T), T \= [name], aeterna_join_words(T, Thing),
+    amem_thing(T), T \= [name], \+ ( amq_last(T, Tl), aeterna_memberchk(Tl, [from, born]) ), aeterna_join_words(T, Thing),
     amem_rel(my, T, R), amem_rel(named, T, Rn),
     (   aeterna_memory_fact(user, R, _, _) -> amem_told(R, Reply, [])
     ;   aeterna_memory_fact(user, Rn, _, _) -> amem_told(Rn, Reply, [])
@@ -664,6 +689,9 @@ amem_answer(Ws, Reply) :-
     amem_topic_asked(Ws, X), amem_subject_of(X, Subj),
     amem_topic_reply(Subj, Reply).
 
+% "Where does Rex live?", "Does my brother have a boat?", "Who is Rex?".
+amem_answer(Ws, Reply) :- Ws \= [forget|_], amq_answer(Ws, Reply).
+
 % "Who is George Washington?", "Tell me about George Washington.": a name
 % taught in one or more words.
 amem_name_asked(Ws, Subj) :-
@@ -718,6 +746,429 @@ amem_topic_asked(Ws, X) :-
     ;   Ws = [what, does, X, mean]
     ;   Ws = [define, X]
     ), !.
+
+% ------------------------------------------- questions about what was told
+%
+% "Rex is a brown dog. He lives in Ohio." was kept whole and "Where does Rex
+% live?" was not answered (26 December 2026): only "What is Rex?" was. Here
+% a question about someone or something the user described is answered with
+% the sentence that holds the answer, as it was told: "You told me Rex lives
+% in Ohio." The question's verb must be the sentence's own and every other
+% word of the question must be in it, so what it does not say is not taken
+% from it; then aeterna_memory_untold/2 says so, with what was told.
+
+amq_answer(Ws0, Reply) :-
+    amq_direct(Ws0, Ws),
+    (   amq_question(Ws, Kind, Aux, Subj, Rest)
+    ->  findall(C, ( amq_sentence(Subj, C), amq_answers(Kind, Aux, Rest, C) ), Cs),
+        amq_reply(Kind, Aux, Rest, Cs, Reply)
+    ;   Ws = [W, V|Args], aeterna_memberchk(W, [who, what]), \+ amq_aux(V),
+        findall(C, ( amq_any_subject(Subj), amq_sentence(Subj, C), amq_does(V, Args, C, Before, _), \+ ( aeterna_member(Nw, Before), amq_negative(Nw) ) ), Cs)
+    ->  amq_reply(what, does, Args, Cs, Reply)
+    ;   amq_whole(Ws, Subj), amq_all(Subj, Reply)
+    ), !.
+
+% aeterna_memory_untold(+Input, -Reply): a question about someone the user
+% described, which nothing they said answers. For the host, after the notes.
+aeterna_memory_untold(Input, Reply) :-
+    amem_tokens(Input, _, Ws0), amq_direct(Ws0, Ws),
+    amq_question(Ws, _, _, Subj, _), amq_all(Subj, All),
+    atomic_list_concat_(['You haven\'t told me that. ', All], Reply), !.
+
+% "Do you know where Rex lives?" asks "Where does Rex live?".
+amq_direct(Ws0, Ws) :-
+    aeterna_member(L, [[do, you, know], [do, you, remember], [can, you, tell, me], [could, you, tell, me], [tell, me], [remind, me]]),
+    aeterna_append(L, Rest, Ws0), Rest = [Q|R], amq_asks(Q), !,
+    (   aeterna_member(Be, [is, are, was, were]), aeterna_append(Front, [Be|After], R), amq_ref(Front, _, [])
+    ->  aeterna_append(Front, After, R1), Ws = [Q, Be|R1]
+    ;   R = [A|_], amq_aux(A) -> Ws = Rest
+    ;   Ws = [Q, does|R]
+    ).
+amq_direct([W|Ws], [Q, is|Ws]) :-
+    aeterna_member(W-Q, ['where\'s'-where, 'what\'s'-what, 'who\'s'-who, 'when\'s'-when]), !.
+amq_direct(Ws, Ws).
+amq_asks(Q) :- aeterna_memberchk(Q, [where, what, who, when, why, how, which]).
+
+% amq_question(+Words, -Kind, -Aux, -Subject, -Rest): Rest is what follows
+% the subject.
+amq_question([Q|R], Kind, Aux, Subj, Rest) :-
+    amq_asks(Q),
+    aeterna_append(Mid, [Aux|R1], R), aeterna_length(Mid, N), N =< 3, amq_aux(Aux),
+    amq_ref(R1, Subj, Rest), !,
+    (   Mid = [] , Q \== how, Q \== which -> \+ ( aeterna_memberchk(Q, [what, who]), Rest = [] ), Kind = Q
+    ;   Mid = [C], aeterna_memberchk(C, [colour, color]), Rest = [] -> Kind = colour
+    ;   Q == how, Mid = [old], Rest = [] -> Kind = age
+    ;   Kind = other
+    ).
+amq_question([Aux|R], whether, Aux, Subj, Rest) :-
+    amq_aux(Aux), amq_ref(R, Subj, Rest), Rest = [_|_], !.
+
+% "Who is Rex?", "Tell me about my dog."
+amq_whole(Ws, Subj) :-
+    (   Ws = [W, Be|Xs], aeterna_memberchk(W, [who, what]), aeterna_memberchk(Be, [is, was, are])
+    ;   aeterna_append(_, [about|Xs], Ws)
+    ),
+    amq_ref(Xs, Subj, []), !.
+
+amq_aux(A) :- aeterna_memberchk(A, [does, do, did, is, are, was, were, has, have, can, could, will, would, 'doesn\'t', 'isn\'t', 'can\'t', 'didn\'t']).
+
+% amq_ref(+Words, -Subject, -Rest): the longest opening of Words that names
+% someone or something the user has told it about.
+amq_ref(Ws, Subj, Rest) :-
+    amq_front(5, Ws, Front, Rest), amq_names(Front, Subj), !.
+% Up to N words from the start of a list, the longest first.
+amq_front(N, [W|Ws], [W|Front], Rest) :- N > 1, M is N - 1, amq_front(M, Ws, Front, Rest).
+amq_front(_, [W|Ws], [W], Ws).
+amq_names([my|T], Subj) :- !,
+    amem_thing(T), amem_rel(mine, T, Mine), amem_rel(named, T, Rn), amem_rel(my, T, Rm),
+    (   aeterna_memory_fact(user, Rn, V, _) -> amq_name_subject(V, Subj)
+    ;   ( aeterna_memory_fact(Mine, _, _, _) ; aeterna_memory_fact(user, Rm, _, _), aeterna_append(_, [L], T), amem_living(L) ) -> Subj = Mine
+    ).
+amq_names(Xs, Subj) :-
+    aeterna_strip_det(Xs, Ys), Ys = [_|_], aeterna_join_words(Ys, J), atomic_list_concat_(['the ', J], TJ),
+    amq_known_name(N, Subj), aeterna_lower_atom(N, L), ( L == J ; L == TJ ), !.
+amq_names(Xs, Subj) :-
+    aeterna_strip_det(Xs, [X]), amem_singular(X, S), atomic_list_concat_(['topic:', S], Subj),
+    aeterna_memory_fact(Subj, is, _, _), !.
+amq_known_name(N, Subj) :- aeterna_memory_fact(Subj, _, _, _), amem_after('name:', Subj, N).
+amq_known_name(N, Subj) :-
+    aeterna_memory_fact(user, R, N, _), amem_after('named:', R, _), atomic_list_concat_(['name:', N], Subj).
+% The subject a name is kept under: as first typed, whatever its capitals.
+amq_name_subject(V, Subj) :-
+    aeterna_lower_atom(V, L), amq_known_name(N, Subj), aeterna_lower_atom(N, L), !.
+amq_name_subject(V, Subj) :- atomic_list_concat_(['name:', V], Subj).
+
+amq_any_subject(Subj) :-
+    findall(S, ( aeterna_memory_fact(S, R, _, _), aeterna_memberchk(R, [is, also]) ), Ss0), amem_dedup(Ss0, Ss),
+    aeterna_member(Subj, Ss).
+
+% The same one under its other subject: Rex, and "my dog" from before it
+% had a name.
+amq_same(Subj, Subj).
+amq_same(Subj, Mine) :-
+    amem_after('name:', Subj, N), aeterna_lower_atom(N, L),
+    aeterna_memory_fact(user, R, V, _), aeterna_lower_atom(V, L), amem_after('named:', R, T),
+    atomic_list_concat_(['mine:', T], Mine).
+amq_forget(Subj) :-
+    findall(S, amq_same(Subj, S), Ss0),
+    (   amem_after('mine:', Subj, T0), atomic_list_concat_(['named:', T0], Rn), aeterna_memory_fact(user, Rn, V, _), amq_name_subject(V, Nm)
+    ->  Ss = [Nm|Ss0] ; Ss = Ss0 ),
+    amq_forget_all(Ss), retractall(amem_recent(_)).
+amq_forget_all([]).
+amq_forget_all([S|Ss]) :-
+    retractall(aeterna_memory_fact(S, _, _, _)),
+    (   amem_after('mine:', S, T)
+    ->  atomic_list_concat_(['named:', T], R1), atomic_list_concat_(['my:', T], R2),
+        retractall(aeterna_memory_fact(user, R1, _, _)), retractall(aeterna_memory_fact(user, R2, _, _))
+    ;   true
+    ),
+    amq_forget_all(Ss).
+
+% How a subject is named mid-sentence.
+amq_shown(Subj, N) :- amem_after('name:', Subj, N), !.
+amq_shown(Subj, N) :- amem_after('mine:', Subj, T), !, atomic_list_concat_(['your ', T], N).
+amq_shown(Subj, N) :- amem_after('topic:', Subj, T), amq_plural(Subj, N0), !, ( T = N0 -> N = T ; N = N0 ).
+amq_shown(Subj, N) :- amem_after('topic:', Subj, T), aeterna_a_n(T, A), atomic_list_concat_([A, ' ', T], N).
+% "Zorbles are ..." was told of many.
+amq_plural(Subj, N) :-
+    aeterna_memory_fact(Subj, is, V, _), amem_after('plural:', V, S), amem_tokens(S, _, [N|_]).
+
+% amq_clause(+Subject, +Sentence, -How, -Clause): a sentence kept about it,
+% without its stop, its pronoun replaced by the name (How is named); "they"
+% said of one keeps its verb, so the pronoun stays (How is pronoun).
+amq_clause(Subj, Said, How, Clause) :-
+    amem_tokens(Said, Ts, Ws),
+    (   amq_pronoun_lead(Ws, P, Verb)
+    ->  Ts = [_|Tr],
+        (   aeterna_memberchk(P, [they]), \+ amq_plural(Subj, _)
+        ->  How = pronoun, aeterna_join_words(Ts, C0), amem_uncap(C0, Clause)
+        ;   How = named, amq_shown(Subj, N), aeterna_append([N|Verb], Tr, Cs), aeterna_join_words(Cs, Clause)
+        )
+    ;   How = named, aeterna_join_words(Ts, C0),
+        ( amem_after('name:', Subj, _) -> Clause = C0 ; amem_uncap(C0, Clause) )
+    ).
+
+% The pronoun a sentence opens with, and the verb in it ("he's": is).
+amq_pronoun_lead([P|_], P, []) :- aeterna_memberchk(P, [it, he, she, they]), !.
+amq_pronoun_lead([W, X|_], P, [V]) :-
+    aeterna_member(W-P-V0, ['it\'s'-it-(is), 'he\'s'-he-(is), 'she\'s'-she-(is), 'they\'re'-they-are, 'they\'ve'-they-have]), !,
+    ( V0 == (is), aeterna_memberchk(X, [got, been]) -> V = has ; V = V0 ).
+
+% amq_sentence(+Subject, -c(How, Clause, Words, Typed)): each sentence kept
+% about it; Words and Typed are what follows its subject.
+amq_sentence(Subj0, c(How, Clause, Ws, Ts)) :-
+    amq_same(Subj0, Subj),
+    (   aeterna_memory_fact(Subj, is, V, _), How = named,
+        amem_topic_sentence(Subj, V, S0), amem_topic_uncap(Subj, S0, S1), amem_unstopped(S1, Clause)
+    ;   amem_after('mine:', Subj, T), atomic_list_concat_(['my:', T], R), aeterna_memory_fact(user, R, V, _), How = named,
+        amem_user_sentence(second, R, V, S0), amem_uncap(S0, S1), amem_unstopped(S1, Clause)
+    ;   aeterna_memory_fact(Subj, also, A, _), amq_clause(Subj, A, How, Clause)
+    ),
+    amem_tokens(Clause, Ts0, Ws0),
+    ( How = pronoun -> K = 1 ; amq_shown(Subj, N), amem_tokens(N, _, Nw), aeterna_length(Nw, K) ),
+    amem_drop(K, Ts0, Ts), amem_drop(K, Ws0, Ws).
+
+% ------------------------------------------------ does a sentence answer it
+
+amq_answers(whether, Aux, Rest, C) :- amq_holds(Aux, Rest, C), !.
+amq_answers(where, _, [], c(_, _, Ws, Ts)) :- !,
+    (   Ws = [Be, P|_], amq_be(Be), amq_place(P)
+    ;   amq_verb_at(live, Ws, _, _)
+    ;   aeterna_append(_, [P, T|_], Ts), aeterna_memberchk(P, [in, at, near, on]), amem_capitalised(T), \+ amq_time([P, T])
+    ), !.
+amq_answers(where, _, Rest, C) :- aeterna_member(Rest, [[from], [come, from]]), !, C = c(_, _, Ws, _),
+    amq_main(Ws, Main), ( aeterna_append(_, [Be, from|_], Main), amq_be(Be) ; aeterna_append(_, [V, from|_], Main), amq_same_verb(come, V) ), !.
+amq_answers(where, _, [V|Args], C) :- !,
+    amq_does(V, Args, C, After), amq_to_and(After, First),
+    aeterna_append(_, [P|Pl], First), amq_place(P), Pl = [_|_], \+ amq_time([P|Pl]), !.
+amq_answers(when, _, [V|Args], C) :- !, amq_does(V, Args, C, After), aeterna_append(_, [T|Tl], After), amq_time([T|Tl]), !.
+amq_answers(why, _, [V|Args], c(H, S, Ws, Ts)) :- !,
+    aeterna_append(_, [because|_], Ws), amq_does(V, Args, c(H, S, Ws, Ts), _), !.
+amq_answers(what, _, [do], c(_, _, Ws, _)) :- !, ( Ws = [Be, A|_], amq_be(Be), aeterna_memberchk(A, [a, an]) ; amq_verb_at(work, Ws, _, _) ), !.
+amq_answers(what, _, [V|Args], C) :- !, amq_does(V, Args, C, After), amq_object(After, Args, _), !.
+amq_answers(who, _, [V|Args], C) :- !,
+    amq_does(V, Args, C, After), amq_object(After, Args, [O|Os]),
+    C = c(_, _, _, Ts),
+    (   aeterna_member(T, Ts), amem_capitalised(T), aeterna_lower_atom(T, O)
+    ;   aeterna_memberchk(O, [your, a, an, the, his, her, their, its]), aeterna_member(W, Os), amem_living(W)
+    ), !.
+amq_answers(colour, _, _, c(_, _, [Be|Ws], _)) :- amq_be(Be), amq_noun_phrase(Ws, Np), aeterna_member(W, Np), amq_colour(W), !.
+amq_answers(age, _, _, c(_, _, Ws, _)) :-
+    ( aeterna_append(_, [Y, old|_], Ws), aeterna_memberchk(Y, [year, years, month, months, week, weeks, day, days])
+    ; Ws = [Be, N], amq_be(Be), amq_number(N) ), !.
+
+% What is asked of the subject is what the sentence says of it, or denies.
+amq_holds(Aux, Rest, c(_, _, Ws, _)) :-
+    aeterna_memberchk(Aux, [is, are, was, were, 'isn\'t']), Rest = [R1|_], \+ amq_participle(R1), !,
+    amq_main(Ws, [Be|Said0]), amq_be(Be), ( Said0 = [not|Said] -> true ; Said = Said0 ),
+    (   aeterna_memberchk(R1, [a, an, the])
+    ->  Rest = [_|Want], amq_noun_phrase(Said, Np0), aeterna_strip_det(Np0, Np),
+        amq_last(Np, Head), amq_last(Want, WHead), amq_like(WHead, Head), amq_all_in(Want, Np)
+    ;   amq_place(R1) -> amq_all_in(Rest, Said)
+    ;   amq_noun_phrase(Said, Np), amq_all_in(Rest, Np)
+    ).
+amq_holds(_, [V|Args], C) :- amq_does(V, Args, C, _).
+amq_participle(W) :- aeterna_memberchk(W, [born, called, named, married, made]).
+
+% amq_does(+Verb, +Args, +Sentence, -After): the sentence's own verb is Verb,
+% and every word of Args follows it.
+amq_does(V, Args, C, After) :- amq_does(V, Args, C, _, After).
+amq_does(V, Args, c(_, _, Ws, _), Before, After) :-
+    amq_verb_at(V, Ws, Before, After0), amq_done(After0, After), amq_all_in(Args, After), !.
+
+% What belongs to the verb: not "hates cats" of "likes dogs and hates cats".
+% After "and", only what is plainly another of the same ("cats", "a car").
+amq_done([], []).
+amq_done([W|Ws], [W|D]) :- amq_done_more(Ws, D).
+amq_done_more([], []).
+amq_done_more([W|Ws], D) :-
+    (   aeterna_memberchk(W, [and, but])
+    ->  amq_segment(Ws, Sg),
+        ( W = and, ( Sg = [_] ; Sg = [A|_], aeterna_memberchk(A, [a, an, the, my, your, his, her, its, their, in, at, on]) )
+        -> D = [and|D1], amq_done_more(Ws, D1) ; D = [] )
+    ;   atom_codes(W, Cs), aeterna_append(_, [0's], Cs), amq_kept_verb(W) -> D = []
+    ;   D = [W|D1], amq_done_more(Ws, D1)
+    ).
+amq_segment([], []).
+amq_segment([W|Ws], S) :- ( aeterna_memberchk(W, [and, but]) -> S = [] ; S = [W|S1], amq_segment(Ws, S1) ).
+
+amq_verb_at(V, Ws, Before, After) :-
+    amq_main(Ws, Main),
+    (   amq_here(V, Main, Before, After)
+    ;   aeterna_append(_, [J|R0], Main), aeterna_memberchk(J, [and, but]),
+        ( R0 = [P|R], aeterna_memberchk(P, [it, he, she, they]) -> true ; R = R0 ),
+        amq_here(V, R, Before, After)
+    ), !.
+% Past what may stand before a verb: "doesn't", "can", "also".
+amq_here(V, [W|Ws], [], Ws) :- amq_same_verb(V, W), !.
+amq_here(V, [W|Ws], [W|Before], After) :- amq_before_verb(W), amq_here(V, Ws, Before, After).
+amq_before_verb(W) :- amq_negative(W), !.
+amq_before_verb(W) :- amq_unsure(W), !.
+amq_before_verb(W) :- aeterna_memberchk(W, [do, does, did, can, is, are, was, were, has, have, had, also, always, usually, often, really, only, still, mostly, mainly, then]).
+amq_negative(W) :- aeterna_memberchk(W, [not, never, cannot, 'doesn\'t', 'don\'t', 'didn\'t', 'can\'t', 'won\'t', 'isn\'t', 'aren\'t', 'wasn\'t', 'hasn\'t', 'couldn\'t']).
+amq_unsure(W) :- aeterna_memberchk(W, [may, might, could, will, would, should, sometimes, rarely, seldom, hardly, used, maybe, probably, almost, nearly]).
+
+amq_same_verb(A, B) :- A == B, !.
+amq_same_verb(have, has) :- !.
+amq_same_verb(A, B) :- amem_forms(A, G), amem_forms(B, H), aeterna_member(F, G), aeterna_memberchk(F, H), !.
+
+% The sentence up to a clause of its own about something else ("a man who
+% likes cats").
+amq_main([], []).
+amq_main([W|Ws], M) :-
+    (   aeterna_memberchk(W, [who, whom, whose, which, that, when, while, if, unless, until, although, though, where, because]) -> M = []
+    ;   M = [W|M1], amq_main(Ws, M1)
+    ).
+amq_to_and([], []).
+amq_to_and([W|Ws], F) :- ( aeterna_memberchk(W, [and, but]) -> F = [] ; F = [W|F1], amq_to_and(Ws, F1) ).
+
+% Every word of the question, but articles, is among the sentence's.
+amq_all_in([], _).
+amq_all_in([W|Ws], In) :-
+    (   aeterna_memberchk(W, [a, an, the, any, some, my, your, his, her, its, their, there, now, still]) -> true
+    ;   aeterna_member(X, In), amq_like(W, X) -> true
+    ),
+    amq_all_in(Ws, In).
+amq_like(A, B) :- A == B, !.
+amq_like(A, B) :- \+ amq_place(A), \+ amq_place(B), ag_norm(A, N), ag_norm(B, N).
+
+% What the verb is done to: it follows, and is not "at noon" or "slowly".
+amq_object(After, Args, Obj) :-
+    findall(W, ( aeterna_member(W, After), \+ aeterna_memberchk(W, Args) ), Obj),
+    Obj = [O|_], \+ amq_place(O), \+ aeterna_memberchk(O, [and, but, with, for, as, by, about, like, well, fast, slowly, often, daily, too, very, much, a_lot, alone, there, here]).
+
+% A noun phrase ends at a preposition, or a second one.
+amq_noun_phrase([], []).
+amq_noun_phrase([W|Ws], Np) :-
+    ( ( amq_place(W) ; aeterna_memberchk(W, [of, with, for, and, but, or, by, about, called, named, like]) ) -> Np = []
+    ; Np = [W|N1], amq_noun_phrase(Ws, N1) ).
+amq_last(L, X) :- aeterna_append(_, [X], L), !.
+
+amq_be(W) :- aeterna_memberchk(W, [is, are, was, were, 'isn\'t', 'aren\'t', 'wasn\'t']).
+amq_place(W) :- aeterna_memberchk(W, [in, at, on, near, under, inside, outside, behind, beside, by, from, to, with, around, across, between, above, below, over, off, next]).
+amq_colour(W) :- aeterna_memberchk(W, [black, white, brown, grey, gray, red, orange, yellow, green, blue, purple, pink, golden, gold, silver,
+                                      cream, tan, beige, ginger, spotted, striped, tabby, brindle, blond, blonde, turquoise, violet, maroon]).
+amq_number(W) :- atom_codes(W, [C|_]), C >= 0'0, C =< 0'9, !.
+amq_number(W) :- aeterna_memberchk(W, [one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety]).
+% "in 1952", "on Monday", "at noon", "every day".
+amq_time([P, W|_]) :- aeterna_memberchk(P, [in, on, at, since, during, before, after, until, by, from, every, each]),
+    aeterna_lower_atom(W, L), ( amq_number(L) ; amq_when(L) ), !.
+amq_time([P, D, W|_]) :- aeterna_memberchk(P, [in, on, at, during, before, after]), aeterna_memberchk(D, [the, early, late, a]), amq_when(W), !.
+amq_when(W) :- aeterna_memberchk(W, [january, february, march, april, may, june, july, august, september, october, november, december,
+    monday, tuesday, wednesday, thursday, friday, saturday, sunday, spring, summer, autumn, fall, winter, morning, mornings, afternoon,
+    evening, evenings, night, nights, noon, midnight, dawn, dusk, day, week, weekend, weekends, month, year, breakfast, lunch, dinner]).
+
+% ------------------------------------------------------------- the reply
+
+amq_reply(whether, Aux, Rest, Cs, Reply) :- !,
+    amq_last(Cs, C),            % the latest told
+    C = c(How, S, _, _), amq_verdict(Aux, Rest, C, Verdict), amq_you_told(How, S, Told),
+    (   Verdict = '' -> atomic_list_concat_(['You told me ', Told, '.'], Reply)
+    ;   atomic_list_concat_([Verdict, ', you told me ', Told, '.'], Reply)
+    ).
+amq_reply(_, _, _, Cs, Reply) :-
+    findall(T, ( aeterna_member(c(How, S, _, _), Cs), amq_you_told(How, S, T) ), Ts0), amem_dedup(Ts0, Ts), Ts = [_|_],
+    aeterna_join_list(Ts, L), atomic_list_concat_(['You told me ', L, '.'], Reply).
+amq_you_told(named, S, S).
+amq_you_told(pronoun, S, T) :- atomic_list_concat_(['that ', S], T).
+
+% Yes or no only when the sentence settles it: "He may like cats." does not,
+% nor one that denies something else as well ("eats bones and does not like
+% cats"), and a question put in the negative gets the sentence alone.
+amq_verdict(Aux, Rest, C, Verdict) :-
+    C = c(_, _, Ws, _), amq_main(Ws, Main),
+    (   aeterna_memberchk(Aux, [will, would, could, 'doesn\'t', 'isn\'t', 'can\'t', 'didn\'t']) -> Verdict = ''
+    ;   aeterna_member(N, Rest), amq_negative(N) -> Verdict = ''
+    ;   aeterna_member(U, Main), amq_unsure(U) -> Verdict = ''
+    ;   amq_denied(Aux, Rest, C) -> Verdict = 'No'
+    ;   aeterna_member(M, Main), ( amq_negative(M) ; aeterna_memberchk(M, [no, none, nothing, nobody, neither, nor, without]) ) -> Verdict = ''
+    ;   Verdict = 'Yes'
+    ).
+amq_denied(Aux, [R1|_], c(_, _, [Be|Ws], _)) :-
+    aeterna_memberchk(Aux, [is, are, was, were]), \+ amq_participle(R1), !,
+    ( aeterna_memberchk(Be, ['isn\'t', 'aren\'t', 'wasn\'t']) ; Ws = [not|_] ), !.
+amq_denied(_, [V|Args], C) :- amq_does(V, Args, C, Before, _), aeterna_member(W, Before), amq_negative(W), !.
+
+% All that was told of it, in one reply.
+amq_all(Subj, Reply) :-
+    findall(S, ( amq_named(Subj, S) ; amq_sentence(Subj, c(How, S0, _, _)), amq_you_told(How, S0, S) ), Ss0),
+    amem_dedup(Ss0, Ss), Ss = [_|_], amem_take(6, Ss, Few),
+    aeterna_join_list(Few, L), atomic_list_concat_(['You told me ', L, '.'], Reply).
+amq_named(Subj, S) :-
+    amem_after('name:', Subj, N), aeterna_lower_atom(N, L), aeterna_memory_fact(user, R, V, _), amem_after('named:', R, _),
+    aeterna_lower_atom(V, L), amem_user_sentence(second, R, V, S0), amem_uncap(S0, S1), amem_unstopped(S1, S).
+
+% -------------------------------------------------- hearing more about them
+
+% Whom a fact is about, for the pronoun after it.
+amq_fact_about(user, R, V, Subj) :- amem_after('named:', R, _), !, amq_name_subject(V, Subj).
+amq_fact_about(user, has, V, Subj) :- atomic_list_concat_(['named:', V], R), aeterna_memory_fact(user, R, N, _), !, amq_name_subject(N, Subj).
+amq_fact_about(user, R, _, Subj) :-
+    amem_after('my:', R, T), amem_tokens(T, _, Tw), amq_last(Tw, L), amem_living(L), !,
+    (   atomic_list_concat_(['named:', T], Rn), aeterna_memory_fact(user, Rn, N, _) -> amq_name_subject(N, Subj)
+    ;   atomic_list_concat_(['mine:', T], Subj)
+    ).
+amq_fact_about(S, _, _, S).
+
+% A question about someone else changes whom "he" is.
+amq_asked_about(Ws) :-
+    (   aeterna_append(_, [W|T], Ws), \+ aeterna_memberchk(W, [what, is, does, the, a, an]), amq_ref([W|T], S, _) -> amq_now_about(S)
+    ;   aeterna_member(P, Ws), aeterna_memberchk(P, [he, she, it, they]) -> true
+    ;   retractall(amem_recent(_))
+    ).
+
+amq_now_about(S) :- retractall(amem_recent(_)), ( S == user -> true ; assertz(amem_recent(S)) ).
+
+% A newer home or age takes the older one's place.
+amq_store_also(S, Said) :-
+    (   aeterna_member(K, [where, age]), amq_kept_once(K, S, Said)
+    ->  findall(Old, ( aeterna_memory_fact(S, also, Old, _), amq_kept_once(K, S, Old) ), Olds), amq_drop_also(Olds, S)
+    ;   true
+    ),
+    amem_store(S, also, Said, Said).
+amq_kept_once(K, S, Said) :-
+    amq_clause(S, Said, _, Cl), amem_tokens(Cl, _, Ws), \+ aeterna_memberchk(and, Ws), \+ ( aeterna_member(W, Ws), amq_negative(W) ),
+    (   K = where -> aeterna_append(_, [V, in|_], Ws), aeterna_memberchk(V, [live, lives])
+    ;   aeterna_append(_, [_, Y, old|_], Ws), aeterna_memberchk(Y, [year, years, month, months])
+    ), !.
+amq_drop_also([], _).
+amq_drop_also([O|Os], S) :- retractall(aeterna_memory_fact(S, also, O, _)), amq_drop_also(Os, S).
+
+% amq_told_about(+Sentence, -Subject, -Said): a lasting thing said of
+% someone named before, of one of the user's own, or of "he", "she", "it" or
+% "they" after a fact about them. Only what is plainly a fact is kept: how
+% someone feels, is today, or treats the user is not for a list.
+amq_told_about(Sentence, Subj, Said) :-
+    \+ amem_question(Sentence),
+    amem_tokens(Sentence, Ts, Ws),
+    (   amq_pronoun_lead(Ws, _, Verb) -> amem_recent(Subj), Ws = [_|R0], aeterna_append(Verb, R0, Rest)
+    ;   amq_ref(Ws, Subj, Rest) -> true
+    ;   Ws = [my|T], aeterna_append(Thing, Rest, T), amem_thing(Thing), amq_last(Thing, L), amem_living(L) -> amem_rel(mine, Thing, Subj)
+    ;   amq_new_name(Ws, Ts, Subj, Rest)
+    ),
+    aeterna_length(Rest, N), N >= 2, N =< 14,
+    amq_lasting(Rest),
+    amem_swap_persons(Ts, Us), aeterna_join_words(Us, J), atomic_list_concat_([J, '.'], S0), aeterna_capital(S0, Said), !.
+
+% "Rex lives in Ohio.": a name not heard before, its verb said of one.
+amq_new_name([X|Ws], [T|Ts], Subj, Rest) :-
+    amem_unknown(X), amem_capitalised(T), \+ amem_is_user(X),
+    \+ aeterna_memberchk(X, [aeterna, i, my, your, his, her, our, their, everyone, everybody, someone, somebody, anyone, anybody, nobody, noone,
+                             one, a, an, the, these, those, all, each, every, some, any, no, not, yes, now, then, so, but, and, or, if, when, where,
+                             why, how, today, god, mom, mum, dad, love, work, time, money, music, school, water, food]),
+    amq_name_rest(Ts, Ws, Nt, Rest), aeterna_length(Nt, N), N =< 3,
+    Rest = [V, V2|_],
+    (   aeterna_memberchk(V, [is, was]) -> aeterna_memberchk(V2, [from, born])
+    ;   atom_codes(V, Vc), aeterna_append(_, [0's], Vc), ( V = has -> true ; amq_kept_verb(V) )
+    ),
+    ( Nt = [] -> true ; \+ aeterna_resolve([X|Ws], _, _) ),
+    aeterna_join_words([T|Nt], Name), atomic_list_concat_(['name:', Name], Subj).
+amq_name_rest([T|Ts], [_|Ws], [T|Nt], Rest) :- amem_capitalised(T), !, amq_name_rest(Ts, Ws, Nt, Rest).
+amq_name_rest(_, Ws, [], Ws).
+
+amq_lasting(Ws) :-
+    \+ amq_sad(Ws),
+    \+ ( aeterna_member(W, Ws), ( amem_passing(W) ; aeterna_memberchk(W, [i, 'i\'m', 'i\'ve', me, us, we, you, too, much, alone, nobody, nothing, trouble, problem, problems, this, that, if, so]) ) ),
+    amq_lasting_verb(Ws).
+amq_lasting_verb([W|Ws]) :- amq_before_verb(W), \+ amq_be(W), \+ aeterna_memberchk(W, [has, have, had]), !, Ws = [_|_], amq_lasting_verb(Ws).
+amq_lasting_verb([Be, W|Ws]) :- amq_be(Be), !,
+    (   aeterna_memberchk(W, [a, an, the, from, born]) -> Ws = [_|_]
+    ;   amq_colour(W) -> true
+    ;   amq_number(W) -> Ws = [Y, old], aeterna_memberchk(Y, [year, years, month, months, week, weeks])
+    ).
+amq_lasting_verb([has|Ws]) :- !, \+ amem_passing_state(has, Ws).
+amq_lasting_verb([have|Ws]) :- !, \+ amem_passing_state(has, Ws).
+amq_lasting_verb([V|_]) :- amq_kept_verb(V).
+amq_kept_verb(V) :-
+    aeterna_member(B, [live, work, like, love, enjoy, prefer, eat, drink, speak, play, own, come, study, teach, know, weigh, sleep, wear,
+                       collect, sing, swim, fly, run, cook, paint, write, read, grow, make, build, sell, drive, ride, hate, dislike]),
+    amq_same_verb(B, V), !.
+
+amq_sad(Ws) :-
+    aeterna_member(W, Ws),
+    aeterna_memberchk(W, [die, died, dies, dying, dead, death, killed, passed, cancer, tumor, tumour, dementia, depression, stroke, illness, disease,
+                          hospital, hospice, coma, jail, prison, hurt, hurts, hit, hits, beat, beats, abused, abuses, abusive, suffers, suffering,
+                          suicidal, suicide, addicted, addict, overdose, grief, funeral, buried]), !.
 
 % What the user does: the job they named, else all they said they are.
 amem_occupation(Reply) :-
@@ -775,9 +1226,13 @@ aeterna_memory_forget_reply(Input, Reply) :-
         retractall(aeterna_memory_fact(user, 'my:job', _, _)), retractall(aeterna_memory_fact(user, is_a, _, _)),
         atomic_list_concat_(['Done. I\'ve forgotten your job, and that ', A1], Reply)
     ;   Ws = [forget, my|T], amem_thing(T), amem_rel(my, T, R1), amem_rel(named, T, R2),
-        ( aeterna_memory_fact(user, R1, _, _) ; aeterna_memory_fact(user, R2, _, _) )
-    ->  retractall(aeterna_memory_fact(user, R1, _, _)), retractall(aeterna_memory_fact(user, R2, _, _)),
+        amem_rel(mine, T, Mine),
+        ( aeterna_memory_fact(user, R1, _, _) ; aeterna_memory_fact(user, R2, _, _) ; aeterna_memory_fact(Mine, _, _, _) )
+    ->  amq_forget(Mine), retractall(aeterna_memory_fact(user, R1, _, _)), retractall(aeterna_memory_fact(user, R2, _, _)),
         aeterna_join_words(T, Th), atomic_list_concat_(['Done. I\'ve forgotten what you told me about your ', Th, '.'], Reply)
+    ;   aeterna_append(_, [forget, what, i, told, you, about|T1], Ws), amq_ref(T1, Known, [])
+    ->  amq_shown(Known, Whom), amq_forget(Known),
+        atomic_list_concat_(['Done. I\'ve forgotten what you told me about ', Whom, '.'], Reply)
     ;   aeterna_append(_, [forget, what, i, told, you, about|T0], Ws), aeterna_strip_det(T0, Xs),
         ( amem_name_subject(Xs, Subj) -> X = '' ; Xs = [X], amem_subject_of(X, Subj) )
     ->  retractall(aeterna_memory_fact(Subj, _, _, _)),
@@ -788,7 +1243,7 @@ aeterna_memory_forget_reply(Input, Reply) :-
 % For the chat's Forget_User: all (a fresh save file) or intro (a new
 % conversation, which keeps every fact).
 aeterna_memory_clear(all) :- aeterna_memory_forget.
-aeterna_memory_clear(intro).
+aeterna_memory_clear(intro) :- retractall(amem_recent(_)).
 
 % aeterna_memory_late_ack(+Input, -Ack): a liking was kept silently for a
 % plan to answer ("I love rowing." -> "What do you enjoy about rowing?");
