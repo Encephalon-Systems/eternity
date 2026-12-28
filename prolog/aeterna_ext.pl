@@ -87,6 +87,14 @@ aeterna_asks_if_it_understands(Ws) :-
     ;   Ws = [can, you, understand, me]
     ;   aeterna_append([do, you, understand, what, i|_], _, Ws)
     ;   aeterna_append([can, you, understand, what, i|_], _, Ws)
+    ;   %  "Do you understand a word I am saying?", "... anything I say?"
+        %  (a conversation with Aeterna, 2026-12-28).
+        ( Ws = [do, you, understand|R] ; Ws = [can, you, understand|R] ),
+        aeterna_append(Thing, [I|Said], R), aeterna_memberchk(I, [i, 'i\'m']), Thing = [_|_],
+        aeterna_length(Thing, NT), NT =< 3,
+        \+ ( aeterna_member(T, Thing), \+ aeterna_memberchk(T, [a, word, words, anything, everything, any, of, the, what]) ),
+        Said = [V|_], aeterna_memberchk(V, [say, said, am, write, wrote, mean, type, typed, tell, ask,
+                                             saying, writing, typing, telling, asking, meaning])
     ), !.
 
 % "Can your language model talk to me directly?", "Does Intellectus speak?"
@@ -796,6 +804,7 @@ aeterna_retelling_entry(Input, Reply, Entry) :-
 aeterna_retelling_ok(Entry, Retold) :-
     aeterna_retelling_fits(Entry, '', Retold),
     aeterna_names_its_subject(Entry, Retold),
+    \+ aeterna_person_as_it(Entry, Retold),
     aeterna_retold_runs(Entry, Retold),
     aeterna_retold_covers(Entry, Retold),
     \+ aeterna_run_together(Retold),
@@ -899,6 +908,18 @@ aeterna_names_its_subject(Entry, Retold) :-
     ;   aeterna_entry_subject(Entry, Head),
         aeterna_member(W, Ft), ag_norm(W, N), ag_norm(Head, N)
     ), !.
+
+% A person is never "it", in any sentence of a retelling: "A doctor is a
+% person qualified to practice medicine. Being a human, it is intelligent
+% and bipedal." (a conversation with Aeterna, 2026-12-28). A person is what
+% the entry says is human, or names by a word for a person.
+aeterna_person_as_it(Entry, Retold) :-
+    (   atom_codes(Entry, Ec), atom_codes('Like all humans,', H), aeterna_append(_, Tail, Ec), aeterna_append(H, _, Tail)
+    ->  true
+    ;   aeterna_entry_subject(Entry, Head), aeterna_person_word(Head, _)
+    ),
+    aeterna_punct_tokens(Retold, Rt0), ag_lowers(Rt0, Rt),
+    ( aeterna_memberchk(it, Rt) ; aeterna_memberchk('it\'s', Rt) ), !.
 
 % aeterna_retelling_pronoun(+Entry, +Retold, -Fixed): Intellectus's
 % retelling with its opening "It" put right when the entry is about a person

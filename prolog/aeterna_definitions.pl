@@ -31,7 +31,7 @@ aeterna_definition('acquit', ['Acquit is free from a criminal charge by verdict.
 aeterna_definition('acrobat', ['An acrobat is a performer of gymnastic feats requiring agility and balance.']).
 aeterna_definition('act', ['An act is a thing done; a formal decision or law.']).
 aeterna_definition('activist', ['An activist is a person who campaigns for political or social change.']).
-aeterna_definition('actor', ['An actor is a person who performs in plays or films. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('actor', ['An actor is a person who performs in plays or films. Like all humans, an actor is intelligent and bipedal.']).
 aeterna_definition('actress', ['An actress is a female actor.']).
 aeterna_definition('acute', ['Acute is severe and sudden in onset.']).
 aeterna_definition('adage', ['An adage is a traditional saying expressing a general truth.']).
@@ -43,7 +43,7 @@ aeterna_definition('admiration', ['Admiration is respect and warm approval.']).
 aeterna_definition('admittance', ['Admittance is the right or permission to enter.']).
 aeterna_definition('adoring', ['Adoring is showing deep love and admiration.']).
 aeterna_definition('adrift', ['Adrift is floating without direction; lost and confused.']).
-aeterna_definition('adult', ['An adult is a fully grown person. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('adult', ['An adult is a fully grown person. Like all humans, an adult is intelligent and bipedal.']).
 aeterna_definition('advance', ['Advance is move forward; make progress.']).
 aeterna_definition('advancement', ['Advancement is progress or promotion.']).
 aeterna_definition('advocate', ['An advocate is a person who publicly supports a cause or another person.']).
@@ -183,7 +183,7 @@ aeterna_definition('arthritis', ['Arthritis is painful inflammation and stiffnes
 aeterna_definition('artichoke', ['An artichoke is a thistle-like plant with an edible flower head.']).
 aeterna_definition('article', ['An article is a particular item or object.']).
 aeterna_definition('articulate', ['Articulate is able to express oneself clearly and fluently.']).
-aeterna_definition('artist', ['An artist is a person who creates art. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('artist', ['An artist is a person who creates art. Like all humans, an artist is intelligent and bipedal.']).
 aeterna_definition('arugula', ['An arugula is a peppery salad leaf; rocket.']).
 aeterna_definition('ash', ['An ash is a tree with compound leaves and tough pale wood.']).
 aeterna_definition('ashen', ['Ashen is pale grayish, as from shock or illness.']).
@@ -240,7 +240,7 @@ aeterna_definition('awe', ['An awe is a feeling of reverential wonder.']).
 aeterna_definition('awkward', ['Awkward is causing or feeling embarrassment; clumsy.']).
 aeterna_definition('awl', ['An awl is a small pointed tool for piercing holes in leather or wood.']).
 aeterna_definition('axolotl', ['An axolotl is a Mexican salamander that keeps its larval form for life.']).
-aeterna_definition('baby', ['A baby is a very young child. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('baby', ['A baby is a very young child. Like all humans, a baby is intelligent and bipedal.']).
 aeterna_definition('babysit', ['Babysit is look after a child while the parents are away.']).
 aeterna_definition('back', ['Back is the rear surface of the human body from shoulders to hips.']).
 aeterna_definition('background', ['A background is a person\'s history, or the setting behind something.']).
@@ -256,7 +256,7 @@ aeterna_definition('bagel', ['A bagel is a dense ring-shaped bread roll.']).
 aeterna_definition('bagpipes', ['A bagpipes is a wind instrument with a bag and pipes, played by squeezing air.']).
 aeterna_definition('baguette', ['A baguette is a long thin loaf of French bread.']).
 aeterna_definition('bail', ['Bail is money lodged as security for a released defendant\'s return to court.']).
-aeterna_definition('baker', ['A baker is a person who makes and sells bread and cakes. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('baker', ['A baker is a person who makes and sells bread and cakes. Like all humans, a baker is intelligent and bipedal.']).
 aeterna_definition('bakery', ['A bakery is a place where bread and cakes are made and sold.']).
 aeterna_definition('balcony', ['A balcony is a platform projecting from a wall, enclosed by a railing.']).
 aeterna_definition('ball', ['A ball is a round object used in games and sports.']).
@@ -422,7 +422,7 @@ aeterna_definition('bowl', ['A bowl is a round, deep dish for food or liquid. It
 aeterna_definition('bowtie', ['A bowtie is a necktie tied in the shape of a bow.']).
 aeterna_definition('box', ['A box is a container with flat sides and a lid. Like all artifacts, it is man-made and inanimate.']).
 aeterna_definition('boxing', ['Boxing is the sport of fighting with the fists, wearing padded gloves.']).
-aeterna_definition('boy', ['A boy is a male child. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('boy', ['A boy is a male child. Like all humans, a boy is intelligent and bipedal.']).
 aeterna_definition('boycott', ['A boycott is an organized refusal to deal with a person, group, or country.']).
 aeterna_definition('boysenberry', ['A boysenberry is a large reddish-purple hybrid berry.']).
 aeterna_definition('brace', ['A brace is a device that supports or holds parts firmly together.']).
@@ -469,7 +469,7 @@ aeterna_definition('brooch', ['A brooch is an ornament fastened to clothing with
 aeterna_definition('brooding', ['Brooding is deeply or seriously thoughtful; menacing.']).
 aeterna_definition('brook', ['A brook is a small stream.']).
 aeterna_definition('broom', ['A broom is a long-handled brush for sweeping floors.']).
-aeterna_definition('brother', ['A brother is a male sibling. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('brother', ['A brother is a male sibling. Like all humans, a brother is intelligent and bipedal.']).
 aeterna_definition('brown', ['Brown is the color of earth or wood.']).
 aeterna_definition('brownie', ['A brownie is a rich dense chocolate bar cake.']).
 aeterna_definition('browser', ['A browser is a program for accessing and viewing pages on the web.']).
@@ -587,7 +587,7 @@ aeterna_definition('caribou', ['A caribou is a large North American reindeer.'])
 aeterna_definition('caring', ['Caring is displaying kindness and concern for others.']).
 aeterna_definition('carnivore', ['A carnivore is an animal that feeds on flesh.']).
 aeterna_definition('carouse', ['Carouse is drink and engage in lively festivity.']).
-aeterna_definition('carpenter', ['A carpenter is a person who makes and repairs wooden structures. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('carpenter', ['A carpenter is a person who makes and repairs wooden structures. Like all humans, a carpenter is intelligent and bipedal.']).
 aeterna_definition('carport', ['A carport is an open-sided shelter for a car.']).
 aeterna_definition('carriage', ['A carriage is a wheeled passenger vehicle, especially one drawn by horses.']).
 aeterna_definition('carrier', ['A carrier is a person or thing that carries something.']).
@@ -674,7 +674,7 @@ aeterna_definition('cheddar', ['A cheddar is a firm yellow or white cow\'s-milk 
 aeterna_definition('cheek', ['Cheek is either side of the face below the eye.']).
 aeterna_definition('cheese', ['A cheese is a food made from pressed milk curds. Like all foods, it is edible.']).
 aeterna_definition('cheetah', ['A cheetah is a large spotted wild cat, the fastest land animal. It is a kind of feline. Like all mammals, it is warm-blooded and live-bearing.', 'A cheetah is a large spotted wild cat, the fastest land animal. It is a kind of feline, and like all mammals it is warm-blooded and live-bearing.']).
-aeterna_definition('chef', ['A chef is a professional cook, especially the head of a kitchen. It is a kind of person. Like all humans, it is intelligent and bipedal.', 'A chef is a professional cook, especially the head of a kitchen. It is a kind of person, and like all humans it is intelligent and bipedal.']).
+aeterna_definition('chef', ['A chef is a professional cook, especially the head of a kitchen. A chef is a kind of person. Like all humans, a chef is intelligent and bipedal.']).
 aeterna_definition('chemist', ['A chemist is a scientist who studies chemistry.']).
 aeterna_definition('chemistry', ['Chemistry is the science of matter and its reactions.']).
 aeterna_definition('cherry', ['A cherry is a small round stone fruit, usually red. Like all foods, it is edible.']).
@@ -685,7 +685,7 @@ aeterna_definition('chick', ['A chick is a young bird, especially a young chicke
 aeterna_definition('chicken', ['A chicken is a domestic fowl kept for its eggs and meat. It is a kind of bird. Like all birds, it is warm-blooded and feathered.', 'A chicken is a domestic fowl kept for its eggs and meat. It is a kind of bird, and like all birds it is warm-blooded and feathered.']).
 aeterna_definition('chickweed', ['A chickweed is a small low-growing weed with tiny white flowers.']).
 aeterna_definition('chief', ['A chief is a leader or ruler.']).
-aeterna_definition('child', ['A child is a young human being below the age of puberty. It is a kind of person. Like all humans, it is intelligent and bipedal.', 'A child is a young human being below the age of puberty. It is a kind of person, and like all humans it is intelligent and bipedal.']).
+aeterna_definition('child', ['A child is a young human being below the age of puberty. A child is a kind of person. Like all humans, a child is intelligent and bipedal.']).
 aeterna_definition('childlike', ['Childlike is having the innocent qualities of a child.']).
 aeterna_definition('childproof', ['Childproof is designed to prevent harm to or by children.']).
 aeterna_definition('chill', ['A chill is a feverish sense of cold; a sudden coldness.']).
@@ -1023,7 +1023,7 @@ aeterna_definition('daisy', ['A daisy is a flower with white petals around a yel
 aeterna_definition('dam', ['A dam is a barrier built to hold back water.']).
 aeterna_definition('damselfly', ['A damselfly is a slender insect related to the dragonfly.']).
 aeterna_definition('dance', ['A dance is a series of rhythmic movements to music.']).
-aeterna_definition('dancer', ['A dancer is a person who dances. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('dancer', ['A dancer is a person who dances. Like all humans, a dancer is intelligent and bipedal.']).
 aeterna_definition('dandelion', ['A dandelion is a weed with a yellow flower and fluffy seed head.']).
 aeterna_definition('danger', ['Danger is the possibility of suffering harm.']).
 aeterna_definition('danish', ['A danish is a sweet glazed pastry of light flaky dough.']).
@@ -1083,7 +1083,7 @@ aeterna_definition('demoralizing', ['Demoralizing is causing a loss of confidenc
 aeterna_definition('demote', ['Demote is lower in rank or position.']).
 aeterna_definition('denim', ['A denim is a hard-wearing cotton cloth, usually blue, used for jeans.']).
 aeterna_definition('density', ['Density is the degree of compactness.']).
-aeterna_definition('dentist', ['A dentist is a person qualified to treat the teeth and gums. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('dentist', ['A dentist is a person qualified to treat the teeth and gums. Like all humans, a dentist is intelligent and bipedal.']).
 aeterna_definition('dependent', ['Dependent is relying on someone or something for support.']).
 aeterna_definition('deportation', ['Deportation is the expulsion of a person from a country, often by force.']).
 aeterna_definition('depot', ['A depot is a storehouse or transport station.']).
@@ -1193,7 +1193,7 @@ aeterna_definition('dizziness', ['A dizziness is a sensation of spinning and los
 aeterna_definition('dna', ['Dna is the molecule carrying genetic instructions in living things.']).
 aeterna_definition('docile', ['Docile is ready to accept control; obedient.']).
 aeterna_definition('dock', ['A dock is a structure where ships are loaded or repaired.']).
-aeterna_definition('doctor', ['A doctor is a person qualified to practice medicine. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('doctor', ['A doctor is a person qualified to practice medicine. Like all humans, a doctor is intelligent and bipedal.']).
 aeterna_definition('doctrine', ['A doctrine is a belief or set of beliefs held and taught by a group.']).
 aeterna_definition('dodo', ['A dodo is a large extinct flightless bird of Mauritius.']).
 aeterna_definition('doe', ['A doe is a female deer, rabbit, or hare.']).
@@ -1244,7 +1244,7 @@ aeterna_definition('dresser', ['A dresser is a chest of drawers, often with a mi
 aeterna_definition('dressing', ['A dressing is a sauce for salads or other dishes.']).
 aeterna_definition('drill', ['A drill is a tool for boring holes in hard materials.']).
 aeterna_definition('drive', ['A drive is a trip in a vehicle; a paved approach to a house.']).
-aeterna_definition('driver', ['A driver is a club used in golf; a software component. It is a kind of person. Like all humans, it is intelligent and bipedal.', 'A driver is a club used in golf; a software component. It is a kind of person, and like all humans it is intelligent and bipedal.']).
+aeterna_definition('driver', ['A driver is a club used in golf; a software component. A driver is a kind of person. Like all humans, a driver is intelligent and bipedal.']).
 aeterna_definition('driveway', ['A driveway is a private road leading to a house.']).
 aeterna_definition('drizzle', ['Drizzle is light, fine rain.']).
 aeterna_definition('dromedary', ['A dromedary is a one-humped Arabian camel.']).
@@ -1333,7 +1333,7 @@ aeterna_definition('emigrant', ['An emigrant is a person who leaves their own co
 aeterna_definition('eminent', ['Eminent is famous and respected within a field.']).
 aeterna_definition('emotion', ['An emotion is a strong feeling.']).
 aeterna_definition('empathy', ['Empathy is the ability to understand another\'s feelings.']).
-aeterna_definition('emperor', ['An emperor is a man who rules an empire. It is a kind of ruler. Like all humans, it is intelligent and bipedal.', 'An emperor is a man who rules an empire. It is a kind of ruler, and like all humans it is intelligent and bipedal.']).
+aeterna_definition('emperor', ['An emperor is a man who rules an empire. An emperor is a kind of ruler. Like all humans, an emperor is intelligent and bipedal.']).
 aeterna_definition('emphasis', ['Emphasis is special importance or stress placed on something.']).
 aeterna_definition('empire', ['An empire is a group of states or peoples ruled by a single authority.']).
 aeterna_definition('employer', ['An employer is a person or company that employs others.']).
@@ -1461,13 +1461,13 @@ aeterna_definition('fancy', ['Fancy is elaborate or highly decorated.']).
 aeterna_definition('fantasy', ['Fantasy is imagination unrestricted by reality.']).
 aeterna_definition('fare', ['Fare is the range of food served or available.']).
 aeterna_definition('farm', ['A farm is an area of land used for growing crops or raising animals.']).
-aeterna_definition('farmer', ['A farmer is a person who owns or manages a farm. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('farmer', ['A farmer is a person who owns or manages a farm. Like all humans, a farmer is intelligent and bipedal.']).
 aeterna_definition('fascinating', ['Fascinating is extremely interesting.']).
 aeterna_definition('fascism', ['A fascism is an authoritarian, nationalist political system.']).
 aeterna_definition('fascist', ['A fascist is an adherent of fascism, an authoritarian nationalist ideology.']).
 aeterna_definition('fastener', ['A fastener is a device that closes or secures something.']).
 aeterna_definition('fate', ['Fate is the development of events beyond one\'s control.']).
-aeterna_definition('father', ['A father is a male parent. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('father', ['A father is a male parent. Like all humans, a father is intelligent and bipedal.']).
 aeterna_definition('fatherland', ['A fatherland is a person\'s native country, especially as an object of loyalty.']).
 aeterna_definition('fatigue', ['Fatigue is extreme tiredness from exertion or illness.']).
 aeterna_definition('faucet', ['A faucet is a device controlling the flow of liquid from a pipe.']).
@@ -1734,7 +1734,7 @@ aeterna_definition('giddy', ['Giddy is having a sensation of whirling; frivolous
 aeterna_definition('gift', ['A gift is a thing given willingly to someone without payment.']).
 aeterna_definition('gimmicky', ['Gimmicky is using clever tricks to attract attention.']).
 aeterna_definition('giraffe', ['A giraffe is a tall African mammal with a very long neck and legs. It is a kind of ungulate. Like all mammals, it is warm-blooded and live-bearing.', 'A giraffe is a tall African mammal with a very long neck and legs. It is a kind of ungulate, and like all mammals it is warm-blooded and live-bearing.']).
-aeterna_definition('girl', ['A girl is a female child. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('girl', ['A girl is a female child. Like all humans, a girl is intelligent and bipedal.']).
 aeterna_definition('gist', ['Gist is the essence or main point of something.']).
 aeterna_definition('gizzard', ['A gizzard is a muscular part of a bird\'s stomach that grinds food.']).
 aeterna_definition('gland', ['A gland is an organ that secretes substances for use in the body.']).
@@ -2278,7 +2278,7 @@ aeterna_definition('kin', ['Kin is one\'s family and relations.']).
 aeterna_definition('kind', ['Kind is having a friendly, generous nature.']).
 aeterna_definition('kindergarten', ['A kindergarten is a school for young children.']).
 aeterna_definition('kindly', ['Kindly is kind, warm-hearted, and gentle.']).
-aeterna_definition('king', ['A king is a man who rules an independent state, usually by right of birth. It is a kind of ruler. Like all humans, it is intelligent and bipedal.', 'A king is a man who rules an independent state, usually by right of birth. It is a kind of ruler, and like all humans it is intelligent and bipedal.']).
+aeterna_definition('king', ['A king is a man who rules an independent state, usually by right of birth. A king is a kind of ruler. Like all humans, a king is intelligent and bipedal.']).
 aeterna_definition('kingdom', ['A kingdom is a country or territory ruled by a king or queen.']).
 aeterna_definition('kingfisher', ['A kingfisher is a brightly colored bird that dives for fish.']).
 aeterna_definition('kiosk', ['A kiosk is a small stand for selling goods or providing information.']).
@@ -2357,7 +2357,7 @@ aeterna_definition('lavatory', ['A lavatory is a room with a toilet and washbasi
 aeterna_definition('lavender', ['A lavender is an aromatic shrub with spikes of small purple flowers. It is a kind of flower. Like all plants, it is rooted and immobile.', 'A lavender is an aromatic shrub with spikes of small purple flowers. It is a kind of flower, and like all plants it is rooted and immobile.']).
 aeterna_definition('law', ['A law is a rule established by authority and recognized by a community.']).
 aeterna_definition('lawsuit', ['A lawsuit is a claim or dispute brought before a court.']).
-aeterna_definition('lawyer', ['A lawyer is a person who practices or advises on the law. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('lawyer', ['A lawyer is a person who practices or advises on the law. Like all humans, a lawyer is intelligent and bipedal.']).
 aeterna_definition('laziness', ['Laziness is the quality of being unwilling to work.']).
 aeterna_definition('lead', ['A lead is a heavy, soft, gray metallic element.']).
 aeterna_definition('leaden', ['Leaden is dull, heavy, and slow; lacking spirit.']).
@@ -2520,7 +2520,7 @@ aeterna_definition('malignant', ['Malignant is harmful and likely to spread; spi
 aeterna_definition('mallard', ['A mallard is a common wild duck, ancestor of domestic ducks.']).
 aeterna_definition('mammal', ['A mammal is a warm-blooded vertebrate that nourishes young with milk.']).
 aeterna_definition('mammoth', ['A mammoth is a large extinct elephant with long curved tusks.']).
-aeterna_definition('man', ['A man is an adult human male. It is a kind of person. Like all humans, it is intelligent and bipedal.', 'A man is an adult human male. It is a kind of person, and like all humans it is intelligent and bipedal.']).
+aeterna_definition('man', ['A man is an adult human male. A man is a kind of person. Like all humans, a man is intelligent and bipedal.']).
 aeterna_definition('manager', ['A manager is a person who controls an organization or team.']).
 aeterna_definition('mandrill', ['A mandrill is a large monkey with a brightly colored face and rump.']).
 aeterna_definition('mango', ['A mango is a sweet juicy tropical stone fruit. Like all foods, it is edible.']).
@@ -2591,7 +2591,7 @@ aeterna_definition('measurement', ['Measurement is the size or amount found by m
 aeterna_definition('meat', ['Meat is the flesh of an animal used as food. Like all foods, it is edible.']).
 aeterna_definition('meatball', ['A meatball is a small ball of ground meat.']).
 aeterna_definition('meaty', ['Meaty is full of substance; resembling meat.']).
-aeterna_definition('mechanic', ['A mechanic is a person who repairs and maintains machinery and vehicles. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('mechanic', ['A mechanic is a person who repairs and maintains machinery and vehicles. Like all humans, a mechanic is intelligent and bipedal.']).
 aeterna_definition('medal', ['A medal is a metal disc awarded as an honor or for an achievement.']).
 aeterna_definition('meddlesome', ['Meddlesome is interfering in others\' affairs.']).
 aeterna_definition('median', ['A median is a strip dividing a divided highway.']).
@@ -2683,7 +2683,7 @@ aeterna_definition('mole', ['A mole is a small burrowing mammal with velvety fur
 aeterna_definition('molecule', ['Molecule is the smallest unit of a compound retaining its properties.']).
 aeterna_definition('mom', ['A mom is an informal word for a mother.']).
 aeterna_definition('momentum', ['Momentum is the impetus of a moving body.']).
-aeterna_definition('monarch', ['A monarch is a king, queen or emperor who rules a state. It is a kind of ruler. Like all humans, it is intelligent and bipedal.', 'A monarch is a king, queen or emperor who rules a state. It is a kind of ruler, and like all humans it is intelligent and bipedal.']).
+aeterna_definition('monarch', ['A monarch is a king, queen or emperor who rules a state. A monarch is a kind of ruler. Like all humans, a monarch is intelligent and bipedal.']).
 aeterna_definition('monarchy', ['A monarchy is a form of government with a king or queen as head of state.']).
 aeterna_definition('monastery', ['A monastery is a building occupied by a community of monks.']).
 aeterna_definition('money', ['A money is a medium of exchange in the form of coins and notes.']).
@@ -2720,7 +2720,7 @@ aeterna_definition('moss', ['A moss is a small soft green plant that grows in de
 aeterna_definition('most', ['Most is greatest in amount or degree.']).
 aeterna_definition('motel', ['A motel is a roadside hotel for motorists.']).
 aeterna_definition('moth', ['A moth is a chiefly nocturnal insect related to the butterfly. Like all insects, it is cold-blooded and six-legged.']).
-aeterna_definition('mother', ['A mother is a female parent. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('mother', ['A mother is a female parent. Like all humans, a mother is intelligent and bipedal.']).
 aeterna_definition('motherboard', ['Motherboard is the main circuit board of a computer.']).
 aeterna_definition('motion', ['Motion is the action or process of moving.']).
 aeterna_definition('motor', ['Motor is travel or convey by motor vehicle.']).
@@ -2753,7 +2753,7 @@ aeterna_definition('muscle', ['Muscle is body tissue that contracts to produce m
 aeterna_definition('museum', ['A museum is a building where objects of interest are displayed. Like all buildings, it is man-made and immobile.']).
 aeterna_definition('mushroom', ['A mushroom is a fungus with a stalk and cap, some kinds eaten as food. It is a kind of vegetable. Like all foods, it is edible.', 'A mushroom is a fungus with a stalk and cap, some kinds eaten as food. It is a kind of vegetable, and like all foods it is edible.']).
 aeterna_definition('music', ['Music is vocal or instrumental sounds combined for beauty of form.']).
-aeterna_definition('musician', ['A musician is a person who plays or composes music. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('musician', ['A musician is a person who plays or composes music. Like all humans, a musician is intelligent and bipedal.']).
 aeterna_definition('muskmelon', ['A muskmelon is a sweet netted melon such as the cantaloupe.']).
 aeterna_definition('muskrat', ['A muskrat is a large semiaquatic North American rodent.']).
 aeterna_definition('muslim', ['A muslim is a follower of the religion of Islam.']).
@@ -2782,7 +2782,7 @@ aeterna_definition('nectar', ['A nectar is a sweet fruit juice or drink.']).
 aeterna_definition('nectarine', ['A nectarine is a smooth-skinned variety of peach.']).
 aeterna_definition('needle', ['A needle is a thin pointed implement for sewing or injecting.']).
 aeterna_definition('needy', ['Needy is people lacking the basic necessities of life, considered collectively.']).
-aeterna_definition('neighbor', ['A neighbor is a person living near another. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('neighbor', ['A neighbor is a person living near another. Like all humans, a neighbor is intelligent and bipedal.']).
 aeterna_definition('neighborhood', ['A neighborhood is a district within a town.']).
 aeterna_definition('nephew', ['A nephew is a son of one\'s brother or sister.']).
 aeterna_definition('nerve', ['A nerve is a fiber that carries impulses between the brain and the body.']).
@@ -2845,7 +2845,7 @@ aeterna_definition('number', ['A number is a quantity expressed as a figure.']).
 aeterna_definition('numbing', ['Numbing is causing loss of sensation or feeling.']).
 aeterna_definition('nun', ['A nun is a woman living under religious vows.']).
 aeterna_definition('nunnery', ['A nunnery is a building where nuns live.']).
-aeterna_definition('nurse', ['A nurse is a person trained to care for the sick and injured. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('nurse', ['A nurse is a person trained to care for the sick and injured. Like all humans, a nurse is intelligent and bipedal.']).
 aeterna_definition('nursery', ['A nursery is a room for young children; a place where plants are grown.']).
 aeterna_definition('nurturing', ['Nurturing is providing care and encouragement for growth.']).
 aeterna_definition('nut', ['A nut is a hard-shelled dry fruit with an edible kernel.']).
@@ -2963,7 +2963,7 @@ aeterna_definition('page', ['A page is a leaf of a book or document.']).
 aeterna_definition('pagoda', ['A pagoda is a tiered tower used as a temple in Asia.']).
 aeterna_definition('pail', ['A pail is a bucket.']).
 aeterna_definition('pain', ['Pain is highly unpleasant physical or emotional sensation.']).
-aeterna_definition('painter', ['A painter is a person who paints buildings or creates pictures. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('painter', ['A painter is a person who paints buildings or creates pictures. Like all humans, a painter is intelligent and bipedal.']).
 aeterna_definition('painting', ['A painting is a picture made with paint.']).
 aeterna_definition('pair', ['Pair is join or arrange in twos.']).
 aeterna_definition('pajamas', ['A pajamas is a loose jacket and trousers worn for sleeping. It is a kind of nightclothes. Like all artifacts, it is man-made and inanimate.', 'A pajamas is a loose jacket and trousers worn for sleeping. It is a kind of nightclothes, and like all artifacts it is man-made and inanimate.']).
@@ -2992,7 +2992,7 @@ aeterna_definition('paramedic', ['A paramedic is a person trained to give emerge
 aeterna_definition('paramount', ['Paramount is more important than anything else; supreme.']).
 aeterna_definition('parasol', ['A parasol is a light umbrella used for shade from the sun.']).
 aeterna_definition('parcel', ['A parcel is a wrapped package.']).
-aeterna_definition('parent', ['A parent is a father or mother. It is a kind of adult. Like all humans, it is intelligent and bipedal.', 'A parent is a father or mother. It is a kind of adult, and like all humans it is intelligent and bipedal.']).
+aeterna_definition('parent', ['A parent is a father or mother. A parent is a kind of adult. Like all humans, a parent is intelligent and bipedal.']).
 aeterna_definition('parfait', ['A parfait is a layered dessert served in a tall glass.']).
 aeterna_definition('parish', ['A parish is a small administrative district with its own church and clergy.']).
 aeterna_definition('park', ['A park is a public area of land for recreation.']).
@@ -3069,7 +3069,7 @@ aeterna_definition('persecuted', ['Persecuted is people subjected to hostility a
 aeterna_definition('persecution', ['Persecution is hostility and ill-treatment, especially because of identity or belief.']).
 aeterna_definition('persimmon', ['A persimmon is a sweet orange fruit eaten when very ripe.']).
 aeterna_definition('persnickety', ['Persnickety is fussy about small details.']).
-aeterna_definition('person', ['A person is a human being. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('person', ['A person is a human being. Like all humans, a person is intelligent and bipedal.']).
 aeterna_definition('personnel', ['Personnel is the people employed by an organization.']).
 aeterna_definition('pertinent', ['Pertinent is relevant to the matter at hand.']).
 aeterna_definition('perverse', ['Perverse is showing deliberate unreasonable behavior.']).
@@ -3110,7 +3110,7 @@ aeterna_definition('pigment', ['A pigment is a substance that gives color to mat
 aeterna_definition('pill', ['A pill is a small tablet of medicine swallowed whole.']).
 aeterna_definition('pillar', ['A pillar is a tall vertical structure used as a support or monument.']).
 aeterna_definition('pillow', ['A pillow is a cloth bag stuffed with soft material to support the head.']).
-aeterna_definition('pilot', ['A pilot is a person who operates the controls of an aircraft. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('pilot', ['A pilot is a person who operates the controls of an aircraft. Like all humans, a pilot is intelligent and bipedal.']).
 aeterna_definition('pilsner', ['A pilsner is a pale crisp lager beer.']).
 aeterna_definition('pin', ['A pin is a thin pointed piece of metal for fastening.']).
 aeterna_definition('pinch', ['Pinch is grip tightly between finger and thumb.']).
@@ -3149,7 +3149,7 @@ aeterna_definition('pliant', ['Pliant is easily bent or molded; compliant.']).
 aeterna_definition('plucky', ['Plucky is showing determined courage.']).
 aeterna_definition('plug', ['A plug is a device for making an electrical connection; a stopper.']).
 aeterna_definition('plum', ['A plum is a soft round stone fruit with smooth skin. Like all foods, it is edible.']).
-aeterna_definition('plumber', ['A plumber is a person who installs and repairs water and drainage systems. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('plumber', ['A plumber is a person who installs and repairs water and drainage systems. Like all humans, a plumber is intelligent and bipedal.']).
 aeterna_definition('plummet', ['Plummet is fall straight down at high speed.']).
 aeterna_definition('plush', ['A plush is a soft stuffed toy.']).
 aeterna_definition('poem', ['A poem is a piece of imaginative writing in verse.']).
@@ -3231,7 +3231,7 @@ aeterna_definition('prescient', ['Prescient is having knowledge of events before
 aeterna_definition('prescription', ['A prescription is a doctor\'s written authorization for medicine.']).
 aeterna_definition('present', ['A present is a thing given to someone as a gift.']).
 aeterna_definition('preserve', ['A preserve is a fruit conserved with sugar; jam.']).
-aeterna_definition('president', ['The president is the elected head of a republic. It is a kind of leader. Like all humans, it is intelligent and bipedal.', 'The president is the elected head of a republic. It is a kind of leader, and like all humans it is intelligent and bipedal.']).
+aeterna_definition('president', ['The president is the elected head of a republic. The president is a kind of leader. Like all humans, the president is intelligent and bipedal.']).
 aeterna_definition('press', ['Press is the news media collectively.']).
 aeterna_definition('pressing', ['Pressing is requiring quick or immediate action.']).
 aeterna_definition('pressure', ['Pressure is the continuous force exerted on or against something.']).
@@ -3243,7 +3243,7 @@ aeterna_definition('prevalent', ['Prevalent is widespread in a particular area o
 aeterna_definition('prevention', ['Prevention is the action of stopping something from happening.']).
 aeterna_definition('prey', ['A prey is an animal that is hunted and killed by another for food.']).
 aeterna_definition('pride', ['A pride is a feeling of deep satisfaction in one\'s achievements or qualities. It is a kind of emotion. Like all emotions, it is abstract and felt.', 'A pride is a feeling of deep satisfaction in one\'s achievements or qualities. It is a kind of emotion, and like all emotions it is abstract and felt.']).
-aeterna_definition('priest', ['A priest is an ordained minister of religion. It is a kind of person. Like all humans, it is intelligent and bipedal.', 'A priest is an ordained minister of religion. It is a kind of person, and like all humans it is intelligent and bipedal.']).
+aeterna_definition('priest', ['A priest is an ordained minister of religion. A priest is a kind of person. Like all humans, a priest is intelligent and bipedal.']).
 aeterna_definition('primate', ['A primate is a mammal of the order including apes, monkeys, and humans. Like all mammals, it is warm-blooded and live-bearing.']).
 aeterna_definition('primrose', ['A primrose is a pale yellow woodland flower of early spring.']).
 aeterna_definition('principal', ['Principal is the head of a school.']).
@@ -3265,7 +3265,7 @@ aeterna_definition('produce', ['Produce is fresh fruits and vegetables.']).
 aeterna_definition('product', ['A product is a thing made for sale; a result.']).
 aeterna_definition('production', ['Production is the action of making or manufacturing goods.']).
 aeterna_definition('professional', ['A professional is a person engaged in a skilled occupation requiring training.']).
-aeterna_definition('professor', ['A professor is a senior academic teacher in a university. It is a kind of person. Like all humans, it is intelligent and bipedal.', 'A professor is a senior academic teacher in a university. It is a kind of person, and like all humans it is intelligent and bipedal.']).
+aeterna_definition('professor', ['A professor is a senior academic teacher in a university. A professor is a kind of person. Like all humans, a professor is intelligent and bipedal.']).
 aeterna_definition('proficient', ['Proficient is competent and skilled in an activity.']).
 aeterna_definition('profit', ['A profit is a financial gain after costs are deducted.']).
 aeterna_definition('programmer', ['A programmer is a person who writes computer programs.']).
@@ -3330,7 +3330,7 @@ aeterna_definition('quarter', ['A quarter is a district of a town or city.']).
 aeterna_definition('quartz', ['A quartz is a hard crystalline mineral made of silica.']).
 aeterna_definition('quartzite', ['A quartzite is a hard rock consisting mainly of quartz.']).
 aeterna_definition('quavering', ['Quavering is trembling, especially of the voice.']).
-aeterna_definition('queen', ['The queen is the female ruler of an independent state. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('queen', ['The queen is the female ruler of an independent state. Like all humans, the queen is intelligent and bipedal.']).
 aeterna_definition('query', ['A query is a question or inquiry.']).
 aeterna_definition('quesadilla', ['A quesadilla is a tortilla folded around melted cheese and filling.']).
 aeterna_definition('question', ['A question is a sentence worded so as to elicit information.']).
@@ -3589,7 +3589,7 @@ aeterna_definition('safe', ['Safe is protected from danger or harm.']).
 aeterna_definition('safety', ['Safety is the condition of being protected from harm.']).
 aeterna_definition('saffron', ['A saffron is an orange-yellow spice from crocus stigmas.']).
 aeterna_definition('sage', ['A sage is an aromatic herb with grey-green leaves.']).
-aeterna_definition('sailor', ['A sailor is a person who works aboard a ship. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('sailor', ['A sailor is a person who works aboard a ship. Like all humans, a sailor is intelligent and bipedal.']).
 aeterna_definition('saint', ['Saint is something relating to religion.']).
 aeterna_definition('salad', ['A salad is a cold dish of raw vegetables or mixed ingredients.']).
 aeterna_definition('salamander', ['A salamander is a tailed amphibian resembling a lizard.']).
@@ -3656,7 +3656,7 @@ aeterna_definition('schoolhouse', ['A schoolhouse is a building used as a school
 aeterna_definition('schooling', ['Schooling is education received at school.']).
 aeterna_definition('schooner', ['A schooner is a sailing ship with two or more masts.']).
 aeterna_definition('science', ['Science is the systematic study of the structure and behavior of the world.']).
-aeterna_definition('scientist', ['A scientist is a person who studies or works in a branch of science. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('scientist', ['A scientist is a person who studies or works in a branch of science. Like all humans, a scientist is intelligent and bipedal.']).
 aeterna_definition('scintillating', ['Scintillating is brilliantly lively and stimulating.']).
 aeterna_definition('scissor', ['A scissor is a cutting tool with two pivoted blades.']).
 aeterna_definition('scissors', ['A scissors is a cutting instrument with two pivoted blades.']).
@@ -3791,7 +3791,7 @@ aeterna_definition('shrunken', ['Shrunken is having become smaller through contr
 aeterna_definition('shutter', ['A shutter is a hinged cover for a window.']).
 aeterna_definition('siamang', ['A siamang is a large black gibbon of Southeast Asia.']).
 aeterna_definition('sibilant', ['Sibilant is making or characterized by a hissing sound.']).
-aeterna_definition('sibling', ['A sibling is a brother or sister. It is a kind of person. Like all humans, it is intelligent and bipedal.', 'A sibling is a brother or sister. It is a kind of person, and like all humans it is intelligent and bipedal.']).
+aeterna_definition('sibling', ['A sibling is a brother or sister. A sibling is a kind of person. Like all humans, a sibling is intelligent and bipedal.']).
 aeterna_definition('sickening', ['Sickening is causing disgust or revulsion.']).
 aeterna_definition('sickle', ['A sickle is a curved blade with a short handle for cutting grain or grass.']).
 aeterna_definition('side', ['Side is one of the surfaces or halves of a thing; a secondary aspect.']).
@@ -3810,13 +3810,13 @@ aeterna_definition('silver', ['A silver is a shiny grayish-white precious metal.
 aeterna_definition('silverback', ['A silverback is a mature male gorilla with silvery back hair.']).
 aeterna_definition('silverware', ['Silverware is utensils made of or coated with silver.']).
 aeterna_definition('sincerity', ['Sincerity is the absence of pretense or deceit.']).
-aeterna_definition('singer', ['A singer is a person who sings. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('singer', ['A singer is a person who sings. Like all humans, a singer is intelligent and bipedal.']).
 aeterna_definition('sink', ['A sink is a basin with a water supply and drain.']).
 aeterna_definition('sinkhole', ['A sinkhole is a depression in the ground caused by collapse.']).
 aeterna_definition('sinus', ['A sinus is an air-filled cavity in the bones of the skull.']).
 aeterna_definition('siren', ['A siren is a mythical creature whose song lures sailors to wreck.']).
 aeterna_definition('sis', ['A sis is an informal word for a sister.']).
-aeterna_definition('sister', ['A sister is a female sibling. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('sister', ['A sister is a female sibling. Like all humans, a sister is intelligent and bipedal.']).
 aeterna_definition('site', ['Site is the place where something is located.']).
 aeterna_definition('six', ['Six is being or amounting to 6 in number.']).
 aeterna_definition('sixteen', ['Sixteen is being or amounting to 16 in number.']).
@@ -3900,7 +3900,7 @@ aeterna_definition('soda', ['A soda is a sweet carbonated soft drink. It is a ki
 aeterna_definition('sodium', ['Sodium is the salty mineral element found in table salt.']).
 aeterna_definition('sofa', ['A sofa is a long padded seat with a back and arms. It is a kind of furniture. Like all artifacts, it is man-made and inanimate.', 'A sofa is a long padded seat with a back and arms. It is a kind of furniture, and like all artifacts it is man-made and inanimate.']).
 aeterna_definition('software', ['Software is the programs and instructions used by a computer.']).
-aeterna_definition('soldier', ['A soldier is a person who serves in an army. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('soldier', ['A soldier is a person who serves in an army. Like all humans, a soldier is intelligent and bipedal.']).
 aeterna_definition('solely', ['Solely is only; exclusively.']).
 aeterna_definition('solidarity', ['Solidarity is unity arising from shared interests.']).
 aeterna_definition('soloist', ['A soloist is a performer who plays or sings alone.']).
@@ -4089,7 +4089,7 @@ aeterna_definition('strudel', ['A strudel is a pastry of thin dough rolled aroun
 aeterna_definition('struggle', ['A struggle is a prolonged effort or conflict to achieve something.']).
 aeterna_definition('stubbornness', ['Stubbornness is dogged determination not to change one\'s mind.']).
 aeterna_definition('stubby', ['Stubby is short and thick.']).
-aeterna_definition('student', ['A student is a person who is studying at a school or college. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('student', ['A student is a person who is studying at a school or college. Like all humans, a student is intelligent and bipedal.']).
 aeterna_definition('study', ['A study is a room used for reading and writing.']).
 aeterna_definition('stumble', ['Stumble is trip or momentarily lose one\'s balance.']).
 aeterna_definition('stunning', ['Stunning is extremely impressive or attractive.']).
@@ -4214,7 +4214,7 @@ aeterna_definition('tax', ['A tax is a compulsory contribution to government rev
 aeterna_definition('taxation', ['Taxation is the levying of taxes.']).
 aeterna_definition('taxi', ['A taxi is a car licensed to carry passengers for a fare. It is a kind of vehicle. Like all vehicles, it is mobile and man-made.', 'A taxi is a car licensed to carry passengers for a fare. It is a kind of vehicle, and like all vehicles it is mobile and man-made.']).
 aeterna_definition('tea', ['A tea is a hot drink made by infusing dried leaves. It is a kind of beverage. Like all beverages, it is liquid and drinkable.', 'A tea is a hot drink made by infusing dried leaves. It is a kind of beverage, and like all beverages it is liquid and drinkable.']).
-aeterna_definition('teacher', ['A teacher is a person who teaches, especially in a school. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('teacher', ['A teacher is a person who teaches, especially in a school. Like all humans, a teacher is intelligent and bipedal.']).
 aeterna_definition('teacup', ['A teacup is a cup for drinking tea.']).
 aeterna_definition('teak', ['A teak is a tropical tree yielding hard durable timber.']).
 aeterna_definition('teal', ['A teal is a small freshwater duck.']).
@@ -4740,7 +4740,7 @@ aeterna_definition('wobbly', ['Wobbly is tending to move unsteadily; unstable.']
 aeterna_definition('woebegone', ['Woebegone is looking sad, miserable, or dejected.']).
 aeterna_definition('wolf', ['A wolf is a wild carnivorous mammal of the dog family that hunts in packs. It is a kind of canine. Like all mammals, it is warm-blooded and live-bearing.', 'A wolf is a wild carnivorous mammal of the dog family that hunts in packs. It is a kind of canine, and like all mammals it is warm-blooded and live-bearing.']).
 aeterna_definition('wolverine', ['A wolverine is a powerful stocky carnivore of the weasel family.']).
-aeterna_definition('woman', ['A woman is an adult human female. It is a kind of person. Like all humans, it is intelligent and bipedal.', 'A woman is an adult human female. It is a kind of person, and like all humans it is intelligent and bipedal.']).
+aeterna_definition('woman', ['A woman is an adult human female. A woman is a kind of person. Like all humans, a woman is intelligent and bipedal.']).
 aeterna_definition('wombat', ['A wombat is a stocky burrowing Australian marsupial.']).
 aeterna_definition('wonder', ['A wonder is a feeling of amazement and admiration.']).
 aeterna_definition('wonky', ['Wonky is crooked, unsteady, or not working properly.']).
@@ -4769,7 +4769,7 @@ aeterna_definition('wrap', ['A wrap is a soft tortilla rolled around a filling.'
 aeterna_definition('wrath', ['Wrath is extreme anger.']).
 aeterna_definition('wren', ['A wren is a small, short-winged songbird with an upright tail.']).
 aeterna_definition('wrestling', ['A wrestling is a combat sport of grappling and trying to pin an opponent.']).
-aeterna_definition('writer', ['A writer is a person who writes books or articles. Like all humans, it is intelligent and bipedal.']).
+aeterna_definition('writer', ['A writer is a person who writes books or articles. Like all humans, a writer is intelligent and bipedal.']).
 aeterna_definition('wrong', ['A wrong is an unjust or immoral act.']).
 aeterna_definition('wyvern', ['A wyvern is a mythical two-legged winged dragon.']).
 aeterna_definition('xylophone', ['A xylophone is a percussion instrument of wooden bars struck with mallets.']).

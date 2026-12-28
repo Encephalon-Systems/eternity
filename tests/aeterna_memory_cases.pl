@@ -33,6 +33,12 @@ expect(t_hear('They are blorps.'), none).
 expect(t_hear('George Washington was the first president of the United States of America.'), some('Thank you. I\'ll remember that George Washington was the first president of the United States of America.')).
 expect(t_after(['George Washington was the first president of the United States of America.'], 'Who was George Washington?'), some('You told me George Washington was the first president of the United States of America.')).
 % A single note: every word counts.
+% A conversation with Aeterna (28 December 2026), on a :read history:
+% "escape" did not find "escaped", and "What did she do?" asked nothing a
+% sentence could match.
+expect(t_note(['Harriet Tubman was an American abolitionist. She was born in Maryland around 1822. Harriet Tubman escaped from slavery in 1849 and reached Philadelphia.'], 'What did she escape from?'), some('Harriet Tubman escaped from slavery in 1849 and reached Philadelphia.')).
+expect(t_note(['Harriet Tubman was an American abolitionist. She was born in Maryland around 1822. Harriet Tubman escaped from slavery in 1849 and reached Philadelphia.'], 'What did she do?'), some('Harriet Tubman was an American abolitionist.')).
+expect(t_note(['Harriet Tubman was an American abolitionist. She was born in Maryland around 1822.'], 'What did it do?'), none).
 expect(t_note(['Ada Lovelace wrote the first published program for a machine.'], 'Who wrote the first program?'), some('Ada Lovelace wrote the first published program for a machine.')).
 % A pronoun at the start of a note is about the note before it.
 expect(t_note(['George Washington was the first president of the United States of America.', 'Not only was he the first president, he also fought in the revolutionary war.'], 'What war did George Washington fight in?'),
@@ -184,6 +190,12 @@ expect(t_turns(['Rex is a brown dog. He lives in Ohio.'], 'What colour is Rex?')
 expect(t_turns(['Rex is a brown dog. He lives in Ohio.'], 'Is Rex a dog?'), some('Yes, you told me Rex is a brown dog.')).
 expect(t_turns(['Rex is a brown dog. He lives in Ohio.'], 'Who lives in Ohio?'), some('You told me Rex lives in Ohio.')).
 expect(t_turns(['Rex lives in Ohio.'], 'Where does Rex live?'), some('You told me Rex lives in Ohio.')).
+% A conversation with Aeterna (28 December 2026): Sally was told of, and
+% neither question about her was answered.
+expect(t_turns(['Sally sells seashells by the sea shore.'], 'What does Sally do?'), some('You told me Sally sells seashells by the sea shore.')).
+expect(t_turns(['Sally sells seashells by the sea shore.'], 'Where does Sally sell seashells at?'), some('You told me Sally sells seashells by the sea shore.')).
+expect(t_turns(['Sally sells seashells by the sea shore.'], 'Where does Sally sell seashells?'), some('You told me Sally sells seashells by the sea shore.')).
+expect(t_turns(['Sally likes cats.'], 'What does Sally do?'), none).   % the host says it was not told
 expect(t_turns(['My dog is called Rex. He lives in Ohio.'], 'Where does my dog live?'), some('You told me Rex lives in Ohio.')).
 expect(t_turns(['My brother is a doctor.', 'He lives in Oslo.'], 'Where is my brother?'), some('You told me your brother lives in Oslo.')).
 expect(t_turns(['Alex is a teacher. They live in Paris.'], 'Where does Alex live?'), some('You told me that they live in Paris.')).

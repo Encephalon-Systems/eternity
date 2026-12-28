@@ -42,6 +42,11 @@ expect(t_first(aeterna_followup_replies('A polar bear is a mammal of the order C
 expect(aeterna_followup_replies('I\'m doing well, thanks. How are you?', 'Brown bear.'), none).
 expect(aeterna_rule_reply('Do you understand me?'), some('In my way. Intellectus reads what you write, and my rules answer from what I know. I don\'t understand things the way a person does, so if I get something wrong, say so.')).
 expect(aeterna_rule_reply('Do you understand fractions?'), none).
+expect(aeterna_rule_reply('Do you understand a word I am saying?'), some('In my way. Intellectus reads what you write, and my rules answer from what I know. I don\'t understand things the way a person does, so if I get something wrong, say so.')).
+expect(aeterna_rule_reply('Do you understand anything I say?'), some('In my way. Intellectus reads what you write, and my rules answer from what I know. I don\'t understand things the way a person does, so if I get something wrong, say so.')).
+expect(aeterna_rule_reply('Can you understand a word I\'m saying?'), some('In my way. Intellectus reads what you write, and my rules answer from what I know. I don\'t understand things the way a person does, so if I get something wrong, say so.')).
+expect(aeterna_rule_reply('Do you understand the word I said?'), some('In my way. Intellectus reads what you write, and my rules answer from what I know. I don\'t understand things the way a person does, so if I get something wrong, say so.')).
+expect(aeterna_rule_reply('Do you understand fractions I mean?'), none).
 expect(aeterna_rule_reply('Can your language model talk to me directly?'), some('A little. Intellectus reads your questions, and it may say what I looked up in its own words, but only when my rules have checked that it adds nothing the entry does not say. My rules work out every answer.')).
 expect(aeterna_rule_reply('What is a language model?'), none).
 expect(aeterna_opener_split('By the way, what is 8 times 7?'), some('what is 8 times 7?')).
@@ -91,6 +96,9 @@ expect(t_retelling_ok('Known about the polar bear: class Mammalia (mammal), orde
 expect(t_retelling_ok('Known about the brown bear (also called the grizzly bear): class Mammalia (mammal), order Carnivora, family Ursidae; continents: North America, Europe, Asia; habitats: forests, mountains, tundra; diet: omnivore.', 'The brown bear is a mammal in North America and Europe, in forests, mountains and tundras.'), none).
 expect(t_retelling_ok('Known about the brown bear (also called the grizzly bear): class Mammalia (mammal), order Carnivora, family Ursidae; continents: North America, Europe, Asia; habitats: forests, mountains, tundra; diet: omnivore.', 'It is a mammal of the family Ursidae.'), some(yes)).
 expect(t_retelling_ok('A bear is a large heavy mammal with thick fur and a short tail. Like all mammals, it is warm-blooded and live-bearing.', 'Bears are dangerous.'), none).
+expect(t_retelling_ok('A doctor is a person qualified to practice medicine. Like all humans, a doctor is intelligent and bipedal.', 'A doctor is a person qualified to practice medicine. Being a human, it is intelligent and bipedal.'), none).
+expect(t_retelling_ok('A doctor is a person qualified to practice medicine. Like all humans, a doctor is intelligent and bipedal.', 'A doctor is a person qualified to practice medicine.'), some(yes)).
+expect(t_retelling_ok('Your sister is called Lena.', 'Your sister is called Lena, and it is nice.'), none).
 expect(t_retelling_ok('A bear is a large heavy mammal with thick fur and a short tail. Like all mammals, it is warm-blooded and live-bearing.', 'It\'s a large heavy mammal with thick fur and a short tail.'), some(yes)).
 expect(t_conversation_fits('', 'I went hiking last weekend.', 'Where did you go hiking?'), some(yes)).
 expect(t_conversation_fits('', 'I went hiking last weekend.', 'I love hiking. Where did you go?'), none).

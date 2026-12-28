@@ -791,7 +791,7 @@ amem_topic_asked(Ws, X) :-
 % from it; then aeterna_memory_untold/2 says so, with what was told.
 
 amq_answer(Ws0, Reply) :-
-    amq_direct(Ws0, Ws),
+    amq_direct(Ws0, Ws1), amq_no_final_at(Ws1, Ws),
     (   amq_question(Ws, Kind, Aux, Subj, Rest)
     ->  findall(C, ( amq_sentence(Subj, C), amq_answers(Kind, Aux, Rest, C) ), Cs),
         amq_reply(Kind, Aux, Rest, Cs, Reply)
@@ -801,10 +801,15 @@ amq_answer(Ws0, Reply) :-
     ;   amq_whole(Ws, Subj), amq_all(Subj, Reply)
     ), !.
 
+% "Where does Sally sell seashells at?" asks where she sells them: the
+% "at" at the end is said, and asks nothing more.
+amq_no_final_at([where|R], [where|R1]) :- aeterna_append(R1, [at], R), R1 = [_, _|_], !.
+amq_no_final_at(Ws, Ws).
+
 % aeterna_memory_untold(+Input, -Reply): a question about someone the user
 % described, which nothing they said answers. For the host, after the notes.
 aeterna_memory_untold(Input, Reply) :-
-    amem_tokens(Input, _, Ws0), amq_direct(Ws0, Ws),
+    amem_tokens(Input, _, Ws0), amq_direct(Ws0, Ws1), amq_no_final_at(Ws1, Ws),
     amq_question(Ws, _, _, Subj, _), amq_all(Subj, All),
     atomic_list_concat_(['You haven\'t told me that. ', All], Reply), !.
 
@@ -957,7 +962,8 @@ amq_answers(where, _, [V|Args], C) :- !,
 amq_answers(when, _, [V|Args], C) :- !, amq_does(V, Args, C, After), aeterna_append(_, [T|Tl], After), amq_time([T|Tl]), !.
 amq_answers(why, _, [V|Args], c(H, S, Ws, Ts)) :- !,
     aeterna_append(_, [because|_], Ws), amq_does(V, Args, c(H, S, Ws, Ts), _), !.
-amq_answers(what, _, [do], c(_, _, Ws, _)) :- !, ( Ws = [Be, A|_], amq_be(Be), aeterna_memberchk(A, [a, an]) ; amq_verb_at(work, Ws, _, _) ), !.
+amq_answers(what, _, [do], c(_, _, Ws, _)) :- !,
+    ( Ws = [Be, A|_], amq_be(Be), aeterna_memberchk(A, [a, an]) ; amq_verb_at(work, Ws, _, _) ; Ws = [V|_], amq_doing_verb(V) ), !.
 amq_answers(what, _, [V|Args], C) :- !, amq_does(V, Args, C, After), amq_object(After, Args, _), !.
 amq_answers(who, _, [V|Args], C) :- !,
     amq_does(V, Args, C, After), amq_object(After, Args, [O|Os]),
@@ -1192,6 +1198,13 @@ amq_lasting_verb([Be, W|Ws]) :- amq_be(Be), !,
 amq_lasting_verb([has|Ws]) :- !, \+ amem_passing_state(has, Ws).
 amq_lasting_verb([have|Ws]) :- !, \+ amem_passing_state(has, Ws).
 amq_lasting_verb([V|_]) :- amq_kept_verb(V).
+% What someone does, said by its verb: "Sally sells seashells." answers
+% "What does Sally do?"; "Sally likes cats." or "lives in Ohio" does not.
+amq_doing_verb(V) :-
+    aeterna_member(B, [work, teach, sell, cook, paint, write, build, drive, ride, sing, play, grow, make, study, collect, run,
+                       swim, fly, read]),
+    amq_same_verb(B, V), !.
+
 amq_kept_verb(V) :-
     aeterna_member(B, [live, work, like, love, enjoy, prefer, eat, drink, speak, play, own, come, study, teach, know, weigh, sleep, wear,
                        collect, sing, swim, fly, run, cook, paint, write, read, grow, make, build, sell, drive, ride, hate, dislike]),
@@ -1495,7 +1508,12 @@ amem_forms(L, G) :-
     ag_norm(L, N),
     findall(F, ( amem_irregular(B, P, Q),
                  aeterna_memberchk(L, [B, P, Q]), aeterna_member(F0, [B, P, Q]), ag_norm(F0, F) ), Fs),
-    amem_dedup([N|Fs], G).
+    %  "escape" is also "escap", as the stem of "escaped" and "escaping" is
+    %  (a conversation with Aeterna, 2026-12-28: "What did she escape from?").
+    (   atom_codes(N, Nc), aeterna_append(Stem, [0'e], Nc), aeterna_length(Stem, SL), SL >= 3
+    ->  atom_codes(Ne, Stem), Es = [Ne] ; Es = [] ),
+    aeterna_append(Fs, Es, Fs1),
+    amem_dedup([N|Fs1], G).
 
 
 amem_irregular(be, was, been).
@@ -1686,6 +1704,29 @@ aeterna_memory_note_passage(Input, Passage, Best) :-
     amem_note_best(Input, Subj, K, Best),
     amem_note_answers(Input, Best),
     amem_note_window(Subj, K, Passage), !.
+aeterna_memory_note_passage(Input, Passage, Best) :-
+    amem_note_pronoun_asked(Input),
+    amem_latest_note(Subj),
+    aeterna_memory_fact(Subj, line, '1', Best),
+    amem_note_window(Subj, '1', Passage), !.
+
+% "What did she do?", "Who was he?", "Tell me about her.": nothing asked
+% but who the pronoun is, and a pronoun is about the text given last. Its
+% first sentence says who it is about ("Harriet Tubman was an American
+% abolitionist."). A conversation with Aeterna, 2026-12-28.
+amem_note_pronoun_asked(Input) :-
+    ag_tokens(Input, Ts0), amem_words_only(Ts0, Ts1), ag_lowers(Ts1, Ts),
+    (   Ts = [what, Aux, P, do], aeterna_memberchk(Aux, [did, does, do])
+    ;   Ts = [who, Be, P], aeterna_memberchk(Be, [was, is, were, are])
+    ;   Ts = [tell, me, about, P]
+    ),
+    aeterna_memberchk(P, [she, he, they, her, him, them]), !.
+
+% The note given last: note:N with the largest N.
+amem_latest_note(Subj) :-
+    findall(N-S, ( aeterna_memory_fact(S, line, '1', _), amem_after('note:', S, D),
+                   atom_codes(D, Dc), number_codes(N, Dc) ), Ns),
+    Ns \= [], amem_best(Ns, _-Subj).
 
 amem_note_asked(Input) :-
     ( amem_question(Input) ; amem_tokens(Input, _, [W|_]), aeterna_memberchk(W, [tell, explain, describe]) ), !.
