@@ -168,7 +168,8 @@ package Aeterna is
    --  reading of the turn, unchecked, and no rule, memory or guard runs
    --  (By_Model). A sentence the reading rules settle (an idiom, a figure
    --  of speech, a word's sense, who does what, whom a pronoun means) is
-   --  read by rule first, By_Rule (aeterna_readings.pl).
+   --  read by rule first, By_Rule (aeterna_readings.pl), as it is with the
+   --  rules on.
    --  "passage || question" gives it a passage to read. For
    --  testing the model; the rules are on at every start.
    procedure Set_Rules (On : Boolean);

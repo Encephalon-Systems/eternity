@@ -130,3 +130,9 @@ expect(aeterna_reading('', 'Because they were lost, Priya asked Felix for direct
 expect(aeterna_reading('', 'Because they needed help with the shop, Tom hired Maria.'), some('\'They\' refers to Tom. The sentence means that Tom hired Maria because Tom needed help with the shop.')).
 expect(aeterna_reading('', 'Because he had missed the bus, Amara gave Hana a lift.'), some('\'He\' refers to Hana. The sentence means that Amara gave Hana a lift because Hana had missed the bus.')).
 expect(aeterna_reading('', 'Because they needed help with the shop, Omar hired Noor.'), some('\'They\' refers to Omar. The sentence means that Omar hired Noor because Omar needed help with the shop.')).
+% Said to the user: their first person becomes "you".
+expect(aeterna_reading_said('', 'My brother finally bit the bullet.'), some('Your brother finally faced something unpleasant without more delay. \'Bit the bullet\' is an idiom.')).
+expect(aeterna_reading_said('', 'I was as busy as a bee.'), some('You were very busy. This is a simile, not a literal description.')).
+expect(aeterna_reading_said('', 'Ana asked me to call.'), some('You are the one expected to call.')).
+expect(aeterna_reading_said('', 'Ana asked Tom to call.'), some('Tom is the one expected to call.')).
+expect(aeterna_reading_said('', 'Where did my brother bite the bullet?'), none).

@@ -121,7 +121,7 @@ begin
                  and then Last_Evidence = "Rule: aeterna_online_reply/2, aeterna_care.pl",
                  "declined with the rules off as well, naming its rule");
          Expect (Reply ("Ana bit the bullet.").Kind = By_Rule
-                 and then Last_Evidence = "Rule: aeterna_reading/4, aeterna_readings.pl"
+                 and then Last_Evidence = "Rule: aeterna_reading_said/3, aeterna_readings.pl"
                            & ASCII.LF & "Read by rule: idioms",
                  "an idiom is read by rule with the rules off");
          Expect (Reply ("Ana asked Tom to call.").Kind = By_Rule
@@ -129,6 +129,22 @@ begin
                  "who is to call is read by rule with the rules off");
          Expect (Reply ("What is 2 plus 2?").Kind /= By_Rule,
                  "a question is not taken by the reading rules");
+         Set_Rules (True);
+         Expect (To_String (Reply ("Everyone knew that Jonas hit the sack.").Text)
+                   = "Everyone knew that Jonas went to bed. 'Hit the sack' is an idiom."
+                 and then Last_Evidence = "Rule: aeterna_reading_said/3, aeterna_readings.pl"
+                           & ASCII.LF & "Read by rule: idioms",
+                 "an idiom is read by rule with the rules on");
+         Expect (To_String (Reply ("Amara encouraged Hana to leave early.").Text)
+                   = "Hana is the one expected to leave early.",
+                 "who is to leave is read by rule with the rules on");
+         Expect (To_String (Reply ("My brother finally bit the bullet.").Text)
+                   = "Your brother finally faced something unpleasant without more delay. "
+                     & "'Bit the bullet' is an idiom.",
+                 "a reading is said to the user: their ""my"" is ""your""");
+         Expect (Reply ("What is 2 plus 2?").Kind = By_Calculation,
+                 "a sum is still worked out, not read");
+         Set_Rules (False);
          Set_Rules (True);
       end;
       Forget_User (Everything => True);

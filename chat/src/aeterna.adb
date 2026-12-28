@@ -838,6 +838,26 @@ package body Aeterna is
       return False;
    end Goes_Round;
 
+   --  What a statement means when its words do not say it plainly: an
+   --  idiom, a figure of speech, a word's sense, who is to do what, whom a
+   --  pronoun means (aeterna_readings.pl). Silent when no rule reads it.
+   --  Read by rule, not by Intellectus, since 2026-12-28 (the owner's
+   --  decision): the model no longer learns these.
+   function Rule_Reading (Context, Input : String) return Response is
+      Ruled : constant String := Answer ("aeterna_reading_said", [Atom (Context), Atom (Input)]);
+   begin
+      if Ruled'Length = 0 then
+         return (Silent, Null_Unbounded_String);
+      end if;
+      I_Reading := To_Unbounded_String (Ruled);
+      Clear_Evidence;
+      if Context'Length > 0 then
+         Cite ("Passage", Context);
+      end if;
+      Cite ("Read by rule", Answer ("aeterna_reading_family", [Atom (Context), Atom (Input)]));
+      return Reply_By (By_Rule, Ruled, "aeterna_reading_said/3, aeterna_readings.pl");
+   end Rule_Reading;
+
    function Model_Alone (Input : String) return Response is
       Bar : constant Natural := Ada.Strings.Fixed.Index (Input, "||");
       Ctx : constant String :=
@@ -847,21 +867,11 @@ package body Aeterna is
       --  Idioms, figures of speech, word senses, control and pronoun
       --  reference are read by rule first, with the rules off as well (the
       --  owner's decision, 2026-12-28): the model no longer learns them.
-      Ruled  : constant String := Answer ("aeterna_reading", [Atom (Ctx), Atom (Q)]);
+      Ruled  : constant Response := Rule_Reading (Ctx, Q);
    begin
-      if Ruled'Length > 0 then
+      if Ruled.Kind /= Silent then
          Set_Stage (Done);
-         I_Reading := To_Unbounded_String (Ruled);
-         declare
-            Family : constant String := Answer ("aeterna_reading_family", [Atom (Ctx), Atom (Q)]);
-         begin
-            Clear_Evidence;
-            if Ctx'Length > 0 then
-               Cite ("Passage", Ctx);
-            end if;
-            Cite ("Read by rule", Family);
-            return Reply_By (By_Rule, Ruled, "aeterna_reading/4, aeterna_readings.pl");
-         end;
+         return Ruled;
       end if;
       if not I_Loaded then
          return (By_Model, To_Unbounded_String ("(Intellectus is not loaded.)"));
@@ -1194,6 +1204,15 @@ package body Aeterna is
       begin
          if Topic'Length > 0 and then Topic /= Previous then
             return Reply_By (By_Knowledge, Own_Words (Input, Topic), "aeterna_topic_reply/2, aeterna_ext.pl");
+         end if;
+      end;
+      --  A statement whose meaning the reading rules work out ("Jonas hit
+      --  the sack."): worked out, so before any plan's stock reply.
+      declare
+         Ruled : constant Response := Rule_Reading ("", Input);
+      begin
+         if Ruled.Kind /= Silent and then To_String (Ruled.Text) /= Previous then
+            return Ruled;
          end if;
       end;
       Set_Stage (Rules);

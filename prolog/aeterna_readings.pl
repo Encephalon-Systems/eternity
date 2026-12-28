@@ -22,6 +22,7 @@
 % aeterna_reading(+Context, +Input, -Reading)
 % aeterna_reading(+Context, +Input, -Family, -Reading)
 % aeterna_reading_family(+Context, +Input, -Family)
+% aeterna_reading_said(+Context, +Input, -Said): the reading in Aeterna's mouth
 %   Context is '' or the text before Input (only a sarcastic remark reads
 %   it). Fails when no rule reads the sentence: a question, a sentence
 %   with nothing of the five in it, or one the tables do not settle.
@@ -36,11 +37,42 @@ aeterna_reading_family(Context, Input, Family) :-
     aeterna_reading(Context, Input, Family, _).
 
 aeterna_reading(Context, Input, Family, Reading) :-
+    rd_reading(Context, Input, Family, Toks),
+    rd_render(Toks, Reading).
+
+% The reading as Aeterna says it to the user: the user's own "I", "my",
+% "me", "we" become "you", "your" ("My brother bit the bullet." -> "Your
+% brother faced something unpleasant ..."). The reading above keeps the
+% user's words, as the corpus does.
+aeterna_reading_said(Context, Input, Said) :-
+    rd_reading(Context, Input, _, Toks),
+    rd_to_user(Toks, Toks2),
+    rd_render(Toks2, Said).
+
+rd_reading(Context, Input, Family, Toks) :-
     rd_tokens(Input, Ts),
     rd_tokens(Context, Cs),
     rd_statement(Ts),
-    rd_read(Cs, Ts, Family, Toks), !,
-    rd_render(Toks, Reading).
+    rd_read(Cs, Ts, Family, Toks), !.
+
+% First person to second; a verb that agrees with "I" goes with it.
+rd_to_user([], []).
+rd_to_user([W, V|Ws], [you, V2|Us]) :-
+    rd_low_atom(W, i), rd_low_atom(V, LV), rd_i_verb(LV, V2), !,
+    rd_to_user(Ws, Us).
+rd_to_user([W|Ws], [U|Us]) :-
+    atom(W), rd_low_atom(W, L), rd_second(L, U), !,
+    rd_to_user(Ws, Us).
+rd_to_user([W|Ws], [W|Us]) :- rd_to_user(Ws, Us).
+
+rd_i_verb(am, are).
+rd_i_verb(was, were).
+
+rd_second(i, you). rd_second(me, you). rd_second(my, your). rd_second(mine, yours).
+rd_second(myself, yourself). rd_second(we, you). rd_second(us, you). rd_second(our, your).
+rd_second(ours, yours). rd_second(ourselves, yourselves).
+rd_second('i\'m', 'you\'re'). rd_second('i\'ve', 'you\'ve'). rd_second('i\'d', 'you\'d').
+rd_second('i\'ll', 'you\'ll'). rd_second('we\'re', 'you\'re'). rd_second('we\'ve', 'you\'ve').
 
 % A statement: no question mark, and it ends as a sentence does.
 rd_statement(Ts) :-
