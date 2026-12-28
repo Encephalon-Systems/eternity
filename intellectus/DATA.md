@@ -14,6 +14,20 @@ The teacher's word table, `corpus/english_words.pl`, lists nouns, their
 plurals and kinds, verbs and adjectives from Encephalon's own lexicon and
 taxonomy (the same author's, GPLv3), not from any dataset.
 
+`corpus/chat.pl` (2026-12-28) adds two families, written after a
+conversation with Aeterna that Intellectus misread:
+
+- `chat_questions`: what a person asks the listener in conversation. The
+  person is "you" in the reading, Aeterna "the listener".
+- `passage_people`: a short life story, asked about with the passage's
+  pronoun ("What did she do?") and another form of its verb.
+
+Each holds out whole wordings besides the held-out words. Every reading was
+checked by Encephalon's grammar engine. Two fixed sentences shared with
+older families ("It expects a yes or a no.", "It is not a question about
+whether the listener is able to.") are refused by it; that is an engine gap,
+and they are kept as the older families have them.
+
 ## SNLI (`data/snli.*`)
 
 - Source: The Stanford Natural Language Inference Corpus, version 1.0,
@@ -155,6 +169,32 @@ taxonomy (the same author's, GPLv3), not from any dataset.
     period was added where there was none.
   - The `test_random_split` dialogues are held out; train and
     `valid_random_split` are trained on.
+
+## Cleaning (2026-12-28)
+
+`sources/convert.py` cleans the TRAINING rows of every source it makes. The
+held-out files are the benchmark a new model is measured on, so they stay
+byte-identical to the uncleaned conversion. Their check that no held-out
+input is also trained uses the uncleaned training rows.
+
+- **Conflicting labels:** an input (with its context) given two different
+  readings is label noise, and every row of it goes. That is 14 rows in
+  figqa, 30 in paws, 61 in snli, 17 in squad, 10 in winogrande, and some in
+  wow.
+- **Spacing:** spaces a tokeniser left before punctuation (" ,", " .",
+  " 's", "( ") are written away. That is 56 rows in boolq, 1 in figqa, 71
+  in snli, 286 in squad, 170 in winogrande and 685 in wow.
+- **wow `retelling`:** a retelling may say only what its entry says. Of its
+  content words beyond the allowed list, at most one the entry lacks (a
+  tenth in a long one), so a claim made of the question's words goes
+  ("Yes, fur is different from human hair."). Reordering is allowed.
+  5,419 rows became 5,226.
+- **wow `conversation`:** a follow-up question must be well formed (it opens
+  with a question word or an auxiliary, after at most a few words like "OK"
+  or "So") and ask about something said: one of its content words is in the
+  turn before or the one before that. Without this, the family taught a
+  reply to anything; v6.4 said "What is the most popular about?" in other
+  families. 10,177 rows became 4,870.
 
 ## Considered and left out
 

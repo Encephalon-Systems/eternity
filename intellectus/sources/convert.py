@@ -397,6 +397,43 @@ def passes_guard(reply, entry, question):
                for w in words_ if w.lower() not in WOW_STOP)
 
 
+def from_the_entry(reply, entry):
+    """A retelling says what the entry says: of its content words (beyond
+    RETELL_ALLOWED), at most one the entry lacks, or a tenth of them in a
+    long one. "Yes, fur is different from human hair. Fur is also used ..."
+    adds a claim made of the question's words, which the entry does not make
+    (2026-12-28). Reordering is allowed: "It drains to the Atlantic Ocean."
+    answers from "... the Baltic Sea drains ... into the Atlantic"."""
+    e = {norm(w) for w in content_words(entry)}
+    r = [norm(w) for w in content_words(reply) if w not in RETELL_ALLOWED]
+    extra = sum(w not in e for w in r)
+    return bool(r) and extra <= max(1, len(r) // 10)
+
+
+# The words a follow-up question opens with.
+QUESTION_OPENERS = set("""what which who whom whose when where why how is are was were do does did can could
+would will should have has had may might shall""".split())
+
+
+# Words a reply may open with before its question.
+DISCOURSE = set("ok okay so oh well and but wow cool interesting nice great really hmm yes no".split())
+
+
+def asks_about(question, before):
+    """A follow-up question is well formed (it opens with a question word
+    or an auxiliary) and asks about something the other speaker said: one
+    of its content words is theirs (in their turn or the one before it).
+    Without it, the family taught a reply
+    to anything ("What is the most popular about?", 2026-12-28)."""
+    ws = re.findall(r"[a-z']+", question.lower())
+    while ws and ws[0] in DISCOURSE:   # "OK, when ...", "So what ..."
+        ws = ws[1:]
+    if not ws or ws[0] not in QUESTION_OPENERS:
+        return False
+    said = {norm(w) for w in content_words(before)}
+    return any(norm(w) in said for w in content_words(question))
+
+
 def casual(s):
     s = clean(s)
     s = re.sub(r"\bi\b", "I", s)
@@ -415,7 +452,7 @@ def wow(src):
     context is that sentence as an entry, the input the turn before.
     conversation: a reply that asks the other speaker something (one
     question, no claim about the speaker, no number)."""
-    out = {"train": [], "heldout": []}
+    out = {"train": [], "heldout": [], "train_all": []}
     for split, dest in (("train", "train"), ("valid", "train"), ("test", "heldout")):
         for d in wow_dialogues(src, split):
             turns = d["turns"]
@@ -432,21 +469,52 @@ def wow(src):
                         and passes_guard(text, t["sentence"], before)):
                     entry = "Entry: " + sentence(t["sentence"])
                     if words(entry) + words(before) + words(text) <= READ_WORDS:
-                        out[dest].append(("retelling", entry, before, text))
+                        row = ("retelling", entry, before, text)
+                        if dest == "train":
+                            out["train_all"].append(row)
+                        if dest == "heldout" or from_the_entry(text, t["sentence"]):
+                            out[dest].append(row)
                 elif (i > 0 and text.endswith("?") and text.count("?") == 1 and 3 <= words(text) <= 20
                       and not re.search(r"[0-9]", text) and len(re.findall(r"[.!]", text[:-1])) == 0
                       and all(w.strip("?,.!") in before + " " + earlier
-                              for j, w in enumerate(text.split()) if j > 0 and w[:1].isupper())):
+                              for j, w in enumerate(text.split()) if j > 0 and w[:1].isupper())
+                      ):
                     context = ("Earlier: " + earlier) if earlier else ""
                     if words(context) + words(before) + words(text) <= READ_WORDS:
-                        out[dest].append(("conversation", context, before, text))
+                        row = ("conversation", context, before, text)
+                        if dest == "train":
+                            out["train_all"].append(row)
+                        if dest == "heldout" or asks_about(text, before + " " + earlier):
+                            out[dest].append(row)
     return out
 
 
+# Spaces a tokeniser left before punctuation (" ,", " .", " 's"): written
+# away in TRAINING rows only. The held-out files are the benchmark a new
+# model is measured on, and stay as they were (2026-12-28).
+def tidy(s):
+    s = re.sub(r" ([,.;:!?])(?=\s|$|\")", r"\1", s)
+    s = re.sub(r" ('s|'re|'ve|'ll|'d|n't)\b", r"\1", s)
+    s = re.sub(r"\( ", "(", s)
+    s = re.sub(r" \)", ")", s)
+    return s
+
+
+def without_conflicts(rows):
+    """An input (with its context) given two different readings is label
+    noise: every row of it goes."""
+    readings = {}
+    for f, c, i, r in rows:
+        readings.setdefault((f, c, i), set()).add(r)
+    return [t for t in rows if len(readings[(t[0], t[1], t[2])]) == 1]
+
+
 def write(outdir, name, out):
-    train = sorted(set(out["train"]))
+    train = sorted(set(without_conflicts(sorted({tuple(tidy(x) for x in t) for t in out["train"]}))))
     held = sorted(set(out["heldout"]))
-    seen = {(c, i) for _, c, i, _ in train}
+    #  What training held before the cleaning, so the held-out set stays the
+    #  benchmark it was.
+    seen = {(c, i) for _, c, i, _ in out["train"]} | {(c, i) for _, c, i, _ in out.get("train_all", [])}
     held = [t for t in held if (t[1], t[2]) not in seen]  # never test on a trained input
     for split, data in (("train", train), ("heldout", held)):
         with open(f"{outdir}/{name}.{split}.tsv", "w", encoding="utf-8", newline="\n") as f:
