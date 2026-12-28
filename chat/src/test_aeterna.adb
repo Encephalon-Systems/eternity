@@ -130,6 +130,10 @@ begin
          Expect (Reply ("What is 2 plus 2?").Kind /= By_Rule,
                  "a question is not taken by the reading rules");
          Set_Rules (True);
+         Expect (To_String (Reply ("Thanks for listening. Goodbye.").Text) = "You're welcome! Goodbye! See you soon.",
+                 "thanks and a farewell: both are answered");
+         Expect (To_String (Reply ("Thanks for the help.").Text) = "You're welcome!",
+                 "thanks alone: no farewell");
          Expect (To_String (Reply ("Everyone knew that Jonas hit the sack.").Text)
                    = "Everyone knew that Jonas went to bed. 'Hit the sack' is an idiom."
                  and then Last_Evidence = "Rule: aeterna_reading_said/3, aeterna_readings.pl"
@@ -142,6 +146,12 @@ begin
                    = "Your brother finally faced something unpleasant without more delay. "
                      & "'Bit the bullet' is an idiom.",
                  "a reading is said to the user: their ""my"" is ""your""");
+         Expect (To_String (Converse ("What does that mean?",
+                                      "Your brother finally faced something unpleasant without more delay. "
+                                      & "'Bit the bullet' is an idiom.", Misses).Text)
+                   = "To bite the bullet means to face something unpleasant without more delay. "
+                     & "It is an idiom; the words are not meant literally.",
+                 "what the idiom just read means");
          Expect (Reply ("What is 2 plus 2?").Kind = By_Calculation,
                  "a sum is still worked out, not read");
          Set_Rules (False);

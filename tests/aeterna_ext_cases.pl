@@ -115,6 +115,19 @@ expect(aeterna_isa_reply('Are whales fish?'), some('No — a whale is a mammal, 
 expect(aeterna_isa_reply('Is a monkey an ape?'), some('I don\'t know either way.')).
 expect(aeterna_isa_reply('Are you okay?'), none).
 expect(aeterna_isa_reply('Is it raining?'), none).
+% "It" for a pet, not for a person (a conversation with Aeterna, 2026-12-28).
+expect(t_retelling_ok('Your dog is called Rex.', 'It\'s called Rex.'), some(yes)).
+expect(t_retelling_ok('Your sister is called Lena.', 'It\'s called Lena.'), none).
+expect(t_retelling_ok('Your sister is called Lena.', 'Your sister is called Lena.'), some(yes)).
+expect(t_retelling_ok('Your sister is called Lena.', 'She\'s called Lena.'), some(yes)).
+expect(t_retelling_ok('Your sister is called Lena.', 'He\'s called Lena.'), none).
+expect(t_retelling_ok('Your brother is called Kwame.', 'He is called Kwame.'), some(yes)).
+expect(t_retelling_ok('Your friend is called Omar.', 'He\'s called Omar.'), none).
+expect(t_retelling_ok('Your dog is called Rex.', 'She\'s called Rex.'), none).
+expect(aeterna_retelling_pronoun('Your sister is called Lena.', 'It\'s called Lena.'), some('She\'s called Lena.')).
+expect(aeterna_retelling_pronoun('Your brother is called Kwame.', 'It is called Kwame.'), some('He is called Kwame.')).
+expect(aeterna_retelling_pronoun('Your dog is called Rex.', 'It\'s called Rex.'), none).
+expect(aeterna_retelling_pronoun('Your friend is called Omar.', 'It\'s called Omar.'), none).
 
 % Yes/no rules, given the result argument the runner adds.
 t_social_question(I, yes) :- aeterna_social_question(I).

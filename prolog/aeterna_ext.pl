@@ -572,7 +572,7 @@ ag_stop(W) :- aeterna_memberchk(W,
     [a, an, the, of, and, or, to, in, on, at, for, with, by, is, are, was, were, be, been, it, its, 'it\'s', this,
      that, these, those, as, from, but, so, if, then, than, you, he, she, they, them, his, her, their, do,
      does, did, have, has, had, not, no, yes, very, just, also, really, there, here, what, which, who,
-     when, where, how, about, into, over, can, could, would, should, will, may, might, like, one, some,
+     when, where, how, about, into, over, can, could, would, should, will, may, might, like, one, some, 'she\'s', 'he\'s',
      more, most, much, many]).
 
 ag_allowed(W) :- aeterna_memberchk(W,
@@ -853,13 +853,15 @@ aeterna_mark_atoms([M|Ms], [A|As], R) :- atom_codes(A, [M]), aeterna_mark_atoms(
 
 aeterna_unglue([], []).
 aeterna_unglue(['it\'s'|Ts], [it, is|Us]) :- !, aeterna_unglue(Ts, Us).
+aeterna_unglue(['she\'s'|Ts], [she, is|Us]) :- !, aeterna_unglue(Ts, Us).
+aeterna_unglue(['he\'s'|Ts], [he, is|Us]) :- !, aeterna_unglue(Ts, Us).
 aeterna_unglue([T|Ts], [T|Us]) :- aeterna_unglue(Ts, Us).
 
 aeterna_pair_ok(_, A, _) :- aeterna_memberchk(A, ['.', ',', '!', '?', ';', ':']), !.
 aeterna_pair_ok(_, _, B) :- aeterna_memberchk(B, ['.', ',', '!', '?', ';', ':']), !.
 aeterna_pair_ok(Et, A, B) :- aeterna_append(_, [A, B|_], Et), !.
-aeterna_pair_ok(_, A, _) :- aeterna_memberchk(A, [it, they, this, these, the, a, an, its, their, and, also]), !.
-aeterna_pair_ok(_, _, B) :- aeterna_memberchk(B, [it, they, this, these, the, a, an, its, their, and, also]), !.
+aeterna_pair_ok(_, A, _) :- aeterna_memberchk(A, [it, they, this, these, the, a, an, its, their, and, also, she, he]), !.
+aeterna_pair_ok(_, _, B) :- aeterna_memberchk(B, [it, they, this, these, the, a, an, its, their, and, also, she, he]), !.
 
 % A definition ("A whale is a marine mammal ...") is not retold without
 % what it says the thing is: at least half the content words of its first
@@ -888,10 +890,50 @@ aeterna_names_its_subject(Entry, Retold) :-
     (   aeterna_append(First, [0'.|_], Rc) -> true ; First = Rc ),
     atom_codes(F, First), ag_tokens(F, Ft0), ag_lowers(Ft0, Ft),
     (   Ft = [W0|_], aeterna_memberchk(W0, [it, 'it\'s'])
-    ->  true
+    ->  %  Not for a person: "It's called Lena." for "Your sister is called
+        %  Lena." (a conversation with Aeterna, 2026-12-28).
+        \+ ( aeterna_entry_subject(Entry, Head), aeterna_person_word(Head, _) )
+    ;   %  "She" for a sister, "he" for a brother: the word says which.
+        Ft = [W0|_], aeterna_pronoun_for(W0, Sex)
+    ->  aeterna_entry_subject(Entry, Head), aeterna_person_word(Head, Sex)
     ;   aeterna_entry_subject(Entry, Head),
         aeterna_member(W, Ft), ag_norm(W, N), ag_norm(Head, N)
     ), !.
+
+% aeterna_retelling_pronoun(+Entry, +Retold, -Fixed): Intellectus's
+% retelling with its opening "It" put right when the entry is about a person
+% whose word says which: "It's called Lena." for "Your sister is called
+% Lena." is "She's called Lena." The model does not know that a sister is a
+% she; the rules do. Fails when there is nothing to put right.
+aeterna_retelling_pronoun(Entry, Retold, Fixed) :-
+    aeterna_entry_subject(Entry, Head), aeterna_person_word(Head, Sex), Sex \== unknown,
+    atom_codes(Retold, Rc),
+    atom_codes('It\'s', Its), atom_codes('It ', It),
+    (   aeterna_append(Its, Rest, Rc) -> Old = its
+    ;   aeterna_append(It, Rest0, Rc) -> Old = it, Rest = [0' |Rest0]
+    ), !,
+    aeterna_retold_pronoun(Sex, Old, New),
+    atom_codes(New, Nc), aeterna_append(Nc, Rest, Fc), atom_codes(Fixed, Fc).
+
+aeterna_retold_pronoun(female, its, 'She\'s').
+aeterna_retold_pronoun(female, it, 'She').
+aeterna_retold_pronoun(male, its, 'He\'s').
+aeterna_retold_pronoun(male, it, 'He').
+
+% Words for a person, whom "it" does not stand for, and whether the word
+% says female, male or neither (a friend is "she" or "he").
+aeterna_person_word(W, female) :-
+    aeterna_memberchk(W, [sister, mother, mom, mum, wife, daughter, aunt, niece, girlfriend, grandmother,
+                          grandma, fiancee, granddaughter, stepmother, stepsister]), !.
+aeterna_person_word(W, male) :-
+    aeterna_memberchk(W, [brother, father, dad, husband, son, uncle, nephew, boyfriend, grandfather,
+                          grandpa, fiance, grandson, stepfather, stepbrother]), !.
+aeterna_person_word(W, unknown) :-
+    aeterna_memberchk(W, [friend, boss, partner, cousin, colleague, neighbour, neighbor, teacher,
+                          doctor, child, kid, baby, roommate, coworker]).
+
+aeterna_pronoun_for(she, female). aeterna_pronoun_for('she\'s', female).
+aeterna_pronoun_for(he, male). aeterna_pronoun_for('he\'s', male).
 
 aeterna_entry_subject(Entry, Head) :-
     atom_codes(Entry, Cs),

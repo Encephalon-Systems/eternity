@@ -173,7 +173,7 @@ expect(t_hear('I have a dog called Milo and a cat.'), none).
 % What someone is called, and what they are.
 expect(t_after(['My dog is a poodle.'], 'What is my dog called?'), some('You haven\'t told me what your dog is called.')).
 expect(t_after(['My brother is Kwame.'], 'What is my brother called?'), some('Your brother is Kwame.')).
-expect(t_hear('My sister Ana is a doctor in Oslo.'), some('I\'ll remember that your sister is a doctor in Oslo.')).
+expect(t_hear('My sister Ana is a doctor in Oslo.'), some('I\'ll remember that your sister is called Ana, and that she is a doctor in Oslo.')).
 expect(t_after(['My sister Ana is a doctor in Oslo.'], 'Who is my sister?'), some('Your sister is called Ana.')).
 
 % ------------------------------------------- questions about what was told
@@ -208,6 +208,15 @@ expect(t_hear('My dad hates me.'), none).
 expect(t_hear('My grandmother has dementia.'), none).
 expect(t_hear('Everybody likes cats.'), none).
 expect(t_forget(['Rex is a brown dog. He lives in Ohio.'], 'Forget what I told you about Rex.', 'Where does Rex live?'), some(['Done. I\'ve forgotten what you told me about Rex.', none])).
+
+% A name beside "my sister" is a fact of its own (a conversation, 2026-12-28).
+expect(t_hear('My sister Lena lives in Toronto. She is a teacher.'), some('I\'ll remember that your sister is called Lena, and that she lives in Toronto and she is a teacher.')).
+expect(t_after(['My sister Lena lives in Toronto.'], 'Where does Lena live?'), some('You told me Lena lives in Toronto.')).
+expect(t_after(['My sister Lena lives in Toronto.'], 'What is my sister called?'), some('Your sister is called Lena.')).
+expect(t_after(['My friend Omar has a boat.'], 'What does Omar have?'), some('You told me Omar has a boat.')).
+% "What is Lena's job?" asks what "What does Lena do?" asks.
+expect(t_after(['My sister Lena lives in Toronto. She is a teacher.'], 'What is Lena\'s job?'), some('You told me Lena is a teacher.')).
+expect(t_after(['Mira is a nurse.'], 'What is Mira\'s occupation?'), some('You told me Mira is a nurse.')).
 
 t_hear(I, A) :- aeterna_memory_forget, aeterna_user_forget, aeterna_memory_hear(I, A).
 t_after(Told, Q, R) :- aeterna_memory_forget, aeterna_user_forget, t_tell(Told), aeterna_memory_reply(Q, R).

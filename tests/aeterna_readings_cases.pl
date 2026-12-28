@@ -136,3 +136,9 @@ expect(aeterna_reading_said('', 'I was as busy as a bee.'), some('You were very 
 expect(aeterna_reading_said('', 'Ana asked me to call.'), some('You are the one expected to call.')).
 expect(aeterna_reading_said('', 'Ana asked Tom to call.'), some('Tom is the one expected to call.')).
 expect(aeterna_reading_said('', 'Where did my brother bite the bullet?'), none).
+% What an idiom means, asked after its reading or by name.
+expect(aeterna_reading_meaning('Your boss finally gave up on the old project. \'Threw in the towel\' is an idiom.', 'What does that mean?'), some('To throw in the towel means to give up. It is an idiom; the words are not meant literally.')).
+expect(aeterna_reading_meaning('', 'What does \'spill the beans\' mean?'), some('To spill the beans means to reveal a secret. It is an idiom; the words are not meant literally.')).
+expect(aeterna_reading_meaning('', 'What does broke the ice mean?'), some('To break the ice means to ease the tension at the start. It is an idiom; the words are not meant literally.')).
+expect(aeterna_reading_meaning('Hello!', 'What does that mean?'), none).
+expect(aeterna_reading_meaning('', 'What does dog mean?'), none).

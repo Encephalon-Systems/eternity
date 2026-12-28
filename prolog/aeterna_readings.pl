@@ -23,6 +23,7 @@
 % aeterna_reading(+Context, +Input, -Family, -Reading)
 % aeterna_reading_family(+Context, +Input, -Family)
 % aeterna_reading_said(+Context, +Input, -Said): the reading in Aeterna's mouth
+% aeterna_reading_meaning(+Previous, +Input, -Reply): "What does that mean?"
 %   Context is '' or the text before Input (only a sarcastic remark reads
 %   it). Fails when no rule reads the sentence: a question, a sentence
 %   with nothing of the five in it, or one the tables do not settle.
@@ -48,6 +49,34 @@ aeterna_reading_said(Context, Input, Said) :-
     rd_reading(Context, Input, _, Toks),
     rd_to_user(Toks, Toks2),
     rd_render(Toks2, Said).
+
+% aeterna_reading_meaning(+Previous, +Input, -Reply): "What does that
+% mean?" after a reading that named an idiom, or "What does 'hit the
+% sack' mean?": what the idiom means, in its base form ("To hit the sack
+% means to go to bed. It is an idiom; the words are not meant
+% literally."). Fails for any other turn.
+aeterna_reading_meaning(Previous, Input, Reply) :-
+    rd_tokens(Input, Ts0), rd_lows(Ts0, Ws0),
+    ( rd_append(Ws, ['?'], Ws0) -> true ; Ws = Ws0 ),
+    rd_asks_meaning(Ws, Asked),
+    (   Asked = [] -> rd_tokens(Previous, Ps), rd_lows(Ps, Words)
+    ;   Words = Asked
+    ),
+    rd_idiom_named(Words, Base, MBase), !,
+    rd_append_all([['To'], Base, [means, to], MBase,
+                   ['.', it, is, an, idiom, ';', the, words, are, not, meant, literally, '.']], Toks),
+    rd_render(Toks, Reply).
+
+rd_asks_meaning([what, does, X, mean], []) :- rd_member(X, [that, it, this]), !.
+rd_asks_meaning([what, do, you, mean], []) :- !.
+rd_asks_meaning([what, is, meant, by|Ws], Ws) :- Ws = [_|_], !.
+rd_asks_meaning([what, does|Ws0], Ws) :- rd_append(Ws, [mean], Ws0), Ws = [_, _|_].
+
+% An idiom in any of its forms among Words.
+rd_idiom_named(Words, Base, MBase) :-
+    rd_idiom(Base, Past, MBase, _, _),
+    rd_idiom_form(Base, Past, _, Form),
+    rd_append(_, Rest, Words), rd_append(Form, _, Rest), !.
 
 rd_reading(Context, Input, Family, Toks) :-
     rd_tokens(Input, Ts),

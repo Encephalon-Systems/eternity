@@ -212,8 +212,16 @@ package body Aeterna is
       end if;
       declare
          Plans : constant Plan_Vectors.Vector := Chosen (Input);
+         --  "Thanks for listening. Goodbye.": the farewell is said too,
+         --  after the plan the rules put first (a conversation, 2026-12-28).
+         Farewell : constant String := "Goodbye! See you soon.";
       begin
          if not Plans.Is_Empty then
+            for P of Plans loop
+               if To_String (P.Text) = Farewell and then To_String (Plans.First_Element.Text) /= Farewell then
+                  return (By_Plan, Plans.First_Element.Text & " " & Farewell);
+               end if;
+            end loop;
             return (By_Plan, Plans.First_Element.Text);
          end if;
       end;
@@ -689,8 +697,11 @@ package body Aeterna is
          end if;
          Set_Stage (Reading);
          declare
-            Retold : constant String :=
-              Read_With_Model ("Entry: " & Entry_Text, Input);
+            Read   : constant String := Read_With_Model ("Entry: " & Entry_Text, Input);
+            --  "It's called Lena." for a sister is "She's called Lena.": the
+            --  rules know what the word says (aeterna_ext.pl).
+            Fixed  : constant String := Answer ("aeterna_retelling_pronoun", [Atom (Entry_Text), Atom (Read)]);
+            Retold : constant String := (if Fixed'Length > 0 then Fixed else Read);
          begin
             Set_Stage (Fetching);
             if Retold'Length > 0
@@ -1097,6 +1108,14 @@ package body Aeterna is
          return Reply_By ((if Holds ("aeterna_math_rounded", [1 => Atom (Sum)]) then By_Rounding else By_Calculation), Sum, (if Ported'Length > 0 then "aeterna_math_reply/2, aeterna_math.pl"
                                                 else "aeterna_math_more/2, aeterna_math_ext.pl"));
       end if;
+      --  "What does that mean?" after a reading that named an idiom.
+      declare
+         Meant : constant String := Answer ("aeterna_reading_meaning", [Atom (Previous), Atom (Input)]);
+      begin
+         if Meant'Length > 0 then
+            return Reply_By (By_Rule, Meant, "aeterna_reading_meaning/3, aeterna_readings.pl");
+         end if;
+      end;
       if Mine'Length > 0 then
          return Reply_By (By_Memory, Mine,
                           (if Named'Length > 0 then "aeterna_user_reply/2, aeterna_user.pl"

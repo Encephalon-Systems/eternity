@@ -67,13 +67,39 @@ aeterna_memory_hear(Input, _) :-
     amem_question(Input), amem_tokens(Input, _, Ws), amq_asked_about(Ws), fail.
 aeterna_memory_hear(Input, Ack) :-
     \+ amem_question(Input),
-    aeterna_sentences(Input, [First|More]),
+    aeterna_sentences(Input, Ss0),
+    amem_appositions(Ss0, [First|More]),
     (   amem_hear_one(First, S, Ack0) -> true
         %  Something else is said: "he" is no longer whom the last fact was about.
     ;   amem_tokens(First, _, Fw), \+ amq_pronoun_lead(Fw, _, _), retractall(amem_recent(_)), fail
     ),
     amem_hear_more(More, S, Extra),
     amem_ack_more(Ack0, Extra, Ack), !.
+
+% "My sister Lena lives in Toronto.": the name beside "my sister" is a
+% fact of its own, so it is heard as "My sister is called Lena. Lena lives
+% in Toronto." (a conversation with Aeterna, 2026-12-28).
+amem_appositions([], []).
+amem_appositions([S|Ss], Out) :-
+    (   amem_apposition(S, S1, S2) -> Out = [S1, S2|Rest] ; Out = [S|Rest] ),
+    amem_appositions(Ss, Rest).
+amem_apposition(Sentence, S1, S2) :-
+    amem_tokens(Sentence, Ts, Ws),
+    Ws = [my, N|_], Ts = [My, Tn|T2],
+    \+ amem_capitalised(Tn), \+ aeterna_memberchk(N, [name, names, own, favourite, favorite, new, old]),
+    amem_place(T2, Name, After), Name = [_|_], After = [A|_],
+    \+ amem_capitalised(A), \+ aeterna_lower_atom(A, and),
+    aeterna_join_words([My, Tn, is, called|Name], J1), atomic_list_concat_([J1, '.'], S1),
+    (   amem_kin_pronoun(N, P) -> T3 = [P|After] ; aeterna_append(Name, After, T3) ),
+    aeterna_join_words(T3, J2), atomic_list_concat_([J2, '.'], S2).
+
+% Whom "she" or "he" means, when the word says: "my sister Lena ... She".
+amem_kin_pronoun(N, 'She') :-
+    aeterna_memberchk(N, [sister, mother, mom, mum, wife, daughter, aunt, niece, girlfriend, grandmother,
+                          grandma, stepmother, stepsister, granddaughter]), !.
+amem_kin_pronoun(N, 'He') :-
+    aeterna_memberchk(N, [brother, father, dad, husband, son, uncle, nephew, boyfriend, grandfather,
+                          grandpa, stepfather, stepbrother, grandson]).
 
 amem_hear_one(Sentence, user, Ack) :-
     amem_tokens(Sentence, Ts, Ws),
@@ -540,7 +566,14 @@ aeterna_memory_reply(Input, Reply) :-
     ( Ws1 = [please|Ws2] -> true ; Ws2 = Ws1 ),
     (   amem_answer(Ws2, Reply)
     ;   amem_request_as_question(Ws2, Ws), amem_answer(Ws, Reply)
+    ;   amem_job_as_do(Ws2, Ws), amem_answer(Ws, Reply)
     ), !, amq_asked_about(Ws2).
+
+% "What is Lena's job?" asks what "What does Lena do?" asks. Not the
+% user's own ("What is my job?" has its answer).
+amem_job_as_do([what, is, P, J], [what, does, N, do]) :-
+    aeterna_memberchk(J, [job, occupation, profession, work]),
+    atom_codes(P, Cs), aeterna_append(Nc, [39, 0's], Cs), Nc = [_|_], atom_codes(N, Nc).
 
 % What a list of all that was told is made of, each part a clause without
 % its full stop.
