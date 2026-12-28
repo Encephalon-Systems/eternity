@@ -120,6 +120,15 @@ begin
          Expect (Declined ("Please make me a Gmail account.")
                  and then Last_Evidence = "Rule: aeterna_online_reply/2, aeterna_care.pl",
                  "declined with the rules off as well, naming its rule");
+         Expect (Reply ("Ana bit the bullet.").Kind = By_Rule
+                 and then Last_Evidence = "Rule: aeterna_reading/4, aeterna_readings.pl"
+                           & ASCII.LF & "Read by rule: idioms",
+                 "an idiom is read by rule with the rules off");
+         Expect (Reply ("Ana asked Tom to call.").Kind = By_Rule
+                 and then Index (Reply ("Ana asked Tom to call.").Text, "Tom") = 1,
+                 "who is to call is read by rule with the rules off");
+         Expect (Reply ("What is 2 plus 2?").Kind /= By_Rule,
+                 "a question is not taken by the reading rules");
          Set_Rules (True);
       end;
       Forget_User (Everything => True);

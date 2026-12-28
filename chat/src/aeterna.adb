@@ -129,6 +129,8 @@ package body Aeterna is
       Prolog.Engine.Consult (Prolog_Dir & "/chronos_ext.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_dates.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_care.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_reading_tables.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_readings.pl");
       Started := True;
    end Start;
 
@@ -842,7 +844,25 @@ package body Aeterna is
         (if Bar = 0 then "" else Ada.Strings.Fixed.Trim (Input (Input'First .. Bar - 1), Ada.Strings.Both));
       Q   : constant String :=
         (if Bar = 0 then Input else Ada.Strings.Fixed.Trim (Input (Bar + 2 .. Input'Last), Ada.Strings.Both));
+      --  Idioms, figures of speech, word senses, control and pronoun
+      --  reference are read by rule first, with the rules off as well (the
+      --  owner's decision, 2026-12-28): the model no longer learns them.
+      Ruled  : constant String := Answer ("aeterna_reading", [Atom (Ctx), Atom (Q)]);
    begin
+      if Ruled'Length > 0 then
+         Set_Stage (Done);
+         I_Reading := To_Unbounded_String (Ruled);
+         declare
+            Family : constant String := Answer ("aeterna_reading_family", [Atom (Ctx), Atom (Q)]);
+         begin
+            Clear_Evidence;
+            if Ctx'Length > 0 then
+               Cite ("Passage", Ctx);
+            end if;
+            Cite ("Read by rule", Family);
+            return Reply_By (By_Rule, Ruled, "aeterna_reading/4, aeterna_readings.pl");
+         end;
+      end if;
       if not I_Loaded then
          return (By_Model, To_Unbounded_String ("(Intellectus is not loaded.)"));
       end if;

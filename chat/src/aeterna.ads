@@ -166,7 +166,10 @@ package Aeterna is
 
    --  With the rules off (:rules off), a turn is Intellectus alone: its
    --  reading of the turn, unchecked, and no rule, memory or guard runs
-   --  (By_Model). "passage || question" gives it a passage to read. For
+   --  (By_Model). A sentence the reading rules settle (an idiom, a figure
+   --  of speech, a word's sense, who does what, whom a pronoun means) is
+   --  read by rule first, By_Rule (aeterna_readings.pl).
+   --  "passage || question" gives it a passage to read. For
    --  testing the model; the rules are on at every start.
    procedure Set_Rules (On : Boolean);
    function Rules_On return Boolean;

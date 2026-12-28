@@ -83,6 +83,7 @@ check arithmetica lexicon_arithmetica prolog/arithmetica.pl tests/arithmetica_ha
 check cosmos lexicon_cosmos prolog/unicode.pl prolog/cosmos.pl tests/cosmos_harness.pl
 check aeterna_ext - prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_knowledge.pl prolog/aeterna_definitions.pl prolog/aeterna_concepts.pl prolog/aeterna_reason.pl prolog/aeterna_ext.pl prolog/aeterna_turns.pl
 check aeterna_intellectus - prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_knowledge.pl prolog/aeterna_definitions.pl prolog/aeterna_concepts.pl prolog/aeterna_reason.pl prolog/aeterna_intellectus.pl prolog/aeterna_intellectus_rules.pl prolog/aeterna_ext.pl
+check aeterna_readings - prolog/aeterna_reading_tables.pl prolog/aeterna_readings.pl
 check aeterna_memory - prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_knowledge.pl prolog/aeterna_definitions.pl prolog/aeterna_concepts.pl prolog/aeterna_reason.pl prolog/aeterna_ext.pl prolog/aeterna_user.pl prolog/aeterna_memory.pl
 check aeterna_intent - prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_knowledge.pl prolog/aeterna_definitions.pl prolog/aeterna_concepts.pl prolog/aeterna_reason.pl prolog/aeterna_ext.pl prolog/aeterna_user.pl prolog/aeterna_memory.pl prolog/aeterna_intent.pl
 check aeterna_math_ext - prolog/unicode.pl prolog/aeterna_data.pl prolog/aeterna.pl prolog/aeterna_math.pl prolog/aeterna_math_ext.pl
