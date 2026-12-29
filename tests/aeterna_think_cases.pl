@@ -45,6 +45,8 @@ expect(aeterna_think_curious('An orange is a substance.'), none).
 expect(aeterna_think_curious('I had lunch with Mirabel.'), none).
 expect(aeterna_think_curious('Goodbye, I saw a numbat.'), none).
 expect(aeterna_think_curious('Blah blah blah.'), none).
+expect(aeterna_think_curious('It is a plant part that grows underground.'), none).
+expect(aeterna_think_curious('My sister has some tiny numbats.'), some('What are numbats? I don\'t know that word.')).
 % Its answer, read as a fact in the user's own words.
 expect(aeterna_think_answer('By the way, what is a quokka? I don\'t know that word.', 'It\'s a small wallaby from Australia.'), some('A quokka is a small wallaby from Australia.')).
 expect(aeterna_think_answer('What are numbats? I don\'t know that word.', 'They are small marsupials.'), some('Numbats are small marsupials.')).

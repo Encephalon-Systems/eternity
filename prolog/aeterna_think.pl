@@ -568,12 +568,20 @@ ath_worth_asking(Input, W) :-
     (   aeterna_word(W, P, _) -> aeterna_memberchk(P, [n, npl, unk]) ; true ).
 
 % Used as a noun: after a determiner or a possessive, perhaps with one
-% word between ("a quokka", "some tiny numbats", "my axolotl").
+% word between that describes it, an adjective or a noun ("a quokka",
+% "some tiny numbats", "a baby axolotl", "my axolotl"). Not after a verb:
+% in "a plant part that grows underground", "that" is no determiner.
 ath_after_determiner(Input, W) :-
     aeterna_words(Input, Ws),
-    (   aeterna_append(_, [D, W|_], Ws) ; aeterna_append(_, [D, _, W|_], Ws) ),
+    (   aeterna_append(_, [D, W|_], Ws)
+    ;   aeterna_append(_, [D, M, W|_], Ws), ath_modifier(M)
+    ),
     aeterna_memberchk(D, [a, an, the, some, my, your, our, his, her, their, this, that, these, those,
                           two, three, four, five, several, many, few]), !.
+
+ath_modifier(M) :-
+    aeterna_word(M, P, Classes),
+    (   aeterna_memberchk(adj, Classes) -> true ; aeterna_memberchk(P, [n, npl]) ).
 
 % Not at a goodbye.
 ath_parting(Input) :-

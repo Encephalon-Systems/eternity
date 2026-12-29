@@ -101,6 +101,14 @@ aty_reading(W, Cs, Mode, V) :-
 
 % "giraffes", when the dictionary has only "giraffe".
 aty_form(W) :- aty_base(W, B), aeterna_word(B, n, _), !.
+% "tuber", "dancer": a verb's agent noun, the engine's own derivation
+% ("tube" + r, "dance" + r, "sing" + er), a word and not a slip.
+aty_form(W) :-
+    atom_codes(W, Cs), aeterna_append(Bs, [0'r], Cs), Bs = [_, _, _|_],
+    (   aeterna_append(_, [0'e], Bs), atom_codes(B, Bs)
+    ;   aeterna_append(B0, [0'e], Bs), B0 = [_, _|_], atom_codes(B, B0)
+    ),
+    aeterna_word(B, _, Classes), aeterna_memberchk(vb, Classes), !.
 % A word of the zoology pack: "polar" bears.
 aty_animal(W) :-
     aeterna_knows(_, common_name, V), aeterna_words(V, Ws), aeterna_memberchk(W, Ws), !.
