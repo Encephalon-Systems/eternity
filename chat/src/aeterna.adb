@@ -621,6 +621,11 @@ package body Aeterna is
    end Reply_By;
 
    I_Thoughts : Unbounded_String;
+
+   --  "What is a quokka?" as "what is a quokka?", to follow "By the way,".
+   function Lowered_First (S : String) return String is
+     (if S'Length > 0 and then S (S'First) in 'A' .. 'Z'
+      then Character'Val (Character'Pos (S (S'First)) + 32) & S (S'First + 1 .. S'Last) else S);
    function Last_Thoughts return String is (To_String (I_Thoughts));
 
    function Last_Evidence return String is
@@ -951,7 +956,36 @@ package body Aeterna is
    I_Read_As : Unbounded_String;
    function Last_Read_As return String is (To_String (I_Read_As));
 
+   function Converse_Turn (Input, Previous : String; Misses : in out Natural) return Response;
+
+   --  A turn, then the question thinking has about it: a word nothing names
+   --  ("What is a quokka?"), asked after a plan's reply, in place of a
+   --  silence or of "I don't know", once a word (aeterna_think.pl).
    function Converse (Input, Previous : String; Misses : in out Natural) return Response is
+      R : Response := Converse_Turn (Input, Previous, Misses);
+   begin
+      if Rules_Enabled
+        and then (R.Kind in Silent | By_Plan
+                  or else Ada.Strings.Fixed.Index (To_String (E_Rule), "aeterna_dont_know") = 1)
+      then
+         declare
+            Fixed    : constant String := Answer ("aeterna_typos_fix", [1 => Atom (Input)]);
+            Question : constant String :=
+              Answer ("aeterna_think_curious", [1 => Atom (if Fixed'Length > 0 then Fixed else Input)]);
+         begin
+            if Question'Length > 0 then
+               if R.Kind = By_Plan then
+                  R.Text := R.Text & " By the way, " & Lowered_First (Question);
+               else
+                  R := Reply_By (By_Thinking, Question, "aeterna_think_curious/2, aeterna_think.pl");
+               end if;
+            end if;
+         end;
+      end if;
+      return R;
+   end Converse;
+
+   function Converse_Turn (Input, Previous : String; Misses : in out Natural) return Response is
    begin
       --  Nothing of the last reply's: its source is not this one's.
       I_Read_As := Null_Unbounded_String;
@@ -991,9 +1025,30 @@ package body Aeterna is
          return Model_Alone (Input);
       end if;
       --  It thinks before it answers: every word looked up, then the words
-      --  of what it found, read as facts (aeterna_think.pl).
+      --  of what it found, read as facts (aeterna_think.pl), past its typos.
       Set_Stage (Thinking);
-      I_Thoughts := To_Unbounded_String (Answer ("aeterna_think_text", [1 => Atom (Input)]));
+      declare
+         Fixed : constant String := Answer ("aeterna_typos_fix", [1 => Atom (Input)]);
+      begin
+         I_Thoughts := To_Unbounded_String
+           (Answer ("aeterna_think_text", [1 => Atom (if Fixed'Length > 0 then Fixed else Input)]));
+      end;
+      --  The answer to its own question ("What is a quokka?" "It's a small
+      --  wallaby."): read as the fact it gives, "A quokka is a small wallaby."
+      declare
+         Said : constant String := Answer ("aeterna_think_answer", [Atom (Previous), Atom (Input)]);
+      begin
+         if Said'Length > 0 then
+            declare
+               R : constant Response := Converse_As_Read (Said, Previous, Misses);
+            begin
+               if R.Kind /= Silent then
+                  I_Read_As := To_Unbounded_String ("that as """ & Said & """");
+                  return R;
+               end if;
+            end;
+         end if;
+      end;
       --  A remark about it ("You are a jackass.", "Idiot."): answered
       --  before memory, which would keep it as a fact (aeterna_care.pl).
       declare
@@ -1045,7 +1100,7 @@ package body Aeterna is
          end if;
       end;
       return Converse_As_Read (Input, Previous, Misses);
-   end Converse;
+   end Converse_Turn;
 
    --  A question about a date or the time, answered by Chronos from this
    --  computer's clock (aeterna_dates.pl), or "".
@@ -1117,6 +1172,15 @@ package body Aeterna is
          return Reply_By ((if Holds ("aeterna_math_rounded", [1 => Atom (Sum)]) then By_Rounding else By_Calculation), Sum, (if Ported'Length > 0 then "aeterna_math_reply/2, aeterna_math.pl"
                                                 else "aeterna_math_more/2, aeterna_math_ext.pl"));
       end if;
+      --  A claim the knowledge says is wrong ("A whale is a fish."): doubted
+      --  only on a No the reasoner earns (aeterna_think.pl).
+      declare
+         Doubt : constant String := Answer ("aeterna_think_doubt", [1 => Atom (Input)]);
+      begin
+         if Doubt'Length > 0 then
+            return Reply_By (By_Thinking, Doubt, "aeterna_think_doubt/2, aeterna_think.pl");
+         end if;
+      end;
       --  "What does that mean?" after a reading that named an idiom.
       declare
          Meant : constant String := Answer ("aeterna_reading_meaning", [Atom (Previous), Atom (Input)]);

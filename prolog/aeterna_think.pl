@@ -539,3 +539,148 @@ ath_brief(S, quality, Q, L) :- atomic_list_concat_([S, ' is ', Q], L).
 ath_brief(S, about, P, L) :- atomic_list_concat_([S, ' is about the ', P], L).
 ath_join_semis([L], L) :- !.
 ath_join_semis([L|Ls], T) :- ath_join_semis(Ls, R), atomic_list_concat_([L, '; ', R], T).
+
+% ------------------------------------------------------------- curiosity
+
+:- dynamic(ath_asked/1).
+
+% aeterna_think_curious(+Input, -Question): "What is a quokka?", for a word
+% of the turn that nothing names: not looked up, not a name (its capital
+% inside the sentence), and in the lexicon only as a noun if at all. Each
+% word is asked about once; the answer is kept by the memory rules
+% (aeterna_think_answer/3 makes "It's a small wallaby." a fact about it).
+aeterna_think_curious(Input, Question) :-
+    aeterna_think(Input, Ts),
+    aeterna_member(unknown(W), Ts),
+    \+ ath_asked(W), ath_worth_asking(Input, W), !,
+    assertz(ath_asked(W)),
+    (   atom_codes(W, Cs), aeterna_append(_, [0's], Cs), \+ aeterna_append(_, [0's, 0's], Cs)
+    ->  atomic_list_concat_(['What are ', W, '? I don\'t know that word.'], Question)
+    ;   ath_article(W, A), atomic_list_concat_(['What is ', A, ' ', W, '? I don\'t know that word.'], Question)
+    ).
+
+ath_worth_asking(Input, W) :-
+    \+ ath_parting(Input),
+    ath_after_determiner(Input, W),
+    atom_length(W, N), N >= 4,
+    \+ ( atom_codes(W, Wc), ar_concept_form(Wc, C), C \== '', ar_knows(C) ),
+    \+ ath_named(Input, W),
+    (   aeterna_word(W, P, _) -> aeterna_memberchk(P, [n, npl, unk]) ; true ).
+
+% Used as a noun: after a determiner or a possessive, perhaps with one
+% word between ("a quokka", "some tiny numbats", "my axolotl").
+ath_after_determiner(Input, W) :-
+    aeterna_words(Input, Ws),
+    (   aeterna_append(_, [D, W|_], Ws) ; aeterna_append(_, [D, _, W|_], Ws) ),
+    aeterna_memberchk(D, [a, an, the, some, my, your, our, his, her, their, this, that, these, those,
+                          two, three, four, five, several, many, few]), !.
+
+% Not at a goodbye.
+ath_parting(Input) :-
+    aeterna_words(Input, Ws), aeterna_member(W, Ws),
+    aeterna_memberchk(W, [bye, goodbye, goodnight, farewell, 'good-bye']), !.
+
+% A word written with a capital anywhere but first is a name ("Rex"), not
+% a word to ask about.
+ath_named(Input, W) :-
+    aeterna_words(Input, Ls), Ls = [First|_], W \== First,
+    atom_codes(Input, Cs), atom_codes(W, [C|Rest]), U is C - 32,
+    aeterna_append(_, [U|Tail], Cs), aeterna_append(Rest, _, Tail), !.
+
+% aeterna_think_answer(+Previous, +Input, -Said): after "What is a quokka?",
+% the answer as a fact about it: "It's a small wallaby." / "A small
+% wallaby." is "A quokka is a small wallaby." Fails when Previous asked
+% nothing, or the answer names the word itself (the memory rules read it).
+aeterna_think_answer(Previous, Input, Said) :-
+    ath_asked_about(Previous, W, Plural),
+    aeterna_words(Input, Ws), Ws \= [], \+ aeterna_memberchk(W, Ws),
+    (   Ws = [it, is|R] -> true
+    ;   Ws = ['it\'s'|R] -> true
+    ;   Ws = [they, are|R] -> true
+    ;   Ws = ['they\'re'|R] -> true
+    ;   Ws = [A|_], aeterna_memberchk(A, [a, an, the, some, any]) -> R = Ws
+    ),
+    R = [_|_], aeterna_length(Ws, NW), aeterna_length(R, NR), Skip is NW - NR,
+    ath_own_words(Input, Skip, Rest),
+    (   Plural == yes -> atomic_list_concat_([W, ' are ', Rest, '.'], S0)
+    ;   ath_article(W, Art), atomic_list_concat_([Art, ' ', W, ' is ', Rest, '.'], S0)
+    ),
+    aeterna_capital(S0, Said), !.
+
+% Input as typed, past its first Skip words, without the closing mark and
+% with a small letter first: "a small wallaby from Australia".
+ath_own_words(Input, Skip, Rest) :-
+    atom_codes(Input, Cs0), aeterna_trim(Cs0, Cs1), ath_skip_words(Skip, Cs1, Cs2),
+    aeterna_trim(Cs2, Cs3), ath_drop_marks(Cs3, Cs4),
+    Cs4 = [C|Cs5], ( C >= 0'A, C =< 0'Z -> L is C + 32 ; L = C ),
+    atom_codes(Rest, [L|Cs5]).
+ath_skip_words(0, Cs, Cs) :- !.
+ath_skip_words(N, Cs, Out) :-
+    aeterna_trim(Cs, T), ( aeterna_append(_, [0' |R], T) -> true ; R = [] ),
+    N1 is N - 1, ath_skip_words(N1, R, Out).
+ath_drop_marks(Cs, Out) :-
+    ( aeterna_append(F, [C], Cs), aeterna_memberchk(C, [0'., 0'!, 0'?]) -> ath_drop_marks(F, Out) ; Out = Cs ).
+
+ath_asked_about(Previous, W, Plural) :-
+    aeterna_words(Previous, Ws),
+    (   aeterna_append(_, [what, is, A, W, i, 'don\'t', know, that, word], Ws), aeterna_memberchk(A, [a, an]), Plural = no
+    ;   aeterna_append(_, [what, are, W, i, 'don\'t', know, that, word], Ws), Plural = yes
+    ), !.
+
+% ------------------------------------------------------------- doubts
+
+% aeterna_think_doubt(+Input, -Reply): a statement the knowledge says is
+% wrong: "A whale is a fish." The reasoner must EARN the No (an exclusive
+% pair, an opposite), for the word itself or for what its definition says
+% it is; anything less is not doubted.
+aeterna_think_doubt(Input, Reply) :-
+    \+ ath_ends_in(Input, 0'?),
+    aeterna_words(Input, Ws),
+    ath_general_claim(Ws, S0, K0),
+    aeterna_think(Input, _), ath_name(S0, S), ath_name(K0, K),
+    \+ ath_holds(S, K),
+    (   ath_no(S, K, Why) -> Reply0 = Why
+    ;   ath_name(S, Sb), ath_isa_of(Sb, M), M \== K,
+        ath_no(M, K, Why0),
+        ath_article(Sb, A1), ath_article(M, A2),
+        atomic_list_concat_([A1, ' ', Sb, ' is ', A2, ' ', M, ' by its definition, and ', Why0], Reply0)
+    ),
+    atomic_list_concat_(['I don\'t think so: ', Reply0], Reply), !.
+
+ath_ends_in(Input, C) :- atom_codes(Input, Cs), aeterna_append(_, [C|Tail], Cs), \+ ( aeterna_member(D, Tail), D \== 0' ), !.
+
+% "A whale is a fish", "Whales are fish", "The whale is a fish".
+ath_general_claim(Ws, S, K) :-
+    (   Ws = [D, S, is, A|Kw], aeterna_memberchk(D, [a, an, the]), aeterna_memberchk(A, [a, an])
+    ;   Ws = [S, are|Kw], \+ ath_stop(S)
+    ),
+    Kw = [_|_], aeterna_length(Kw, N), N =< 2,
+    \+ ( aeterna_member(X, [S|Kw]), ath_stop(X) ),
+    aeterna_join_words(Kw, K).
+
+% Whether the claim is true by the reasoner or by a chain of definitions.
+ath_holds(S, K) :-
+    ath_article(S, A1), ath_article(K, A2),
+    atomic_list_concat_(['Is ', A1, ' ', S, ' ', A2, ' ', K, '?'], Q),
+    aeterna_isa_reply(Q, V), atom_codes(V, Vc), atom_codes('Yes', Y), aeterna_append(Y, _, Vc), !.
+ath_holds(S, K) :- ath_chain(S, K, _), !.
+
+% The reasoner's No, as its reason, when it is a CONTRADICTION: the two
+% exclude each other ("nothing is both a mammal and a fish") or are
+% opposites. A No that says only which is the broader ("an animal is the
+% broader term") is not one.
+ath_no(S, K, Why) :-
+    ath_article(S, A1), ath_article(K, A2),
+    atomic_list_concat_(['Is ', A1, ' ', S, ' ', A2, ' ', K, '?'], Q),
+    aeterna_isa_reply(Q, V), atom_codes(V, Vc),
+    atom_codes('No', No), aeterna_append(No, Rest0, Vc),
+    ath_drop_dash(Rest0, Rest),
+    ( ath_contains(Rest, 'nothing is both') ; ath_contains(Rest, 'opposite') ), !,
+    atom_codes(Why, Rest).
+ath_contains(Cs, Part) :- atom_codes(Part, Pc), aeterna_append(_, Tail, Cs), aeterna_append(Pc, _, Tail), !.
+ath_drop_dash(Cs, Out) :-
+    (   aeterna_append(Front, Rest, Cs), aeterna_length(Front, N), N =< 6,
+        aeterna_member(D, Front), aeterna_memberchk(D, [0x2014, 0',, 0'.]), !,
+        aeterna_trim(Rest, Out)
+    ;   aeterna_trim(Cs, Out)
+    ).
