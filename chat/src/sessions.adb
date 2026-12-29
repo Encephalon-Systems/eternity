@@ -192,7 +192,14 @@ package body Sessions is
    begin
       Add_Entry (Who, What, Evidence, Now);
       Flush_Command;
-      Transcript_Markdown.Add (Who, Stamps.Exact_Time (Now) (1 .. 5), What);
+      --  The user is named as Aeterna knows them: by the name they gave in
+      --  this conversation, else the one it remembers, else "You".
+      Transcript_Markdown.Add
+        ((if Who /= "User" then Who
+          elsif Length (Known_Intro) > 0 then To_String (Known_Intro)
+          elsif Length (Known_Memory) > 0 then To_String (Known_Memory)
+          else "You"),
+         Stamps.Exact_Time (Now) (1 .. 5), What);
       Save_Now;
       Tell_Transcript;
    end Say;
@@ -1010,6 +1017,8 @@ package body Sessions is
    procedure Finish is
    begin
       Shut_Up;
+      Flush_Command;
+      Transcript_Markdown.Close (Stamps.Exact_Time (Clock) (1 .. 5));
       --  Intellectus learns what was told, between sessions.
       if not Turn.Busy then
          declare

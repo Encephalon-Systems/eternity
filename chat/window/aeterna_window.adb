@@ -77,6 +77,13 @@ procedure Aeterna_Window is
    function State_Of (R : Rect) return Button_State is
      (if not Over (R) then Idle elsif Held then Pressed else Hovered);
 
+   --  The caret blinks, as Scriptor's does: shown for 0.53 seconds, hidden
+   --  for as long, and shown again at once by a key or a click. It is kept
+   --  shown in a test, so the screenshots do not depend on the time.
+   Blink_Time  : constant Duration := 0.53;
+   Blink_On    : Boolean := True;
+   Blink_Since : Time := Clock;   --  the last key or click
+
    procedure Tell (What : String; Seconds : Duration := 4.0) is
    begin
       Notice := +What;
@@ -307,7 +314,8 @@ procedure Aeterna_Window is
          Panel (Look, C, Cols (4), "HARDWARE", Inside);
          Draw_Hardware (Inside);
       end if;
-      Tabula.Widgets.Field (Look, C, Foot (2), Field, Focused => Open, Hint => "Enter a message, or a colon for the commands");
+      Tabula.Widgets.Field (Look, C, Foot (2), Field, Focused => Open, Hint => "Enter a message, or a colon for the commands",
+                            Caret_Shown => Blink_On);
       Submit_At := Foot (4);
       Button (Look, C, Submit_At, Word, (if Open then State_Of (Submit_At) else Disabled));
       Bar (Look, C, Parts (7),
@@ -679,13 +687,22 @@ begin
             Test_Step;
          end if;
          declare
-            E : Event := Next (W, (if Sessions.Busy or else Test_Folder /= "" then 0.08
-                                   elsif Sessions.Quitting then 0.0 else 1.0));
+            --  By the clock, not by events: the window is sent events of its
+            --  own that are not the user's.
+            Half  : constant Long_Long_Integer := Long_Long_Integer (Blink_Time * 1000);   --  in ms
+            function Since return Long_Long_Integer is (Long_Long_Integer ((Clock - Blink_Since) * 1000));
+            Flip  : constant Duration := Duration (Half - Since mod Half) / 1000 + 0.005;   --  to the next blink
+            E     : Event := Next (W, (if Sessions.Busy or else Test_Folder /= "" then 0.08
+                                       elsif Sessions.Quitting then 0.0 else Duration'Min (1.0, Flip)));
          begin
             while E.Kind /= Nothing and then not Quit loop
+               if E.Kind in Key_Press | Typed | Button_Down then
+                  Blink_Since := Clock;
+               end if;
                Take_In (E);
                E := Next (W, 0.0);
             end loop;
+            Blink_On := Test_Folder /= "" or else (Since / Half) mod 2 = 0;
          end;
       end loop;
       Sessions.Finish;
