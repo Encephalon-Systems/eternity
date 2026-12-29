@@ -1,5 +1,6 @@
 with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
 with Ada.Streams.Stream_IO;
+with Markdown_Text;
 with Safe_Files;
 
 package body Transcript_Markdown is
@@ -10,77 +11,8 @@ package body Transcript_Markdown is
    Said      : Natural := 0;       --  messages since Open
    Ended     : Boolean := False;
 
-   --  Escaped wherever they stand: they open code, emphasis or a link, or
-   --  are a backslash, inside a paragraph.
-   function Inline_Special (C : Character) return Boolean is
-     (C in '\' | '`' | '*' | '[' | ']' | '~');
-
-   --  Escaped at the start of the text: they open a heading, a blockquote, a
-   --  list item, a thematic break, a table row or a fence there.
-   function Leading_Special (C : Character) return Boolean is
-     (C in '#' | '-' | '+' | '=' | '|' | '>' | '_' | '*');
-
-   function Is_Word (C : Character) return Boolean is (C in 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9');
-
    function Escape (S : String) return String is
-      R     : Unbounded_String;
-      First : Natural := S'First;
-      Last  : Natural := S'Last;
-
-      --  Whether S (I), on its own terms, needs a backslash.
-      function Needs (I : Positive) return Boolean is
-         C      : constant Character := S (I);
-         Before : constant Character := (if I > First then S (I - 1) else ' ');
-         After  : constant Character := (if I < Last then S (I + 1) else ' ');
-      begin
-         case C is
-            when '_' =>   --  between two letters or digits it cannot be emphasis
-               return not (Is_Word (Before) and then Is_Word (After));
-            when '*' =>   --  with a space on each side it can neither open nor close emphasis
-               return not (Before = ' ' and then After = ' ');
-            when '<' =>   --  only before what could open a tag or an address
-               return Is_Word (After) or else After in '/' | '!' | '?';
-            when '&' =>   --  only where it could begin an entity
-               return Is_Word (After) or else After = '#';
-            when others =>
-               return Inline_Special (C);
-         end case;
-      end Needs;
-   begin
-      --  Leading spaces would make an indented code block; trailing ones a
-      --  hard line break. Neither is part of what was said.
-      while First <= Last and then S (First) in ' ' | ASCII.HT loop
-         First := First + 1;
-      end loop;
-      while Last >= First and then S (Last) in ' ' | ASCII.HT | ASCII.CR | ASCII.LF loop
-         Last := Last - 1;
-      end loop;
-      --  An ordered-list marker: up to nine digits, then "." or ")".
-      declare
-         D : Natural := First;
-      begin
-         while D <= Last and then D - First < 9 and then S (D) in '0' .. '9' loop
-            D := D + 1;
-         end loop;
-         for I in First .. Last loop
-            declare
-               C : Character := S (I);
-            begin
-               if C in ASCII.HT | ASCII.CR | ASCII.LF then
-                  C := ' ';   --  one line is one line
-               end if;
-               if Needs (I)
-                 or else (I = First and then Leading_Special (C))
-                 or else (D > First and then I = D and then C in '.' | ')')
-               then
-                  Append (R, '\');
-               end if;
-               Append (R, C);
-            end;
-         end loop;
-      end;
-      return To_String (R);
-   end Escape;
+     (Markdown_Text.Escape (S (S'First .. Integer'Min (S'Last, S'First + Markdown_Text.Max_Line - 1))));
 
    Failed : Boolean := False;
 
@@ -120,39 +52,25 @@ package body Transcript_Markdown is
       Write;
    end Open;
 
-   --  A list item's text, if L is one ("- ", "* ", "+ " or "1. " and so
-   --  on, then text): Marker is what to write before it ("- " or "1. "),
-   --  Item its text. Marker is "" when L is not an item.
+   --  A list item's text, if L is one: Marker is what to write before it
+   --  ("- " or "1. "), Item its text; Marker is "" when L is not an item.
    procedure List_Item (L : String; Marker, Item : out Unbounded_String) is
-      --  "• " in UTF-8: the bullet some replies write their lists with.
-      Bullet : constant String := Character'Val (16#E2#) & Character'Val (16#80#) & Character'Val (16#A2#) & ' ';
-      F : Natural := L'First;
-      D : Natural;
+      use Markdown_Text;
+      Kind                                  : Item_Kind;
+      Number_First, Number_Last, Text_First : Natural;
    begin
-      Marker := Null_Unbounded_String;
-      Item := Null_Unbounded_String;
-      while F <= L'Last and then L (F) = ' ' loop
-         F := F + 1;
-      end loop;
-      if F + 1 <= L'Last and then L (F) in '-' | '*' | '+' and then L (F + 1) = ' ' then
-         Marker := To_Unbounded_String ("- ");
-         Item := To_Unbounded_String (L (F + 2 .. L'Last));
-      elsif F + 4 <= L'Last and then L (F .. F + 3) = Bullet then
-         Marker := To_Unbounded_String ("- ");
-         Item := To_Unbounded_String (L (F + 4 .. L'Last));
-      else
-         D := F;
-         while D <= L'Last and then D - F < 9 and then L (D) in '0' .. '9' loop
-            D := D + 1;
-         end loop;
-         if D > F and then D + 1 <= L'Last and then L (D) in '.' | ')' and then L (D + 1) = ' ' then
-            Marker := To_Unbounded_String (L (F .. D - 1) & ". ");
-            Item := To_Unbounded_String (L (D + 2 .. L'Last));
-         end if;
-      end if;
-      if Length (Item) = 0 then
-         Marker := Null_Unbounded_String;   --  a marker alone is not an item
-      end if;
+      Markdown_Text.List_Item (L, Kind, Number_First, Number_Last, Text_First);
+      case Kind is
+         when Not_An_Item =>
+            Marker := Null_Unbounded_String;
+            Item := Null_Unbounded_String;
+         when Bullet =>
+            Marker := To_Unbounded_String ("- ");
+            Item := To_Unbounded_String (L (Text_First .. L'Last));
+         when Numbered =>
+            Marker := To_Unbounded_String (L (Number_First .. Number_Last) & ". ");
+            Item := To_Unbounded_String (L (Text_First .. L'Last));
+      end case;
    end List_Item;
 
    --  What, line by line: each line escaped on its own (so each line's
