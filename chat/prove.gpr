@@ -6,7 +6,8 @@ project Prove is
    for Source_Files use ("day_clock.ads", "day_clock.adb", "save_text.ads", "save_text.adb",
                          "terminal_text.ads", "terminal_text.adb", "entry_layout.ads", "entry_layout.adb",
                          "weight_format.ads", "weight_format.adb",
-                         "turn_taking.ads", "turn_taking.adb", "markdown_text.ads", "markdown_text.adb");
+                         "turn_taking.ads", "turn_taking.adb", "markdown_text.ads", "markdown_text.adb",
+                         "prose_text.ads", "prose_text.adb");
    for Object_Dir use "obj/prove";
    package Compiler is
       for Default_Switches ("Ada") use ("-gnat2022", "-gnatwa");
