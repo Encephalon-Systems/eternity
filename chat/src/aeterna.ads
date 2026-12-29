@@ -97,6 +97,12 @@ package Aeterna is
    --  what it was). "" when there was no reply.
    function Last_Evidence return String;
 
+   --  What Aeterna thought before the last reply, a line for each step
+   --  (aeterna_think.pl): every word of the turn looked up, then the words
+   --  of what it found, and the facts read from them. "" when the turn had
+   --  no word to think about, or the rules were off.
+   function Last_Thoughts return String;
+
    --  How the last turn was read past its slips, to be shown: """whlae"" as
    --  ""whale""" (aeterna_typos.pl) or "that as ""What is a whale?"""
    --  (aeterna_grammar.pl). "" when it was answered as typed, or when only
@@ -161,7 +167,7 @@ package Aeterna is
 
    --  By_Rounding: By_Calculation, and the value said was rounded.
    --  By_Document: from a text the user gave it (:read, :learn).
-   type Reply_Kind is (By_Rule, By_Calculation, By_Rounding, By_Memory, By_Document, By_Intellectus, By_Reasoning, By_Knowledge, By_Plan,
+   type Reply_Kind is (By_Rule, By_Calculation, By_Rounding, By_Memory, By_Document, By_Intellectus, By_Reasoning, By_Thinking, By_Knowledge, By_Plan,
                        By_Model, Silent);
 
    --  With the rules off (:rules off), a turn is Intellectus alone: its
@@ -191,12 +197,13 @@ package Aeterna is
 
    --  Where Converse is, for a progress display drawn by another task while
    --  it runs. Set only by Converse; read from any task.
-   type Stage is (Idle, Rules, Reading, Fetching, Reasoning, Done);
+   type Stage is (Idle, Thinking, Rules, Reading, Fetching, Reasoning, Done);
    function Current_Stage return Stage;
    procedure Set_Stage (S : Stage);
    function Stage_Label (S : Stage) return String is
      (case S is
         when Idle      => "Ready",
+        when Thinking  => "Looking up the words and thinking",
         when Rules     => "Checking the rules",
         when Reading   => "Intellectus is reading the question",
         when Fetching  => "Fetching from the knowledge base",

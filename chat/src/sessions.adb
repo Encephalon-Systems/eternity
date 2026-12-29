@@ -778,6 +778,7 @@ package body Sessions is
          when Aeterna.By_Document    => "document you gave Aeterna",
          when Aeterna.By_Intellectus => "knowledge base, question read by Intellectus",
          when Aeterna.By_Reasoning   => "reasoning over the taxonomy",
+         when Aeterna.By_Thinking    => "thinking over the definitions",
          when Aeterna.By_Knowledge   => "knowledge base",
          when Aeterna.By_Plan        => "plan, from your words",
          when Aeterna.By_Model       => "language model alone, unchecked (rules off)",
@@ -817,7 +818,9 @@ package body Sessions is
                   end;
                end if;
                Say ((if By_Model then "Intellectus" else Aeterna.Name), To_String (R.Text),
-                    Evidence => Source & ASCII.LF & Aeterna.Last_Evidence);
+                    Evidence => Source & ASCII.LF & Aeterna.Last_Evidence
+                                & (if Aeterna.Last_Thoughts'Length = 0 then ""
+                                   else ASCII.LF & "Thinking:" & ASCII.LF & Aeterna.Last_Thoughts));
                if Voice_On then
                   Voice.Speak (To_String (R.Text));
                end if;

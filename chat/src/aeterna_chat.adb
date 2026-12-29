@@ -190,7 +190,7 @@ procedure Aeterna_Chat is
       use Aeterna;
       S     : constant Stage := Current_Stage;
       Index : constant Natural :=
-        (case S is when Idle | Rules => 0, when Reading => 1, when Reasoning => 2,
+        (case S is when Idle | Thinking | Rules => 0, when Reading => 1, when Reasoning => 2,
                    when Fetching => 3, when Done => 4);
       Secs  : constant Float := Float (Clock - Sessions.Asked_At);
       Bar_W : constant Natural := 30;

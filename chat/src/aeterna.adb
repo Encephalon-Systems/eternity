@@ -123,6 +123,7 @@ package body Aeterna is
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_memory.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_intent.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_typos.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_think.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_grammar.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_turns.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/chronos.pl");
@@ -619,6 +620,9 @@ package body Aeterna is
       return (Kind, To_Unbounded_String (Said));
    end Reply_By;
 
+   I_Thoughts : Unbounded_String;
+   function Last_Thoughts return String is (To_String (I_Thoughts));
+
    function Last_Evidence return String is
      (if Length (E_Rule) = 0 then To_String (E_Steps)
       else "Rule: " & To_String (E_Rule)
@@ -952,6 +956,7 @@ package body Aeterna is
       --  Nothing of the last reply's: its source is not this one's.
       I_Read_As := Null_Unbounded_String;
       I_Retold := False;
+      I_Thoughts := Null_Unbounded_String;
       Clear_Evidence;
       --  Someone in danger, or a loss, before anything else, and with the
       --  rules off too: no plan or model answers these (aeterna_care.pl).
@@ -985,6 +990,10 @@ package body Aeterna is
       if not Rules_Enabled then
          return Model_Alone (Input);
       end if;
+      --  It thinks before it answers: every word looked up, then the words
+      --  of what it found, read as facts (aeterna_think.pl).
+      Set_Stage (Thinking);
+      I_Thoughts := To_Unbounded_String (Answer ("aeterna_think_text", [1 => Atom (Input)]));
       --  A remark about it ("You are a jackass.", "Idiot."): answered
       --  before memory, which would keep it as a fact (aeterna_care.pl).
       declare
@@ -1192,6 +1201,16 @@ package body Aeterna is
          return Reply_By (By_Memory, To_String (I_Reading), "aeterna_memory_recall_ok/1, aeterna_memory.pl");
       end if;
       Set_Stage (Reasoning);
+      --  What thinking worked out from the definitions: a Yes earned by a
+      --  chain of is-a facts, where something probably lives. It leaves
+      --  alone what the taxonomy knows, which the reasoner below answers.
+      declare
+         Thought : constant String := Answer ("aeterna_think_reply", [1 => Atom (Input)]);
+      begin
+         if Thought'Length > 0 then
+            return Reply_By (By_Thinking, Thought, "aeterna_think_reply/2, aeterna_think.pl");
+         end if;
+      end;
       declare
          Verdict : constant String := Answer ("aeterna_isa_reply", [1 => Atom (Input)]);
       begin
