@@ -417,7 +417,8 @@ package body Aeterna is
          declare
             Line : constant String := Ada.Text_IO.Get_Line (F);
             S1   : constant Natural := Ada.Strings.Fixed.Index (Line, " ");
-            S2   : constant Natural := (if S1 = 0 then 0 else Ada.Strings.Fixed.Index (Line (S1 + 1 .. Line'Last), " "));
+            S2   : constant Natural :=
+              (if S1 = 0 then 0 else Ada.Strings.Fixed.Index (Line (S1 + 1 .. Line'Last), " "));
          begin
             Ada.Text_IO.Close (F);
             if S2 > 0 then
@@ -1123,6 +1124,40 @@ package body Aeterna is
       end;
    end Date_Reply;
 
+   --  A question about a text the user gave to learn: Intellectus reads the
+   --  passage around the best sentence and its answer is said if it holds to
+   --  the passage; else the best sentence is quoted. Silent when no passage
+   --  answers.
+   function From_The_Passage (Input : String) return Response is
+      Passage : constant String := Answer ("aeterna_memory_note_passage_text", [1 => Atom (Input)]);
+   begin
+      if Passage'Length = 0 then
+         return (Silent, Null_Unbounded_String);
+      end if;
+      Cite ("Passage you gave Aeterna", Passage);
+      if I_Loaded then
+         Set_Stage (Reading);
+         declare
+            Read : constant String := Read_With_Model (Passage, Input);
+         begin
+            if Read'Length > 0
+              and then Holds ("aeterna_memory_reading_ok", [Atom (Passage), Atom (Read)])
+            then
+               I_Retold := True;
+               Cite ("Wording", "Intellectus's own, checked against the passage");
+               return Reply_By (By_Document, "From what you gave me: " & Read,
+                                "aeterna_memory_reading_ok/2, aeterna_memory.pl");
+            end if;
+            Cite ("Wording", "the passage's own; Intellectus's was refused because it did not hold to it"
+                  & (if Read'Length > 0 then ": """ & Read & """" else ""));
+         end;
+      end if;
+      return Reply_By (By_Document,
+                       "From what you gave me: "
+                       & Answer ("aeterna_memory_note_best_text", [1 => Atom (Input)]),
+                       "aeterna_memory_note_best_text/2, aeterna_memory.pl");
+   end From_The_Passage;
+
    function Converse_Staged (Input, Previous : String; Misses : in out Natural) return Response is
       Dated : constant String := Date_Reply (Input);
       --  Arithmetic first, as Lexi's answer does: worked out exactly by
@@ -1169,8 +1204,10 @@ package body Aeterna is
          return Reply_By (By_Calculation, Dated, "aeterna_date_reply/3, aeterna_dates.pl");
       end if;
       if Sum'Length > 0 then
-         return Reply_By ((if Holds ("aeterna_math_rounded", [1 => Atom (Sum)]) then By_Rounding else By_Calculation), Sum, (if Ported'Length > 0 then "aeterna_math_reply/2, aeterna_math.pl"
-                                                else "aeterna_math_more/2, aeterna_math_ext.pl"));
+         return Reply_By ((if Holds ("aeterna_math_rounded", [1 => Atom (Sum)]) then By_Rounding else By_Calculation),
+                          Sum,
+                          (if Ported'Length > 0 then "aeterna_math_reply/2, aeterna_math.pl"
+                           else "aeterna_math_more/2, aeterna_math_ext.pl"));
       end if;
       --  A claim the knowledge says is wrong ("A whale is a fish."): doubted
       --  only on a No the reasoner earns (aeterna_think.pl).
@@ -1216,36 +1253,18 @@ package body Aeterna is
          end if;
       end;
       declare
-         Passage : constant String := Answer ("aeterna_memory_note_passage_text", [1 => Atom (Input)]);
+         Given : constant Response := From_The_Passage (Input);
       begin
-         if Passage'Length > 0 then
-            Cite ("Passage you gave Aeterna", Passage);
-            if I_Loaded then
-               Set_Stage (Reading);
-               declare
-                  Read : constant String := Read_With_Model (Passage, Input);
-               begin
-                  if Read'Length > 0
-                    and then Holds ("aeterna_memory_reading_ok", [Atom (Passage), Atom (Read)])
-                  then
-                     I_Retold := True;
-                     Cite ("Wording", "Intellectus's own, checked against the passage");
-                     return Reply_By (By_Document, "From what you gave me: " & Read, "aeterna_memory_reading_ok/2, aeterna_memory.pl");
-                  end if;
-                  Cite ("Wording", "the passage's own; Intellectus's was refused because it did not hold to it"
-                        & (if Read'Length > 0 then ": """ & Read & """" else ""));
-               end;
-            end if;
-            return Reply_By (By_Document,
-                              "From what you gave me: " & Answer ("aeterna_memory_note_best_text", [1 => Atom (Input)]),
-                              "aeterna_memory_note_best_text/2, aeterna_memory.pl");
+         if Given.Kind /= Silent then
+            return Given;
          end if;
       end;
       declare
          Read : constant String := Understood (Input, Previous);
       begin
          if Read'Length > 0 then
-            return Reply_By (By_Intellectus, Own_Words (Input, Read), "aeterna_intellectus_reply/3, aeterna_intellectus_rules.pl");
+            return Reply_By (By_Intellectus, Own_Words (Input, Read),
+                             "aeterna_intellectus_reply/3, aeterna_intellectus_rules.pl");
          end if;
       end;
       --  What Intellectus learned from you, recalled closed-book (its
