@@ -18,7 +18,7 @@ package body Transcript_Markdown is
    --  Escaped at the start of the text: they open a heading, a blockquote, a
    --  list item, a thematic break, a table row or a fence there.
    function Leading_Special (C : Character) return Boolean is
-     (C in '#' | '-' | '+' | '=' | '|' | '>' | '_');
+     (C in '#' | '-' | '+' | '=' | '|' | '>' | '_' | '*');
 
    function Is_Word (C : Character) return Boolean is (C in 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9');
 
@@ -36,6 +36,8 @@ package body Transcript_Markdown is
          case C is
             when '_' =>   --  between two letters or digits it cannot be emphasis
                return not (Is_Word (Before) and then Is_Word (After));
+            when '*' =>   --  with a space on each side it can neither open nor close emphasis
+               return not (Before = ' ' and then After = ' ');
             when '<' =>   --  only before what could open a tag or an address
                return Is_Word (After) or else After in '/' | '!' | '?';
             when '&' =>   --  only where it could begin an entity
@@ -219,7 +221,9 @@ package body Transcript_Markdown is
          Append (Document, (if In_Notes then ">" & ASCII.LF else "" & ASCII.LF) & "> " & Text & ASCII.LF);
          In_Notes := True;
       else
-         Append (Document, ASCII.LF & "**" & Escape (Who) & "**, " & Escape (Stamp) & ASCII.LF
+         --  The speaker as a small heading: every reader leaves room above
+         --  one, so each turn stands apart from the one before.
+         Append (Document, ASCII.LF & "#### " & Escape (Who) & ", " & Escape (Stamp) & ASCII.LF
                  & ASCII.LF & Text & ASCII.LF);
          In_Notes := False;
          Said := Said + 1;
@@ -227,30 +231,36 @@ package body Transcript_Markdown is
       Write;
    end Add;
 
-   --  The command a block shows, from its first line "> :name ...": ":name".
-   function Command_Name (Lines : String) return String is
-      F : constant Natural := Lines'First + 2;
-      L : Natural := F;
+   --  Where the first line of Lines ends (the index of its last character).
+   function First_Line_End (Lines : String) return Natural is
+      L : Natural := Lines'First - 1;
    begin
-      if Lines'Length < 4 or else Lines (Lines'First .. Lines'First + 2) /= "> :" then
-         return "";
-      end if;
-      while L + 1 <= Lines'Last and then Lines (L + 1) not in ' ' | ASCII.LF | ASCII.CR loop
+      while L + 1 <= Lines'Last and then Lines (L + 1) not in ASCII.LF | ASCII.CR loop
          L := L + 1;
       end loop;
-      return Lines (F .. L);
-   end Command_Name;
+      return L;
+   end First_Line_End;
+
+   --  The command a block shows, from its first line "> :name ...": ":name ...".
+   function Command_Name (Lines : String) return String is
+     (if Lines'Length >= 4 and then Lines (Lines'First .. Lines'First + 2) = "> :"
+      then Lines (Lines'First + 2 .. First_Line_End (Lines)) else "");
 
    procedure Add_Code (Stamp, Lines : String) is
+      Name      : constant String := Command_Name (Lines);
+      --  The command is the heading; the block holds only what it printed.
+      Shown     : constant String :=
+        (if Name = "" then Lines
+         elsif First_Line_End (Lines) + 1 < Lines'Last then Lines (First_Line_End (Lines) + 2 .. Lines'Last)
+         else "");
       Longest, Run : Natural := 0;
       Body_Text    : Unbounded_String;
-      Name         : constant String := Command_Name (Lines);
    begin
       if Lines'Length = 0 or else Ended then
          return;
       end if;
       In_Notes := False;
-      for C of Lines loop
+      for C of Shown loop
          if C = '`' then
             Run := Run + 1;
             Longest := Natural'Max (Longest, Run);
@@ -261,13 +271,19 @@ package body Transcript_Markdown is
             Append (Body_Text, C);
          end if;
       end loop;
-      declare
-         Fence : constant String (1 .. Natural'Max (3, Longest + 1)) := [others => '`'];
-      begin
-         Append (Document, ASCII.LF & "**" & (if Name = "" then "Command" else Escape (Name)) & "**, "
-                 & Escape (Stamp) & ASCII.LF & ASCII.LF
-                 & Fence & "text" & ASCII.LF & Body_Text & ASCII.LF & Fence & ASCII.LF);
-      end;
+      Append (Document, ASCII.LF & "#### "
+              & (if Name = "" then "Command"
+                 elsif (for some C of Name => C = '`') then Escape (Name)
+                 else "`" & Name & "`")   --  as code, unless a backtick in it would end the code
+              & ", "
+              & Escape (Stamp) & ASCII.LF);
+      if Length (Body_Text) > 0 then
+         declare
+            Fence : constant String (1 .. Natural'Max (3, Longest + 1)) := [others => '`'];
+         begin
+            Append (Document, ASCII.LF & Fence & "text" & ASCII.LF & Body_Text & ASCII.LF & Fence & ASCII.LF);
+         end;
+      end if;
       Write;
    end Add_Code;
 

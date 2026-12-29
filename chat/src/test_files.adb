@@ -316,7 +316,8 @@ begin
       function Has (Part : String) return Boolean is (Index (File_Text (Path), Part) > 0);
    begin
       Expect (Escape ("snake_case, A & B > C") = "snake_case, A & B > C", "only what could mean something is escaped");
-      Expect (Escape ("2 * 3 <b> &amp; _x_ [a]") = "2 \* 3 \<b> \&amp; \_x\_ \[a\]", "and that is");
+      Expect (Escape ("2 * 3 = 2*3 <b> &amp; _x_ [a]") = "2 * 3 = 2\*3 \<b> \&amp; \_x\_ \[a\]", "and that is");
+      Expect (Escape ("* no") = "\* no", "a star that starts a line cannot make a list");
       Expect (Escape ("> no") = "\> no" and then Escape ("# no") = "\# no" and then Escape ("1. no") = "1\. no",
               "a line's start cannot open a block");
       Open (Path, "25 December 2026", "11:00");
@@ -324,11 +325,12 @@ begin
       Add ("", "11:00", "second note");
       Expect (Has ("> first note" & LF & ">" & LF & "> second note"), "notes in a row are one quotation");
       Add ("Joey", "11:01", "a line" & LF & "another" & LF & "- one" & LF & "- two" & LF & "after");
-      Expect (Has ("**Joey**, 11:01"), "the speaker is named");
+      Expect (Has ("#### Joey, 11:01"), "the speaker is named, in a heading");
       Expect (Has ("a line\" & LF & "another" & LF & LF & "- one" & LF & "- two" & LF & LF & "after"),
               "lines are kept, and list items are a list");
-      Add_Code ("11:02", "> :why" & LF & "Reply: yes");
-      Expect (Has ("**:why**, 11:02"), "a command is shown by its name");
+      Add_Code ("11:02", "> :why now" & LF & "Reply: yes");
+      Expect (Has ("#### `:why now`, 11:02" & LF & LF & "```text" & LF & "Reply: yes" & LF & "```"),
+              "a command is its heading, and the block holds what it printed");
       Close ("11:03");
       Expect (Has ("*Session ended at 11:03, 1 message.*") and then Messages = 1, "the end says how long it was");
       Add ("Joey", "11:04", "too late");
