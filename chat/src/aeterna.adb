@@ -117,6 +117,8 @@ package body Aeterna is
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_intellectus.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_intellectus_rules.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_ext.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_planets_facts.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_planets.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_math.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_math_ext.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_user.pl");
@@ -1194,9 +1196,15 @@ package body Aeterna is
       Rule : constant String :=
         (if Sum'Length > 0 or else Mine'Length > 0 or else Taste'Length > 0 then ""
          else Answer ("aeterna_rule_reply", [1 => Atom (Input)]));
+      --  The solar system, from the planetary science pack: before the
+      --  kinds, which would call the planets "kinds of planet".
+      Sky : constant String :=
+        (if Sum'Length > 0 or else Mine'Length > 0 or else Taste'Length > 0 or else Rule'Length > 0 then ""
+         else Answer ("aeterna_planets_reply", [1 => Atom (Input)]));
       --  "What types of bears are there?": the kinds it knows.
       Kinds : constant String :=
-        (if Sum'Length > 0 or else Mine'Length > 0 or else Taste'Length > 0 or else Rule'Length > 0 then ""
+        (if Sum'Length > 0 or else Mine'Length > 0 or else Taste'Length > 0 or else Rule'Length > 0
+           or else Sky'Length > 0 then ""
          else Answer ("aeterna_kinds_reply", [1 => Atom (Input)]));
    begin
       pragma Assert (Heard);
@@ -1238,6 +1246,9 @@ package body Aeterna is
       end if;
       if Rule'Length > 0 then
          return Reply_By (By_Rule, Rule, "aeterna_rule_reply/2, aeterna_ext.pl");
+      end if;
+      if Sky'Length > 0 then
+         return Reply_By (By_Knowledge, Sky, "aeterna_planets_reply/2, aeterna_planets.pl");
       end if;
       if Kinds'Length > 0 then
          return Reply_By (By_Knowledge, Kinds, "aeterna_kinds_reply/2, aeterna_ext.pl");

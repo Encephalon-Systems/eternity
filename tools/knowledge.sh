@@ -1,5 +1,6 @@
 #!/bin/sh
-# Regenerate prolog/aeterna_knowledge.pl from Encephalon's zoology pack.
+# Regenerate prolog/aeterna_knowledge.pl from Encephalon's zoology pack, and
+# prolog/aeterna_planets_facts.pl from its planetary science pack.
 #   tools/knowledge.sh            (ENCEPHALON defaults to the checkout beside ada/)
 set -eu
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -11,3 +12,9 @@ cd "$zoo"
 scryer-prolog animals.pl "$here/tools/knowledge_dump.pl" -g dump -g halt > "$out.tmp"
 mv "$out.tmp" "$out"
 echo "$(grep -c '^aeterna_knows' "$out") facts written to $out"
+sky=$ENCEPHALON/crates/lexicon_enkyklios/knowledge/planetary_science
+out=$here/prolog/aeterna_planets_facts.pl
+cd "$sky"
+scryer-prolog main.pl "$here/tools/planets_dump.pl" -g dump -g halt > "$out.tmp"
+mv "$out.tmp" "$out"
+echo "$(grep -c '^aeterna_sky' "$out") facts written to $out"
