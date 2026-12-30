@@ -1,5 +1,5 @@
 #!/bin/sh
-# Talk to Aeterna. INTELLECTUS defaults to Encephalon's Intellectus weights;
+# Talk to Aeterna. INTELLECTUS defaults to Eternity's own Intellectus weights;
 # if they are absent, Aeterna runs without it and the rules answer alone.
 #
 # The safeguards (2026-12-25): it starts in a namespace of its own with no
@@ -8,9 +8,8 @@
 # anywhere. Its voice and files work as before. If the kernel refuses the
 # namespace it still starts, and says at once that it is not walled off.
 here=$(cd "$(dirname "$0")/.." && pwd)
-ENCEPHALON=${ENCEPHALON:-$here/../../../rust/Lexicon-Grammaticae}
 set -- "$here/bin/aeterna_chat" "$here/../prolog" \
-    "${INTELLECTUS:-$ENCEPHALON/experiments/intellectus/intellectus.bin}"
+    "${INTELLECTUS:-$here/../intellectus/intellectus.bin}"
 if [ "$(id -u)" = 0 ]; then
     echo "Aeterna does not run as root." >&2
     exit 1

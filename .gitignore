@@ -17,3 +17,8 @@ voice/*.onnx
 voice/*.onnx.json
 voice/*.part
 voice/MODEL_CARD
+
+# Intellectus's trainer: its build, and the runs (gigabytes of rows and
+# checkpoints). The shipped weights are intellectus/intellectus.bin.
+intellectus/trainer/target/
+intellectus/work/

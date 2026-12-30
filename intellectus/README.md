@@ -18,9 +18,12 @@ words and quotes them as its evidence.
 
 This directory holds its training corpus. The model, v6.1.1 (84.2M
 parameters, 24 layers, d_model 512, a 256-token context, 8-bit weights in
-groups of 64: 87 MB), is trained by Encephalon's `lexi_test`; its weights
-are Encephalon's `experiments/intellectus/intellectus.bin`, run in Ada by
-`chat/` (bit-exact with the Rust). It scores 67.8% exact over every
+groups of 64: 87 MB), is trained by `trainer/` (a Rust package of its own,
+moved here from Encephalon's `lexi_test` on 29 December 2026); its weights
+are `intellectus.bin`, beside this file, run in Ada by `chat/` (bit-exact
+with the trainer's Rust reference). `RESULTS.md` holds every version's
+scores (it was Encephalon's `experiments/intellectus/README.md`); runs write
+into `work/`, which git ignores. It scores 67.8% exact over every
 held-out family (v3: 49.9%) but loses passive and control to
 v3; it ships by the owner's decision (26 December 2026). It is independent of Lexi's Sermo, so nothing here comes from Sermo's data (SODA, Topical-Chat,
 OASST1).
@@ -70,15 +73,15 @@ Nothing Intellectus is trained on lives only on one computer:
 |---|---|---|
 | `data/` | The corpus: every example, train and held-out | 73 MB |
 | `sources/raw/` | The licensed sets exactly as downloaded, so the corpus can be rebuilt even if a host removes them (`cd sources/raw && sha256sum -c ../SHA256SUMS`) | 34 MB |
-| `tokenized/` | What the trainer actually reads, made from `data/` by Encephalon's `lexi_test` example `intellectus_data`: the tokenizer (`vocab.txt`, which the weights depend on), the training and validation rows, and the held-out set, compressed with xz | 12 MB |
+| `tokenized/` | What the trainer actually reads, made from `data/` by `trainer`'s `intellectus_data`: the tokenizer (`vocab.txt`, which the weights depend on), the training and validation rows, and the held-out set, compressed with xz | 12 MB |
 
 `tokenized/` holds v2's data. v3's tokenized data includes BoolQ, which is
 kept off this repository (its licence), so it is rebuilt locally from
 `data/` plus a local BoolQ download.
 
 `tokenized/SHA256SUMS` holds the checksums of the uncompressed files.
-`tokenized/restore.sh` puts them back in Encephalon's
-`crates/lexi_test/data/intellectus/` and checks every one.
+`tokenized/restore.sh` puts them back in `work/`, where the trainer reads
+them, and checks every one.
 
 ## The original part
 

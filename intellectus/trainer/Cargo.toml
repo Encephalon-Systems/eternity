@@ -1,0 +1,31 @@
+# Intellectus's trainer, evaluator and reference: a Rust package of its own,
+# beside Eternity's Ada. Moved from Encephalon's lexi_test on 2026-12-29.
+#
+#   cargo run --release --bin intellectus_data           the training rows
+#   cargo run --release --bin train_intellectus --features gpu
+#   cargo run --release --bin evaluate_intellectus
+#
+# Runs write into ../work/ (ignored by git).
+[package]
+name = "intellectus"
+description = "Intellectus, Eternity's English-comprehension model: training, evaluation and a reference forward pass."
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "GPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "intellectus"
+path = "src/lib.rs"
+
+[dependencies]
+burn = { version = "0.21", default-features = false, features = ["std", "ndarray", "autodiff"] }
+
+[features]
+# Train on the GPU through Burn's Vulkan backend.
+gpu = ["burn/vulkan"]
+
+[profile.release]
+opt-level = 3
+incremental = true

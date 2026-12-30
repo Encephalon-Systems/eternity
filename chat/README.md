@@ -75,7 +75,7 @@ beside Eternity.
 ```sh
 alr build                        # Alire finds ../../discere, ../../fenestra, ../../ada-prolog
 tools/chat.sh                    # talk to Aeterna on a terminal
-tests/intellectus_parity.sh      # needs the Encephalon checkout and cargo
+tests/intellectus_parity.sh      # needs cargo (builds intellectus/trainer)
 bin/test_aeterna ../prolog
 bin/test_saves
 bin/test_damage
@@ -103,7 +103,7 @@ conversations and the questions before erasing, by keyboard or pointer.
 a script and saves pictures (see the top of its source); with
 `SDL_VIDEODRIVER=dummy` that needs no display.
 
-`tools/chat.sh` and `tools/window.sh` pass Encephalon's `experiments/intellectus/intellectus.bin`
+`tools/chat.sh` and `tools/window.sh` pass Eternity's `intellectus/intellectus.bin`
 (or `INTELLECTUS`); without it, Aeterna runs on its rules alone.
 One window writes a conversation at a time (`Save_Locks`): a second window
 starts a new one, knowing what it had been told.
@@ -183,8 +183,8 @@ text itself.
 
 ## Intellectus in Ada
 
-The port is **bit-exact** with Encephalon's Rust
-(`lexi_test::intellectus`): `tests/intellectus_parity.sh` runs both on the
+The port is **bit-exact** with the Rust reference
+(`intellectus/trainer`, the `intellectus` library): `tests/intellectus_parity.sh` runs both on the
 same weights and cases and diffs the prompts, token ids and readings. To get
 there the Ada follows the Rust arithmetic operation for operation
 (summation order, `-ffp-contract=off`), and calls the C library's `expf`,
