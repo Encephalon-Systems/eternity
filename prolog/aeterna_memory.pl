@@ -56,6 +56,9 @@ amem_store(S, R, V, Said) :-
     assertz(aeterna_memory_fact(S, R, V, Said)).
 
 amem_multi(likes). amem_multi(dislikes). amem_multi(has). amem_multi(is_a). amem_multi(also). amem_multi(line).
+% What depends on what (aeterna_depends.pl): several things each.
+amem_multi(R) :- atom(R), aeterna_member(P, ['does:', 'stopped:', 'kept:']), amem_after(P, R, _), !.
+amem_multi(seen). amem_multi(needs). amem_multi(needs_not).
 amem_opposite(likes, dislikes). amem_opposite(dislikes, likes).
 
 % ------------------------------------------------------------ hearing facts
@@ -65,6 +68,11 @@ amem_opposite(likes, dislikes). amem_opposite(dislikes, likes).
 % for "I love rowing.", which a plan answers). Fails when no fact is told.
 aeterna_memory_hear(Input, _) :-
     amem_question(Input), amem_tokens(Input, _, Ws), amq_asked_about(Ws), fail.
+% What depends on what (aeterna_depends.pl, when loaded) reads its own
+% shapes first: "The restaurant stopped serving chili."
+aeterna_memory_hear(Input, Ack) :-
+    \+ amem_question(Input),
+    catch(aeterna_depends_first(Input, Ack), error(existence_error(procedure, _), _), fail), !.
 aeterna_memory_hear(Input, Ack) :-
     \+ amem_question(Input),
     aeterna_sentences(Input, Ss0),
@@ -75,6 +83,11 @@ aeterna_memory_hear(Input, Ack) :-
     ),
     amem_hear_more(More, S, Extra),
     amem_ack_more(Ack0, Extra, Ack), !.
+% Anything else said to do something (aeterna_depends.pl, when loaded):
+% "The restaurant serves chili.", "They stopped serving chili."
+aeterna_memory_hear(Input, Ack) :-
+    \+ amem_question(Input),
+    catch(aeterna_depends_hear(Input, Ack), error(existence_error(procedure, _), _), fail), !.
 
 % "My sister Lena lives in Toronto.": the name beside "my sister" is a
 % fact of its own, so it is heard as "My sister is called Lena. Lena lives
@@ -561,6 +574,8 @@ amem_uncap(A, B) :-
 % aeterna_memory_reply(+Input, -Reply): a question about what the user told
 % it. Fails for any other turn. What was not told is said so.
 aeterna_memory_reply(Input, Reply) :-
+    catch(aeterna_depends_ask_first(Input, Reply), error(existence_error(procedure, _), _), fail), !.
+aeterna_memory_reply(Input, Reply) :-
     amem_tokens(Input, _, Ws0),
     ( aeterna_append(Ws1, [please], Ws0) -> true ; Ws1 = Ws0 ),
     ( Ws1 = [please|Ws2] -> true ; Ws2 = Ws1 ),
@@ -589,7 +604,14 @@ amem_told_of_things(Ss) :-
                  amem_topic_sentence(Subj, V, S0), amem_topic_uncap(Subj, S0, S1), amem_unstopped(S1, S) ), All0),
     findall(S, ( aeterna_memory_fact(Subj, also, A, _), \+ aeterna_memory_fact(Subj, is, _, _),
                  amq_clause(Subj, A, How, S), How = named ), Also),
-    aeterna_append(All0, Also, All),
+    %  What something does or stopped doing (aeterna_depends.pl).
+    findall(S, ( aeterna_memory_fact(D, R, V, Said), amem_after('doer:', D, _),
+                 ( amem_after('does:', R, _) ; amem_after('stopped:', R, _) ),
+                 (   catch(aeterna_depends_listed(D, R, V, S0), error(existence_error(procedure, _), _), fail)
+                 ->  S = S0
+                 ;   amem_uncap(Said, S1), amem_unstopped(S1, S)
+                 ) ), Does),
+    aeterna_append(All0, Also, All1), aeterna_append(All1, Does, All),
     aeterna_length(All, N),
     (   N =< 4 -> Ss = All
     ;   amem_take(4, All, Four), M is N - 4, number_codes(M, Mc), atom_codes(Ma, Mc),

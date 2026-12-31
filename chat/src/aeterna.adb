@@ -123,6 +123,7 @@ package body Aeterna is
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_math_ext.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_user.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_memory.pl");
+      Prolog.Engine.Consult (Prolog_Dir & "/aeterna_depends.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_intent.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_typos.pl");
       Prolog.Engine.Consult (Prolog_Dir & "/aeterna_think.pl");
