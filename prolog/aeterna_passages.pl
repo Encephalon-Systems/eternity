@@ -828,8 +828,8 @@ aps_role_signal(compare, W, R) :- aps_structure_signal(compare, W, R).
 % the region bears the option out: the option's words found there, rare
 % words counting more, the best single sentence counting again with the
 % question's own words (a sentence with none of them is not where the
-% question points), over the square root of the option's length (so a
-% long option is not right for being long).
+% question points), over the option's length to the power 0.75 (so a
+% long option is not right for being long, nor a short one for being short).
 aps_overlap([], _, _, _, 0) :- !.
 aps_overlap(OW, SC, Region, Counts, S) :-
     aps_cover(OW, Region, Counts, Cover),
@@ -842,7 +842,7 @@ aps_overlap(OW, SC, Region, Counts, S) :-
     aps_local(OW, SC, Region, Counts, Local),
     aps_local_weight(LW),
     aeterna_length(OW, N),
-    S is (Cover + Best + LW * Local) / sqrt(N).
+    S is (Cover + Best + LW * Local) / N ** 0.75.
 
 % How much of the option one stretch of three sentences bears out. An
 % answer says again what one place in the passage says; a wrong option is
