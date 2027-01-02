@@ -1,0 +1,38 @@
+title: The Shared Garden
+kind: story
+1: Priya and her neighbor, Mr. Lund, shared a garden behind their building. Mr. Lund grew tomatoes, and Priya grew beans and sunflowers.
+2: In July, rabbits began eating the beans. Priya wanted to build a fence, but she did not have any wire. Mr. Lund had a roll of wire in his shed, and he gave it to her.
+3: Together they built the fence in one afternoon. Priya held the posts while Mr. Lund hammered them into the ground.
+4: The rabbits stayed out after that. In August, Priya brought Mr. Lund a basket of beans to thank him. He laughed and said he would trade her tomatoes for them.
+
+question: 1 RL.5.1
+Why did Priya need help to build the fence?
+A: Mr. Lund did not have any wire in his shed.
+B: She lacked the material for it.
+C: The rabbits gave the wire to Mr. Lund.
+D: Priya had a roll of wire, but Mr. Lund did not.
+answer: B
+
+question: 2 RL.5.1
+What did Mr. Lund give Priya?
+A: material for the fence
+B: Priya gave a roll of wire to Mr. Lund.
+C: The shed gave him a roll of wire.
+D: Mr. Lund did not give her anything.
+answer: A
+
+question: 3 RL.5.3
+How did Priya and Mr. Lund build the fence?
+A: Mr. Lund held the posts while Priya hammered them into the ground.
+B: Priya hammered the posts while Mr. Lund held them.
+C: She kept each post steady, and he drove it in.
+D: The rabbits held the posts while Priya hammered them.
+answer: C
+
+question: 4 RL.5.1
+What did Priya do in August?
+A: Mr. Lund brought Priya a basket of beans to thank her.
+B: She did not bring Mr. Lund any beans.
+C: The rabbits brought a basket of beans.
+D: She gave her neighbor some of her crop as a thank-you.
+answer: D

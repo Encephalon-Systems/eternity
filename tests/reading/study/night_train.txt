@@ -1,0 +1,46 @@
+title: Night Train
+kind: poem
+1: The night train hums along the hill, / a string of windows, gold and still, / and every window holds a face / that's going to a different place.
+2: A sleeping baby, coat for bed; / a man with papers on his knee; / a girl who's reading, far ahead, / the ending of a mystery.
+3: I watch them from my window here / and wonder where each one will go, / and if, when they are far from here, / they wonder who is watching, too.
+4: The train goes by. The hill is dark. / The humming fades into the trees. / But somewhere, like a traveling spark, / my wondering goes on with these.
+
+question: 1 RL.5.2
+What is the poem mostly about?
+A: a speaker who wants to ride a train to a new city
+B: a speaker who imagines the lives of strangers passing by
+C: a girl who finishes reading a mystery on a train
+D: a train that breaks down on a dark hill
+answer: B
+
+question: 2 RL.5.4
+In stanza 1, what does the phrase "a string of windows" describe?
+A: the lit windows of the train in a long line
+B: the speaker's window at home
+C: curtains tied with string
+D: a necklace the speaker is wearing
+answer: A
+
+question: 3 RL.5.5
+How does stanza 2 add to the poem?
+A: It explains why the train is late.
+B: It describes the hill the train climbs.
+C: It gives examples of the people the speaker sees.
+D: It tells where the speaker lives.
+answer: C
+
+question: 4 RL.5.3
+How does the speaker feel while watching the train?
+A: curious
+B: frightened
+C: bored
+D: angry
+answer: A
+
+question: 5 RL.5.4
+What does the speaker mean in stanza 4 by "my wondering goes on with these"?
+A: The speaker will travel on the train tomorrow.
+B: The speaker keeps thinking about the travelers after the train is gone.
+C: The speaker forgets about the train right away.
+D: The speaker follows the train into the trees.
+answer: B

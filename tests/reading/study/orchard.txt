@@ -1,0 +1,73 @@
+title: The Last Apple Tree
+kind: story
+1: Every autumn, Grandpa Eli climbed the ladder into the old apple tree behind the farmhouse. The tree was older than the house, older than Grandpa, and most of its branches were bare and gray. Only one branch, high on the south side, still gave fruit.
+2: "Why don't you cut it down?" Nora asked the first fall she stayed with him. "You could plant a new one. It would grow more apples."
+3: Grandpa laughed and handed her a basket. "A new tree would take ten years to give me a single apple," he said. "This one gives me twelve apples every year, and I know every one of them."
+4: Nora thought twelve apples was a silly number to be proud of. At home her family bought apples by the bag, and no one knew anything about them.
+5: That afternoon they picked all twelve. Grandpa set them in a row on the porch rail and told her about each one: the apple that had survived a hailstorm, the apple a crow had pecked and then left alone, the apple that grew so close to the trunk that he had to reach around it with both arms. By the end, Nora could tell them apart with her eyes closed, just by their shapes.
+6: They baked two of the apples into a small, lopsided pie. It was the best pie Nora had ever tasted, though she could not have said whether it was the apples or the story.
+7: In the spring, Grandpa mailed Nora a package. Inside was a twig wrapped in a wet paper towel and a note in his careful handwriting: "A cutting from the south branch. Plant it where you can see it from your window. In ten years, you will know every apple by name."
+
+question: 1 RL.5.3
+Why does Grandpa Eli keep the old apple tree?
+A: He does not have the tools to cut it down.
+B: He values the few apples it gives and knows each one well.
+C: He plans to sell its apples at the market.
+D: He believes it will grow many more apples soon.
+answer: B
+
+question: 2 RL.5.3
+How does Nora feel about the twelve apples at first?
+A: She thinks they are not worth being proud of.
+B: She is worried there will not be enough for a pie.
+C: She is excited to help pick them.
+D: She is afraid of climbing the ladder to reach them.
+answer: A
+
+question: 3 RL.5.4
+In paragraph 5, what does the phrase "tell them apart" mean?
+A: talk about them
+B: know which one is which
+C: separate them into baskets
+D: share them with others
+answer: B
+
+question: 4a RL.5.3
+How does Nora change during the story?
+A: She learns to climb trees without help.
+B: She decides she likes store-bought apples better.
+C: She comes to care about the apples the way Grandpa does.
+D: She stops visiting Grandpa after the first fall.
+answer: C
+
+question: 4b RL.5.1
+Which detail from the story best supports the answer to Part A?
+A: "At home her family bought apples by the bag, and no one knew anything about them."
+B: "By the end, Nora could tell them apart with her eyes closed, just by their shapes."
+C: "Grandpa laughed and handed her a basket."
+D: "The tree was older than the house, older than Grandpa, and most of its branches were bare and gray."
+answer: B
+
+question: 5 RL.5.2
+Which sentence best states a theme of the story?
+A: Hard work always leads to great rewards.
+B: It is better to buy food than to grow it.
+C: Something small can matter a great deal when you know it well.
+D: Old things should be replaced with new ones.
+answer: C
+
+question: 6 RL.5.1
+What does Grandpa send Nora in the spring?
+A: a jar of apple pie filling
+B: a photograph of the tree
+C: a basket of twelve apples
+D: a piece of the tree she can grow
+answer: D
+
+question: 7 RL.5.5
+Why does the author include the note at the end of the story?
+A: to show that Grandpa hopes Nora will come to love a tree of her own
+B: to explain how to bake an apple pie
+C: to show that Grandpa is angry that Nora wanted to cut the tree down
+D: to describe what happened during the hailstorm
+answer: A

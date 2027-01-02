@@ -1,0 +1,38 @@
+title: The Town That Moved Its Bridge
+kind: article
+1: The town of Elm Fork was built beside a narrow river. For a hundred years, a wooden bridge connected the two halves of the town.
+2: In the spring of one wet year, the river flooded. The water did not destroy the bridge, but it damaged the road that led to it. The town could not use the bridge until the road was repaired.
+3: The town council asked engineers for advice. The engineers did not recommend a new wooden bridge. They recommended a steel bridge farther upstream, where the banks were higher and the road would stay dry.
+4: The council agreed, and the new bridge opened two years later. The old wooden bridge was not torn down. Today people walk across it to reach a park.
+
+question: 1 RI.5.1
+What did the flood damage?
+A: The water did destroy the wooden bridge.
+B: the way to the crossing
+C: The bridge damaged the road that led to it.
+D: The road damaged the wooden bridge.
+answer: B
+
+question: 2 RI.5.1
+What did the engineers recommend?
+A: The engineers did recommend a new wooden bridge.
+B: The council recommended a steel bridge, and the engineers did not.
+C: a metal crossing in a higher spot
+D: The road recommended a steel bridge farther upstream.
+answer: C
+
+question: 3 RI.5.3
+What happened to the old wooden bridge?
+A: The old wooden bridge was torn down.
+B: The new bridge tore down the old wooden bridge.
+C: The river did destroy the old wooden bridge.
+D: It still stands, and walkers use it to get to a park.
+answer: D
+
+question: 4 RI.5.1
+Who asked the engineers for advice?
+A: the leaders of the town
+B: The engineers asked the town council for advice.
+C: The town council did not ask anyone for advice.
+D: The river asked the engineers for advice.
+answer: A

@@ -1,0 +1,38 @@
+title: Lena's Kite
+kind: story
+1: Lena built a kite from paper and thin sticks. Her brother Sam said it would never fly, because the paper was too heavy.
+2: On Saturday the wind was strong. Lena ran across the field, and the kite rose above the trees. Sam stopped laughing and stared.
+3: Then the string broke. The kite drifted over the fence and landed in Mrs. Kim's yard. Mrs. Kim found it by her roses and returned it to Lena that afternoon.
+4: That night Sam helped Lena tie a stronger string to the kite. He admitted that he had been wrong.
+
+question: 1 RL.5.1
+What did Sam say about the kite at first?
+A: Lena said it would never fly, because the paper was too heavy.
+B: He doubted it could get off the ground.
+C: Sam said the paper would fly, and the kite was too heavy.
+D: He said it would fly above the trees.
+answer: B
+
+question: 2 RL.5.1
+What happened after the string broke?
+A: It came down on a neighbor's property.
+B: Lena drifted over the fence and landed in Mrs. Kim's yard.
+C: The kite did not drift over the fence.
+D: Mrs. Kim's yard landed on the kite.
+answer: A
+
+question: 3 RL.5.1
+Who returned the kite to Lena?
+A: Lena returned the kite to Mrs. Kim that afternoon.
+B: the woman who lived next door
+C: Sam found it by her roses and returned it.
+D: The roses returned the kite to Lena.
+answer: B
+
+question: 4 RL.5.3
+How did Sam change by the end of the story?
+A: Lena admitted that she had been wrong.
+B: He did not admit that he had been wrong.
+C: He changed his mind and lent a hand.
+D: Lena helped Sam tie a stronger string to the kite.
+answer: C

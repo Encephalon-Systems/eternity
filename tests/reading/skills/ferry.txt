@@ -1,0 +1,41 @@
+# Skill set: the right answer says what the passage says in OTHER words;
+# every wrong option reuses the passage's own words with the roles
+# swapped, the doer changed or the sense negated.
+title: The Night Ferry
+kind: story
+1: Tomas worked on the ferry that crossed the wide river every evening. His job was to tie the ropes when the boat reached the dock. The captain, Mrs. Ortiz, steered the boat and watched the sky.
+2: One evening a storm came up quickly. The wind pushed the ferry away from the dock, and a rope slipped into the water. Tomas did not panic. He grabbed the loose rope and pulled it back onto the deck.
+3: Mrs. Ortiz turned the wheel hard. A passenger, an old man with a cane, lost his balance, and Tomas caught him before he fell. The old man thanked Tomas twice.
+4: When the ferry finally reached the dock, Mrs. Ortiz did not scold anyone. Instead she praised Tomas in front of the crew. Tomas smiled, but he did not say a word.
+
+question: 1 RL.5.1
+What did Tomas do when the rope slipped into the water?
+A: The rope pulled Tomas back onto the deck.
+B: He seized it and hauled it out of the river.
+C: He did panic, and the rope slipped into the water.
+D: Mrs. Ortiz grabbed the loose rope and pulled it back onto the deck.
+answer: B
+
+question: 2 RL.5.1
+What happened to the old man with the cane?
+A: He caught Tomas before Tomas fell.
+B: He turned the wheel hard and thanked Tomas.
+C: He nearly fell, but the boy stopped him from falling.
+D: The old man caught Mrs. Ortiz with his cane.
+answer: C
+
+question: 3 RL.5.3
+How did Mrs. Ortiz respond when the ferry reached the dock?
+A: She did scold the crew in front of Tomas.
+B: She told everyone Tomas had done well.
+C: Tomas praised Mrs. Ortiz in front of the crew.
+D: She did not praise anyone.
+answer: B
+
+question: 4 RL.5.1
+Who steered the ferry?
+A: Tomas steered the boat and watched the sky.
+B: The old man with the cane steered the boat.
+C: The wind steered the boat away from the dock.
+D: the captain
+answer: D

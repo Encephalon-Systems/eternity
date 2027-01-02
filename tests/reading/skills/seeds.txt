@@ -1,0 +1,39 @@
+title: How Seeds Travel
+kind: article
+1: A plant cannot walk, but its seeds can still travel far from it. Seeds that land right under the parent plant must compete with it for sunlight and water, so plants have found many ways to send their seeds away.
+2: Some seeds ride the wind. A dandelion seed has a tiny tuft of fluff that works like a parachute. The wind carries the seed across fields, sometimes for miles.
+3: Other seeds travel inside animals. Birds eat bright berries, and the seeds pass through the birds unharmed. Later the birds drop the seeds far from the bush where they ate.
+4: Burrs take a different ride. Their hooks catch on the fur of passing animals, and the animals carry the burrs until they fall off. The idea for a kind of fastener came from a man who studied the burrs stuck to his dog.
+5: Water moves seeds too. A coconut floats, so the ocean can carry it to a distant beach, where it may grow into a new tree.
+
+question: 1 RI.5.1
+According to paragraph 3, how do birds help seeds travel?
+A: The seeds carry the birds far from the bush where they ate.
+B: Seeds eaten in fruit are left behind somewhere new.
+C: Birds drop bright berries on the parent plant.
+D: The seeds do not pass through the birds unharmed.
+answer: B
+
+question: 2 RI.5.1
+Why do plants send their seeds away?
+A: Young plants growing close to the parent would fight it for what they need.
+B: The parent plant must compete with the wind for sunlight and water.
+C: Seeds that land right under the parent plant get more sunlight and water.
+D: A plant can walk, so its seeds travel far from it.
+answer: A
+
+question: 3 RI.5.1
+What carries a dandelion seed across fields?
+A: The fluff carries the wind across fields.
+B: The seed carries the parachute for miles.
+C: moving air
+D: a dandelion seed carries the wind
+answer: C
+
+question: 4 RI.5.3
+How do burrs travel?
+A: The burrs carry the animals until they fall off.
+B: Animals catch the burrs on the hooks of passing fur.
+C: They cling to passing creatures and drop off later.
+D: The burrs did not catch on the fur of the dog.
+answer: C

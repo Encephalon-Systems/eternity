@@ -1,0 +1,72 @@
+title: The Salt Roads
+kind: article
+1: Today salt sits on almost every kitchen table, and a large bag of it costs very little. For most of human history, though, salt was so valuable that people fought over it, taxed it, and built roads just to carry it.
+2: People and animals need salt to live. Early hunters got much of the salt they needed from the meat they ate. When people began to farm, their diet changed. Grains and vegetables contain little salt, so farming communities had to find salt somewhere else.
+3: Salt also kept food from spoiling. Before refrigerators, a family that wanted to eat meat or fish in winter had to preserve it in the fall. Packing food in salt dried it out, and the germs that rot food cannot grow without water. A town with plenty of salt could store food for hard times. A town without it could go hungry.
+4: Because salt was found only in certain places, such as dry lake beds, seashores, and underground mines, it had to be moved long distances. Traders loaded it onto camels, mules, and boats. Some of the routes they used became so well traveled that towns grew up along them. In parts of Europe, roads that were first cut to carry salt are still used by cars and trucks today.
+5: Rulers quickly saw that they could collect money from salt. Many governments taxed it heavily, and some made it a crime to sell salt without permission. These taxes were so unpopular that they sometimes led to protests and even revolutions.
+6: Things changed in the 1800s, when new methods made it much easier to dig and pump salt from the ground. As salt became cheap, the old salt roads lost their purpose, and salt became what it is for most people now: something so common that it is hardly noticed.
+
+question: 1 RI.5.2
+What is the main idea of the article?
+A: Salt is found in dry lake beds, seashores, and mines.
+B: Salt was once very important and valuable, though today it is cheap.
+C: Salt taxes led to many revolutions.
+D: Farmers need more salt than hunters do.
+answer: B
+
+question: 2 RI.5.3
+According to paragraph 2, why did farming communities need to find salt?
+A: Their food did not give them enough of it.
+B: Their animals would not eat grain.
+C: They wanted to trade it for meat.
+D: They used it to help their crops grow.
+answer: A
+
+question: 3 RI.5.3
+How did salt help people survive the winter?
+A: It kept their homes warm.
+B: It melted ice on the roads.
+C: It let them keep food from going bad.
+D: It made their animals grow faster.
+answer: C
+
+question: 4 RI.5.4
+In paragraph 3, what does the word "preserve" mean?
+A: cook quickly
+B: share with others
+C: keep from spoiling
+D: cut into pieces
+answer: C
+
+question: 5 RI.5.5
+How is paragraph 4 mainly organized?
+A: It compares salt with other kinds of food.
+B: It explains a cause and the effects that followed from it.
+C: It lists the steps for making salt.
+D: It tells a story about one salt trader.
+answer: B
+
+question: 6a RI.5.8
+What point does the author make in paragraph 5?
+A: Salt was easy to find in most places.
+B: Governments used salt to raise money, which angered people.
+C: Salt was used to pay soldiers.
+D: Traders refused to carry salt without permission.
+answer: B
+
+question: 6b RI.5.8
+Which detail from the article best supports the answer to Part A?
+A: "Traders loaded it onto camels, mules, and boats."
+B: "These taxes were so unpopular that they sometimes led to protests and even revolutions."
+C: "Packing food in salt dried it out."
+D: "Salt also kept food from spoiling."
+answer: B
+
+question: 7 RI.5.1
+What caused the old salt roads to lose their purpose?
+A: Cars and trucks replaced camels and mules.
+B: People stopped eating salt.
+C: Salt became cheap and easy to get.
+D: Governments closed the roads.
+answer: C

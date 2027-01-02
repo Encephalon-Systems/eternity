@@ -1,0 +1,50 @@
+title: A Letter to the Town Council
+kind: letter
+1: Dear Members of the Town Council,
+2: My name is Dana Reyes, and I am in fifth grade at Hillside School. I am writing to ask you to keep the public library open on Saturdays.
+3: I heard that the council may close the library on weekends to save money. I understand that the town has to be careful with its budget. However, I believe closing on Saturdays would hurt many people.
+4: During the week, most kids are in school until three o'clock, and many parents work until evening. Saturday is the only day some families can visit together. My younger brother learned to read at the Saturday story hour, and my mother uses the library computers on Saturdays because we do not have one at home.
+5: The library is also a safe, quiet place to do homework. Last year our class did a research project on local history, and the library had old newspapers and maps that we could not find anywhere else.
+6: If the library must save money, perhaps it could close on a weekday morning instead, when fewer people visit. Volunteers from our school could also help shelve books so the staff has more time.
+7: Thank you for reading my letter. I hope you will keep the library's doors open for everyone on Saturdays.
+8: Sincerely, / Dana Reyes
+
+question: 1 RI.5.8
+What is Dana's main purpose for writing the letter?
+A: to thank the council for building the library
+B: to explain how her class did a history project
+C: to persuade the council not to close the library on Saturdays
+D: to ask for a job at the library
+answer: C
+
+question: 2 RI.5.8
+Which reason does Dana give to support her opinion?
+A: The library has the newest books in town.
+B: Saturday is the only day some families are able to visit.
+C: The library costs the town very little money.
+D: Her teacher asked her to write to the council.
+answer: B
+
+question: 3 RI.5.6
+How does Dana show that she understands the council's point of view?
+A: She says the town has to be careful with its budget.
+B: She says the library is a quiet place to study.
+C: She describes her brother's story hour.
+D: She signs her name at the end.
+answer: A
+
+question: 4 RI.5.3
+What solution does Dana suggest in paragraph 6?
+A: charging families to use the computers
+B: opening the library only on Saturdays
+C: closing a weekday morning and having volunteers help
+D: moving the library into Hillside School
+answer: C
+
+question: 5 RI.5.1
+According to the letter, why does Dana's mother use the library on Saturdays?
+A: She works at the library.
+B: She reads at the story hour.
+C: Her family does not have a computer at home.
+D: She does research on local history.
+answer: C

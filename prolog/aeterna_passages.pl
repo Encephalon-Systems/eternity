@@ -98,6 +98,7 @@ aps_scored(Passages, Stem, Options, Earlier, Kind, Scored) :-
     ;   Earlier == none, aps_view_question(SRaw) -> Kind = view
     ;   Earlier == none, aps_quoted_phrase(Stem, P), aps_phrase_meaning(P, M) -> Kind = phrase(M)
     ;   Earlier == none, aps_theme_question(SRaw) -> aps_ending(Chosen, End), Kind = theme(End)
+    ;   Earlier == none, aps_gist_question(SRaw), aps_paragraph_words(Chosen, PWs) -> Kind = gist(PWs)
     ;   aps_kind(SRaw, Stem, Earlier, Kind)
     ),
     aps_drop_titles(Passages, SRaw, SNoTitle0),
@@ -109,6 +110,7 @@ aps_scored(Passages, Stem, Options, Earlier, Kind, Scored) :-
     retractall(aps_named_t(_)), assertz(aps_named_t(Named)),
     aps_raw_words(Chosen, SRaw, Raw),
     retractall(aps_raw_t(_)), assertz(aps_raw_t(Raw)),
+    aps_order_setup(Chosen, SRaw),
     findall(S-L,
             ( aeterna_member(L-T0, Options),
               aps_option_text(T0, Chosen, T),
@@ -454,6 +456,32 @@ aps_trouble_word(W) :-
 % meaning of its words (their definitions, at a lower weight) as well as
 % the words themselves, and the story's last quarter counts again.
 
+% "What is the main idea of the article?", "mostly about", "best
+% summarizes": the whole passage, when the question
+% names no paragraph of it.
+aps_gist_question(T) :-
+    aps_paragraph_numbers(T, []),
+    (   aps_sublist([main, idea], T) ; aps_sublist([central, idea], T)
+    ;   aps_sublist([mostly, about], T) ; aps_sublist([mainly, about], T)
+    ;   aeterna_memberchk(summarizes, T) ; aeterna_memberchk(summary, T)
+    ), !.
+
+% The words of each numbered paragraph of the passages read (the
+% introduction, paragraph 0, is not the passage's own), normalized.
+aps_paragraph_words(Chosen, PWs) :-
+    findall(NWs, ( aeterna_member(_-Ps, Chosen), aeterna_member(N-Tx, Ps), N > 0,
+                   aps_lower_tokens(Tx, W0), aps_content(W0, W1), aps_norms(W1, NWs) ), PWs),
+    aeterna_length(PWs, K), K >= 3.
+
+% Words in half the paragraphs or more: what the passage is about, named
+% by every option alike.
+aps_topic_words(PWs, Topic) :-
+    aeterna_length(PWs, NP),
+    findall(W, ( aeterna_member(P, PWs), aeterna_member(W, P) ), All0), aps_dedup(All0, All),
+    findall(W, ( aeterna_member(W, All),
+                 findall(x, ( aeterna_member(P, PWs), aeterna_memberchk(W, P) ), Xs), aeterna_length(Xs, K),
+                 2 * K >= NP ), Topic).
+
 aps_theme_question(T) :- aeterna_member(W, T), aeterna_memberchk(W, [theme, lesson, moral, message]), !.
 % "With which statement would the author most likely agree?": the author's
 % own view, which an article says where it ends, as a story its theme.
@@ -580,6 +608,34 @@ aps_num(A, N) :- atom(A), atom_codes(A, Cs), Cs = [C|_], C >= 0'0, C =< 0'9, cat
 % ------------------------------------------------------------ scoring
 
 % aps_score(+Kind, +OptionText, +StemContent, +Region, +Counts, -Score)
+% What a whole passage is about ("the main idea", "mostly about"): what it
+% says throughout, not in one place. An option is
+% read against every paragraph; its spread is the share of paragraphs
+% holding its words (or synonyms), leaving out the passage's topic words
+% (in half its paragraphs or more: every option names them). A detail is
+% in one paragraph; the main idea is in many.
+aps_score(gist(PWs), T, SC, Region, Counts, S) :- !,
+    aps_lower_tokens(T, OW0), aps_content(OW0, OW),
+    aps_overlap(OW, SC, Region, Counts, A),
+    aps_topic_words(PWs, Topic),
+    findall(W, ( aeterna_member(W, OW), aps_norm(W, N), \+ aeterna_memberchk(N, Topic) ), OWn),
+    aeterna_length(PWs, NP),
+    (   OWn == [] -> Spread = 0
+    ;   findall(x, ( aeterna_member(P, PWs), aps_gist_hit(OWn, P) ), Hits),
+        aeterna_length(Hits, H), Spread is H / max(1, NP)
+    ),
+    aps_gist_weight(GW),
+    S is 0.3 * A + GW * Spread.
+aps_gist_weight(4.0).
+
+% A paragraph holds one of the words itself or a synonym of it: no looser
+% match, or every option would seem to be everywhere.
+aps_gist_hit(OWn, P) :-
+    aeterna_member(W, OWn), aps_norm(W, N),
+    (   aeterna_memberchk(N, P)
+    ;   aps_synonym(W, Y), aps_norm(Y, YN), aeterna_memberchk(YN, P)
+    ), !.
+
 aps_score(theme(End), T, SC, Region, Counts, S) :- !,
     aps_lower_tokens(T, OW0), aps_content(OW0, OW),
     aps_overlap(OW, SC, Region, Counts, A),
@@ -642,7 +698,53 @@ aps_score(overlap, T0, SC, Region, Counts, S) :-
     aps_overlap(OW, SC, Region, Counts, S0),
     ( aps_named_t(Named), Named = [_|_] -> aps_role_bonus(OW0, Named, R) ; R = 0 ),
     ( aps_raw_t(Raw) -> aps_extreme_cost(OW0, Raw, X) ; X = 0 ),
-    S is S0 + R - X.
+    aps_order_bonus(OW, Ob),
+    S is S0 + R - X + Ob.
+
+% Time order. "How did she first learn", "at first", "in the beginning"
+% ask about the start of a passage; "finally", "in the end", "at last"
+% about its end. An option whose words are found in that part, rather than
+% elsewhere, is about the time asked of.
+aps_order_bonus(_, 0) :- aps_off(order), !.
+aps_order_bonus(OW, B) :-
+    aps_order_t(PWs, Focus), !,
+    findall(In, ( aeterna_member(W, OW), aps_nth(I, PWs, P), aps_gist_hit([W], P),
+                  ( aeterna_memberchk(I, Focus) -> In = 1 ; In = 0 ) ), Hits),
+    aeterna_length(Hits, K),
+    (   K =:= 0 -> B = 0
+    ;   aps_sum(Hits, KI), aps_order_weight(OWt), B is OWt * (KI / K - 0.5)
+    ).
+aps_order_bonus(_, 0).
+aps_order_weight(1.5).
+
+aps_nth(I, L, X) :- aps_nth_(L, 1, I, X).
+aps_nth_([X|_], I, I, X).
+aps_nth_([_|R], I0, I, X) :- I1 is I0 + 1, aps_nth_(R, I1, I, X).
+
+aps_order_question(T, start) :-
+    aps_paragraph_numbers(T, []),
+    (   aps_sublist([first], T), \+ aps_sublist([first, paragraph], T), \+ aps_sublist([first, sentence], T),
+        \+ aps_sublist([first, stanza], T), \+ aps_sublist([first, section], T)
+    ;   aps_sublist([in, the, beginning], T) ; aps_sublist([at, the, beginning], T)
+    ), !.
+aps_order_question(T, end) :-
+    aps_paragraph_numbers(T, []),
+    (   aeterna_memberchk(finally, T) ; aps_sublist([in, the, end], T) ; aps_sublist([at, the, end], T)
+    ;   aps_sublist([at, last], T)
+    ), !.
+
+:- dynamic(aps_order_t/2).
+aps_order_setup(Chosen, SRaw) :-
+    retractall(aps_order_t(_, _)),
+    (   aps_order_question(SRaw, Which), aps_paragraph_words(Chosen, PWs)
+    ->  aeterna_length(PWs, N), Third is max(1, N // 3),
+        (   Which == start -> findall(I, between(1, Third, I), Focus)
+        ;   From is N - Third + 1, findall(I, between(From, N, I), Focus)
+        ),
+        assertz(aps_order_t(PWs, Focus))
+    ;   true
+    ).
+
 
 % "Very complex", "better than people", "always", "only": a strong word the
 % passage does not use itself is a claim beyond it (what a reader is taught
@@ -809,7 +911,7 @@ aps_irregular_meets(W, N, SN, X) :-
 % aps_root(+Norm, -Root): a word's family, two steps down: a suffix that
 % makes a quality or a thing goes, the rest is stemmed, and an irregular
 % verb is its base. "meaningful" is meaning, mean; "meant" is mean.
-aps_root(N, R) :-
+aps_root_calc(N, R) :-
     (   aeterna_member(Suf, [fulness, fulnes, ful, ness, nes, ous, al, en, ic, ish]),
         atom_concat(St, Suf, N), atom_length(St, L), L >= 3 -> true
     ;   St = N
@@ -957,15 +1059,15 @@ aps_load_synonyms :-
 
 % aps_base(+Word, -Base): the dictionary's headword for an inflected form:
 % painted -> paint, bridges -> bridge, hoped -> hope, digging -> dig.
-aps_base(W, W) :- aeterna_entry(W, _), !.
-aps_base(W, B) :-
+aps_base_calc(W, W) :- aeterna_entry(W, _), !.
+aps_base_calc(W, B) :-
     aps_inflection(Suf, Add), atom_concat(Stem, Suf, W), atom_length(Stem, L), L >= 2,
     atom_concat(Stem, Add, B), aeterna_entry(B, _), !.
-aps_base(W, B) :-
+aps_base_calc(W, B) :-
     aeterna_member(Suf, [ed, ing, er, est]), atom_concat(Stem, Suf, W),
     atom_codes(Stem, Cs), aeterna_append(S1, [C, C], Cs), aeterna_append(S1, [C], BC),
     atom_codes(B, BC), aeterna_entry(B, _), !.
-aps_base(W, W).
+aps_base_calc(W, W).
 
 % -s before -es: "hopes" is hope, "boxes" box ("boxe" is no word).
 aps_inflection(ies, y). aps_inflection(s, ''). aps_inflection(es, '').
@@ -1055,7 +1157,7 @@ aps_test_word(W) :- aeterna_memberchk(W,
 % is communicat, so when -ed or -ing was cut and the stem is no word but
 % the stem and e is, it is that ("communicate", "faced" face); "stopped" is
 % stopp, so a doubled last letter is single again when that is the word.
-aps_norm(W, N) :-
+aps_norm_calc(W, N) :-
     ag_norm(W, N0),
     (   N0 \== W, ( atom_concat(_, ed, W) ; atom_concat(_, ing, W) ), \+ aeterna_entry(N0, _)
     ->  (   atom_concat(N0, e, NE), aeterna_entry(NE, _) -> N = NE
@@ -1115,6 +1217,30 @@ aps_take(_, R, N, N, R).
 
 % The weight of a word: log(1 + 1/count); a word the passages lack, as if
 % it were there once.
+% The normal form, dictionary base and word family of a word depend on the
+% word and the dictionary only, and the matcher asks for them for every word
+% of every sentence again and again: each is worked out once and kept.
+:- dynamic(aps_norm_t/2).
+:- dynamic(aps_base_t/2).
+:- dynamic(aps_root_t/2).
+aps_norm(W, N) :-
+    (   atom(W)
+    ->  ( aps_norm_t(W, N0) -> true ; aps_norm_calc(W, N0), assertz(aps_norm_t(W, N0)) ), N = N0
+    ;   aps_norm_calc(W, N)
+    ).
+aps_base(W, B) :-
+    (   atom(W)
+    ->  ( aps_base_t(W, B0) -> true ; ( aps_base_calc(W, B1) -> B0 = B1 ; B0 = '$none' ), assertz(aps_base_t(W, B0)) ),
+        B0 \== '$none', B = B0
+    ;   aps_base_calc(W, B)
+    ).
+aps_root(W, R) :-
+    (   atom(W)
+    ->  ( aps_root_t(W, R0) -> true ; ( aps_root_calc(W, R1) -> R0 = R1 ; R0 = '$none' ), assertz(aps_root_t(W, R0)) ),
+        R0 \== '$none', R = R0
+    ;   aps_root_calc(W, R)
+    ).
+
 aps_ic(N, Counts, I) :- ( aeterna_memberchk(N-C, Counts) -> true ; C = 1 ), I is log(1 + 1 / C).
 
 % ------------------------------------------------------------ lists
@@ -1227,8 +1353,19 @@ aeterna_passage_rank_read(Passages, Stem, Options, Earlier, Reading, Letters) :-
     aps_number_each(Scored, 0, Keyed), keysort(Keyed, Sorted),
     findall(L, aeterna_member(_-L, Sorted), Letters).
 
+% The ranking and the choice of one question are asked for one after the
+% other with the same arguments: the last scoring is kept, so the question
+% is read once. Only an identical question finds it.
+:- dynamic(aps_last_scored_t/3).
+aps_scored_once(Passages, Stem, Options, Earlier, Kind, Scored) :-
+    Key = k(Passages, Stem, Options, Earlier),
+    (   aps_last_scored_t(K, Kind0, Scored0), K == Key -> Kind = Kind0, Scored = Scored0
+    ;   aps_scored(Passages, Stem, Options, Earlier, Kind, Scored),
+        retractall(aps_last_scored_t(_, _, _)), assertz(aps_last_scored_t(Key, Kind, Scored))
+    ).
+
 aps_scored_read(Passages, Stem, Options, Earlier, Reading, Kind, Scored) :-
-    aps_scored(Passages, Stem, Options, Earlier, Kind0, Scored0),
+    aps_scored_once(Passages, Stem, Options, Earlier, Kind0, Scored0),
     aps_reading_words(Reading, RW),
     (   RW == []
     ->  Kind = Kind0, Scored = Scored0
@@ -1295,7 +1432,7 @@ aeterna_passage_choose_readings(Passages, Stem, Options, Earlier, Readings, Lett
     ( Best > Second -> Why = Kind-Best ; Why = guess(Kind)-Best ).
 
 aps_scored_readings(Passages, Stem, Options, Earlier, Readings, read_each(Kind0), Scored) :-
-    aps_scored(Passages, Stem, Options, Earlier, Kind0, Scored0),
+    aps_scored_once(Passages, Stem, Options, Earlier, Kind0, Scored0),
     aps_counts(Passages, Counts),
     aps_read_weight(Kind0, W),
     findall(S-L, ( aeterna_member(S0-L, Scored0), aeterna_member(L-T, Options),
