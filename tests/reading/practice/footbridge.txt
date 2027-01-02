@@ -1,0 +1,78 @@
+title: The Footbridge
+kind: story
+0: In this story, a girl named Nora finds out that the footbridge she crosses every day is going to be closed. Read the story and answer the questions that follow.
+1: Every morning, Nora crossed the little wooden footbridge over Miller Creek on her way to school. She liked the hollow knock her sneakers made on the boards and the way the water below flashed like spilled coins when the sun hit it. Her grandfather had crossed the same bridge when he was her age.
+2: On Monday, a yellow sign was wired to the railing. BRIDGE CLOSED AFTER MAY 1. UNSAFE. Nora read it twice. Then she walked the long way, around by the highway, and arrived at school eleven minutes late with her shoes full of gravel.
+3: "The town says there's no money to fix it," her teacher, Mr. Okafor, said when she asked. "The boards are rotting, and the posts are loose. They're going to take it down."
+4: Nora did not say anything for the rest of the morning. At lunch she pushed her noodles around without eating them. By the afternoon, though, she had filled two pages of her notebook with numbers.
+5: That night she spread the pages across the kitchen table. "New boards cost forty dollars each," she told her grandfather. "The bridge needs thirty. That's twelve hundred dollars, plus the posts."
+6: Her grandfather whistled. "That's a lot of lemonade."
+7: "Not lemonade," Nora said. "People. Everybody who crosses that bridge can buy one board. We'll paint their names on the bottom, where nobody steps."
+8: For three weeks, Nora stood by the yellow sign every morning with a coffee can and a clipboard. Some people walked past her without looking. A man in a gray suit told her that children should leave town business to grown-ups. Nora's face went hot, but she held out the clipboard anyway and said, "Then you can buy a board, and it'll be grown-up business too." He didn't buy one. Still, the can grew heavier, and the list of names grew longer: the mail carrier, the twins from the bakery, a woman who walked her three old dogs across the creek every evening.
+9: On the last day of April, Nora counted the money on the kitchen table. She was three boards short. She was putting the bills back into the can, slowly, when someone knocked on the door. It was the man in the gray suit. He handed her an envelope without a word and walked back to his car.
+10: Inside were three twenty-dollar bills, three more, and a note that said, For the grown-ups.
+11: The new bridge opened in June. It still knocks when you walk across it. If you kneel at the edge and look underneath, you can see thirty names painted in white, and one of the boards says only, A GROWN-UP.
+
+question: 1 RL.5.1
+Why is Nora late to school on Monday?
+A: She stops to read the sign on the bridge twice.
+B: She has to take a longer path to get there.
+C: She stays home to talk with her grandfather.
+D: She waits to ask Mr. Okafor about the bridge.
+answer: B
+
+question: 2 RL.5.3
+What does Nora's behavior at lunch in paragraph 4 mostly show?
+A: She does not like the food at school.
+B: She is upset about the news of the bridge.
+C: She is too busy with her notebook to eat.
+D: She is angry with Mr. Okafor for telling her.
+answer: B
+
+question: 3 RL.5.4
+In paragraph 6, what does the grandfather mean when he says, "That's a lot of lemonade"?
+A: Nora would have to sell a great deal to raise that much money.
+B: Nora should open a lemonade stand near the bridge.
+C: The town spends too much money on drinks.
+D: He would like some lemonade after hearing the numbers.
+answer: A
+
+question: 4a RL.5.3
+How does the man in the gray suit change during the story?
+A: He goes from doubting Nora's plan to helping it.
+B: He goes from working for the town to quitting his job.
+C: He goes from being Nora's friend to being her enemy.
+D: He goes from crossing the bridge to avoiding it.
+answer: A
+
+question: 4b RL.5.3
+Which detail from the story best supports the answer to Part A?
+A: "A man in a gray suit told her that children should leave town business to grown-ups." (paragraph 8)
+B: "He didn't buy one." (paragraph 8)
+C: "He handed her an envelope without a word and walked back to his car." (paragraph 9)
+D: "The new bridge opened in June." (paragraph 11)
+answer: C
+
+question: 5 RL.5.2
+Which statement best describes a theme of the story?
+A: Old things should be replaced with new ones.
+B: Adults always know more than children do.
+C: A problem can be solved when many people each do a small part.
+D: It is important to arrive at school on time.
+answer: C
+
+question: 6 L.5.5
+In paragraph 1, the water is described as flashing "like spilled coins." What does this comparison help the reader understand?
+A: The creek is full of money people have dropped.
+B: The water sparkles brightly in the sunlight.
+C: The creek makes a loud noise as it moves.
+D: The water is too shallow for swimming.
+answer: B
+
+question: 7 RL.5.5
+Why does the author end the story with the board that says "A GROWN-UP"?
+A: to show that the man wanted everyone to know his name
+B: to explain how the town finally found money for the bridge
+C: to show that the man's words have changed in meaning by the end
+D: to describe what the old bridge looked like before it was removed
+answer: C

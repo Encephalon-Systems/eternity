@@ -1,0 +1,89 @@
+title: The Snow Day Plan
+kind: play
+0: Read the play about two friends who have a day off from school. Then answer the questions that follow.
+1: CHARACTERS: PAT, a fifth grader; JUNE, Pat's best friend; MR. VARGA, June's neighbor
+2: SCENE: A snowy sidewalk in front of June's house. It is early morning. PAT and JUNE are dressed in heavy coats and boots. PAT is holding a shovel and a notebook.
+3: PAT: (reading from the notebook) Step one: shovel ten driveways at five dollars each. Step two: fifty dollars. Step three: buy the sled at Hollister's before anyone else does.
+4: JUNE: (yawning) Step zero: go back to bed.
+5: PAT: June! It's the first snow day of the year. Everyone will want their driveways cleared. If we don't go now, the Kowalski twins will get all the customers.
+6: JUNE: The Kowalski twins are still asleep. Like all sensible people.
+7: (MR. VARGA comes out of his house. He is an old man with a cane. He looks at his long driveway, sighs, and starts to pick up a shovel that is leaning against the porch.)
+8: PAT: (whispering) Customer number one.
+9: JUNE: (quietly) Pat, that's Mr. Varga. He had an operation on his knee last month.
+10: PAT: (crossing to MR. VARGA) Good morning, sir! We can clear your driveway for five dollars.
+11: MR. VARGA: (slowly) Five dollars. (He pats his coat pockets.) I'm afraid I left my wallet inside, and these steps are slippery today. Never mind. I'll manage.
+12: (He lifts the shovel. His hands shake. JUNE looks at PAT. PAT looks at the notebook, then at the long driveway.)
+13: PAT: (closing the notebook) Actually, sir, today is a free day. Special snow day offer.
+14: MR. VARGA: Free? That's too kind. I can't let you do that.
+15: JUNE: (taking the shovel from him gently) You can't stop us, either. We're much faster than you.
+16: (MR. VARGA laughs and goes back inside. PAT and JUNE begin shoveling.)
+17: JUNE: What about the sled?
+18: PAT: (shrugging) There are nine other driveways on this street.
+19: (An hour later. The driveway is clear. PAT and JUNE are leaning on their shovels, out of breath. MR. VARGA opens his door, holding two mugs of hot cocoa and a long wooden sled with red runners.)
+20: MR. VARGA: This belonged to my son. It's been in my garage for thirty years. It goes faster than anything they sell at Hollister's, I promise you that. I think it's time somebody used it again.
+21: (PAT and JUNE stare at the sled, then at each other.)
+22: JUNE: Step four: say thank you.
+
+question: 1 RL.5.3
+At the beginning of the play, what does Pat want most?
+A: to go back to bed
+B: to earn money to buy a sled
+C: to beat the Kowalski twins in a race
+D: to visit Mr. Varga
+answer: B
+
+question: 2 RL.5.5
+What information do the stage directions in paragraph 12 give the reader?
+A: They show that Pat is deciding what to do.
+B: They explain where Hollister's is located.
+C: They tell how much snow has fallen.
+D: They describe the inside of Mr. Varga's house.
+answer: A
+
+question: 3a RL.5.3
+Why does Pat decide to clear Mr. Varga's driveway for free?
+A: Pat sees that Mr. Varga cannot do the job safely himself.
+B: Pat wants Mr. Varga to give them a sled.
+C: June tells Pat that Mr. Varga has no money.
+D: The Kowalski twins have already taken every other driveway.
+answer: A
+
+question: 3b RL.5.3
+Which line from the play best supports the answer to Part A?
+A: "PAT: (whispering) Customer number one." (paragraph 8)
+B: "(He lifts the shovel. His hands shake. JUNE looks at PAT.)" (paragraph 12)
+C: "MR. VARGA: This belonged to my son." (paragraph 20)
+D: "JUNE: (yawning) Step zero: go back to bed." (paragraph 4)
+answer: B
+
+question: 4 RL.5.4
+In paragraph 6, June calls people who are still asleep "sensible." What does she mean?
+A: They are wise to stay in bed on a cold morning.
+B: They are too lazy to earn money.
+C: They have not heard that school is closed.
+D: They are able to feel the cold weather.
+answer: A
+
+question: 5 RL.5.2
+What is a theme of the play?
+A: Plans should always be followed step by step.
+B: Kindness can be rewarded in unexpected ways.
+C: Old things are not as good as new things.
+D: Friends should not work together.
+answer: B
+
+question: 6 RL.5.3
+How are Pat and June different at the beginning of the play?
+A: Pat is eager to start working, but June would rather sleep.
+B: Pat is worried about Mr. Varga, but June is not.
+C: Pat wants a sled, but June already has one.
+D: Pat is afraid of the Kowalski twins, but June is their friend.
+answer: A
+
+question: 7 RL.5.5
+Why is June's last line, "Step four: say thank you," a fitting ending?
+A: It repeats the idea of Pat's plan in a new and surprising way.
+B: It shows that June is still tired.
+C: It explains how much the sled costs.
+D: It tells what the friends will do tomorrow.
+answer: A

@@ -1,0 +1,84 @@
+title: Midnight in the Barn
+kind: story
+0: Read the story about a boy who visits his aunt's farm. Then answer the questions that follow.
+1: Aunt Rosa's barn was the darkest place Milo had ever been. When she switched off the flashlight, he could not see his own hand. He could hear the cows shifting in their stalls and something small skittering in the hay.
+2: "Mice," Aunt Rosa whispered. "Hundreds of them. They eat the grain. Now be very still."
+3: Milo held his breath. For a long time nothing happened. Then something passed so close over his head that he felt the air move on his hair. He had not heard a single sound. Not a flap, not a rustle, nothing.
+4: A moment later there was a tiny squeak from the far corner, and then silence.
+5: Aunt Rosa switched the flashlight back on and pointed it up into the rafters. A pale bird with a face shaped like a heart stared down at them, holding something in its claws. Its eyes were enormous and black.
+6: "That's Duchess," Aunt Rosa said proudly. "She's the best worker on this farm. I don't pay her a thing, and she's never missed a night."
+7: "How did she find the mouse?" Milo whispered. "It's pitch black."
+8: "She listened," said Aunt Rosa. "She can hear a mouse breathing under the straw."
+9: Duchess turned her head almost all the way around to look at the barn door, then back at Milo, as if she were checking that he was paying attention. Milo decided he had never seen anything so strange, or so wonderful, in his life.
+
+question: 1 RI.5.3 on: owls_article
+According to "Silent Hunters," why can an owl fly without being heard?
+A: Its wings are smaller than those of other birds.
+B: Soft edges on its feathers break up the rushing air.
+C: It flies only when the wind is blowing.
+D: It flaps its wings more slowly than other birds.
+answer: B
+
+question: 2 RI.5.1 on: owls_article
+According to "Silent Hunters," why must an owl turn its head to look to the side?
+A: Its eyes cannot move around in their sockets.
+B: Its ears are placed at different heights.
+C: It cannot see well in bright light.
+D: Its neck is too stiff to bend forward.
+answer: A
+
+question: 3 RI.5.2 on: owls_article
+Which sentence best states the main idea of "Silent Hunters"?
+A: Farmers keep owls as pets on their farms.
+B: Owls have special features that make them skilled night hunters.
+C: Owls sleep during the day and wake up at night.
+D: Mice hide under leaves and snow to escape from owls.
+answer: B
+
+question: 4 RL.5.3 on: owls_story
+How does Milo feel at the end of "Midnight in the Barn"?
+A: frightened and eager to leave
+B: amazed by what he has seen
+C: bored with waiting in the dark
+D: angry that the owl caught the mouse
+answer: B
+
+question: 5 RL.5.4 on: owls_story
+In paragraph 6 of "Midnight in the Barn," why does Aunt Rosa call Duchess "the best worker on this farm"?
+A: Duchess helps by catching the mice that eat the grain.
+B: Duchess wakes the cows up every morning.
+C: Duchess is paid more than the other workers.
+D: Duchess guards the barn door from strangers.
+answer: A
+
+question: 6a RL.5.9 on: owls_article, owls_story
+Which event in "Midnight in the Barn" is best explained by information in "Silent Hunters"?
+A: Aunt Rosa switches off the flashlight.
+B: Milo feels the air move but hears no sound as Duchess flies past.
+C: The cows shift in their stalls.
+D: Aunt Rosa says she does not pay Duchess.
+answer: B
+
+question: 6b RL.5.9 on: owls_article, owls_story
+Which sentence from "Silent Hunters" best explains the event in Part A?
+A: "Large eyes let in more light, which helps the owl see when there is very little light to see by." (paragraph 2)
+B: "An owl glides through the dark without a whisper, so its prey does not hear it coming until it is too late." (paragraph 4)
+C: "Most birds are asleep when the sun goes down ..." (paragraph 1)
+D: "Farmers often welcome them ..." (paragraph 5)
+answer: B
+
+question: 7 RL.5.9 on: owls_article, owls_story
+How is the way the two passages present owls different?
+A: "Silent Hunters" gives facts about owls, while "Midnight in the Barn" shows one owl through a character's experience.
+B: "Silent Hunters" tells a story about one owl, while "Midnight in the Barn" lists facts about many owls.
+C: Both passages are mainly about how farmers build barns for owls.
+D: Both passages explain why owls are in danger.
+answer: A
+
+question: 8 RL.5.9 on: owls_article, owls_story
+Which detail from "Midnight in the Barn" matches a fact in paragraph 3 of "Silent Hunters"?
+A: "A pale bird with a face shaped like a heart stared down at them ..."
+B: "'She can hear a mouse breathing under the straw.'"
+C: "He could hear the cows shifting in their stalls ..."
+D: "'I don't pay her a thing ...'"
+answer: B

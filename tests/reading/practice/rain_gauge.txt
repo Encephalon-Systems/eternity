@@ -1,0 +1,66 @@
+title: Build Your Own Rain Gauge
+kind: article
+0: This article explains how to make a simple tool for measuring rain. Read the article and answer the questions that follow.
+1: Weather scientists measure rain with an instrument called a rain gauge. A rain gauge is simply a container that catches rain so that you can see how deep the water gets. You can build one at home in less than an hour with things you probably already have.
+2: You will need a clear plastic bottle with straight sides, scissors, a ruler, tape, a handful of small stones, and a permanent marker. Ask an adult to help with the cutting.
+3: First, cut the top off the bottle about a third of the way down. Set the top piece aside. Next, drop the stones into the bottom of the bottle. They will keep the gauge from tipping over in the wind. Then pour in just enough water to cover the stones. This makes a flat starting line, since the bottom of most bottles is bumpy.
+4: After that, tape the ruler to the outside of the bottle so that the zero mark lines up with the top of the water. If you do not have a spare ruler, use the marker to draw lines every half inch instead. Finally, turn the top piece upside down and set it into the bottle like a funnel. The funnel helps guide the rain inside and keeps leaves out.
+5: Place the gauge outside in an open area, away from trees and buildings. Roofs and branches can block rain or drip extra water into the bottle, and both will make your measurements wrong.
+6: Check the gauge at the same time every day. Write down how far above the zero line the water has risen. Then pour out the extra water until it is back to the starting line. If you forget to empty it, tomorrow's reading will include today's rain too.
+7: After a month, you will have a record of the rainfall where you live. You may be surprised to find that two storms that seemed the same were very different, or that a gentle, all-day drizzle left more water than a loud thunderstorm.
+
+question: 1 RI.5.5
+How is the information in paragraphs 3 and 4 mainly organized?
+A: as a list of problems and solutions
+B: as a series of steps in order
+C: as a comparison of two instruments
+D: as a description of a storm from start to finish
+answer: B
+
+question: 2 RI.5.1
+Why does the author tell readers to put stones in the bottle?
+A: to keep the gauge steady
+B: to make the rain water cleaner
+C: to measure the depth of the rain
+D: to keep leaves out of the gauge
+answer: A
+
+question: 3a RI.5.3
+According to the article, what could happen if a gauge is placed under a tree?
+A: The gauge could blow over in the wind.
+B: The measurements could be wrong.
+C: The water could freeze overnight.
+D: The ruler could fall off the bottle.
+answer: B
+
+question: 3b RI.5.3
+Which sentence from the article best supports the answer to Part A?
+A: "Roofs and branches can block rain or drip extra water into the bottle, and both will make your measurements wrong." (paragraph 5)
+B: "They will keep the gauge from tipping over in the wind." (paragraph 3)
+C: "The funnel helps guide the rain inside and keeps leaves out." (paragraph 4)
+D: "Check the gauge at the same time every day." (paragraph 6)
+answer: A
+
+question: 4 RI.5.4
+In paragraph 7, what does the word "drizzle" most likely mean?
+A: a light, steady rain
+B: a powerful wind
+C: a loud crash of thunder
+D: a large puddle
+answer: A
+
+question: 5 RI.5.1
+Why should the water be poured out after each reading?
+A: so the gauge does not become too heavy to move
+B: so the next reading shows only the new rain
+C: so that insects do not live in the bottle
+D: so that the ruler stays dry
+answer: B
+
+question: 6 RI.5.2
+What is the main purpose of the article?
+A: to explain how thunderstorms form
+B: to describe the work of weather scientists
+C: to teach readers how to make and use a rain gauge
+D: to persuade readers to recycle plastic bottles
+answer: C

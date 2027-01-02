@@ -11,6 +11,8 @@
 % aeterna_story_claims(+Story, +Focus, +Text, -Claims): an option ("He is
 %   sure Sam can win.") read the same way; he/she is Focus, the character
 %   the question asks about.
+% aeterna_story_events(+Chars, +Paragraphs, -Events): the same, with the
+%   characters given (for a detail quoted from the story).
 % aeterna_story_judge(+Story, +Paragraphs, +Claims, -Score, -Why): how well
 %   the events in Paragraphs (a list of numbers, or all) bear the claims
 %   out: a claim is borne out by an event of the same doer whose verb and
@@ -37,14 +39,14 @@ ast_tokens(Text, Toks) :-
     ast_scan(Cs, no, Toks).
 
 ast_scan([], _, []) :- !.
-ast_scan([0'"|R], Q, [p(quote)|Ts]) :- !, ( Q == yes -> Q1 = no ; Q1 = yes ), ast_scan(R, Q1, Ts).
+ast_scan([34|R], Q, [p(quote)|Ts]) :- !, ( Q == yes -> Q1 = no ; Q1 = yes ), ast_scan(R, Q1, Ts).
 ast_scan([C|R], Q, [p(P)|Ts]) :- ast_punct(C, P), !, ast_scan(R, Q, Ts).
 ast_scan([C|R], Q, Ts) :-
     ast_word_code(C), !,
     ast_word([C|R], Wc, Rest),
     ( C >= 0'A, C =< 0'Z -> Cap = yes ; Cap = no ),
     ast_lower(Wc, Lc),
-    (   aeterna_append(Stem, [0'', 0's], Lc), Stem = [_, _|_], \+ ast_keeps_s(Stem)
+    (   aeterna_append(Stem, [39, 0's], Lc), Stem = [_, _|_], \+ ast_keeps_s(Stem)
     ->  atom_codes(W, Stem), Ts = [w(W, Cap, Q), w('\'s', no, Q)|Ts1]
     ;   atom_codes(W, Lc), Ts = [w(W, Cap, Q)|Ts1]
     ),
@@ -55,12 +57,12 @@ ast_scan([_|R], Q, Ts) :- ast_scan(R, Q, Ts).
 ast_keeps_s(Stem) :- atom_codes(A, Stem), aeterna_memberchk(A, [he, she, it, that, there, here, what, who, let, where, how]).
 
 ast_punct(0'., stop). ast_punct(0'!, stop). ast_punct(0'?, stop).
-ast_punct(0',, comma). ast_punct(0';, comma). ast_punct(0':, comma).
+ast_punct(44, comma). ast_punct(59, comma). ast_punct(0':, comma).
 
 ast_word_code(C) :- ( C >= 0'a, C =< 0'z ; C >= 0'A, C =< 0'Z ; C >= 0'0, C =< 0'9 ; C > 127 ), !.
 
 ast_word([C|R], [C|W], Rest) :- ast_word_code(C), !, ast_word(R, W, Rest).
-ast_word([0'', C|R], [0'', C|W], Rest) :- ast_word_code(C), !, ast_word(R, W, Rest).
+ast_word([39, C|R], [39, C|W], Rest) :- ast_word_code(C), !, ast_word(R, W, Rest).
 ast_word([0'-, C|R], [0'-, C|W], Rest) :- ast_word_code(C), !, ast_word(R, W, Rest).
 ast_word(R, [], R).
 
@@ -101,7 +103,7 @@ ast_be(W) :- aeterna_memberchk(W, [am, is, are, was, were, be, been, being, 'isn
 
 % A contraction's subject: "I'm" is "I", "he'd" is "he".
 ast_contraction_subject(W, S) :-
-    atom_codes(W, Cs), aeterna_append(Sc, [0''|_], Cs), Sc \== [], atom_codes(S, Sc),
+    atom_codes(W, Cs), aeterna_append(Sc, [39|_], Cs), Sc \== [], atom_codes(S, Sc),
     ( ast_pronoun(S, _) ; ast_first_person(S) ; ast_first_plural(S) ; ast_second_person(S) ), !.
 
 ast_conjunction(W) :- aeterna_memberchk(W, [and, but, so, because, when, while, then, until, after, before,
@@ -131,12 +133,12 @@ ast_stop(W) :- aeterna_memberchk(W, [very, really, just, too, also, even, still,
 ast_characters(Sentences, Chars) :-
     findall(N, ( aeterna_member(S, Sentences), ast_names_in(S, Ns), aeterna_member(N, Ns) ), All),
     % (a word counts as a name when seen with a capital at least twice)
-    msort(All, Sorted), aps_runs(Sorted, Runs),
+    aps_msort(All, Sorted), aps_runs(Sorted, Runs),
     findall(W, ( aeterna_member(S, Sentences), aeterna_member(w(W, no, _), S) ), Low0),
-    msort(Low0, LowS), aps_runs(LowS, Low),
+    aps_msort(Low0, LowS), aps_runs(LowS, Low),
     findall(N, ( aeterna_member(N-K, Runs), K >= 2,
                  ( aeterna_memberchk(N-KL, Low) -> KL < K ; true ) ), Names),
-    findall(N-G, ( aeterna_member(N, Names), ast_gender(N, Sentences, G) ), Chars).
+    findall(N-G, ( aeterna_member(N, Names), ast_gender(N, Names, Sentences, G) ), Chars).
 
 ast_names_in(S, Ns) :- ast_names_in(S, yes, Ns).
 ast_names_in([], _, []).
@@ -156,16 +158,17 @@ ast_name_word(W, First) :-
 
 % A name's gender: the pronoun (he or she) that most often comes first in
 % the sentence after one where the name is the doer; u when none does.
-ast_gender(N, Sentences, G) :-
-    findall(X, ( aeterna_append(_, [S|More], Sentences), ast_mentions(S, N), \+ ast_names_other(S, N),
+ast_gender(N, Names, Sentences, G) :-
+    findall(X, ( aeterna_append(_, [S|More], Sentences), ast_mentions(S, N), \+ ast_names_other(S, N, Names),
                  (   aeterna_append(_, [w(N, yes, _)|After], S), ast_first_pronoun(After, X)
-                 ;   More = [Next|_], \+ ast_names_other(Next, N), ast_first_pronoun(Next, X)
+                 ;   More = [Next|_], \+ ast_names_other(Next, N, Names), ast_first_pronoun(Next, X)
                  ) ), Xs),
     ast_count(m, Xs, M), ast_count(f, Xs, F),
     ( M > F -> G = m ; F > M -> G = f ; G = u ).
 
 ast_mentions(S, N) :- aeterna_member(w(N, yes, _), S), !.
-ast_names_other(S, N) :- aeterna_member(w(M, yes, _), S), M \== N, ast_name_word(M, no), !.
+% Another of the story's names (a capital alone may only open a quote).
+ast_names_other(S, N, Names) :- aeterna_member(w(M, yes, _), S), M \== N, aeterna_memberchk(M, Names), !.
 ast_first_pronoun(S, G) :- aeterna_member(w(W, _, _), S), aeterna_memberchk(W-G0, [he-m, she-f]), !, G = G0.
 ast_count(X, L, N) :- findall(x, aeterna_member(X, L), Xs), aeterna_length(Xs, N).
 
@@ -176,7 +179,36 @@ aeterna_story_read(Paragraphs, story(Chars, Events)) :-
     findall(S, ( aeterna_member(_-Ss, PSs0), aeterna_member(S, Ss) ), AllS),
     ast_characters(AllS, Chars),
     findall(N-Ss, ( aeterna_member(N-Ss, PSs0), N > 0 ), PSs),
-    ast_events(PSs, Chars, none, [], Events).
+    ast_events(PSs, Chars, none, [], Events0),
+    ast_resolve_it(Events0, Chars, none, Events).
+
+% "She walked to the bridge. She wouldn't cross it.": it is the last thing
+% named before it (a word the lexicon calls a noun, not a character), in
+% the same paragraph.
+ast_resolve_it([], _, _, []).
+ast_resolve_it([ev(N, D, V, Th, P)|Es], Chars, Last0, [ev(N, D, V, Th1, P)|Out]) :-
+    (   \+ aeterna_memberchk(it, Th) -> Th1 = Th
+    ;   Last0 = N-T -> ast_replace(Th, it, T, Th1a), aps_dedup(Th1a, Th1)
+    ;   ast_delete_all(Th, it, Th1)
+    ),
+    (   aeterna_member(X, Th), X \== it, \+ aeterna_memberchk(X-_, Chars), X \== narrator,
+        ast_tags(X, Tags), aeterna_memberchk(n, Tags)
+    ->  Last = N-X
+    ;   Last0 = N-_ -> Last = Last0
+    ;   Last = none
+    ),
+    ast_resolve_it(Es, Chars, Last, Out).
+ast_delete_all([], _, []).
+ast_delete_all([X|Xs], A, Ys) :- ( X == A -> Ys = Ys1 ; Ys = [X|Ys1] ), ast_delete_all(Xs, A, Ys1).
+ast_replace([], _, _, []).
+ast_replace([X|Xs], A, B, [Y|Ys]) :- ( X == A -> Y = B ; Y = X ), ast_replace(Xs, A, B, Ys).
+
+% aeterna_story_events(+Chars, +Paragraphs, -Events): Paragraphs read into
+% events with characters already known (a detail quoted from the story).
+aeterna_story_events(Chars, Paragraphs, Events) :-
+    findall(N-Ss, ( aeterna_member(N-Text, Paragraphs), ast_tokens(Text, Ts), ast_sentences(Ts, Ss) ), PSs),
+    ast_events(PSs, Chars, none, [], Events0),
+    ast_resolve_it(Events0, Chars, none, Events).
 
 % ast_events(+ParaSentences, +Chars, +Speaker, +Recent, -Events): Recent is
 % the characters named lately (most recent first), for pronouns; Speaker is
@@ -192,10 +224,73 @@ ast_events([N-Ss|Rest], Chars, _, Recent, Events) :-
 
 ast_para([], _, _, _, R, R, []).
 ast_para([S|Ss], N, Chars, Speaker, R0, R, Events) :-
-    ast_clauses(S, Cls),
-    ast_clause_events(Cls, N, Chars, Speaker, none, R0, R1, E1),
+    ast_clauses(S, Cls0),
+    ast_idiom_clauses(S, Extra), aeterna_append(Cls0, Extra, Cls),
+    ast_sentence_speaker(S, Chars, R0, Speaker, Speaker1),
+    ast_clause_events(Cls, N, Chars, Speaker1, none, R0, R1, E1),
     ast_para(Ss, N, Chars, Speaker, R1, R, E2),
     aeterna_append(E1, E2, Events).
+
+% ------------------------------------------------------------ idioms
+%
+% "The dogs left Sam in the dust": beside the words' own clause, a clause
+% of what the idiom means, with the same subject ("The dogs get far ahead
+% of Sam"), from aeterna_idioms.pl. Added, never put in place of the words.
+
+ast_idiom_clauses(S, Extra) :-
+    (   current_predicate(ai_idiom/2)
+    ->  findall(C, ( aeterna_append(Before, [w(V, Cap, Q)|After], S),
+                     ai_idiom([First|Rest], Meaning),
+                     ast_idiom_verb(V, First),
+                     ast_idiom_rest(Rest, After, Slot),
+                     ast_clause_tail(Before, Subj),
+                     ast_fill(Meaning, Slot, Q, MT),
+                     aeterna_append(Subj, MT, C0),
+                     C = C0, Cap = Cap ), Extra)
+    ;   Extra = []
+    ).
+
+ast_idiom_verb(V, V) :- !.
+ast_idiom_verb(V, be) :- ast_be(V), !.
+ast_idiom_verb(V, B) :- ast_verb_tag(V), ast_verb_base(V, B).
+
+% The idiom's other words, in order; x takes one to three words.
+ast_idiom_rest([], _, []) :- !.
+ast_idiom_rest([x|Rest], Ts, Slot) :- !,
+    aeterna_append(Slot0, More, Ts), Slot0 = [_|_], aeterna_length(Slot0, L), L =< 3,
+    \+ ( aeterna_member(T, Slot0), T = p(_) ),
+    ast_idiom_rest(Rest, More, Slot1), !,
+    ( Slot1 == [] -> Slot = Slot0 ; Slot = Slot0 ).     % the first x's words
+ast_idiom_rest([W|Rest], [w(W, _, _)|Ts], Slot) :- ast_idiom_rest(Rest, Ts, Slot).
+
+% The words of the clause before the idiom's verb: its subject.
+ast_clause_tail(Before, Subj) :-
+    aeterna_reverse(Before, Rev), ast_take_clause(Rev, RS), aeterna_reverse(RS, Subj).
+ast_take_clause([], []).
+ast_take_clause([T|_], []) :- ( T = p(_) ; T = w(W, _, _), ast_conjunction(W) ), !.
+ast_take_clause([T|Ts], [T|R]) :- ast_take_clause(Ts, R).
+
+% The meaning's words as tokens, x the words that filled the idiom's first
+% x (a second x in one idiom is the same someone's).
+ast_fill([], _, _, []).
+ast_fill([x|Ms], Slot, Q, Out) :- !, ast_fill(Ms, Slot, Q, R), aeterna_append(Slot, R, Out).
+ast_fill([M|Ms], Slot, Q, [w(M, no, Q)|R]) :- ast_fill(Ms, Slot, Q, R).
+
+% A sentence with quotes and its own verb of saying has its own speaker:
+% "Omar said, "I will lose." I told him, "You can win."" The one told
+% ("told him", "asked Nora") is the one spoken to.
+ast_sentence_speaker(S, Chars, Recent, Para, Speaker) :-
+    (   aeterna_member(w(_, _, yes), S),
+        ast_speaker([S], Chars, Recent, Sp), Sp \== none
+    ->  (   aeterna_append(_, [w(V, _, no), w(O, _, no)|_], S), ast_saying(V),
+            ast_doer_word(O, Chars, Recent, A0), A0 \== Sp,
+            ( aeterna_memberchk(O, [him, her, them, me, us]) ; aeterna_memberchk(O-_, Chars) )
+        ->  A = A0
+        ;   ast_addressee(Sp, Recent, A)
+        ),
+        Speaker = Sp/A
+    ;   Speaker = Para
+    ).
 
 % The one spoken to: the character named most lately who is not the
 % speaker (in a story told by "I", the narrator when the speaker is another).
@@ -271,14 +366,26 @@ ast_clause(C, Chars, Speaker, Recent, Last, Doer, Verb, Things, Pol) :-
     ;   Last \== none -> Doer = Last
     ;   Doer = none
     ),
-    ( ( aeterna_member(w(X, _, _), Pre) ; Post = [w(X, _, _)|_] ), ast_negator(X) -> Pol = neg ; Pol = pos ),
+    ast_polarity(Pre, V, Post, Pol),
     (   ast_be(V)
     ->  Verb = be
     ;   ast_verb_base(V, Verb)
     ),
-    findall(W, ( aeterna_member(w(W0, _, _), Post), \+ ast_stop(W0), \+ ast_negator(W0), \+ ast_auxiliary(W0),
+    findall(W, ( aeterna_member(w(W0, _, _), Post), ( W0 == it -> true ; \+ ast_stop(W0) ), \+ ast_negator(W0), \+ ast_auxiliary(W0),
                  ast_thing(W0, Chars, Speaker, Recent, W) ), Things0),
     aps_dedup(Things0, Things).
+
+% A clause's polarity: neg when it is negated ("not", "never", "wasn't");
+% may when a modal says it only might be ("I will lose", "you can win",
+% "she should go"): said, hoped or feared, not done. A negated modal
+% ("couldn't move") is neg.
+ast_polarity(Pre, V, Post, Pol) :-
+    (   ( aeterna_member(w(X, _, _), Pre) ; X = V ; Post = [w(X, _, _)|_] ), ast_negator(X) -> Pol = neg
+    ;   ( aeterna_member(w(X, _, _), Pre) ; X = V ), ast_modal(X) -> Pol = may
+    ;   Pol = pos
+    ).
+ast_modal(W) :- aeterna_memberchk(W, [will, can, could, might, may, should, must, shall, 'i\'ll', 'you\'ll',
+                                      'he\'ll', 'she\'ll', 'we\'ll', 'they\'ll', 'it\'ll']), !.
 
 % The clause's verb: the first word with a verb's tag that is not an
 % auxiliary (after a determiner a word is a noun); a clause of "be" (or
@@ -289,6 +396,8 @@ ast_find_verb(C, Chars, Pre, V, Post) :-
     \+ ast_state_word(Pre, V),
     \+ ( Cap == yes, aeterna_memberchk(V-_, Chars) ),          % a name, not a verb: "Pat let herself in"
     \+ Post = [w(of, _, _)|_],                                  % "cups of tea": a noun
+    \+ ( aeterna_append(_, [w(Pr, _, _)], Pre), Pr \== to,        % "at last", "in time": not a verb
+         ast_tags(Pr, PT), aeterna_memberchk(prep, PT), \+ aeterna_memberchk(vb, PT), \+ aeterna_memberchk(vd, PT) ),
     \+ ( aeterna_append(_, [w(D, _, _)], Pre), aeterna_memberchk(D, [the, a, an, his, her, my, their, our, your, its]) ),
     !.
 ast_find_verb(C, _, Pre, V, Post) :-
@@ -309,10 +418,20 @@ ast_after_be([w(X, _, _)|R]) :- ( ast_negator(X) ; ast_tags(X, T), aeterna_membe
 ast_subject(Pre, Chars, Speaker, Recent, D) :-
     aeterna_reverse(Pre, Rev0), ast_owner_first(Rev0, Rev), aeterna_member(w(W, _, _), Rev),
     \+ ( sub_atom(W, _, 3, 0, ing), ast_verb_tag(W) ),         % "Not wanting to ...": not a doer
+    \+ ast_manner_adverb(W),                                   % "Marty steadily works": not a doer
     ( ast_doer_word(W, Chars, Recent, D0) -> true
     ; ast_contraction_subject(W, S), ast_doer_word(S, Chars, Recent, D0) -> true
     ; \+ ast_stop(W), \+ ast_auxiliary(W), \+ ast_negator(W), W = D0 ), !,
     ast_speaker_of(D0, Pre, Speaker, D).
+
+% An adverb of manner before the verb ("slowly finishes") is the verb's,
+% not the doer: a word the lexicon tags an adverb and not a noun, or an -ly
+% word it does not know at all.
+ast_manner_adverb(W) :-
+    atom_length(W, L), L > 4, sub_atom(W, _, 2, 0, ly),
+    (   ast_tags(W, T), T \== [] -> aeterna_memberchk(adv, T), \+ aeterna_memberchk(nn, T), \+ aeterna_memberchk(nnp, T)
+    ;   true
+    ).
 
 % "the king's face flushed": the doer is the face's owner (the words are
 % read from the verb backwards, so the owner comes to the front).
@@ -356,10 +475,35 @@ aeterna_story_claims(story(Chars, _), Focus, Text, Claims) :-
     ast_tokens(Text, Ts), ast_sentences(Ts, Ss),
     findall(ev(0, D, V, Th, P),
             ( aeterna_member(S, Ss), ast_clauses(S, Cls), aeterna_member(C, Cls),
-              ast_clause(C, Chars, none/none, [], none, D0, V, Th, P),
+              ast_plain_words(C, C1),
+              (   ast_fragment(C1, Chars, V, Th, P) -> D0 = fragment
+              ;   ast_clause(C1, Chars, none/none, [], none, D0, V, Th, P)
+              ),
               ast_focus(D0, Focus, D) ),
-            Claims).
+            Claims0),
+    ast_resolve_it(Claims0, Chars, none, Claims).
 
+% "refuses to cross the bridge" is "does not cross the bridge"; so are
+% fails to, forgets to, declines to, neglects to.
+ast_plain_words([], []).
+ast_plain_words([w(R, C, Q), w(to, _, _)|Ts], [w(not, C, Q)|Out]) :-
+    ast_verb_base(R, B), aeterna_memberchk(B, [refuse, fail, forget, decline, neglect]), !,
+    ast_plain_words(Ts, Out).
+ast_plain_words([T|Ts], [T|Out]) :- ast_plain_words(Ts, Out).
+
+% An option that is a fragment: "by watching a baker", "learning to sail
+% with ...", "getting friends to hear her songs". The first word (after
+% by, to or for) ends in -ing: it is the verb, and the claim has no doer of
+% its own (the question's focus is its doer).
+ast_fragment(C0, Chars, V, Th, pos) :-
+    ( C0 = [w(X, _, _)|C], aeterna_memberchk(X, [by, to, for]) -> true ; C = C0 ),
+    C = [w(W, _, _)|Rest], atom_length(W, L), L > 5, sub_atom(W, _, 3, 0, ing),
+    ast_verb_base(W, V0), ( V0 == W -> sub_atom(W, 0, _, 3, V1), ast_verb_base(V1, V) ; V = V0 ),
+    findall(T, ( aeterna_member(w(T0, _, _), Rest), \+ ast_stop(T0), \+ ast_negator(T0), \+ ast_auxiliary(T0),
+                 ast_thing(T0, Chars, none/none, [], T) ), Th0),
+    aps_dedup(Th0, Th).
+
+ast_focus(fragment, Focus, D) :- !, D = Focus.
 ast_focus(D0, Focus, D) :- ( Focus \== none, aeterna_memberchk(D0, [he, she, they, him, her]) -> D = Focus ; D = D0 ).
 
 % ------------------------------------------------------------ feelings
@@ -373,9 +517,17 @@ ast_focus(D0, Focus, D) :- ( Focus \== none, aeterna_memberchk(D0, [he, she, the
 ast_event_feeling(ev(_, _, V, Th, P), F, P) :-
     (   V == be -> aeterna_member(T, Th), ast_feeling_word(T, F)
     ;   aeterna_memberchk(V, [feel, seem, look, become, grow]) -> aeterna_member(T, Th), ast_feeling_word(T, F)
-    ;   ast_feeling_word(V, F)
+    ;   ast_feeling_verb(V, F)
     ;   ast_sign(V, F)
     ).
+
+% The verbs that name a feeling ("she worried", "he hoped"): a word of a
+% family is a feeling as a verb only when it is one of these ("cross" is
+% angry as an adjective, not as a verb).
+ast_feeling_verb(V, F) :- aeterna_memberchk(V-F, [worry-afraid, fear-afraid, dread-afraid, panic-afraid,
+    hope-hopeful, wish-hopeful, love-fond, like-fond, enjoy-fond, adore-fond, care-fond, trust-confident,
+    wonder-curious, envy-jealous, regret-sad, mourn-sad, grieve-sad, rejoice-happy, celebrate-happy,
+    resent-angry, hate-angry]), !.
 
 ast_feeling_word(W, F) :- ast_root(W, R), ( ast_family(F, Ws), aeterna_memberchk(R, Ws) -> true
                                           ; ast_family(F, Ws), aeterna_member(X, Ws), aps_synonym(R, X) -> true ), !.
@@ -402,6 +554,7 @@ ast_sign(V, F) :- aeterna_memberchk(V-F, [smile-happy, grin-happy, laugh-happy, 
 % Families that say the opposite of each other.
 ast_opposite_feelings(happy, sad). ast_opposite_feelings(confident, afraid). ast_opposite_feelings(happy, angry).
 ast_opposite_feelings(hopeful, sad). ast_opposite_feelings(fond, angry).
+ast_opposite_feelings(confident, ashamed).
 ast_opposite(F, G) :- ( ast_opposite_feelings(F, G) ; ast_opposite_feelings(G, F) ), !.
 
 % A claim of feeling, judged by the doer's feelings in the paragraphs: the
@@ -418,8 +571,12 @@ ast_feeling_score(ev(_, D, V, Th, P), Events, Paras, S, Why) :-
                    ;   fail
                    ) ), Xs),
     Xs = [_|_], !,
-    findall(X, aeterna_member(X-_, Xs), Vs), aps_sum(Vs, S0), S is max(-1, min(1.5, S0)),
-    aeterna_member(_-E1, Xs), Why = feeling(F, E1).
+    findall(x, aeterna_member(1-_, Xs), Fs), aeterna_length(Fs, NF),
+    findall(x, aeterna_member(-1-_, Xs), As), aeterna_length(As, NA),
+    % Feelings change in a story: what is borne out once stays borne out,
+    % and what goes against it only weakens it.
+    S is max(-1, min(1.5, NF - 0.5 * NA)),
+    ( aeterna_member(1-E1, Xs) -> true ; aeterna_member(_-E1, Xs) ), Why = feeling(F, E1).
 
 % ------------------------------------------------------------ judging
 
@@ -434,16 +591,51 @@ aeterna_story_judge(story(_, Events), Paras, Claims0, Score, Why) :-
 % the opposite polarity).
 ast_claim_score(C, Events, Paras, S, Why) :- ast_feeling_score(C, Events, Paras, S, Why), !.
 ast_claim_score(ev(_, D, V, Th, P), Events, Paras, S, Why) :-
-    findall(M-E, ( aeterna_member(E, Events), E = ev(N, _, _, _, _), ast_in(N, Paras),
-                   ast_event_match(D, V, Th, E, M), M > 0 ), Ms),
-    findall(M, ( aeterna_member(M-ev(_, _, _, _, P2), Ms), P2 == P ), For),
-    findall(M, ( aeterna_member(M-ev(_, _, _, _, P2), Ms), P2 \== P ), Against),
-    aps_max([0|For], F), aps_max([0|Against], A),
-    S is F - A,
-    (   S > 0, aeterna_member(F-E, Ms), E = ev(_, _, _, _, P) -> Why = for(E)
-    ;   S < 0, aeterna_member(A-E, Ms) -> Why = against(E)
+    ast_claim_evidence(D, V, Th, P, 1, Events, Paras, For1, Against1),
+    % The same claim said with the opposite verb: "Omar loses" is "Omar
+    % does not win"; what bears out the one bears out the other.
+    findall(F2-A2, ( ast_opposite_verb(V, OV), ast_flip(P, OP),
+                     ast_claim_evidence(D, OV, Th, OP, 0.8, Events, Paras, F2, A2) ), Opp),
+    findall(X, ( ( aeterna_member(X, For1) ; aeterna_member(Fs-_, Opp), aeterna_member(X, Fs) ) ), For),
+    findall(X, ( ( aeterna_member(X, Against1) ; aeterna_member(_-As, Opp), aeterna_member(X, As) ) ), Against),
+    ast_best(For, F, FE), ast_best(Against, A, AE),
+    % A story can do both at different times ("wouldn't cross", then
+    % "crossed"): what is borne out once counts a little more than what
+    % goes against it.
+    S is F - 0.75 * A,
+    (   S > 0 -> Why = for(FE)
+    ;   S < 0 -> Why = against(AE)
     ;   Why = none
     ).
+
+% The events that bear a claim out (same polarity) and go against it
+% (the opposite), each M-Event weighted by W.
+ast_claim_evidence(D, V, Th, P, W, Events, Paras, For, Against) :-
+    findall(M-E, ( aeterna_member(E, Events), E = ev(N, _, _, _, EP), ast_in(N, Paras),
+                   ( EP == may -> P == may ; true ),              % what only might be is no evidence
+                   ast_event_match(D, V, Th, E, M0), M0 > 0, M is W * M0 ), Ms),
+    findall(M-E, ( aeterna_member(M-E, Ms), E = ev(_, _, _, _, P2), P2 == P ), For),
+    findall(M-E, ( aeterna_member(M-E, Ms), E = ev(_, _, _, _, P2), P2 \== P ), Against).
+
+ast_best([], 0, none).
+ast_best([M-E|Rest], B, BE) :- ast_best(Rest, B0, E0), ( M > B0 -> B = M, BE = E ; B = B0, BE = E0 ).
+
+ast_flip(pos, neg).
+ast_flip(neg, pos).
+
+
+% Verbs that say the opposite of each other: a small table of common sense.
+ast_opposite_verb(V, O) :- ( ast_opposite_verbs(V, O) ; ast_opposite_verbs(O, V) ).
+ast_opposite_verbs(win, lose). ast_opposite_verbs(accept, refuse). ast_opposite_verbs(agree, refuse).
+ast_opposite_verbs(remember, forget). ast_opposite_verbs(succeed, fail). ast_opposite_verbs(pass, fail).
+ast_opposite_verbs(arrive, leave). ast_opposite_verbs(come, go). ast_opposite_verbs(stay, leave).
+ast_opposite_verbs(open, close). ast_opposite_verbs(push, pull). ast_opposite_verbs(give, take).
+ast_opposite_verbs(buy, sell). ast_opposite_verbs(find, lose). ast_opposite_verbs(start, stop).
+ast_opposite_verbs(begin, end). ast_opposite_verbs(love, hate). ast_opposite_verbs(like, dislike).
+ast_opposite_verbs(laugh, cry). ast_opposite_verbs(smile, frown). ast_opposite_verbs(help, hinder).
+ast_opposite_verbs(praise, blame). ast_opposite_verbs(trust, doubt). ast_opposite_verbs(obey, disobey).
+ast_opposite_verbs(include, exclude). ast_opposite_verbs(save, spend). ast_opposite_verbs(rise, fall).
+ast_opposite_verbs(sink, float). ast_opposite_verbs(wake, sleep). ast_opposite_verbs(keep, lose).
 
 % In a story told by "I", a character the question names who is seldom a
 % doer in the third person is the narrator: "What does paragraph 4 show

@@ -1,0 +1,83 @@
+title: The Lighthouse
+kind: poem
+0: Read the poem about a lighthouse and answer the questions that follow.
+1: All day I stand with nothing much to do,
+   a tall white pencil no one picks to write,
+   while sailboats skip across the easy blue
+   and gulls forget me in the friendly light.
+2: The children on the beach don't look my way.
+   Their castles are more interesting than me.
+   I do not mind. I know my work, and they
+   are not the ones I'm watching for at sea.
+3: But when the sky turns purple, then to black,
+   and wind begins to tear the waves to lace,
+   I turn my single eye, and turn it back,
+   and sweep a path of gold across the place
+4: where rocks lie hidden, hungry, under foam.
+   The fishing boats come blinking through the rain.
+   They cannot see the harbor or their home;
+   they only see my light, and try again.
+5: By morning, every boat is tied up tight.
+   The children come to build their towers tall.
+   No one remembers who stood up all night.
+   I do not need them to. That is not all
+6: a lighthouse is for. It is for the dark,
+   for hands on wheels that shake, for someone who
+   is lost and looking for a single spark.
+   All day I wait. At night, I see them through.
+
+question: 1 RL.5.6
+Who is the speaker of the poem?
+A: a child on the beach
+B: a sailor on a fishing boat
+C: the lighthouse itself
+D: a gull flying over the sea
+answer: C
+
+question: 2 L.5.5
+In stanza 1, the lighthouse calls itself "a tall white pencil no one picks to write." What does this comparison suggest?
+A: The lighthouse is used for writing messages to ships.
+B: The lighthouse seems useless during the day.
+C: The lighthouse is covered in writing.
+D: The lighthouse is shorter than the other buildings.
+answer: B
+
+question: 3 RL.5.4
+In stanza 4, the rocks are described as "hungry." What does this word suggest about the rocks?
+A: They are covered with plants that fish eat.
+B: They are dangerous to boats.
+C: They are far from the harbor.
+D: They are easy to see in the rain.
+answer: B
+
+question: 4a RL.5.2
+Which statement best describes the theme of the poem?
+A: Doing important work matters even if no one notices.
+B: Children should spend more time at the beach.
+C: Storms at sea are more beautiful than calm days.
+D: Fishing boats should stay in the harbor at night.
+answer: A
+
+question: 4b RL.5.2
+Which lines from the poem best support the answer to Part A?
+A: "while sailboats skip across the easy blue / and gulls forget me in the friendly light." (stanza 1)
+B: "The children come to build their towers tall." (stanza 5)
+C: "No one remembers who stood up all night. / I do not need them to." (stanza 5)
+D: "But when the sky turns purple, then to black," (stanza 3)
+answer: C
+
+question: 5 RL.5.5
+How is the poem organized?
+A: It moves from a quiet day, to a stormy night, to the next morning.
+B: It tells the history of how the lighthouse was built.
+C: It compares two different lighthouses.
+D: It lists the rules that sailors must follow in a storm.
+answer: A
+
+question: 6 RL.5.1
+According to stanza 4, why do the fishing boats depend on the light?
+A: They cannot see the harbor through the rain.
+B: The light keeps them warm at night.
+C: The children on the beach ask them to follow it.
+D: The light shows them where to find fish.
+answer: A

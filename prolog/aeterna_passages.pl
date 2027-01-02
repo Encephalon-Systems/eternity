@@ -19,6 +19,11 @@
 %
 % When no option is better than another the first is chosen and the reason
 % says so: a guess is said as a guess.
+%
+% aeterna_passage_match(+Passages, +Stems, +Options, -Letters)
+%   A table of questions sharing one set of options ("choose the tool that
+%   correctly answers each question"): each option answers one question,
+%   so the letters are all different, and chosen for the best total score.
 
 :- dynamic(aps_syn_t/2).
 :- dynamic(aps_syn_loaded/0).
@@ -38,6 +43,48 @@ aeterna_passage_rank(Passages, Stem, Options, Earlier, Letters) :-
     aps_number_each(Scored, 0, Keyed), keysort(Keyed, Sorted),
     findall(L, aeterna_member(_-L, Sorted), Letters).
 
+aeterna_passage_match(Passages, [First|Rest], Options, Letters) :-
+    aps_table_lead(First, Lead),
+    findall(St, ( aeterna_member(S0, Rest), atomic_list_concat([Lead, ' ', S0], St) ), Rest1),
+    findall(Sc, ( aeterna_member(Stem, [First|Rest1]), aps_scored(Passages, Stem, Options, none, _, Sc0),
+                  aps_scale_to_best(Sc0, Sc) ), Tables),
+    findall(L, aeterna_member(L-_, Options), All),
+    findall(T-Ls, ( aps_distinct_pick(Tables, All, Ls, T) ), Ways),
+    aps_max_key(Ways, Letters).
+
+% The table's lead is printed once, with its first question: what comes
+% before that question ("Based on paragraphs 4-6 of ...") is read with
+% every question of the table.
+% Only its sentence that says where to read ("paragraphs 4-6 of <title>"):
+% the rest ("the process ... required many tools") would outweigh each
+% short question's own words.
+aps_table_lead(First, Lead) :-
+    aps_question(First, Q), atom_length(Q, LQ), LQ > 0,
+    sub_atom(First, B, _, _, Q), !, sub_atom(First, 0, B, _, Lead0),
+    aps_raw_sentences(Lead0, Rs),
+    findall(R, ( aeterna_member(R, Rs), aps_lower_tokens(R, Ws),
+                 ( aeterna_memberchk(paragraphs, Ws) ; aeterna_memberchk(paragraph, Ws) ; aeterna_memberchk(passage, Ws) ) ), Keep),
+    atomic_list_concat(Keep, ' ', Lead).
+aps_table_lead(_, '').
+
+% Each question's scores over its best, so each question weighs the same.
+aps_scale_to_best(Sc0, Sc) :-
+    findall(S, aeterna_member(S-_, Sc0), Ss), aps_max([0|Ss], M),
+    ( M > 0 -> findall(S1-L, ( aeterna_member(S-L, Sc0), S1 is S / M ), Sc) ; Sc = Sc0 ).
+
+aps_distinct_pick([], _, [], 0).
+aps_distinct_pick([Sc|Scs], Free, [L|Ls], T) :-
+    aps_select(L, Free, Free1), aeterna_memberchk(S-L, Sc),
+    aps_distinct_pick(Scs, Free1, Ls, T0), T is T0 + S.
+
+aps_select(X, [X|Xs], Xs).
+aps_select(X, [Y|Ys], [Y|Zs]) :- aps_select(X, Ys, Zs).
+
+% The value of the greatest key; the first of equals.
+aps_max_key([K-V|KVs], Best) :- aps_max_key(KVs, K, V, Best).
+aps_max_key([], _, V, V).
+aps_max_key([K-V|KVs], K0, V0, Best) :- ( K > K0 -> aps_max_key(KVs, K, V, Best) ; aps_max_key(KVs, K0, V0, Best) ).
+
 aps_number_each([], _, []).
 aps_number_each([S-L|R], I, [K-L|R2]) :- Neg is -S, K = Neg-I, I1 is I + 1, aps_number_each(R, I1, R2).
 
@@ -47,22 +94,49 @@ aps_scored(Passages, Stem, Options, Earlier, Kind, Scored) :-
     aps_region(Chosen, SRaw, Region),
     aps_counts(Passages, Counts),
     (   aps_story_kind(Stem, Options, Chosen, Kind0) -> Kind = Kind0
+    ;   aps_structure_kind(Options, Chosen, Kind0) -> Kind = Kind0
+    ;   Earlier == none, aps_view_question(SRaw) -> Kind = view
+    ;   Earlier == none, aps_quoted_phrase(Stem, P), aps_phrase_meaning(P, M) -> Kind = phrase(M)
     ;   Earlier == none, aps_theme_question(SRaw) -> aps_ending(Chosen, End), Kind = theme(End)
     ;   aps_kind(SRaw, Stem, Earlier, Kind)
     ),
-    aps_content(SRaw, SC),
+    aps_drop_titles(Passages, SRaw, SNoTitle0),
+    aps_drop_time_adverbs(SNoTitle0, SNoTitle),
+    aps_content(SNoTitle, SC),
+    aps_windows(SC, Region, Counts, Wins),
+    retractall(aps_windows_t(_)), assertz(aps_windows_t(Wins)),
+    aps_named_words(Chosen, SRaw, Named),
+    retractall(aps_named_t(_)), assertz(aps_named_t(Named)),
+    aps_raw_words(Chosen, SRaw, Raw),
+    retractall(aps_raw_t(_)), assertz(aps_raw_t(Raw)),
     findall(S-L,
             ( aeterna_member(L-T0, Options),
               aps_option_text(T0, Chosen, T),
               aps_score(Kind, T, SC, Region, Counts, S0),
               aps_length_fair(T0, T, S0, S1),
-              aps_story_bonus(Kind, Chosen, Stem, SRaw, T0, S1, S) ),
+              aps_story_bonus(Kind, Chosen, Stem, SRaw, Earlier, T0, S1, S) ),
             Scored).
 
 % What happens in the story, judged against the option's claim
 % (aeterna_story.pl): events of the same doer bearing it out add, events
 % saying the opposite take away. For questions read by word overlap only.
-aps_story_bonus(Kind, Chosen, Stem, SRaw, T, S0, S) :-
+% Part B: the detail that bears out Part A's answer. Part A's answer is
+% read as claims (its he or she the character it or the question names),
+% each quoted detail is read into events with the story's characters, and
+% the claims are judged against the detail's events.
+aps_story_bonus(support(_), Chosen, Stem, _, Earlier, T, S0, S) :-
+    current_predicate(aeterna_story_read/2),
+    Earlier \== none,
+    Chosen = [_-Ps|_],
+    aps_story_of(Ps, Story), aps_narrative(Story),
+    (   aps_focus(Story, Earlier, F0), F0 \== none -> Focus = F0 ; aps_focus(Story, Stem, Focus) ),
+    aeterna_story_claims(Story, Focus, Earlier, Claims), Claims = [_|_],
+    Story = story(Chars, _),
+    aeterna_story_events(Chars, [1-T], DE),
+    aeterna_story_judge(story(Chars, DE), all, Claims, B, _), !,
+    aps_story_weight(W),
+    S is S0 + W * B.
+aps_story_bonus(Kind, Chosen, Stem, SRaw, _, T, S0, S) :-
     aeterna_memberchk(Kind, [overlap]),
     current_predicate(aeterna_story_read/2),
     Chosen = [_-Ps|_],
@@ -74,7 +148,7 @@ aps_story_bonus(Kind, Chosen, Stem, SRaw, T, S0, S) :-
     aeterna_story_judge(Story, Paras, Claims, B, _), !,
     aps_story_weight(W),
     S is S0 + W * B.
-aps_story_bonus(_, _, _, _, _, S, S).
+aps_story_bonus(_, _, _, _, _, _, S, S).
 aps_story_weight(2.0).
 
 % A narrative: at least three in ten of its events with a known doer are
@@ -86,8 +160,32 @@ aps_narrative(story(Chars, Events)) :-
     findall(x, ( aeterna_member(D, Ds), ( D == narrator ; aeterna_memberchk(D-_, Chars) ) ), Ks),
     aeterna_length(Ks, K), K * 10 >= N * 3.
 
+% "How did she first learn to draw?": first before a verb says when, and
+% is no word to look for ("first grade" is another thing).
+aps_drop_time_adverbs([], []).
+aps_drop_time_adverbs([first, V|Ws], Out) :-
+    aps_base(V, B), aeterna_entry(B, T), sub_atom(T, _, _, _, '(verb)'), !,
+    aps_drop_time_adverbs([V|Ws], Out).
+aps_drop_time_adverbs([W|Ws], [W|Out]) :- aps_drop_time_adverbs(Ws, Out).
+
+% "In The Lighthouse Keeper, how ...": a passage's title in the
+% question says where to read (aps_scope), not what to look for there.
+aps_drop_titles(Passages, SRaw, Out) :-
+    findall(TW, ( aeterna_member(T-_, Passages), aps_lower_tokens(T, TW), TW = [_, _|_] ), TWs),
+    aps_drop_spans(TWs, SRaw, Out).
+aps_drop_spans([], S, S).
+aps_drop_spans([TW|TWs], S0, S) :-
+    (   aeterna_append(Pre, Rest, S0), aeterna_append(TW, Post, Rest) -> aeterna_append(Pre, Post, S1), aps_drop_spans([TW|TWs], S1, S)
+    ;   aps_drop_spans(TWs, S0, S)
+    ).
+
 % A passage's story, read once.
 :- dynamic(aps_story_t/2).
+:- dynamic(aps_windows_t/1).
+:- dynamic(aps_named_t/1).
+:- dynamic(aps_raw_t/1).
+% aps_off(Rule): a rule switched off, to measure what it is worth.
+:- dynamic(aps_off/1).
 aps_story_of(Ps, Story) :- ( aps_story_t(Ps, Story) -> true ; aeterna_story_read(Ps, Story), assertz(aps_story_t(Ps, Story)) ).
 
 % The character a question asks about: a character of the story named in it.
@@ -115,9 +213,12 @@ aps_length_fair(_, T, S0, S) :-
 % ------------------------------------------------------------ the question
 
 % aps_kind(+Tokens, +Stem, +Earlier, -Kind)
+% Part A's answer is read for its words: the words questions are made of
+% (help, show, idea) are its own words there, and only the grammar's stop
+% words go.
 aps_kind(_, _, Earlier, support(EW)) :-
     Earlier \== none, !,
-    aps_lower_tokens(Earlier, E0), aps_content(E0, EW).
+    aps_lower_tokens(Earlier, E0), aps_answer_content(E0, EW).
 aps_kind(T, Stem, _, dictionary(Word, Defs, Context)) :-
     aps_sublist([which, definition, of, Word], T), !,
     aps_box_definitions(Stem, Word, Defs),
@@ -139,10 +240,133 @@ aps_kind(T, _, _, meaning(Word)) :-
     Word = Word0.
 aps_kind(_, _, _, overlap).
 
+aps_answer_content([], []).
+aps_answer_content([W|Ws], Cs) :-
+    (   ( ag_stop(W) ; atom_length(W, L), L < 3 ; aps_num(W, _) ) -> Cs = Cs1 ; Cs = [W|Cs1] ),
+    aps_answer_content(Ws, Cs1).
+
+% ------------------------------------------------------------ phrases
+%
+% "Why does the writer use the phrase "under the weather"?", "What does the
+% phrase "in hot water" suggest?": a phrase the idiom tables know
+% (aeterna_idioms.pl) is read by its meaning, and the option that says the
+% meaning (through synonyms too) is the likelier answer.
+
+% Each short span (one to seven words) in straight or curly double quotes,
+% in order: "the phrase "to scale"", "the words "tip the scales"".
+aps_quoted_phrase(Stem, Words) :-
+    atom_codes(Stem, Cs), aps_quoted_spans(Cs, Spans),
+    aeterna_member(In, Spans),
+    atom_codes(A, In), aps_lower_tokens(A, Words), Words = [_|_], aeterna_length(Words, L), L =< 7.
+aps_quoted_spans(Cs, [In|Spans]) :-
+    aeterna_append(_, [Q|Rest], Cs), aps_open_quote(Q),
+    aeterna_append(In, [C|More], Rest), aps_close_quote(C), !,
+    aps_quoted_spans(More, Spans).
+aps_quoted_spans(_, []).
+aps_open_quote(34). aps_open_quote(8220).
+aps_close_quote(34). aps_close_quote(8221).
+
+aps_phrase_meaning(P, M) :-
+    aps_known_meaning(P, M0), !,
+    findall(W, ( aeterna_member(W, M0), W \== x ), M1),
+    findall(W, ( aeterna_member(W0, M1), ( W = W0 ; aps_synonym(W0, W) ) ), M2),
+    aps_dedup(M2, M).
+
+% What the tables say a phrase means: the idioms and phrases of
+% aeterna_idioms.pl, and the readings' idioms, metaphors and similes
+% (aeterna_reading_tables.pl): "as busy as a bee" is very busy.
+aps_known_meaning(P, M) :- current_predicate(ai_phrase/2), ai_phrase(I, M), aps_phrase_fits(P, I).
+aps_known_meaning(P, M) :- current_predicate(ai_idiom/2), ai_idiom([V|I], M), aps_phrase_fits_verb(P, V, I).
+aps_known_meaning(P, M) :- current_predicate(rd_idiom/5), rd_idiom([V|I], Past, M, _, _),
+    ( aps_phrase_fits_verb(P, V, I) ; aps_phrase_fits(P, Past) ).
+aps_known_meaning(P, M) :- current_predicate(rd_thing_idiom/3), rd_thing_idiom([_|I], M, _), aps_phrase_fits(P, I).
+aps_known_meaning(P, M) :- current_predicate(rd_person_metaphor/2), rd_person_metaphor([_|I], M), aps_phrase_fits(P, I).
+aps_known_meaning(P, [very, G, A]) :- current_predicate(rd_simile/4), rd_simile(A, T, _, G),
+    ( aps_contiguous([as, A, as], P) ; aps_contiguous([like, a, T], P) ; aps_contiguous([like, T], P) ),
+    aeterna_memberchk(T, P).
+
+% The phrase is the idiom, or most of it (two words at least on each side),
+% x taking one to three words.
+aps_phrase_fits(P, I) :- aps_idiom_words(I, P), !.
+aps_phrase_fits(P, I) :- aeterna_length(P, LP), LP >= 2, aps_contiguous(P, I), !.
+aps_phrase_fits(P, I) :- aeterna_length(I, LI), LI >= 2, \+ aeterna_memberchk(x, I), aps_contiguous(I, P), !.
+aps_phrase_fits_verb([W|P], V, I) :- aps_base(W, B), ( B == V ; W == V ; current_predicate(aeterna_verb_base/2), aeterna_verb_base(W, V) ),
+    aps_phrase_fits(P, I), P = [_|_].
+
+aps_idiom_words([], []).
+aps_idiom_words([x|I], P) :- !, aeterna_append(F, R, P), F = [_|_], aeterna_length(F, L), L =< 3, aps_idiom_words(I, R).
+aps_idiom_words([W|I], [W|P]) :- aps_idiom_words(I, P).
+
+aps_contiguous(Sub, L) :- aeterna_append(_, T, L), aeterna_append(Sub, _, T), !.
+
+% ------------------------------------------------------------ point of view
+%
+% "Why does the author tell the story from Nora's point of view?", "What
+% is the effect of the first-person point of view?", "What does focusing
+% on Sam's experiences help the reader understand?": a story told through
+% one person shows what is inside that person, their feelings, thoughts
+% and experience, and what they find important. That is the reason a
+% fifth grader is taught; an option naming it is the likelier answer.
+
+aps_view_question(T) :-
+    (   aps_sublist([point, of, view], T) ; aps_sublist([first, person], T) ; aeterna_memberchk('first-person', T)
+    ;   aps_sublist([third, person], T) ; aeterna_memberchk('third-person', T)
+    ;   aeterna_member(F, T), aeterna_memberchk(F, [focusing, focus, focuses]), aeterna_member(E, T), aps_base(E, experience)
+    ), !.
+
+aps_inner_word(W) :- aps_base(W, B), aeterna_memberchk(B, [feeling, feel, thought, think, personal, experience, important,
+    emotion, reaction, mind, believe, care, value, fear, hope, wish]), !.
+
+% ------------------------------------------------------------ text structure
+%
+% "What is the main organizational structure of the article?": the options
+% are the names of the structures a fifth grader is taught, and each is
+% known by its signals. Chronological order tells events by their dates
+% and in sequence (years, "in 1897", "then", "later"); cause and effect
+% says why ("because", "as a result"); compare and contrast sets things
+% side by side ("both", "unlike", "however"); problem and solution names a
+% trouble and its answer. Description is what is left when no structure's
+% signals stand out. Each is measured per hundred words of the passage.
+
+aps_structure_kind(Options, Chosen, structure(Signals)) :-
+    Options = [_, _|_],
+    forall(aeterna_member(_-T, Options), ( aps_lower_tokens(T, W), aps_structure_name(W, _) )),
+    findall(W, ( aeterna_member(_-Ps, Chosen), aeterna_member(_-Tx, Ps), aps_lower_tokens(Tx, Ws), aeterna_member(W, Ws) ), All),
+    aeterna_length(All, N), N > 0,
+    findall(Name-S, ( aps_structure(Name), aps_structure_signal_count(Name, All, K), S is 100 * K / N ), Signals0),
+    findall(S, ( aeterna_member(Nm-S, Signals0), Nm \== description ), Others), aps_max([0|Others], Top),
+    % description: strong when no other structure's signals stand out
+    D is max(0, 2.0 - Top),
+    findall(Nm-S, ( aeterna_member(Nm-S0, Signals0), ( Nm == description -> S = D ; S = S0 ) ), Signals).
+
+aps_structure(chronological). aps_structure(cause). aps_structure(compare).
+aps_structure(problem). aps_structure(description).
+
+aps_structure_name(W, chronological) :- ( aeterna_memberchk(chronological, W) ; aeterna_memberchk(sequence, W) ; aps_sublist([time, order], W) ), !.
+aps_structure_name(W, cause) :- aeterna_memberchk(cause, W), aeterna_memberchk(effect, W), !.
+aps_structure_name(W, compare) :- ( aeterna_memberchk(compare, W) ; aeterna_memberchk(contrast, W) ; aeterna_memberchk(comparison, W) ), !.
+aps_structure_name(W, problem) :- aeterna_memberchk(problem, W), aeterna_memberchk(solution, W), !.
+aps_structure_name(W, description) :- ( aeterna_memberchk(description, W) ; aeterna_memberchk(descriptive, W) ), !.
+
+aps_structure_signal_count(description, _, 0) :- !.
+aps_structure_signal_count(Name, Words, K) :-
+    findall(x, ( aeterna_append(_, [W|Rest], Words), aps_structure_signal(Name, W, Rest) ), Xs),
+    aeterna_length(Xs, K).
+
+aps_structure_signal(chronological, W, _) :- aps_num(W, Y), integer(Y), Y >= 1000, Y =< 2100.
+aps_structure_signal(chronological, W, _) :- aeterna_memberchk(W, [then, later, afterward, afterwards, finally, next, meanwhile,
+    eventually, until, january, february, march, april, june, july, august, september, october, november, december]).
+aps_structure_signal(chronological, by, [the, time|_]).
+aps_structure_signal(cause, W, _) :- aeterna_memberchk(W, [because, therefore, consequently, thus, cause, caused, causes, effect, effects, result, due]).
+aps_structure_signal(cause, led, [to|_]).
+aps_structure_signal(compare, W, _) :- aeterna_memberchk(W, [both, unlike, however, whereas, similar, similarly, different, difference, differences, likewise, contrast, compared]).
+aps_structure_signal(compare, on, [the, other, hand|_]).
+aps_structure_signal(problem, W, _) :- aeterna_memberchk(W, [problem, problems, solution, solutions, solve, solved, solving, fix, fixed]).
+
 % ------------------------------------------------------------ story elements
 %
-% "Determine whether each detail best describes the conflict, the setting,
-% or the resolution": the options are the names of a story's parts, and the
+% A question that asks which story part a detail shows (setting, conflict
+% or resolution): the options are the names of a story's parts, and the
 % detail is the stem's sentence (with its paragraph). What each part is
 % made of is what a fifth grader is taught: the setting says where or when
 % (a place the dictionary defines as a place, a time); the conflict is the
@@ -217,7 +441,9 @@ aps_trouble_word(W) :-
     (   sub_atom(W, _, 3, 0, 'n\'t') -> true
     ;   aps_base(W, B), aeterna_memberchk(B, [not, never, refuse, refused, lose, lost, problem, trouble, worry, worried,
                                               afraid, fear, angry, argue, argued, fight, fought, against, stuck, fail,
-                                              failed, behind, wrong, missing])
+                                              failed, behind, wrong, missing, frustrate, frustrating, frustrated,
+                                              frustration, confused, confusing, difficult, struggle, struggled,
+                                              struggling, hard, mistake, afraid, scared, lonely])
     ).
 
 % ------------------------------------------------------------ themes
@@ -229,12 +455,73 @@ aps_trouble_word(W) :-
 % the words themselves, and the story's last quarter counts again.
 
 aps_theme_question(T) :- aeterna_member(W, T), aeterna_memberchk(W, [theme, lesson, moral, message]), !.
+% "With which statement would the author most likely agree?": the author's
+% own view, which an article says where it ends, as a story its theme.
+aps_theme_question(T) :- aeterna_memberchk(agree, T), aeterna_memberchk(statement, T), !.
 
 aps_ending(Chosen, End) :-
     aps_last_paragraph(Chosen, Last),
     From is Last - Last // 4,
     findall(S, ( aeterna_member(_-Ps, Chosen), aeterna_member(N-Tx, Ps), N >= From,
                  aps_sentences(Tx, Ss), aeterna_member(S, Ss) ), End).
+
+% A theme names an idea (appearance, kindness, honesty); the story shows it
+% by things, not by the word: a coat and work clothes show appearance, a
+% prize and a ribbon success. Each idea of the option, measured by how
+% thick its signs are in the story's ending (per hundred words, full at
+% three; a sign counts more the later it comes, since a story turns at its
+% end), over the square root of the option's length.
+aps_theme_signs(_, _, 0) :- aps_off(theme_signs), !.
+aps_theme_signs(OW, End, T) :-
+    aps_flatten(End, EW0), aps_norms(EW0, EW), aeterna_length(EW, NE),
+    findall(C, ( aeterna_member(W, OW), aps_base(W, B), aps_theme_idea(B, C) ), Cs0),
+    aps_dedup(Cs0, Cs),
+    findall(X, ( aeterna_member(C, Cs),
+                 aps_positions(EW, 1, PEW),
+                 findall(Wt, ( aeterna_member(I-E, PEW), aps_theme_sign(C, E), Wt is 2 * I / NE ), Ys), aps_sum(Ys, K),
+                 NE > 0, X is min(1.0, (100 * K / NE) / 3) ), Xs),
+    aps_sum(Xs, Sum), aeterna_length(OW, N),
+    ( N > 0 -> T is Sum / sqrt(N) ; T = 0 ).
+aps_theme_weight(2.0).
+
+aps_positions([], _, []).
+aps_positions([W|Ws], I, [I-W|R]) :- I1 is I + 1, aps_positions(Ws, I1, R).
+
+aps_theme_sign(C, E) :- aps_theme_signs_of(C, Ws), aeterna_member(W, Ws), aps_norm(W, E), !.
+
+aps_theme_idea(B, C) :- aps_theme_names(C, Bs), aeterna_memberchk(B, Bs), !.
+aps_theme_names(appearance, [appearance, appearances, looks, clothes, clothing, dress, outside, outward]).
+aps_theme_names(kindness, [kind, kindness, kindly, generous, generosity, caring, compassion, helping]).
+aps_theme_names(honesty, [honest, honesty, truth, truthful, lying, lie, lies]).
+aps_theme_names(effort, [effort, persistence, perseverance, persevere, practice, practicing, hard, work, determination, patience, patient]).
+aps_theme_names(success, [success, successful, succeed, winning, win, victory, achievement]).
+aps_theme_names(hope, [hope, hopeful, inspiring, inspire, inspiration, encouraging, encourage]).
+aps_theme_names(surprise, [unexpected, surprise, surprising, surprises]).
+aps_theme_names(friendship, [friendship, friends, friend, friendly, loyalty, loyal]).
+aps_theme_names(fairness, [fair, unfair, fairness, unfairness, rules, rule, justice, equal]).
+aps_theme_names(greed, [greed, greedy, selfish, selfishness, share, sharing]).
+aps_theme_names(setback, [setback, setbacks, planned, plan, plans, mistakes, mistake, failure, failing]).
+aps_theme_names(courage, [courage, brave, bravery, fear, fears, afraid]).
+aps_theme_names(family, [family, families]).
+aps_theme_names(fun, [fun, enjoy, enjoyment, play]).
+aps_theme_names(teamwork, [teamwork, together, cooperation, cooperate, team]).
+
+aps_theme_signs_of(appearance, [coat, clothes, clothing, dress, wear, wore, worn, wearing, shirt, shoe, hat, fancy, fine,
+    rag, look, looked, pretty, beautiful, ugly, handsome, plain, shabby, outfit, jewel, silk]).
+aps_theme_signs_of(kindness, [help, helped, share, shared, gave, give, thank, smile, gentle, care, cared, comfort, hug, hugged]).
+aps_theme_signs_of(honesty, [truth, true, lie, lied, admit, admitted, confess, confessed, honest, promise]).
+aps_theme_signs_of(effort, [practice, practiced, again, tried, try, kept, until, finally, effort, hours, trained, work, worked]).
+aps_theme_signs_of(success, [won, win, prize, ribbon, first, champion, finish, finished, trophy, victory, medal, best]).
+aps_theme_signs_of(hope, [hope, cheer, cheered, cheering, proud, possible, dream, believe, smiled]).
+aps_theme_signs_of(surprise, [surprise, surprised, unexpected, shock, shocked, amazed, believe, possible, suddenly, never]).
+aps_theme_signs_of(friendship, [friend, friends, together, pal, buddy, hug, hugged]).
+aps_theme_signs_of(fairness, [rule, rules, fair, unfair, cheat, cheated, allowed, complain, complained, turn]).
+aps_theme_signs_of(greed, [more, grab, grabbed, mine, greedy, keep, kept, all, stole, share]).
+aps_theme_signs_of(setback, [planned, supposed, instead, tore, broke, broken, ruined, wrong, expected, but, lost, ripped]).
+aps_theme_signs_of(courage, [afraid, fear, scared, brave, dared, nervous, shaking, trembled]).
+aps_theme_signs_of(family, [mom, dad, mother, father, brother, sister, grandfather, grandmother, family, son, daughter]).
+aps_theme_signs_of(fun, [fun, laugh, laughed, play, played, enjoy, enjoyed, game, joke]).
+aps_theme_signs_of(teamwork, [together, team, helped, we, us, both, everyone]).
 
 % The words an option's words are defined by, not already in the option.
 aps_meaning_words(OW, MW) :-
@@ -301,7 +588,23 @@ aps_score(theme(End), T, SC, Region, Counts, S) :- !,
     (   MW == [] -> C = 0
     ;   aps_flatten(Region, All), aps_match_sum(MW, [All], Counts, M), aeterna_length(MW, K), C is M / sqrt(K)
     ),
-    S is A + 0.5 * B + 0.5 * C.
+    aps_theme_signs(OW, End, Th),
+    aps_theme_weight(TW),
+    ( aps_raw_t(Raw) -> aps_extreme_cost(OW0, Raw, X) ; X = 0 ),
+    S is 0.5 * A + 0.5 * B + 0.5 * C + TW * Th - X.
+aps_score(phrase(M), T, SC, Region, Counts, S) :- !,
+    aps_lower_tokens(T, OW0), aps_content(OW0, OW),
+    aps_match_sum(OW, [M], [], A),
+    aps_overlap(OW, SC, Region, Counts, O),
+    aeterna_length(OW, N), ( N > 0 -> S is A / sqrt(N) + 0.2 * O ; S = 0 ).
+aps_score(view, T, SC, Region, Counts, S) :- !,
+    aps_lower_tokens(T, OW0), aps_content(OW0, OW),
+    aps_overlap(OW, SC, Region, Counts, O),
+    ( aeterna_member(W, OW0), aps_inner_word(W) -> I = 1 ; I = 0 ),
+    S is 0.3 * O + 1.5 * I.
+aps_score(structure(Signals), T, _, _, _, S) :- !,
+    aps_lower_tokens(T, W), aps_structure_name(W, Name),
+    ( aeterna_memberchk(Name-S0, Signals) -> S = S0 ; S = 0 ).
 aps_score(story(Words, Pos), T, _, _, _, S) :- !,
     aps_lower_tokens(T, [Part]), aps_story_score(Part, Words, Pos, S).
 aps_score(support(EW), T, _, Region, Counts, S) :- !,
@@ -333,26 +636,145 @@ aps_score(helps(Word), T, _, Region, Counts, S) :- !,
 aps_score(meaning(Word), T, _, _, _, S) :- !,
     aps_lower_tokens(T, OW0), aps_content(OW0, OW),
     aps_relatedness(Word, OW, S).
-aps_score(overlap, T, SC, Region, Counts, S) :-
+aps_score(overlap, T0, SC, Region, Counts, S) :-
+    aps_asserted_part(T0, T),
     aps_lower_tokens(T, OW0), aps_content(OW0, OW),
-    aps_overlap(OW, SC, Region, Counts, S).
+    aps_overlap(OW, SC, Region, Counts, S0),
+    ( aps_named_t(Named), Named = [_|_] -> aps_role_bonus(OW0, Named, R) ; R = 0 ),
+    ( aps_raw_t(Raw) -> aps_extreme_cost(OW0, Raw, X) ; X = 0 ),
+    S is S0 + R - X.
+
+% "Very complex", "better than people", "always", "only": a strong word the
+% passage does not use itself is a claim beyond it (what a reader is taught
+% to be wary of), unless a sentence of the passage uses it of the option's
+% own words. "Not always", "not all" are the opposite, and careful.
+aps_extreme_cost(_, _, 0) :- aps_off(extreme), !.
+aps_extreme_cost(OW, Raw, X) :-
+    aps_content(OW, CW),
+    findall(c, ( aeterna_append(Pre, [W|_], OW), aps_extreme_word(W),
+                 \+ aeterna_append(_, [not], Pre),
+                 \+ ( aeterna_member(Sent, Raw), aeterna_memberchk(W, Sent),
+                      aeterna_member(C, CW), aps_norm(C, CN), aeterna_member(X, Sent), aps_norm(X, CN) ) ), Cs),
+    aeterna_length(Cs, K), aps_extreme_weight(Wt), X is Wt * K.
+aps_extreme_weight(0.3).
+aps_extreme_word(W) :- aeterna_memberchk(W, [very, always, never, only, completely, entirely, totally, better, worse,
+    best, worst, must, should, everyone, everything, nobody, none, nothing, impossible, forever, all, too,
+    than, most]).
+
+% The raw sentences (every word kept) of the paragraphs the question reads
+% (all, when it names none) that use a strong word, for what it is used of.
+% Only those are kept: the reader keeps them once a question.
+aps_raw_words(Chosen, SRaw, Sents) :-
+    aps_paragraph_numbers(SRaw, Ns),
+    findall(Ws, ( aeterna_member(_-Ps, Chosen), aeterna_member(N-Tx, Ps), ( Ns == [] -> true ; aeterna_memberchk(N, Ns) ),
+                  aps_raw_sents(Tx, Ws), aeterna_member(W, Ws), aps_extreme_word(W) ), Sents0),
+    aps_dedup(Sents0, Sents).
+aps_raw_sents(Tx, Ws) :-
+    atom_codes(Tx, Cs), aps_split_sentences(Cs, Parts),
+    aeterna_member(P, Parts), atom_codes(A, P), aps_lower_tokens(A, Ws).
+
+% "The bridge was built of stone, not iron.": what the option asserts is before
+% ", not"; the word it rules out is usually in the passage too (that is why
+% it is named), so it must not count as support.
+aps_asserted_part(T, A) :-
+    atom(T), atom_codes(T, Cs), atom_codes(', not ', M),
+    aeterna_append(Pre, T1, Cs), aeterna_append(M, _, T1), Pre \== [], !,
+    atom_codes(A, Pre).
+aps_asserted_part(T, T).
+
+% ------------------------------------------------------------ what a paragraph does
+%
+% "What does paragraph 9 mainly explain?" "a process for ...", "the reason
+% ...", "the problem ...": such an option names what the paragraph does,
+% and the paragraph shows it by its signals, not by the word. A process is
+% told in steps and repeats (each week, then, the next day); a reason or an
+% effect is said with because, so, as a result; a problem with trouble
+% words; a comparison with both, unlike. Measured per hundred words of the
+% paragraphs the question names (only then), and weighted beside overlap.
+
+aps_named_words(Chosen, SRaw, Words) :-
+    aps_paragraph_numbers(SRaw, Ns), Ns = [_|_], !,
+    findall(W, ( aeterna_member(_-Ps, Chosen), aeterna_member(N-Tx, Ps), aeterna_memberchk(N, Ns),
+                 aps_lower_tokens(Tx, Ws), aeterna_member(W, Ws) ), Words).
+aps_named_words(_, _, []).
+
+aps_role_bonus(OW, Named, R) :-
+    findall(B, ( aeterna_member(W, OW), aps_role_noun(W, Role),
+                 aps_role_rate(Role, Named, Rate), B is min(1.0, Rate / 4) ), Bs),
+    aps_max([0|Bs], R0), aps_role_weight(Wt), R is Wt * R0.
+aps_role_weight(0.5).
+
+aps_role_noun(W, Role) :- aps_base(W, B), aps_role_of(B, Role), !.
+aps_role_of(B, process) :- aeterna_memberchk(B, [process, step, steps, method, procedure, routine, way, schedule]).
+aps_role_of(B, cause) :- aeterna_memberchk(B, [reason, cause, why, effect, result, outcome, consequence]).
+aps_role_of(B, problem) :- aeterna_memberchk(B, [problem, challenge, trouble, difficulty, conflict, struggle]).
+aps_role_of(B, compare) :- aeterna_memberchk(B, [comparison, difference, similarity, contrast]).
+
+aps_role_rate(Role, Words, Rate) :-
+    aeterna_length(Words, N), N > 0,
+    findall(x, ( aeterna_append(_, [W|Rest], Words), aps_role_signal(Role, W, Rest) ), Xs),
+    aeterna_length(Xs, K), Rate is 100 * K / N.
+
+aps_role_signal(process, W, _) :- aeterna_memberchk(W, [then, next, first, after, afterward, finally, each, every, later,
+    following, until, before, step, week, day, daily, weekly, minutes]).
+aps_role_signal(cause, W, R) :- aps_structure_signal(cause, W, R).
+aps_role_signal(cause, W, _) :- aeterna_memberchk(W, [so, since, why, reason]).
+aps_role_signal(problem, W, _) :- aps_trouble_word(W).
+aps_role_signal(compare, W, R) :- aps_structure_signal(compare, W, R).
 
 % aps_overlap(+OptionWords, +StemWords, +Region, +Counts, -Score): how well
 % the region bears the option out: the option's words found there, rare
 % words counting more, the best single sentence counting again with the
-% question's own words, over the square root of the option's length (so a
+% question's own words (a sentence with none of them is not where the
+% question points), over the square root of the option's length (so a
 % long option is not right for being long).
 aps_overlap([], _, _, _, 0) :- !.
 aps_overlap(OW, SC, Region, Counts, S) :-
-    aps_flatten(Region, All),
-    aps_match_sum(OW, [All], Counts, Cover),
+    aps_cover(OW, Region, Counts, Cover),
     findall(X, ( aeterna_member(Sent, Region),
                  aps_match_sum(OW, [Sent], Counts, A), A > 0,
                  aps_match_sum(SC, [Sent], Counts, B),
+                 ( SC == [] -> true ; B > 0 ),
                  X is A + 0.5 * B ), Xs),
     aps_max([0|Xs], Best),
+    aps_local(OW, SC, Region, Counts, Local),
+    aps_local_weight(LW),
     aeterna_length(OW, N),
-    S is (Cover + Best) / sqrt(N).
+    S is (Cover + Best + LW * Local) / sqrt(N).
+
+% How much of the option one stretch of three sentences bears out. An
+% answer says again what one place in the passage says; a wrong option is
+% often made of the passage's words from here and there.
+aps_cover(OW, Region, Counts, Cover) :-
+    aps_cover_mode(M), M == all, !,
+    aps_flatten(Region, All), aps_match_sum(OW, [All], Counts, Cover).
+aps_cover(OW, Region, Counts, Cover) :-
+    findall(A, ( aeterna_append(_, [S1|R], Region),
+                 ( R = [S2, S3|_] -> true ; R = [S2] -> S3 = [] ; S2 = [], S3 = [] ),
+                 aeterna_append(S1, S2, S12), aeterna_append(S12, S3, Win),
+                 aps_match_sum(OW, [Win], Counts, A) ), As),
+    aps_max([0|As], Cover).
+aps_cover_mode(all).
+
+% Where the question points: the three sentences that hold most of the
+% question's own words, each with the sentences beside it. The option's
+% words found there count again: the answer to "how did she first learn
+% to draw?" is beside "learn" and "draw", not wherever the option's words
+% happen to be.
+% The windows are found once per question (aps_windows_t).
+aps_local(OW, _, _, Counts, Local) :-
+    ( aps_windows_t(Wins) -> true ; Wins = [] ),
+    findall(A, ( aeterna_member(Win, Wins), aps_match_sum(OW, [Win], Counts, A) ), As),
+    aps_max([0|As], Local).
+
+aps_windows([], _, _, []) :- !.
+aps_windows(SC, Region, Counts, Wins) :-
+    aps_number_sentences(Region, 0, Numbered),
+    findall(K-I, ( aeterna_member(I-Sent, Numbered), aps_match_sum(SC, [Sent], Counts, B), B > 0, K is -B ), Ks0),
+    keysort(Ks0, Ks), aps_first(3, Ks, Top),
+    findall(Win, ( aeterna_member(_-I, Top), I0 is I - 1, I2 is I + 1,
+                   findall(W, ( aeterna_member(J-Sn, Numbered), J >= I0, J =< I2, aeterna_member(W, Sn) ), Win) ), Wins).
+aps_local_weight(0.5).
 
 % aps_match_sum(+Words, +[Sentence], +Counts, -Sum): each word's weight when
 % it, or a word the dictionary gives as its synonym, is in the sentence.
@@ -365,11 +787,44 @@ aps_weights([W|Ws], SN, Sent, Counts, S0, S) :-
     aps_norm(W, N),
     (   aeterna_memberchk(N, SN) -> aps_ic(N, Counts, I), S1 is S0 + I
     ;   aps_synonym(W, Y), aps_norm(Y, YN), aeterna_memberchk(YN, SN) -> aps_ic(YN, Counts, I), S1 is S0 + 0.6 * I
+    ;   aps_irregular_meets(W, N, SN, X) -> aps_ic(X, Counts, I), S1 is S0 + 0.9 * I
+    ;   aeterna_member(X, SN), aps_derived(N, X) -> aps_ic(X, Counts, I), S1 is S0 + 0.8 * I
+    ;   aps_root(N, R), aeterna_member(X, SN), X \== N, aps_root(X, R) -> aps_ic(X, Counts, I), S1 is S0 + 0.7 * I
     ;   aps_base(W, WB), aeterna_member(X, Sent), X \== W, aps_ancestors(X, As), aeterna_memberchk(WB, As)
     ->  aps_ic(N, Counts, I), S1 is S0 + 0.5 * I
     ;   S1 = S0
     ),
     aps_weights(Ws, SN, Sent, Counts, S1, S).
+
+% An irregular verb form and its base ("found", "find"; "built", "build"),
+% or two forms of one base ("ran", "runs"). Only here, as a match a little
+% weaker than the word itself: made the word's norm, "left" and "saw" would
+% be taken for leave and see everywhere.
+aps_irregular_meets(W, N, SN, X) :-
+    current_predicate(aeterna_verb_base/2),
+    ( aeterna_verb_base(W, B0) -> B = B0 ; B = N ),
+    aeterna_member(X, SN), X \== N,
+    ( X == B -> true ; aeterna_verb_base(X, B) ), !.
+
+% aps_root(+Norm, -Root): a word's family, two steps down: a suffix that
+% makes a quality or a thing goes, the rest is stemmed, and an irregular
+% verb is its base. "meaningful" is meaning, mean; "meant" is mean.
+aps_root(N, R) :-
+    (   aeterna_member(Suf, [fulness, fulnes, ful, ness, nes, ous, al, en, ic, ish]),
+        atom_concat(St, Suf, N), atom_length(St, L), L >= 3 -> true
+    ;   St = N
+    ),
+    aps_norm(St, St1),
+    (   current_predicate(aeterna_verb_base/2), aeterna_verb_base(St1, B) -> R = B ; R = St1 ).
+
+% aps_derived(?A, ?B): one word made from the other by a suffix that keeps
+% its meaning: wood and wooden, care and careful, dark
+% and darkness. Never -less, which says the opposite.
+aps_derived(A, B) :- atom(A), atom(B), A \== B, ( aps_derived1(A, B) -> true ; aps_derived1(B, A) ).
+aps_derived1(Long, Short) :-
+    atom_length(Short, LS), LS >= 3,
+    atom_concat(Short, Suf, Long),
+    aeterna_memberchk(Suf, [en, y, ful, ness, al, ern, ic, ous, ish]).
 
 % aps_ancestors(+Word, -Broader): what the dictionary says Word is a kind
 % of, four steps up: its "Broader:" line, and the head noun of its first
@@ -411,7 +866,9 @@ aps_before_cut([W|Ws], [W|Ps]) :- aps_before_cut(Ws, Ps).
 aps_relatedness(Word, OW, S) :-
     aps_base(Word, B),
     aps_related_words(B, Syn, Def),
-    findall(X, ( aeterna_member(O, OW), aps_base(O, OB), aps_rel1(B, OB, O, Syn, Def, X) ), Xs),
+    findall(X, ( aeterna_member(O, OW),
+                 findall(X1, ( aps_bases(O, OB), aps_rel1(B, OB, O, Syn, Def, X1) ), X1s),
+                 X1s = [_|_], aps_max(X1s, X) ), Xs),
     aps_sum(Xs, S).
 
 aps_rel1(B, OB, O, Syn, Def, 3) :-
@@ -465,7 +922,17 @@ aps_related_words(B, Syn, Def) :-
     ;   Def = []
     ).
 
-aps_synonym(W, Y) :- aps_base(W, B), aps_load_synonyms, aps_syn_t(B, Y).
+aps_synonym(W, Y) :-
+    aps_load_synonyms, aps_bases(W, B),
+    (   var(Y) -> aps_syn_t(B, Y)
+    ;   aps_syn_t(B, Y) -> true
+    ;   current_predicate(aeterna_verb_base/2), aeterna_verb_base(Y, YB), YB \== Y, aps_syn_t(B, YB)
+    ).
+
+% A word's bases: its dictionary base, and its verb's when it is an
+% irregular form ("built" is an adjective and also build's past).
+aps_bases(W, B) :- aps_base(W, B).
+aps_bases(W, B) :- current_predicate(aeterna_verb_base/2), aeterna_verb_base(W, B), \+ aps_base(W, B).
 
 % "word — (pos) definition\nSynonyms: a, b\nAntonyms: ..." : the definition.
 aps_definition_text(Text, DT) :-
@@ -557,7 +1024,15 @@ aps_strip_all([W|Ws], [S|Ss]) :- atom_codes(W, Cs), ag_strip_quotes(Cs, C2), ato
 
 % Content words: not the grammar's stop words, nor the words every reading
 % question is made of.
+% "Support" is the test's verb ("which detail best supports the idea")
+% only before what is supported; "the beams that support the
+% roof" name a thing the question is about.
 aps_content([], []).
+aps_content([W|Ws], Cs) :-
+    aeterna_memberchk(W, [support, supports]),
+    Ws = [Next|_], \+ aeterna_memberchk(Next, [the, a, an, this, that, these, those, your, his, her, their, its,
+                                                 idea, ideas, answer, claim, conclusion, statement, theme, point]), !,
+    Cs = [W|Cs1], aps_content(Ws, Cs1).
 aps_content([W|Ws], Cs) :-
     (   ( ag_stop(W) ; aps_test_word(W) ; atom_length(W, L), L < 3 ; aps_num(W, _) )
     ->  Cs = Cs1
@@ -576,14 +1051,49 @@ aps_test_word(W) :- aeterna_memberchk(W,
      prove, proves, reveal, reveals, predict, predicts, emphasize, emphasizes, indicate, indicates,
      hint, hints, illustrate, illustrates, demonstrate, demonstrates, highlight, highlights]).
 
-aps_norm(W, N) :- ag_norm(W, N).
+% The grammar's stem, made to meet the word's other forms: "communicating"
+% is communicat, so when -ed or -ing was cut and the stem is no word but
+% the stem and e is, it is that ("communicate", "faced" face); "stopped" is
+% stopp, so a doubled last letter is single again when that is the word.
+aps_norm(W, N) :-
+    ag_norm(W, N0),
+    (   N0 \== W, ( atom_concat(_, ed, W) ; atom_concat(_, ing, W) ), \+ aeterna_entry(N0, _)
+    ->  (   atom_concat(N0, e, NE), aeterna_entry(NE, _) -> N = NE
+        ;   atom_codes(N0, Cs), aeterna_append(S, [C, C], Cs), aeterna_append(S, [C], S1),
+            atom_codes(NS, S1), aeterna_entry(NS, _) -> N = NS
+        ;   N = N0
+        )
+    ;   N = N0
+    ).
 aps_norms([], []).
 aps_norms([W|Ws], [N|Ns]) :- aps_norm(W, N), aps_norms(Ws, Ns).
 
 % A sentence is its content words; sentences end at . ! or ? and a space.
 aps_sentences(Text, Ss) :-
     atom_codes(Text, Cs), aps_split_sentences(Cs, Parts),
-    findall(W, ( aeterna_member(P, Parts), atom_codes(A, P), aps_lower_tokens(A, T), aps_content(T, W), W \== [] ), Ss).
+    findall(W, ( aeterna_member(P, Parts), atom_codes(A, P), aps_lower_tokens(A, T), aps_content(T, W0), W0 \== [],
+                 aps_idiom_extra(T, Ex), aeterna_append(W0, Ex, W) ), Ss).
+
+% A sentence using an idiom also says what the idiom means ("Get rid of
+% him." says remove him, make him leave), read beside its words
+% (aeterna_idioms.pl: ai_idiom with x for one to three words, its first
+% word in any form; ai_phrase word for word).
+aps_idiom_extra(T, Extra) :-
+    (   current_predicate(ai_idiom/2)
+    ->  findall(E, ( ( ai_idiom(Ws, M) ; ai_phrase(Ws, M) ), aps_idiom_cheap(Ws, T), aps_idiom_at(Ws, T),
+                     aeterna_member(E, M), E \== x ), Es0),
+        aps_dedup(Es0, Es), aps_content(Es, Extra)
+    ;   Extra = []
+    ).
+aps_idiom_cheap([_|Ws], T) :- \+ ( aeterna_member(W, Ws), W \== x, \+ aeterna_memberchk(W, T) ).
+aps_idiom_at([W1|Ws], T) :-
+    aeterna_append(_, [V|Rest], T), aps_same_verb(W1, V), aps_idiom_rest(Ws, Rest), !.
+aps_same_verb(W, W) :- !.
+aps_same_verb(W, V) :- aps_norm(V, N), aps_norm(W, N), !.
+aps_same_verb(W, V) :- current_predicate(aeterna_verb_base/2), aeterna_verb_base(V, W).
+aps_idiom_rest([], _).
+aps_idiom_rest([x|Ws], T) :- !, aeterna_append(X, R, T), X = [_|_], aeterna_length(X, L), ( L > 3 -> !, fail ; true ), aps_idiom_rest(Ws, R).
+aps_idiom_rest([W|Ws], [W|R]) :- aps_idiom_rest(Ws, R).
 
 aps_split_sentences([], []) :- !.
 aps_split_sentences(Cs, [S|Ss]) :-
@@ -596,7 +1106,7 @@ aps_split_sentences(Cs, [S|Ss]) :-
 aps_counts(Passages, Counts) :-
     findall(N, ( aeterna_member(_-Ps, Passages), aeterna_member(_-T, Ps),
                  aps_lower_tokens(T, W0), aps_content(W0, W), aeterna_member(X, W), aps_norm(X, N) ), All),
-    msort(All, Sorted), aps_runs(Sorted, Counts).
+    aps_msort(All, Sorted), aps_runs(Sorted, Counts).
 
 aps_runs([], []).
 aps_runs([X|Xs], [X-N|R]) :- aps_take(X, Xs, 1, N, Rest), aps_runs(Rest, R).
@@ -797,3 +1307,9 @@ aps_scored_readings(Passages, Stem, Options, Earlier, Readings, read_each(Kind0)
                        ( N > 0 -> Bonus is M / sqrt(N) ; Bonus = 0 )
                    ),
                    S is S0 + W * Bonus ), Scored).
+
+% aps_msort(+List, -Sorted): sorted, duplicates kept (ISO keysort, so both
+% Prologs agree).
+aps_msort(L, S) :- aps_keyed(L, K), keysort(K, KS), aps_keyed(S, KS).
+aps_keyed([], []).
+aps_keyed([X|Xs], [X-x|Ks]) :- aps_keyed(Xs, Ks).

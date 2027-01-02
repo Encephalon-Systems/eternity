@@ -1,0 +1,73 @@
+title: The Girl Who Measured the Coast
+kind: article
+0: This article tells about Tove Lindqvist, an imaginary mapmaker. Read the article and answer the questions that follow.
+1: When Tove Lindqvist was nine years old, she tried to draw a map of her island and failed. The island was small, only a few miles around, but every time she walked the shore with her notebook, the coastline seemed to change. Coves appeared where she had drawn straight lines. Rocks she had missed stuck out into the water. By the end of the summer, she had drawn the island eleven times, and no two maps matched.
+2: Most children would have given up. Tove asked her father, a fisherman, why her maps kept coming out wrong. He did not know, but he gave her an old length of knotted rope that sailors used for measuring depth. The knots were exactly one arm's length apart.
+3: Tove began again, this time slowly. She stretched the rope along the shore, counted knots, and wrote every number down. Where the shore curved, she measured in short pieces. It took her two years to go all the way around. When she finished, the map was still not perfect, but it was the best one anyone on the island had ever seen, and the fishermen began to borrow it to plan their routes.
+4: As a young woman, Tove left the island to study mathematics in the city. There she learned that her childhood problem had a name. The more carefully you measure a jagged coastline, the longer it seems to get, because you begin to count every small bend you once skipped. Tove found the idea so interesting that she spent years writing about it.
+5: Later in her life, Tove returned to the island and started a school for mapmaking. Her students were not allowed to use the old maps at first. Each of them had to walk the shore with a knotted rope, just as she had, before they touched a pencil. "A map is a kind of promise," she told them. "It tells a stranger what they will find. You must not promise what you have not seen."
+6: Today, the islanders still keep Tove's first eleven maps in a glass case at the library. Visitors sometimes laugh at how different they are. Tove never minded. She said that the eleven bad maps taught her more than the good one.
+
+question: 1 RI.5.3
+What problem did Tove have when she first tried to make a map?
+A: She could not find paper for her notebook.
+B: Her maps of the coastline kept coming out different.
+C: Her father would not let her walk along the shore.
+D: The fishermen would not tell her their routes.
+answer: B
+
+question: 2 RI.5.3
+How did the knotted rope help Tove?
+A: It let her measure the shore in equal lengths.
+B: It helped her catch fish for her father.
+C: It showed her the depth of the water near the rocks.
+D: It kept her from getting lost on the island.
+answer: A
+
+question: 3a RI.5.1
+Which word best describes Tove as a child?
+A: careless
+B: patient
+C: shy
+D: bossy
+answer: B
+
+question: 3b RI.5.1
+Which detail from the article best supports the answer to Part A?
+A: "The island was small, only a few miles around ..." (paragraph 1)
+B: "He did not know, but he gave her an old length of knotted rope ..." (paragraph 2)
+C: "It took her two years to go all the way around." (paragraph 3)
+D: "Visitors sometimes laugh at how different they are." (paragraph 6)
+answer: C
+
+question: 4 RI.5.4
+In paragraph 5, Tove says, "A map is a kind of promise." What does she mean?
+A: A mapmaker should always finish a map on time.
+B: People trust a map to show them what is really there.
+C: Maps are usually given as gifts between friends.
+D: A map can only be drawn by someone who lives on an island.
+answer: B
+
+question: 5 RI.5.2
+Which statement best expresses a central idea of the article?
+A: Mistakes can lead to careful work and new understanding.
+B: Fishermen are the best people to draw maps.
+C: Mathematics is more important than mapmaking.
+D: Maps of islands are easier to make than maps of cities.
+answer: A
+
+question: 6 RI.5.3
+Why did Tove make her students walk the shore before using the old maps?
+A: She wanted them to see the coastline for themselves.
+B: The old maps had been lost in a storm.
+C: She wanted them to become fishermen.
+D: The library would not let anyone borrow the old maps.
+answer: A
+
+question: 7 RI.5.5
+How is the article mainly organized?
+A: by comparing Tove with other mapmakers
+B: by describing events in Tove's life in time order
+C: by listing the steps needed to measure a coastline
+D: by explaining a problem and several different solutions
+answer: B

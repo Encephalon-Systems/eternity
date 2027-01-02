@@ -1,0 +1,80 @@
+title: First Solo
+kind: story
+0: In this story, Sam is going to play the trumpet by himself at a school concert for the first time. Read the story and answer the questions that follow.
+1: The auditorium smelled like floor wax and folding chairs. From behind the curtain, Sam could hear three hundred people talking at once, a sound like a beehive someone had knocked over.
+2: He opened his trumpet case, closed it, and opened it again. His hands were slick. He wiped them on his black pants, which his mother had ironed so hard that the creases could have cut bread.
+3: "You look like you swallowed a frog," said Priya, who played clarinet and had never been nervous about anything in her life.
+4: "I'm fine," Sam said. His voice came out in a squeak.
+5: His solo was only sixteen measures long. He had played it at home so many times that his little brother could hum it, and the dog left the room whenever Sam picked up the trumpet. But at home there had been no lights, no rows of faces, and no chance that his grandmother would cry if he missed the high note.
+6: Ms. Delgado, the band director, came down the line of students straightening ties. When she reached Sam, she stopped. "Do you know why I gave you this solo?" she asked.
+7: Sam shook his head. He had been wondering that for six weeks.
+8: "Because when you make a mistake in rehearsal, you don't stop. You keep playing. That's the only thing a soloist really needs to know." She tapped his trumpet with one finger. "Everything else, you already practiced."
+9: The curtain opened. The lights were warm and very bright, and Sam could not see a single face past the first row, which turned out to be a relief. The band played the opening, and then everyone else went quiet, and it was just him.
+10: The first eight measures came out clean. On the ninth, his fingers slipped, and a sour note honked across the auditorium like a goose. Sam felt his whole face go hot. For half a second, he wanted to put the trumpet down and walk off the stage.
+11: Instead, he kept playing.
+12: He hit the high note at the end. It was not perfect, but it was loud and it was his. When the applause came, it sounded less like a beehive and more like rain.
+13: Afterward, his grandmother did cry, but she was also laughing, and she told everyone in the lobby that her grandson had played "like a real musician, goose and all."
+
+question: 1 RL.5.3
+How does Sam feel before the concert begins?
+A: bored
+B: nervous
+C: angry
+D: sleepy
+answer: B
+
+question: 2a RL.5.3
+Which sentence best describes Ms. Delgado's reason for choosing Sam to play the solo?
+A: He is the loudest trumpet player in the band.
+B: He continues playing even after he makes a mistake.
+C: His grandmother asked her to give him the solo.
+D: He has never made a mistake in rehearsal.
+answer: B
+
+question: 2b RL.5.3
+Which detail from the story best supports the answer to Part A?
+A: "He had played it at home so many times that his little brother could hum it ..." (paragraph 5)
+B: "'Because when you make a mistake in rehearsal, you don't stop.'" (paragraph 8)
+C: "Ms. Delgado, the band director, came down the line of students straightening ties." (paragraph 6)
+D: "The first eight measures came out clean." (paragraph 10)
+answer: B
+
+question: 3 RL.5.5
+How does paragraph 11 help develop the story?
+A: It shows that Sam follows Ms. Delgado's advice at the hardest moment.
+B: It shows that Sam decides to leave the stage.
+C: It explains why the band stopped playing.
+D: It describes what the audience is doing during the solo.
+answer: A
+
+question: 4 L.5.5
+In paragraph 12, the applause sounds "less like a beehive and more like rain." What does this change show?
+A: The audience has become angry with Sam.
+B: It has started to rain outside the auditorium.
+C: The noise now seems pleasant to Sam instead of frightening.
+D: The audience is leaving the auditorium quickly.
+answer: C
+
+question: 5 RL.5.2
+Which statement best expresses a theme of the story?
+A: Music is more fun to play alone than in a band.
+B: Courage means continuing even when things go wrong.
+C: It is impossible to succeed without being perfect.
+D: Family members should not come to school concerts.
+answer: B
+
+question: 6 RL.5.1
+Why is Sam relieved when the lights come on?
+A: He can no longer see the faces of the audience.
+B: The lights make the stage warmer.
+C: He can finally read his music.
+D: The lights mean the concert is almost over.
+answer: A
+
+question: 7 RL.5.4
+In paragraph 13, what does the grandmother mean by "goose and all"?
+A: Sam brought a goose to the concert.
+B: She liked Sam's playing even with the wrong note.
+C: The concert was held outside near the geese.
+D: Sam should practice the note that sounded like a goose.
+answer: B

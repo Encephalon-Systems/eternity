@@ -1,0 +1,74 @@
+title: Nature's Engineers
+kind: article
+0: Beavers are known for building dams. In this article, the author explains how beavers build and why their work matters to other living things. Read the article and answer the questions that follow.
+1: Few animals change the land as much as the beaver does. A single family of beavers can turn a fast, narrow stream into a wide, still pond in just a few weeks. For this reason, scientists sometimes call beavers "ecosystem engineers." An ecosystem is a community of living things and the place where they live, and beavers reshape that place to suit themselves.
+2: A beaver's body is built for the job. Its front teeth never stop growing, so they do not wear down, no matter how many trees the beaver chews. The teeth are coated with a hard orange layer that contains iron, which keeps their edges sharp. Its flat, scaly tail works as a rudder when it swims and as a prop when it sits up to gnaw. Clear eyelids act like swimming goggles, and special flaps close over its ears and nose when it dives.
+3: Building begins with the sound of running water. Beavers seem to be bothered by it, and they work to stop it. First, they push sticks into the mud of the stream bed. Then they pile on branches, stones, grass, and more mud, packing the gaps with their front paws. As the water rises behind the dam, the beavers keep adding to the top. Some dams are taller than a grown person, and one in Canada is longer than seven football fields.
+4: The pond protects the beavers. In the middle of it they build a lodge, a dome of sticks and mud with its entrances underwater. Wolves and bears cannot easily reach the family inside. In winter, when the pond freezes, the beavers stay warm in the lodge and swim out under the ice to eat branches they stored in the mud earlier in the fall.
+5: Beaver ponds help many other creatures, too. Frogs and salamanders lay eggs in the calm water. Ducks and herons come to feed. Trees drowned by the rising water become homes for woodpeckers. The dam also slows floods after heavy rains and holds water in the ground during dry summers, which can help keep nearby land green.
+6: Not everyone is happy to have beavers as neighbors, though. Their ponds can flood roads and farm fields, and they sometimes cut down trees that people planted. In some places, people now install pipes through beaver dams. The pipes let some water drain away so the pond stays at a safe level, while the beavers and their dam remain in place.
+7: Three hundred years ago, there were millions of beavers across North America. Then so many were trapped for their fur that they nearly disappeared from many areas. Today, as they return, scientists are learning how much the land depended on them all along.
+
+question: 1 RI.5.2
+What is the main idea of the article?
+A: Beavers have teeth that never stop growing.
+B: Beavers change their surroundings in ways that affect many living things.
+C: Beavers were once trapped for their fur in North America.
+D: Beavers build lodges that have entrances underwater.
+answer: B
+
+question: 2 RI.5.1
+According to paragraph 2, why do a beaver's teeth stay sharp?
+A: They are covered with a hard layer that contains iron.
+B: The beaver chews only soft trees.
+C: The beaver sharpens them on stones in the stream.
+D: They are replaced by new teeth every winter.
+answer: A
+
+question: 3 RI.5.4
+In paragraph 2, the tail works "as a rudder." Which word best tells what a rudder does?
+A: protects
+B: steers
+C: warms
+D: carries
+answer: B
+
+question: 4a RI.5.3
+Based on the article, how does a beaver pond help the beavers themselves?
+A: It keeps enemies from reaching them easily.
+B: It provides them with frogs to eat.
+C: It stops them from having to chew trees.
+D: It lets them sleep outside during winter.
+answer: A
+
+question: 4b RI.5.3
+Which sentence from the article best supports the answer to Part A?
+A: "Frogs and salamanders lay eggs in the calm water." (paragraph 5)
+B: "Wolves and bears cannot easily reach the family inside." (paragraph 4)
+C: "Its front teeth never stop growing, so they do not wear down ..." (paragraph 2)
+D: "Their ponds can flood roads and farm fields ..." (paragraph 6)
+answer: B
+
+question: 5 RI.5.5
+How is paragraph 3 mainly organized?
+A: It compares beavers with other animals.
+B: It describes the steps beavers follow to build a dam.
+C: It explains a problem people have and how they solve it.
+D: It tells the history of beavers in North America.
+answer: B
+
+question: 6 RI.5.8
+Which statement would the author most likely agree with?
+A: Beavers cause more harm than good and should be removed.
+B: Beaver dams are too small to matter to the land.
+C: People and beavers can sometimes find ways to share the land.
+D: Beavers should only be allowed to live in Canada.
+answer: C
+
+question: 7 RI.5.1
+What do the pipes described in paragraph 6 do?
+A: They carry branches to the beaver lodge.
+B: They let some water out so the pond does not rise too high.
+C: They keep beavers from building dams at all.
+D: They bring water to farm fields during dry summers.
+answer: B

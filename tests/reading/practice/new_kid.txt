@@ -1,0 +1,78 @@
+title: The Seat by the Window
+kind: story
+0: In this story, the narrator describes the first week of a new student in her class. Read the story and answer the questions that follow.
+1: The new kid arrived on a Tuesday, which is a strange day to arrive anywhere. Ms. Park said his name was Teodor and that he had moved from far away, and then she pointed to the only empty desk, which was the one next to mine by the window.
+2: I had been saving that desk. Not for anyone in particular. I just liked having the window and a little extra space for my elbow when I drew. Now there was a boy in it, and he was staring at the floor as if something down there might rescue him.
+3: For three days, Teodor did not say a word. At recess he stood by the fence. At lunch he ate a sandwich in very small bites, as though he wanted it to last the whole period so no one would ask him to do anything else. I decided he was unfriendly. I decided it quickly, the way you decide a soup is too hot without tasting it.
+4: On Friday, we had art. Ms. Park told us to draw a place that was important to us. I drew the lake where my family goes in the summer. It was a good drawing, but I got stuck on the water. Water is hard. Mine looked like blue fence posts.
+5: Teodor was drawing too. He worked slowly, with his head very close to the paper, and when he leaned back, I saw a harbor full of boats, with the water shining under them in long, wiggly lines of white and gray. It looked wet. It looked like you could put your hand in.
+6: "How did you do that?" I said, before I could stop myself.
+7: He looked at me as if he was surprised I could talk. Then he picked up my pencil, turned it on its side, and showed me how to make the lines break apart, so the water had light in it. He did not say much. He did not need to.
+8: "That's where you lived?" I asked, pointing at his harbor.
+9: He nodded. "My grandfather has a boat," he said. His voice was quiet and had an accent that made the words sound rounder. "I miss it a lot."
+10: I thought about standing by the fence at recess, in a new place where you don't know the rules of the games or the names of anyone, missing a harbor. I thought about eating a sandwich very slowly so the lunch period would end before anyone noticed you were alone.
+11: On Monday, I saved him a place at my table. It turns out he is funny, once he knows you. It also turns out that the desk by the window has plenty of room for two elbows.
+
+question: 1 RL.5.6
+From whose point of view is the story told?
+A: Teodor's
+B: Ms. Park's
+C: a student who sits next to Teodor
+D: Teodor's grandfather
+answer: C
+
+question: 2a RL.5.3
+What does the narrator first think of Teodor?
+A: that he is unfriendly
+B: that he is a talented artist
+C: that he is funny
+D: that he is lonely
+answer: A
+
+question: 2b RL.5.3
+Which sentence from the story best shows that the narrator formed this opinion too quickly?
+A: "The new kid arrived on a Tuesday, which is a strange day to arrive anywhere." (paragraph 1)
+B: "I decided it quickly, the way you decide a soup is too hot without tasting it." (paragraph 3)
+C: "Water is hard." (paragraph 4)
+D: "He did not say much." (paragraph 7)
+answer: B
+
+question: 3 RL.5.1
+Why does Teodor most likely eat his sandwich in very small bites?
+A: He does not like the taste of the sandwich.
+B: He wants to avoid being alone with nothing to do.
+C: Ms. Park has told him to eat slowly.
+D: He is saving half of it for his grandfather.
+answer: B
+
+question: 4 RL.5.5
+Why is paragraph 10 important to the story?
+A: It shows the narrator beginning to understand how Teodor feels.
+B: It describes the rules of the games played at recess.
+C: It explains why Teodor moved to a new town.
+D: It shows the narrator deciding to change desks.
+answer: A
+
+question: 5 RL.5.2
+What is a theme of the story?
+A: It is best to work alone in art class.
+B: People are often different from how they first seem.
+C: Moving to a new place is always exciting.
+D: Drawing water is the hardest skill an artist can learn.
+answer: B
+
+question: 6 RL.5.4
+In paragraph 11, the narrator says the desk "has plenty of room for two elbows." What does this show?
+A: The narrator no longer minds sharing the space with Teodor.
+B: The class has been given bigger desks.
+C: The narrator has stopped drawing in class.
+D: Teodor has moved to a different desk.
+answer: A
+
+question: 7 RL.5.1
+How does Teodor help the narrator in art class?
+A: He lends the narrator his own pencil.
+B: He shows the narrator a way to draw shining water.
+C: He finishes the narrator's drawing of the lake.
+D: He tells the narrator to draw a harbor instead.
+answer: B

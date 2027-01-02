@@ -1,0 +1,70 @@
+title: The Wolf and the Well
+kind: story
+0: This story is a fable, a short tale that teaches a lesson. Read the fable and answer the questions that follow.
+1: In a dry summer long ago, the animals of the valley gathered around the last well that still held water. The stream had shrunk to a crack in the mud, and the pond had become a bowl of dust.
+2: The wolf arrived first, as he always did, and stretched himself across the stones at the edge of the well. "This well is mine," he announced. "I found it. Anyone who wants a drink must bring me something in return."
+3: The rabbit brought him a carrot she had been saving. The goat brought him the last of her cheese. The old tortoise had nothing to bring, so he waited at a distance, blinking slowly in the heat.
+4: Each day the wolf drank as much as he liked. He splashed water on his fur to stay cool and let it run back into the dirt. Each day the level in the well dropped a little lower.
+5: "You are wasting it," said the tortoise one afternoon.
+6: The wolf laughed. "What does a slow old shell know about water? There is plenty for me."
+7: The tortoise said nothing more. That night, while the wolf slept, the tortoise crept to the well and dropped a pebble in. He listened. The splash came a long, long time later.
+8: In the morning, he called the animals together, the wolf too. "The well is nearly empty," the tortoise said. "If each of us drinks only what we need, it will last until the rains come. If one of us keeps wasting it, none of us will drink at all, and that includes the one who owns it."
+9: The wolf opened his mouth to argue. Then he looked down into the dark well for a long time and closed it again.
+10: From that day on, the animals took turns. The wolf drank when it was his turn and no more. When the rains finally came, the well was nearly dry, but every animal in the valley had lived to see them.
+11: A thing that belongs to everyone is best kept by everyone.
+
+question: 1 RL.5.2
+Which sentence best states the lesson of the fable?
+A: The first one to find something should get to keep it.
+B: Sharing carefully can protect something that everyone needs.
+C: Slow animals are smarter than fast animals.
+D: It is important to bring a gift when you visit a friend.
+answer: B
+
+question: 2 RL.5.3
+What does the wolf's behavior in paragraph 4 show about him at the beginning of the fable?
+A: He is careless about what will happen later.
+B: He is worried that the well will run dry.
+C: He is generous with the other animals.
+D: He is afraid of the tortoise.
+answer: A
+
+question: 3 RL.5.1
+Why does the tortoise drop a pebble into the well?
+A: to scare the wolf away from the well
+B: to find out how much water is left
+C: to make a wish for the rain to return
+D: to give the wolf something in return for water
+answer: B
+
+question: 4a RL.5.3
+How does the wolf feel after the tortoise speaks in paragraph 8?
+A: He realizes the tortoise is right.
+B: He is proud that he owns the well.
+C: He thinks the tortoise is lying.
+D: He is happy that the rains are coming.
+answer: A
+
+question: 4b RL.5.3
+Which detail from the fable best supports the answer to Part A?
+A: "The wolf laughed." (paragraph 6)
+B: "'There is plenty for me.'" (paragraph 6)
+C: "Then he looked down into the dark well for a long time and closed it again." (paragraph 9)
+D: "When the rains finally came, the well was nearly dry ..." (paragraph 10)
+answer: C
+
+question: 5 RL.5.5
+How does paragraph 11 contribute to the fable?
+A: It describes what the valley looked like after the rain.
+B: It states the lesson in one short sentence.
+C: It introduces a new character to the fable.
+D: It explains why the wolf found the well first.
+answer: B
+
+question: 6 RL.5.4
+In paragraph 1, the pond had become "a bowl of dust." What does this phrase show?
+A: The pond was completely dried up.
+B: The animals used the pond as a bowl.
+C: The pond was being cleaned by the animals.
+D: The wind had blown dirt into the well.
+answer: A

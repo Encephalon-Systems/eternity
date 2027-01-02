@@ -1,0 +1,69 @@
+title: A Letter to the School Board
+kind: letter
+0: A fifth-grade student wrote this letter to her town's school board. Read the letter and answer the questions that follow.
+1: Dear Members of the School Board,
+2: My name is Lena Haddad, and I am in the fifth grade at Pinewood Elementary. I am writing to ask you to let our class turn the empty lot behind the school into a vegetable garden.
+3: Right now the lot is mostly weeds and broken glass. Nobody uses it except for the crows. Last spring, a second grader cut her hand there while looking for a lost ball. A garden would make that space safe and useful instead of dangerous and wasted.
+4: A garden would also help us learn. In science we are studying how plants grow, but we only see pictures in a book. If we had a garden, we could measure the plants every week, test different kinds of soil, and keep real records. My teacher, Ms. Brandt, says students remember more when they do an experiment with their own hands.
+5: Some people may worry that a garden costs too much. We have thought about this. The hardware store on Elm Street has offered to donate shovels and seeds. Parents from the Parent Council have said they will build four wooden beds on a Saturday. The only thing we need from the school is permission and a water hose.
+6: Other people may worry about who will take care of the garden in the summer when school is closed. Twelve families have already signed up to water it, one week each. In return, they can take home some of the vegetables.
+7: Finally, the food we grow could go to the cafeteria. Fresh tomatoes and lettuce from twenty steps away are better than ones that traveled across the country in a truck. Students who help grow vegetables are also more likely to eat them. My little brother Omar will not touch a carrot from the store, but I think he would eat one he pulled out of the ground himself.
+8: Please vote yes at your meeting on March 12. You can turn a lot full of weeds into a place where students learn, eat well, and work together.
+9: Sincerely,
+10: Lena Haddad, Grade 5
+
+question: 1 RI.5.8
+What is Lena's main purpose for writing the letter?
+A: to complain about the cafeteria food
+B: to persuade the school board to allow a garden
+C: to explain how to grow tomatoes and lettuce
+D: to thank the hardware store for its donation
+answer: B
+
+question: 2 RI.5.1
+According to paragraph 3, why is the empty lot a problem now?
+A: It is too small for a garden.
+B: It is unsafe because of weeds and broken glass.
+C: It is used for parking by parents.
+D: It is too far from the school.
+answer: B
+
+question: 3a RI.5.8
+How does Lena respond to the worry that a garden would cost too much?
+A: She explains that others have offered to provide most of what is needed.
+B: She says the school should raise the price of lunch.
+C: She admits that the garden will be very expensive.
+D: She suggests the students pay for it themselves.
+answer: A
+
+question: 3b RI.5.8
+Which sentence from the letter best supports the answer to Part A?
+A: "Nobody uses it except for the crows." (paragraph 3)
+B: "The hardware store on Elm Street has offered to donate shovels and seeds." (paragraph 5)
+C: "In science we are studying how plants grow ..." (paragraph 4)
+D: "Please vote yes at your meeting on March 12." (paragraph 8)
+answer: B
+
+question: 4 RI.5.5
+How does Lena organize paragraphs 5 and 6?
+A: She tells events in the order they happened.
+B: She compares two different gardens.
+C: She states a possible concern and then answers it.
+D: She describes the lot from one end to the other.
+answer: C
+
+question: 5 RI.5.8
+Why does Lena include the detail about her brother Omar in paragraph 7?
+A: to show that students who grow food may be more willing to eat it
+B: to explain why her brother cannot help in the garden
+C: to show that carrots from the store are dangerous
+D: to prove that her brother goes to Pinewood Elementary
+answer: A
+
+question: 6 RI.5.2
+Which sentence best summarizes the letter?
+A: A student explains why a garden would help the school and how the problems could be solved.
+B: A student describes how a second grader was hurt while looking for a ball.
+C: A student lists the vegetables that grow best in the spring.
+D: A student asks parents to build wooden beds on a Saturday.
+answer: A
